@@ -44,7 +44,7 @@ ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "Data"
 RES = ROOT / "MW4CamoTracker" / "Resources"
 SITE = "https://camo-track.app/"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def load(path):
@@ -56,7 +56,7 @@ def site_image(url):
     if not url:
         return None
     path = re.sub(r"^https?://camotracker\.djr\.li/", "", url, flags=re.I)
-    path = path.replace("%20", " ")
+    path = path.replace("%20", " ").rstrip("/")
     if not path.lower().startswith("images/"):
         return None
     path = "Images/" + path[7:]
