@@ -270,8 +270,9 @@ each game with `--game`. They grind differently from MW4:
   share a `counter` (the first counted camo's `itemId`) and the category's
   `unlockLevel`. A camo with a `counter` and a `section` (or an `afterItem`)
   is open with its category rather than after the camo above it. MW 2019's
-  first camo in each category comes with the category and is a tick box (no
-  source lists the weapon level each category opens at).
+  first camo in each category comes with the category (no source lists the
+  weapon level each opens at): it has the category's `counter` and no
+  `requirement`, and is earned once that count is above zero.
 - **Mastery camos are tick boxes behind their gates**: Gold once the weapon's
   camos are done, the class camo once enough of the class has Gold
   (`neededByCategory`: the class's launch count, and any weapon counts), the

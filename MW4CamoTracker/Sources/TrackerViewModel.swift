@@ -632,7 +632,12 @@ final class TrackerViewModel: ObservableObject {
 
     /// Finished in this mode's own count.
     private func isCamoDone(in mode: String, weaponId: Int, camo: ChallengeItem) -> Bool {
-        guard let req = camo.requirement else { return completed.contains(camoKey(mode, weaponId, camo.itemId)) }
+        guard let req = camo.requirement else {
+            // A camo that comes with its category (MW 2019's Desert Snake):
+            // earned once the category's count has started, or ticked by hand
+            if camo.counter != nil, (amounts[counterKey(mode, weaponId, camo)] ?? 0) > 0 { return true }
+            return completed.contains(camoKey(mode, weaponId, camo.itemId))
+        }
         return (amounts[counterKey(mode, weaponId, camo)] ?? 0) >= req.amount
     }
 

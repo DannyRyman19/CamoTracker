@@ -1357,10 +1357,21 @@ struct OlderGamesTests {
         #expect(camos.count == 100)
         // Every category is open from the start, whatever the one before holds
         #expect(camos.allSatisfy { model.isCamoAvailable(mode: mode, weaponId: kilo.weaponId, camo: $0) })
+        // The category's own camo (Desert Snake) comes with its first kill
+        #expect(!model.isCamoComplete(mode: mode, weaponId: kilo.weaponId, camo: camos[0]))
+        model.setCamoAmount(mode: mode, weaponId: kilo.weaponId, camo: camos[1], amount: 1)
+        #expect(model.isCamoComplete(mode: mode, weaponId: kilo.weaponId, camo: camos[0]))
+        #expect(!model.isCamoComplete(mode: mode, weaponId: kilo.weaponId, camo: camos[10]))
         // 100 kills: Spray Paint's 25, 50 and 100, not its 150
         model.setCamoAmount(mode: mode, weaponId: kilo.weaponId, camo: camos[1], amount: 100)
         #expect(camos.prefix(10).map { model.isCamoComplete(mode: mode, weaponId: kilo.weaponId, camo: $0) }
-                == [false, true, true, true, false, false, false, false, false, false])
+                == [true, true, true, true, false, false, false, false, false, false])
+        // Every count finished is every camo: nothing left to tick before Gold
+        for camo in camos where camo.requirement != nil {
+            model.setCamoAmount(mode: mode, weaponId: kilo.weaponId, camo: camo, amount: camo.requirement?.amount ?? 0)
+        }
+        #expect(model.allCamosComplete(weaponId: kilo.weaponId, mode: mode))
+        #expect(model.isCompletionistAvailable(mode: mode, weaponId: kilo.weaponId, step: 0))
         // Obsidian waits for Gold
         let obsidian = try #require(model.allCamos(weaponId: kilo.weaponId, mode: mode).first { $0.extra == true })
         #expect(!model.isCamoAvailable(mode: mode, weaponId: kilo.weaponId, camo: obsidian))

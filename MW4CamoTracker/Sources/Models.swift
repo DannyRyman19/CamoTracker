@@ -326,7 +326,9 @@ struct ChallengeItem: Codable, Identifiable {
     var extra: Bool? = nil
     /// The `itemId` whose count this camo reads, for camos on one running
     /// count (BO6's Military camos: 5, 10, 15... headshots): each is earned
-    /// once the shared count reaches its own requirement.
+    /// once the shared count reaches its own requirement. One with no
+    /// requirement comes with its category (MW 2019's first camo in each):
+    /// earned as soon as that count is above zero.
     var counter: Int? = nil
     /// When a time-limited objective runs ("2026-11-06", UTC days, both
     /// inclusive): a BlackCell season or an event. Live ones show on the

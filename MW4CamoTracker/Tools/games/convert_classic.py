@@ -45,6 +45,8 @@ DATA = ROOT / "Data"
 RES = ROOT / "MW4CamoTracker" / "Resources"
 SITE = "https://camo-track.app/"
 VERSION = "1.0.1"
+# A game whose files have moved on since
+VERSIONS = {"mw19": "1.0.2"}
 
 
 def load(path):
@@ -161,7 +163,7 @@ def emit(game, spec, classes):
             weapons.append(entry)
         categories.append({"categoryId": ci, "name": {"en": c["name"]}, "weapons": weapons})
     write(f"{game}_weapons.json", {
-        "version": VERSION, "baseWeaponCount": len(launch), "weaponPrestige": [], "prestigeCamos": [],
+        "version": VERSIONS.get(game, VERSION), "baseWeaponCount": len(launch), "weaponPrestige": [], "prestigeCamos": [],
         "_note": "Built from the first trackers' lists by Tools/games/convert_classic.py.",
         "categories": categories,
     })
@@ -188,6 +190,9 @@ def emit(game, spec, classes):
                             # "finish the one above" order
                             item["counter"] = (base + next(i for i, x in enumerate(cat["camos"]) if x.get("amount"))
                                                if cat.get("counted", True) else base + j)
+                        elif cat.get("counted", True) and any(x.get("amount") for x in cat["camos"]):
+                            # Comes with the category: earned once its count has started
+                            item["counter"] = base + next(i for i, x in enumerate(cat["camos"]) if x.get("amount"))
                         if cat.get("after") is not None:
                             item["afterItem"] = cat["after"]
                         if cat.get("name"):
@@ -214,7 +219,7 @@ def emit(game, spec, classes):
         if len(steps) < 3:
             completionist["stepCount"] = len(steps)
         write(f"{game}_{mode}.json", {
-            "version": VERSION, "mode": mode, "completionist": completionist,
+            "version": VERSIONS.get(game, VERSION), "mode": mode, "completionist": completionist,
             "weaponCamos": weapon_camos, "objectives": [],
             "_note": "Built from the first trackers' lists by Tools/games/convert_classic.py.",
         })
@@ -352,7 +357,9 @@ def bo2():
 #
 # Ten categories of ten camos per weapon. A category's first camo comes with
 # the category (the game opens each at a weapon level of its own, which no
-# source lists, so it is a tick box); the other nine are one running count.
+# source lists, so it is earned once the category's count has started: it
+# carries the category's `counter` and no requirement); the other nine are
+# one running count.
 # Gold: all hundred. Platinum: Gold on the class's launch weapons. Damascus:
 # Gold on the 39 launch weapons. Obsidian: its own challenge once the weapon
 # is Gold.

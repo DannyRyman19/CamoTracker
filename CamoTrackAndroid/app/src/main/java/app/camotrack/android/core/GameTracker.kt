@@ -621,7 +621,12 @@ class GameTracker(
         if (game.sharedCamos == true) camoTrackModes else listOf(trackMode(mode))
 
     private fun isCamoDone(mode: String, weaponId: Int, camo: ChallengeItem): Boolean {
-        val req = camo.requirement ?: return camoKey(mode, weaponId, camo.itemId) in completed
+        val req = camo.requirement ?: run {
+            // A camo that comes with its category (MW 2019's Desert Snake): earned once the category's
+            // count has started, or ticked by hand
+            if (camo.counter != null && (amounts[counterKey(mode, weaponId, camo)] ?: 0) > 0) return true
+            return camoKey(mode, weaponId, camo.itemId) in completed
+        }
         return (amounts[counterKey(mode, weaponId, camo)] ?: 0) >= req.amount
     }
 
