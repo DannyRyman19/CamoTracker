@@ -1,5 +1,5 @@
 {
- "version": "1.0.1",
+ "version": "1.0.2",
  "baseWeaponCount": 38,
  "weaponPrestige": [],
  "prestigeCamos": [],
@@ -20,7 +20,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 1."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/stg44.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/stg44.png?v=2"
     },
     {
      "weaponId": 1,
@@ -31,7 +31,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 8."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/automaton.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/automaton.png?v=2"
     },
     {
      "weaponId": 2,
@@ -42,7 +42,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 16."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/itra_burst.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/itra_burst.png?v=2"
     },
     {
      "weaponId": 3,
@@ -53,7 +53,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 25."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/bar.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/bar.png?v=2"
     },
     {
      "weaponId": 4,
@@ -64,7 +64,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 33."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/as44.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/as44.png?v=2"
     },
     {
      "weaponId": 5,
@@ -75,7 +75,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 41."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/nz-41.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/nz-41.png?v=2"
     },
     {
      "weaponId": 6,
@@ -86,7 +86,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 55."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/volk.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/volk.png?v=2"
     },
     {
      "weaponId": 38,
@@ -97,7 +97,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 5 Headshots in 15 different matches with an Assault Rifle. Zombies: Finish off 30 Zaballas using Equipment or Field Upgrades."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/cooper_carbine.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/cooper_carbine.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -109,7 +109,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Earn 3 Double Kill Medals with an Assault Rifle in a single match 15 times. Zombies: Get 5 rapid Critical Kills with Assault Rifles during 50 different Portal Objectives."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/kg_m40.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/kg_m40.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -121,7 +121,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 10 Kills while moving in a single match 15 times. Zombies: Kill 10 enemies rapidly 50 times using Assault Rifles."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/nikita_avt.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/nikita_avt.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -133,7 +133,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 15 close range Kills. Zombies: Using Assault Rifles, Kill 20 or more enemies without getting hit 50 times."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/vargo-s.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/vargo-s.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -145,7 +145,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 15 Hipfire Kills while moving. Zombies: Get 100 Eliminations using Assault Rifles bought off walls."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/ex1.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/ex1.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -157,7 +157,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 15 ADS Kills with an Acog Optic Equipped. Zombies: Earn an Extermination medal (25 or more rapid kills) using Assault Rifles."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/bp50.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/bp50.png?v=2",
      "acquiredBy": "challenge"
     }
    ]
@@ -177,7 +177,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 1."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/mp40.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/mp40.png?v=2"
     },
     {
      "weaponId": 8,
@@ -188,7 +188,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 10."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/sten.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/sten.png?v=2"
     },
     {
      "weaponId": 9,
@@ -199,7 +199,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 20."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/m1928.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/m1928.png?v=2"
     },
     {
      "weaponId": 10,
@@ -210,7 +210,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 29."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/owen_gun.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/owen_gun.png?v=2"
     },
     {
      "weaponId": 11,
@@ -221,7 +221,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 39."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/type_100.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/type_100.png?v=2"
     },
     {
      "weaponId": 12,
@@ -232,7 +232,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 51."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/ppsh-41.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/ppsh-41.png?v=2"
     },
     {
      "weaponId": 41,
@@ -243,7 +243,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 10 Kills with an SMG while Aiming Down Sights in a single match 15 times. Zombies: Get 5 rapid Critical Kills with a SMG during 50 different Portal Objectives."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/welgun.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/welgun.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -255,7 +255,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 10 hip-fire kills in a single match 15 times. Zombies: Use SMGs to kill 400 enemies frozen by your Frost Blast."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/armaguerra_43.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/armaguerra_43.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -267,7 +267,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 3 slide kills in a single match 15 times. Zombies: Use SMGS to Eliminate 50 Zaballas."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/h4_blixen.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/h4_blixen.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -279,7 +279,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 15 Hipfire Kills. Zombies: Get 25 kills using SMGs while Insta-Kill is active."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/marco_5.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/marco_5.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -291,7 +291,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 15 Headshot Kills. Zombies: Use SMGs to eliminate 10 Sturmkriegers."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/ra_225.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/ra_225.png?v=2",
      "acquiredBy": "challenge"
     }
    ]
@@ -311,7 +311,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 1."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/einhorn_revolving.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/einhorn_revolving.png?v=2"
     },
     {
      "weaponId": 14,
@@ -322,7 +322,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 14."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/combat_shotgun.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/combat_shotgun.png?v=2"
     },
     {
      "weaponId": 15,
@@ -333,7 +333,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 31."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/gracey_auto.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/gracey_auto.png?v=2"
     },
     {
      "weaponId": 16,
@@ -344,7 +344,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 49."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/double_barrel.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/double_barrel.png?v=2"
     }
    ]
   },
@@ -363,7 +363,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 1."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/mg42.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/mg42.png?v=2"
     },
     {
      "weaponId": 18,
@@ -374,7 +374,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 18."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/dp27.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/dp27.png?v=2"
     },
     {
      "weaponId": 19,
@@ -385,7 +385,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 37."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/type_11.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/type_11.png?v=2"
     },
     {
      "weaponId": 20,
@@ -396,7 +396,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 53."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/bren.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/bren.png?v=2"
     },
     {
      "weaponId": 44,
@@ -407,7 +407,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Destroy 3 Killstreaks with an LMG in a single match 15 times. Zombies: Get 10 rapid kills with LMGs during 50 different portal objectives."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/whitley.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/whitley.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -419,7 +419,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 15 Bullet Penetration Kills. Zombies: Use LMGs to Eliminate 10 Sturmkriegers."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/ugm-8.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/ugm-8.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -431,7 +431,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 15 Long Range Kills. Zombies: Get 500 Eliminations using LMGs in a single match."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/lienna_57.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/lienna_57.png?v=2",
      "acquiredBy": "challenge"
     }
    ]
@@ -451,7 +451,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 6."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/m1_garand.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/m1_garand.png?v=2"
     },
     {
      "weaponId": 22,
@@ -462,7 +462,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 27."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/svt-40.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/svt-40.png?v=2"
     },
     {
      "weaponId": 23,
@@ -473,7 +473,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 47."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/g-43.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/g-43.png?v=2"
     },
     {
      "weaponId": 48,
@@ -484,7 +484,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 10 One Shot One Kill in a single match 15 times. Zombies: Get 1000 Critical Kills using Marksman Rifles that have been Pack-A-Punched."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/m1916.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/m1916.png?v=2",
      "acquiredBy": "challenge"
     }
    ]
@@ -504,7 +504,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 1."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/type_99.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/type_99.png?v=2"
     },
     {
      "weaponId": 25,
@@ -515,7 +515,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 22."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/3-line_rifle.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/3-line_rifle.png?v=2"
     },
     {
      "weaponId": 26,
@@ -526,7 +526,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 43."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/kar98k.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/kar98k.png?v=2"
     },
     {
      "weaponId": 39,
@@ -537,7 +537,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 10 one-shot eliminations using a Sniper Rifle in 15 different completed matches. Zombies: Kill Sturmkriegers 50 times with headshots."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/gorenko.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/gorenko.png?v=2",
      "acquiredBy": "challenge"
     }
    ]
@@ -557,7 +557,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 1."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/ratt.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/ratt.png?v=2"
     },
     {
      "weaponId": 28,
@@ -568,7 +568,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 12."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/top_break.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/top_break.png?v=2"
     },
     {
      "weaponId": 29,
@@ -579,7 +579,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 23."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/1911.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/1911.png?v=2"
     },
     {
      "weaponId": 30,
@@ -590,7 +590,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 35."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/klauser.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/klauser.png?v=2"
     },
     {
      "weaponId": 31,
@@ -601,7 +601,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 45."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/machine_pistol.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/machine_pistol.png?v=2"
     },
     {
      "weaponId": 58,
@@ -612,7 +612,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 15 Melee Kills. Zombies: Get Eliminations using Pistols that have been Pack-a-Punched."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/valois_revolver.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/valois_revolver.png?v=2",
      "acquiredBy": "challenge"
     }
    ]
@@ -632,7 +632,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 11."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/m1_bazooka.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/m1_bazooka.png?v=2"
     },
     {
      "weaponId": 33,
@@ -643,7 +643,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 26."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/panzerschreck.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/panzerschreck.png?v=2"
     },
     {
      "weaponId": 34,
@@ -654,7 +654,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 34."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/panzerfaust.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/panzerfaust.png?v=2"
     },
     {
      "weaponId": 35,
@@ -665,7 +665,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 52."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/mk11_launcher.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/mk11_launcher.png?v=2"
     }
    ]
   },
@@ -684,7 +684,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 22."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/fs_hunting_knife.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/fs_hunting_knife.png?v=2"
     },
     {
      "weaponId": 37,
@@ -695,7 +695,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 42."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/combat_shield.png"
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/combat_shield.png?v=2"
     },
     {
      "weaponId": 40,
@@ -706,7 +706,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 5 kills on Stunned Enemies in a single match 15 times. Zombies: Get 1000 kills using melee weapons that have been Pack-A-Punched."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/sawtooth.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/sawtooth.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -718,7 +718,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 5 kills with a melee weapon in a single match 15 times. Zombies: Get 5 rapid kills with a melee weapon during 50 different portal objectives."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/katana.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/katana.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -730,7 +730,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 3 kills with the throwing knife in a single match 15 times. Zombies: Use Melee weapons to kill 50 Sturmkriegers."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/ice_axe.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/ice_axe.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -742,7 +742,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 5 kills with a melee weapon in a single match 15 times. Zombies: Kill 200 Boom-Schreiers using a Throwing Knife or thrown Melee weapons."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/skal_crusher.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/skal_crusher.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -754,7 +754,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get a multikill with a melee weapon in 15 different matches. Zombies: Using a Melee weapon, kill 20 or more enemies consecutively without getting hit 50 times."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/sledgehammer.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/sledgehammer.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -766,7 +766,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 5 Melee Kills with a Primary Weapon in 15 different matches. Zombies: Get 100 kills with a Melee weapon while shrouded by your Aether Shroud."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/push_dagger.png",
+     "imageURL": "https://camo-track.app/Images/Guns/Vanguard/push_dagger.png?v=2",
      "acquiredBy": "challenge"
     }
    ]

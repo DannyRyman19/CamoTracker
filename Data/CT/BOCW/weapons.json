@@ -1,5 +1,5 @@
 {
- "version": "1.0.1",
+ "version": "1.0.2",
  "baseWeaponCount": 29,
  "weaponPrestige": [],
  "prestigeCamos": [],
@@ -20,7 +20,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 4."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/xm4.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/xm4.png?v=2"
     },
     {
      "weaponId": 1,
@@ -31,7 +31,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 7."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ak-47.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ak-47.png?v=2"
     },
     {
      "weaponId": 2,
@@ -42,7 +42,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 16."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/krig-6.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/krig-6.png?v=2"
     },
     {
      "weaponId": 3,
@@ -53,7 +53,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 31."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/qbz-83.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/qbz-83.png?v=2"
     },
     {
      "weaponId": 4,
@@ -64,7 +64,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 40."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ffar-1.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ffar-1.png?v=2"
     },
     {
      "weaponId": 29,
@@ -75,7 +75,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using Assault Rifles, get 3 kills without dying in 15 different completed matches. Zombies: Using an Assault Rifle, kill 250 enemies who are stunned by your stun grenades or Dead Wire."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/groza.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/groza.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -87,7 +87,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using Assault Rifles, get 2 headshot kills in 15 different completed matches. Zombies: Using Assault Rifles, kill 30 or more enemies consecutively without getting hit 25 times."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/fara-83.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/fara-83.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -99,7 +99,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using Assault Rifles, get a Long Shot kill in 15 different completed matches. Zombies: Using Assault Rifles, kill 50 Special enemies that are slowed by your LT53 Kazimir portal."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/c58.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/c58.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -111,7 +111,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using Assault Rifles, rapidly kill 2 or more players in 15 different completed matches. Zombies: Using Epic quality Assault Rifle or better, Eliminate 1,000 enemies."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/em2.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/em2.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -123,7 +123,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using Assault Rifles, kill 3 enemies who are at a lower elevation in 15 different completed matches. Zombies: Using Assault Rifles, earn 100 Dead Eye medals (5 rapid Critical kills)"
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/grav.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/grav.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -135,7 +135,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using Assault Rifles, deal 1000 damage in 15 different completed matches. Zombies: Eliminate 750 zombies with an Assault Rifle that has been Pack-a-Punched three times."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/vargo-52.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/vargo-52.png?v=2",
      "acquiredBy": "challenge"
     }
    ]
@@ -155,7 +155,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 4."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/mp5.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/mp5.png?v=2"
     },
     {
      "weaponId": 6,
@@ -166,7 +166,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 13."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/milano-821.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/milano-821.png?v=2"
     },
     {
      "weaponId": 7,
@@ -177,7 +177,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 19."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ak-74u.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ak-74u.png?v=2"
     },
     {
      "weaponId": 8,
@@ -188,7 +188,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 37."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ksp-45.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ksp-45.png?v=2"
     },
     {
      "weaponId": 9,
@@ -199,7 +199,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 43."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/bullfrog.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/bullfrog.png?v=2"
     },
     {
      "weaponId": 30,
@@ -210,7 +210,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using SMGs, kill 2 or more players rapidly in 15 different completed matches. Zombies: Using SMGs, Eliminate 1000 enemies while you have 5 or more perks active."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/mac-10.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/mac-10.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -222,7 +222,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using SMGs, get 3 kills without dying in 15 different completed matches. Zombies: Using SMGs, kill 250 enemies that are on fire."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/lc10.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/lc10.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -234,7 +234,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using SMGs, get 3 kills immediately after sprinting in 15 different completed matches. Zombies: Using SMGs, kill 50 Special or Elite enemies while they are ensared in your Toxic Growth."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ppsh-41.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ppsh-41.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -246,7 +246,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using SMGs, kill 3 enemies affected by your Tactical Equipment in 15 different completed matches. Zombies: Using SMGs, kill 50 Tempests within 2 seconds of them reappearing after teleporting."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ots-9.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ots-9.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -258,7 +258,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using SMGs, get 2 Headshot kills in 15 different completed matches. Zombies: Using SMGs, Eliminate 30 Elite enemies."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/tec-9.png",
+     "imageURL": "https://camo-track.app/Images/Tec-9.png",
      "acquiredBy": "challenge"
     },
     {
@@ -270,7 +270,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using SMGs, get 3 kills while aiming down sights in 15 different completed matches. Zombies: Using SMGs, kill 10 enemies rapidly 100 times."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/lapa.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/lapa.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -282,7 +282,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using a SMG, kill an enemy revealed by your Spy Plane, UAV or Field Mic in 15 different completed matches. Zombies: Eliminate 1000 enemies while using an Epic quality or better SMG"
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ugr.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ugr.png?v=2",
      "acquiredBy": "challenge"
     }
    ]
@@ -302,7 +302,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 4."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/type-63.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/type-63.png?v=2"
     },
     {
      "weaponId": 11,
@@ -313,7 +313,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 10."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/m16.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/m16.png?v=2"
     },
     {
      "weaponId": 12,
@@ -324,7 +324,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 28."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/aug.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/aug.png?v=2"
     },
     {
      "weaponId": 13,
@@ -335,7 +335,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 49."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/dmr-14.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/dmr-14.png?v=2"
     },
     {
      "weaponId": 43,
@@ -346,7 +346,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using Tactical Rifles, rapidly kill 2 or more players in 10 different completed matches. Zombies: Using Tactical Rifles, get 250 Longshot kills."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/carv-2.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/carv-2.png?v=2",
      "acquiredBy": "challenge"
     }
    ]
@@ -366,7 +366,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 4."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/stoner-63.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/stoner-63.png?v=2"
     },
     {
      "weaponId": 15,
@@ -377,7 +377,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 22."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/rpd.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/rpd.png?v=2"
     },
     {
      "weaponId": 16,
@@ -388,7 +388,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 46."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/m60.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/m60.png?v=2"
     },
     {
      "weaponId": 47,
@@ -399,7 +399,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using LMGs, kill 3 or more enemies without reloading in 15 different completed matches. Zombies: Using LMGs, kill 250 enemies that are stunned by your Tesla Storm."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/mg-82.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/mg-82.png?v=2",
      "acquiredBy": "challenge"
     }
    ]
@@ -419,7 +419,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 4."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/pelington-703.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/pelington-703.png?v=2"
     },
     {
      "weaponId": 18,
@@ -430,7 +430,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 25."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/lw3-tundra.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/lw3-tundra.png?v=2"
     },
     {
      "weaponId": 19,
@@ -441,7 +441,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 55."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/m82.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/m82.png?v=2"
     },
     {
      "weaponId": 39,
@@ -452,7 +452,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using Sniper Rifles, earn 2 Longshot medals in 10 different completed matches. Zombies: Using Sniper Rifles, kill 50 Manglers after destroying their arm cannons."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/zrg-20mm.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/zrg-20mm.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -464,7 +464,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using Sniper Rifles, get 2 Headshot kills in 15 different completed matches. Zombies: Using Sniper Rifles, kill 5 or more enemies with Critical Kills rapidly 100 times."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/swiss-k31.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/swiss-k31.png?v=2",
      "acquiredBy": "challenge"
     }
    ]
@@ -484,7 +484,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 4."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/1911.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/1911.png?v=2"
     },
     {
      "weaponId": 21,
@@ -495,7 +495,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 31."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/magnum.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/magnum.png?v=2"
     },
     {
      "weaponId": 22,
@@ -506,7 +506,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 49."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/diamatti.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/diamatti.png?v=2"
     },
     {
      "weaponId": 45,
@@ -517,7 +517,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using a Pistol, Eliminate 5 enemies in 20 different completed matches. Zombies: Using Pistols, get 400 Critical kills."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/amp63.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/amp63.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -529,7 +529,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using Pistols, get a Headshot kill in 15 different completed matches. Zombies: Using Pistols, kill 30 Disciples while they have at least 5 Zombies under their control."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/marshal.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/marshal.png?v=2",
      "acquiredBy": "challenge"
     }
    ]
@@ -549,7 +549,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 7."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/hauer-77.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/hauer-77.png?v=2"
     },
     {
      "weaponId": 24,
@@ -560,7 +560,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 34."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/gallo-sa12.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/gallo-sa12.png?v=2"
     },
     {
      "weaponId": 31,
@@ -571,7 +571,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using Shotguns, get 3 kills without dying in 15 different completed matches. Zombies: Using Shotguns, kill 10 enemies rapidly 50 times."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/streetsweeper.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/streetsweeper.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -583,7 +583,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using Shotguns, get 2 point blank kills in 15 different completed matches. Zombies: Using Shotguns, earn 250 Slaughter medals (killed 5 enemies rapidly)"
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/410-ironhide.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/410-ironhide.png?v=2",
      "acquiredBy": "challenge"
     }
    ]
@@ -603,7 +603,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 4."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/cigma-2.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/cigma-2.png?v=2"
     },
     {
      "weaponId": 26,
@@ -614,7 +614,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 40."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/rpg-7.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/rpg-7.png?v=2"
     }
    ]
   },
@@ -633,7 +633,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 13."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/knife.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/knife.png?v=2"
     },
     {
      "weaponId": 32,
@@ -644,7 +644,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using a Melee Weapon, kill 2 or more players rapidly in 15 different completed matches. Zombies: Using a Melee weapon that has been Pack-A-Punched three times, kill 250 enemies."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/sledgehammer.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/sledgehammer.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -656,7 +656,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: With a Melee Weapon equipped, perform 2 finishing moves in 10 different completed matches. Zombies: Using a Melee weapon, kill 150 enemies who are distracted by your decoy or Monkey Bomb."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/wakizashi.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/wakizashi.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -668,7 +668,7 @@
      "unlockRequirement": {
       "en": "Unlocked at level 52."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/m79.png"
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/m79.png?v=2"
     },
     {
      "weaponId": 36,
@@ -679,7 +679,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Earn a Back Stabber medal in 15 different completed matches (melee kill from behind). Zombies: Using a Melee weapon, kill 200 enemies while shrouded with Aether Shroud."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/machete.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/machete.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -691,7 +691,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using a Melee weapon, kill 3 enemies without dying in 15 different completed matches. Zombies: Using a Melee weapon, kill 50 special enemies."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/e-tool.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/e-tool.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -703,7 +703,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using a weapon with no attachments, get 3 One Shot Kill medals in 15 different completed matches. Zombies: Using a Special weapon that has been Pack-A-Punched at least twice, kill 50 Special enemies."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/r1-shadowhunter.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/r1-shadowhunter.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -715,7 +715,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get a one shot, one kill medal and a melee kill in the same life in 15 different completed matches. Zombies: Kill 300 enemies while you are using a special or melee weapon that is epic or legendary quality."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ballistic-knife.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/ballistic-knife.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -727,7 +727,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using a Melee weapon kill an enemy revealed by your Spy Plane, UAV, or Field Mic in 15 different matches. Zombies: Using a Melee weapon, kill 100 enemies who are frozen by your Frost Blast"
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/baseball-bat.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/baseball-bat.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -739,7 +739,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get 5 Eliminations with Special Weapons in 15 different completed matches. Zombies: In Outbreak, get 25 Kills with Special Weapons in 12 different completed regions."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/nail-gun.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/nail-gun.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -751,7 +751,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using a Melee weapon, get a Kill while sliding in 15 different completed matches. Zombies: Using a Melee weapon, kill 50 Special or Elite enemies that are taunted by your Frenzied Guard."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/mace.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/mace.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -763,7 +763,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using a Melee weapon, kill an enemy disorientated or blinded by your Stun Grenade or Flashbang in 15 different completed matches. Zombies: Using a Melee weapon, kill 20 or more enemies consecutively without getting hit 50 times."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/cane.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/cane.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -775,7 +775,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using a Melee weapon, kill an enemy without receiving returning fire in 15 different completed matches. Zombies: Using a primary Melee weapon, earn 150 Butcher Medals (5 rapid Melee kills)."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/sai.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/sai.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -787,7 +787,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get a kill with a gun, melee weapon, and piece of lethal equipment in the same life in 15 different completed matches. Zombies: Using a primary Melee weapon, kill 10 Abominations."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/battle-axe.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/battle-axe.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -799,7 +799,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Get a Melee kill and a Tomahawk or Throwing Knife kill in the same life in 15 different completed matches. Zombies: Using a primary Melee weapon, destroy the Aether Orb in Outbreak 12 times."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/hammer-and-sickle.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/hammer-and-sickle.png?v=2",
      "acquiredBy": "challenge"
     },
     {
@@ -811,7 +811,7 @@
      "unlockRequirement": {
       "en": "Multiplayer: Using a Melee weapon, get 2 kills while Ninja or Dead Silence are active in 15 different completed matches. Zombies: Using a primary Melee weapon, kill 200 enemies while Insta-Kill is active."
      },
-     "imageURL": "https://camo-track.app/Images/Guns/BOCW/scythe.png",
+     "imageURL": "https://camo-track.app/Images/Guns/BOCW/scythe.png?v=2",
      "acquiredBy": "challenge"
     }
    ]

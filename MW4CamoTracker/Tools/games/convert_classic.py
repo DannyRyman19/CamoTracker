@@ -46,7 +46,10 @@ RES = ROOT / "MW4CamoTracker" / "Resources"
 SITE = "https://camo-track.app/"
 VERSION = "1.0.1"
 # A game whose files have moved on since
-VERSIONS = {"mw19": "1.0.2"}
+VERSIONS = {"mw19": "1.0.2", "bocw": "1.0.2", "vanguard": "1.0.2"}
+# Gun pictures since cut out of their backgrounds (Tools/games/cut_out_guns.swift):
+# a new link, so an app that has the old picture fetches the new one
+RECUT = ("/Images/Guns/Vanguard/", "/Images/Guns/BOCW/")
 
 
 def load(path):
@@ -156,8 +159,11 @@ def emit(game, spec, classes):
     for ci, c in enumerate(classes):
         weapons = []
         for w in c["weapons"]:
+            image = w["image"]
+            if image and any(folder in image for folder in RECUT):
+                image += "?v=2"
             entry = {"weaponId": w["id"], "name": {"en": w["name"]}, "maxLevel": w["maxLevel"],
-                     "unlockRequirement": {"en": w["unlock"]}, "imageURL": w["image"]}
+                     "unlockRequirement": {"en": w["unlock"]}, "imageURL": image}
             if w.get("acquiredBy"):
                 entry["acquiredBy"] = w["acquiredBy"]
             weapons.append(entry)
