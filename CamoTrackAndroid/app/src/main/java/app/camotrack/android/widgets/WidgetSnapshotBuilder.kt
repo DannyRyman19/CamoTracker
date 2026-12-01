@@ -77,7 +77,7 @@ private fun GameTracker.pinnedSnapshot(
             }
         }
     } else {
-        val step = (0 until GameTracker.COMPLETIONIST_STEP_COUNT).firstOrNull { !isCompletionistComplete(mode, id, it) }
+        val step = (0 until stepCount(mode)).firstOrNull { !isCompletionistComplete(mode, id, it) }
         if (step != null) nextName = label(completionistCamos(mode)[step])
     }
     return WidgetSnapshot.Pinned(

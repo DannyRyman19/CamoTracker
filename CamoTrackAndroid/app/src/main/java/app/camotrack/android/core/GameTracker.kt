@@ -319,7 +319,7 @@ class GameTracker(
             MasteryCamo("mw4.ui.completionist.platinum", BuiltInColors.platinum, BuiltInColors.platinumGradient),
             MasteryCamo("mw4.ui.completionist.harmonic_break", BuiltInColors.harmonicBreak, BuiltInColors.harmonicBreakGradient),
         )
-        val steps = builtIn.mapIndexed { index, camo ->
+        val steps = builtIn.take(stepCount(source)).mapIndexed { index, camo ->
             val step = config?.steps?.getOrNull(index)
             camo.overriding(step?.name, step?.colors, step?.imageURL)
         }
@@ -722,12 +722,12 @@ class GameTracker(
                 for (camo in camos(id, mode).flatMap(::leafItems)) {
                     out[firstEarnedCamoKey(mode, id, camo.itemId)] = isCamoComplete(mode, id, camo)
                 }
-                for (step in 0 until COMPLETIONIST_STEP_COUNT) {
+                for (step in 0 until stepCount(mode)) {
                     out[firstEarnedStepKey(mode, id, step)] = isCompletionistComplete(mode, id, step)
                 }
                 if (finals) {
                     // hasFinalCamo, with the mode-wide count worked out once
-                    out[firstEarnedStepKey(mode, id, COMPLETIONIST_STEP_COUNT)] = isCompletionistComplete(mode, id, 2) && hbReady
+                    out[firstEarnedStepKey(mode, id, COMPLETIONIST_STEP_COUNT)] = isCompletionistComplete(mode, id, lastStep(mode)) && hbReady
                 }
             }
         }
@@ -847,7 +847,11 @@ class GameTracker(
             return camo.unlockLevel?.let { hasReached(it, weaponId) } ?: true
         }
         camo.unlockLevel?.let { return hasReached(it, weaponId) }
-        val siblings = camos(weaponId, mode)
+        // The older games' categories: a camo on a running count, under its category's heading or behind
+        // another camo, is open with it (ten Spray Paint camos on one kill count; Black Ops II's last five)
+        if (camo.counter != null && (camo.section != null || camo.afterItem != null)) return true
+        // "Finish the one above" stays inside a category
+        val siblings = camos(weaponId, mode).filter { it.section?.values == camo.section?.values }
         val index = siblings.indexOfFirst { it.itemId == camo.itemId }
         if (index <= 0) return true
         return isCamoComplete(mode, weaponId, siblings[index - 1])
@@ -939,7 +943,15 @@ class GameTracker(
     fun specialsWaitForMilitary(mode: String): Boolean = trackMode(mode) in specialsAfterMilitarySet
 
     /** Whether this mode's track has the final camo after Harmonic Break. */
-    fun finalEnabled(mode: String): Boolean = completionistOverrides[trackMode(mode)]?.final?.enabled ?: true
+    fun finalEnabled(mode: String): Boolean =
+        stepCount(mode) == COMPLETIONIST_STEP_COUNT && (completionistOverrides[trackMode(mode)]?.final?.enabled ?: true)
+
+    /** How many steps this mode's track has before any final camo: three, or fewer where the mode file says so. */
+    fun stepCount(mode: String): Int =
+        (completionistOverrides[trackMode(mode)]?.stepCount ?: COMPLETIONIST_STEP_COUNT).coerceIn(1, COMPLETIONIST_STEP_COUNT)
+
+    /** The last step's index: Harmonic Break, or Diamond in a two-step game. */
+    fun lastStep(mode: String): Int = stepCount(mode) - 1
 
     private fun completionistKey(mode: String, weaponId: Int, step: Int) = "comp|${trackMode(mode)}|$weaponId|$step"
 
@@ -1027,7 +1039,7 @@ class GameTracker(
         val wasDone = isCompletionistComplete(mode, weaponId, step)
         // Quick tick: the camos it builds on come with it
         if (quickTick && !wasDone) completeCamoList(mode, weaponId)
-        for (each in run(step, COMPLETIONIST_STEP_COUNT, !wasDone)) {
+        for (each in run(step, stepCount(mode), !wasDone)) {
             // Unticking clears it in every mode; ticking marks this mode
             for (other in if (wasDone) countingModes(mode) else listOf(mode)) {
                 mark(completionistKey(other, weaponId, each), completionistRequirement(other, weaponId, each), !wasDone)
@@ -1054,14 +1066,14 @@ class GameTracker(
         }
     }
 
-    fun harmonicBreakCount(mode: String): Int = weapons(mode).count { isCompletionistComplete(mode, it.weaponId, 2) }
+    fun harmonicBreakCount(mode: String): Int = weapons(mode).count { isCompletionistComplete(mode, it.weaponId, lastStep(mode)) }
 
     /** Harmonic Breaks across the mode that open the final camo; 0 = the weapon's own is enough. */
     fun harmonicBreaksNeeded(mode: String): Int =
         maxOf(0, completionistOverrides[trackMode(mode)]?.final?.harmonicBreaksNeeded ?: 0)
 
     fun hasFinalCamo(mode: String, weaponId: Int): Boolean =
-        finalEnabled(mode) && isCompletionistComplete(mode, weaponId, 2) && harmonicBreakCount(mode) >= harmonicBreaksNeeded(mode)
+        finalEnabled(mode) && isCompletionistComplete(mode, weaponId, lastStep(mode)) && harmonicBreakCount(mode) >= harmonicBreaksNeeded(mode)
 
     fun finalCamoCount(mode: String): Int {
         if (!finalEnabled(mode)) return 0
@@ -1071,7 +1083,7 @@ class GameTracker(
 
     /** The final camo, or Harmonic Break when the mode has none. What Mastery builds on. */
     fun hasLastCompletionist(mode: String, weaponId: Int): Boolean =
-        if (finalEnabled(mode)) hasFinalCamo(mode, weaponId) else isCompletionistComplete(mode, weaponId, 2)
+        if (finalEnabled(mode)) hasFinalCamo(mode, weaponId) else isCompletionistComplete(mode, weaponId, lastStep(mode))
 
     fun lastCompletionistCount(mode: String): Int = if (finalEnabled(mode)) finalCamoCount(mode) else harmonicBreakCount(mode)
 
@@ -1086,7 +1098,7 @@ class GameTracker(
     /** 0 Gold, 1 Platinum, 2 Harmonic Break, 3 the final camo; null for none. */
     fun highestCompletionist(mode: String, weaponId: Int): Int? {
         if (hasFinalCamo(mode, weaponId)) return 3
-        return (0 until COMPLETIONIST_STEP_COUNT).lastOrNull { isCompletionistComplete(mode, weaponId, it) }
+        return (0 until stepCount(mode)).lastOrNull { isCompletionistComplete(mode, weaponId, it) }
     }
 
     val allWeapons: List<WeaponEntry> get() = catalog?.categories?.flatMap { it.weapons }.orEmpty()
@@ -1106,7 +1118,7 @@ class GameTracker(
             militaryLevel(mode, weaponId, camo) == null && !isCamoComplete(mode, weaponId, camo) && isCamoAvailable(mode, weaponId, camo)
         }
         if (openSpecial) return true
-        val openStep = (0 until COMPLETIONIST_STEP_COUNT).any {
+        val openStep = (0 until stepCount(mode)).any {
             !isCompletionistComplete(mode, weaponId, it) && isCompletionistAvailable(mode, weaponId, it)
         }
         if (openStep) return true
@@ -1331,7 +1343,7 @@ class GameTracker(
         // Quick tick: the camo list and every Completionist camo come with it
         if (quickTick && !wasDone) {
             completeCamoList(mode, weaponId)
-            for (step in 0 until COMPLETIONIST_STEP_COUNT) {
+            for (step in 0 until stepCount(mode)) {
                 mark(completionistKey(mode, weaponId, step), completionistRequirement(mode, weaponId, step), true)
             }
         }
@@ -1406,7 +1418,7 @@ class GameTracker(
         }
         if (total > 0) stages += done.toDouble() / total
 
-        for (step in 0 until COMPLETIONIST_STEP_COUNT) stages += share { isCompletionistComplete(mode, it, step) }
+        for (step in 0 until stepCount(mode)) stages += share { isCompletionistComplete(mode, it, step) }
         if (finalEnabled(mode)) stages += share { hasFinalCamo(mode, it) }
         if (game.hasAccountMastery) {
             for (tier in 1..3) {
@@ -1530,7 +1542,7 @@ class GameTracker(
         for (category in categories) for (weapon in category.weapons) {
             val weaponId = weapon.weaponId
             if (allCamosComplete(weaponId, mode)) {
-                val next = (0 until COMPLETIONIST_STEP_COUNT).firstOrNull { !isCompletionistComplete(mode, weaponId, it) }
+                val next = (0 until stepCount(mode)).firstOrNull { !isCompletionistComplete(mode, weaponId, it) }
                 if (next == null) {
                     // Past Harmonic Break: an open Mastery challenge, if any
                     val tiers = masteryCamos(mode)
@@ -1577,7 +1589,7 @@ class GameTracker(
     private fun checkCompletionistMilestone(mode: String, weaponId: Int, before: CompletionistSnapshot) {
         if (!isMode(mode) || weapon(weaponId) == null) return
         val track = completionist(mode)
-        for (step in (0 until COMPLETIONIST_STEP_COUNT).reversed()) {
+        for (step in (0 until stepCount(mode)).reversed()) {
             if (!before.steps[step] && isCompletionistComplete(mode, weaponId, step)) {
                 announce(Milestone.CompletionistUnlocked(mode, named(mode, false), weaponId, step, track.steps[step]))
                 break

@@ -1,0 +1,514 @@
+{
+ "version": "1.0.0",
+ "baseWeaponCount": 39,
+ "weaponPrestige": [],
+ "prestigeCamos": [],
+ "_note": "Built from the first trackers' lists by Tools/games/convert_classic.py.",
+ "categories": [
+  {
+   "categoryId": 0,
+   "name": {
+    "en": "Assault Rifles"
+   },
+   "weapons": [
+    {
+     "weaponId": 0,
+     "name": {
+      "en": "MTAR"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/mtar.png"
+    },
+    {
+     "weaponId": 1,
+     "name": {
+      "en": "Type 25"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/type-25.png"
+    },
+    {
+     "weaponId": 2,
+     "name": {
+      "en": "SWAT-556"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Unlocked at level 10."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/swat-556.png"
+    },
+    {
+     "weaponId": 3,
+     "name": {
+      "en": "FAL OSW"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Unlocked at level 22."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/fal-osw.png"
+    },
+    {
+     "weaponId": 4,
+     "name": {
+      "en": "M27"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Unlocked at level 31."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/m27.png"
+    },
+    {
+     "weaponId": 5,
+     "name": {
+      "en": "SCAR-H"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Unlocked at level 40."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/scar-h.png"
+    },
+    {
+     "weaponId": 6,
+     "name": {
+      "en": "SMR"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Unlocked at level 46."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/smr.png"
+    },
+    {
+     "weaponId": 7,
+     "name": {
+      "en": "M8A1"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Unlocked at level 49."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/m8a1.png"
+    },
+    {
+     "weaponId": 8,
+     "name": {
+      "en": "AN-94"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Unlocked at level 55."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/an-94.png"
+    }
+   ]
+  },
+  {
+   "categoryId": 1,
+   "name": {
+    "en": "SMGs"
+   },
+   "weapons": [
+    {
+     "weaponId": 9,
+     "name": {
+      "en": "MP7"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/mp7.png"
+    },
+    {
+     "weaponId": 10,
+     "name": {
+      "en": "PDW-57"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/pdw-57.png"
+    },
+    {
+     "weaponId": 11,
+     "name": {
+      "en": "Vector K10"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 16."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/vector-k10.png"
+    },
+    {
+     "weaponId": 12,
+     "name": {
+      "en": "MSMC"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 28."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/msmc.png"
+    },
+    {
+     "weaponId": 13,
+     "name": {
+      "en": "Chicom CQB"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 37."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/chicom-cqb.png"
+    },
+    {
+     "weaponId": 14,
+     "name": {
+      "en": "Skorpion EVO"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 46."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/skorpion-evo.png"
+    },
+    {
+     "weaponId": 39,
+     "name": {
+      "en": "Peacekeeper"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Comes with the Revolution map pack."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/peacekeeper.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 2,
+   "name": {
+    "en": "LMGs"
+   },
+   "weapons": [
+    {
+     "weaponId": 15,
+     "name": {
+      "en": "Mk 48"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/mk48.png"
+    },
+    {
+     "weaponId": 16,
+     "name": {
+      "en": "QBB LSW"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/qbb-lsw.png"
+    },
+    {
+     "weaponId": 17,
+     "name": {
+      "en": "LSAT"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 13."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/lsat.png"
+    },
+    {
+     "weaponId": 18,
+     "name": {
+      "en": "HAMR"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 37."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/hamr.png"
+    }
+   ]
+  },
+  {
+   "categoryId": 3,
+   "name": {
+    "en": "Shotguns"
+   },
+   "weapons": [
+    {
+     "weaponId": 19,
+     "name": {
+      "en": "R870 MCS"
+     },
+     "maxLevel": 10,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/r870-mcs.png"
+    },
+    {
+     "weaponId": 20,
+     "name": {
+      "en": "S12"
+     },
+     "maxLevel": 10,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/s12.png"
+    },
+    {
+     "weaponId": 21,
+     "name": {
+      "en": "KSG"
+     },
+     "maxLevel": 10,
+     "unlockRequirement": {
+      "en": "Unlocked at level 34."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/ksg.png"
+    },
+    {
+     "weaponId": 22,
+     "name": {
+      "en": "M1216"
+     },
+     "maxLevel": 10,
+     "unlockRequirement": {
+      "en": "Unlocked at level 52."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/m1216.png"
+    }
+   ]
+  },
+  {
+   "categoryId": 4,
+   "name": {
+    "en": "Sniper Rifles"
+   },
+   "weapons": [
+    {
+     "weaponId": 23,
+     "name": {
+      "en": "SVU-AS"
+     },
+     "maxLevel": 10,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/svu-as.png"
+    },
+    {
+     "weaponId": 24,
+     "name": {
+      "en": "DSR 50"
+     },
+     "maxLevel": 10,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/dsr-50.png"
+    },
+    {
+     "weaponId": 25,
+     "name": {
+      "en": "Ballista"
+     },
+     "maxLevel": 11,
+     "unlockRequirement": {
+      "en": "Unlocked at level 43."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/ballista.png"
+    },
+    {
+     "weaponId": 26,
+     "name": {
+      "en": "XPR-50"
+     },
+     "maxLevel": 10,
+     "unlockRequirement": {
+      "en": "Unlocked at level 52."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/xpr-50.png"
+    }
+   ]
+  },
+  {
+   "categoryId": 5,
+   "name": {
+    "en": "Pistols"
+   },
+   "weapons": [
+    {
+     "weaponId": 27,
+     "name": {
+      "en": "Five-seven"
+     },
+     "maxLevel": 10,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/five-seven.png"
+    },
+    {
+     "weaponId": 28,
+     "name": {
+      "en": "Tac-45"
+     },
+     "maxLevel": 10,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/tac-45.png"
+    },
+    {
+     "weaponId": 29,
+     "name": {
+      "en": "B23R"
+     },
+     "maxLevel": 10,
+     "unlockRequirement": {
+      "en": "Unlocked at level 19."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/b23r.png"
+    },
+    {
+     "weaponId": 30,
+     "name": {
+      "en": "Executioner"
+     },
+     "maxLevel": 9,
+     "unlockRequirement": {
+      "en": "Unlocked at level 31."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/executioner.png"
+    },
+    {
+     "weaponId": 31,
+     "name": {
+      "en": "KAP-40"
+     },
+     "maxLevel": 10,
+     "unlockRequirement": {
+      "en": "Unlocked at level 43."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/kap-40.png"
+    }
+   ]
+  },
+  {
+   "categoryId": 6,
+   "name": {
+    "en": "Launchers"
+   },
+   "weapons": [
+    {
+     "weaponId": 32,
+     "name": {
+      "en": "SMAW"
+     },
+     "maxLevel": 11,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/smaw.png"
+    },
+    {
+     "weaponId": 33,
+     "name": {
+      "en": "FHJ-18 AA"
+     },
+     "maxLevel": 11,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/fhj-18-aa.png"
+    },
+    {
+     "weaponId": 34,
+     "name": {
+      "en": "RPG"
+     },
+     "maxLevel": 11,
+     "unlockRequirement": {
+      "en": "Unlocked at level 40."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/rpg.png"
+    }
+   ]
+  },
+  {
+   "categoryId": 7,
+   "name": {
+    "en": "Specials"
+   },
+   "weapons": [
+    {
+     "weaponId": 35,
+     "name": {
+      "en": "Combat Knife"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "Always there: leave the weapon slot empty."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/combat-knife.png"
+    },
+    {
+     "weaponId": 36,
+     "name": {
+      "en": "Crossbow"
+     },
+     "maxLevel": 11,
+     "unlockRequirement": {
+      "en": "Unlocked at level 25."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/crossbow.png"
+    },
+    {
+     "weaponId": 37,
+     "name": {
+      "en": "Assault Shield"
+     },
+     "maxLevel": 6,
+     "unlockRequirement": {
+      "en": "Unlocked at level 34."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/assault-shield.png"
+    },
+    {
+     "weaponId": 38,
+     "name": {
+      "en": "Ballistic Knife"
+     },
+     "maxLevel": 11,
+     "unlockRequirement": {
+      "en": "Unlocked at level 49."
+     },
+     "imageURL": "https://camo-track.app/Images/BO2/ballistic-knife.png"
+    }
+   ]
+  }
+ ]
+}

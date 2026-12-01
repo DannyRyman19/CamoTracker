@@ -140,6 +140,8 @@ data class ModeFile(
 data class CompletionistConfig(
     val steps: List<CompletionistStepConfig>? = null,
     val final: CompletionistFinalConfig? = null,
+    /** How many of the three steps the game has (Black Ops II: 2, and then no final camo). Absent: three. */
+    val stepCount: Int? = null,
 )
 
 @Serializable

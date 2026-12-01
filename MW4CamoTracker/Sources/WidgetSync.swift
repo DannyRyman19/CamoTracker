@@ -95,7 +95,7 @@ extension TrackerViewModel {
                     nextDone = min(self.level(for: weapon.weaponId), level)
                 }
             }
-        } else if let step = (0..<Self.completionistStepCount).first(where: {
+        } else if let step = (0..<stepCount(mode: raw)).first(where: {
             !isCompletionistComplete(mode: raw, weaponId: weapon.weaponId, step: $0)
         }) {
             nextName = mode.completionistCamos[step].name

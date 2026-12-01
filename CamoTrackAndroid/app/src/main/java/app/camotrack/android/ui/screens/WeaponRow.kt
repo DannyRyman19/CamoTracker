@@ -1,5 +1,6 @@
 package app.camotrack.android.ui.screens
 
+import app.camotrack.android.core.ChallengeItem
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -82,7 +83,17 @@ fun WeaponRow(mode: String, weapon: WeaponEntry, showsCamoCount: Boolean = true,
             Column(horizontalAlignment = alignment, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (camos.isNotEmpty()) {
                     CamoPipRow(
-                        done = camos.map { t.isCamoComplete(mode, id, it) },
+                        // One pip a camo, or one a category where a gun has too many for a row (the older games' hundred)
+                        done = if (camos.size > 20) {
+                            val groups = mutableListOf<MutableList<ChallengeItem>>()
+                            for (camo in camos) {
+                                val last = groups.lastOrNull()
+                                if (last != null && camo.section != null && last[0].section?.values == camo.section.values) last += camo
+                                else groups += mutableListOf(camo)
+                            }
+                            val pips = if (groups.size > 20) camos.chunked((camos.size + 11) / 12) else groups
+                            pips.map { group -> group.all { t.isCamoComplete(mode, id, it) } }
+                        } else camos.map { t.isCamoComplete(mode, id, it) },
                         filled = modeAccent(mode),
                         tiers = t.completionistCamos(mode).indices.map { ((highest ?: -1) >= it) to colorOf(it) },
                     )

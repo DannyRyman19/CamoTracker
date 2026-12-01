@@ -9,13 +9,16 @@ rm -rf public && mkdir -p public
 python3 - "$ROOT" <<'PY'
 import os, subprocess, sys
 root = sys.argv[1]
-files = subprocess.run(["git", "-C", root, "ls-files", "Images"], capture_output=True, text=True, check=True).stdout.splitlines()
+# The first tracker's Cold War guns are tracked as `images/` (lower case):
+# served under Images/ like the rest
+files = subprocess.run(["git", "-C", root, "ls-files", "Images", "images"], capture_output=True, text=True, check=True).stdout.splitlines()
 n = 0
 for f in files:
     if os.path.splitext(f)[1].lower() not in (".png", ".webp", ".jpg", ".jpeg", ".svg"): continue
     src = os.path.join(root, f)
     if not os.path.exists(src): continue
-    dst = os.path.join("public", f)
+    dst = os.path.join("public", "Images" + f[6:])
+    if os.path.exists(dst): continue
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     os.link(src, dst); n += 1
 print(f"{n} images staged")

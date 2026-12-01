@@ -343,7 +343,7 @@ struct WeaponDetailView: View {
             case .completionist:
                 // Finishing the camo list opens this weapon's Completionist
                 // camos, and those feed the mode's Mastery camos.
-                ForEach(0..<TrackerViewModel.completionistStepCount, id: \.self) { step in
+                ForEach(0..<mode.stepCount, id: \.self) { step in
                     CompletionistStepRow(mode: mode, weapon: weapon, step: step)
                 }
                 if mode.hasFinalCamo {
@@ -512,7 +512,7 @@ struct WeaponDetailView: View {
                 if specialsFirst { tileMilitary }
             }
         case .completionist:
-            let steps = (0..<TrackerViewModel.completionistStepCount).map { step in
+            let steps = (0..<mode.stepCount).map { step in
                 AnyView(CompletionistStepRow(mode: mode, weapon: weapon, step: step))
             }
             let final = mode.hasFinalCamo ? [AnyView(FinalCamoRow(mode: mode, weapon: weapon))] : []
@@ -724,13 +724,13 @@ private struct FinalCamoRow: View {
     @EnvironmentObject private var viewModel: TrackerViewModel
 
     private var camo: MasteryCamo { mode.completionist.final }
-    private var harmonicBreak: MasteryCamo { mode.completionist.steps[2] }
+    private var harmonicBreak: MasteryCamo { mode.lastStep }
     private var achieved: Bool { viewModel.hasFinalCamo(mode: mode.rawValue, weaponId: weapon.weaponId) }
 
     private var detail: String {
         let needed = viewModel.harmonicBreaksNeeded(mode: mode.rawValue)
         let done = viewModel.harmonicBreakCount(mode: mode.rawValue)
-        if !viewModel.isCompletionistComplete(mode: mode.rawValue, weaponId: weapon.weaponId, step: 2) {
+        if !viewModel.isCompletionistComplete(mode: mode.rawValue, weaponId: weapon.weaponId, step: mode.lastStepIndex) {
             return needed > 1
                 ? String(format: "mw4.ui.completionist.final_locked_count".localized(), harmonicBreak.name, needed, min(done, needed))
                 : String(format: "mw4.ui.completionist.locked_previous".localized(), harmonicBreak.name)
@@ -824,7 +824,7 @@ struct MasteryModeChallengeRow: View {
                 gradient: camo.gradient,
                 detail: viewModel.isModeMasteryAvailable(mode: mode.rawValue, tier: tier)
                     ? String(format: "mw4.ui.mastery.self_count".localized(), progress.done, progress.total,
-                             (viewModel.modeMasteryCountedCamo(mode: mode.rawValue, tier: tier) ?? mode.completionist.steps[2]).name)
+                             (viewModel.modeMasteryCountedCamo(mode: mode.rawValue, tier: tier) ?? mode.lastStep).name)
                     : lockedReason,
                 imageURL: camo.imageURL
             )

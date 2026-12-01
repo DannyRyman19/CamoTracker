@@ -20,6 +20,7 @@ class Locks(private val t: GameTracker, private val mode: String) {
 
     val harmonic: String?
         get() {
+            if (track.steps.size < 3) return null
             val gate = t.completionistModeGateProgress(mode, 2)
             if (gate.done >= gate.total) return null
             return needs(gate.total, track.steps[1].name)
@@ -30,7 +31,7 @@ class Locks(private val t: GameTracker, private val mode: String) {
             val needed = t.harmonicBreaksNeeded(mode)
             val have = t.harmonicBreakCount(mode)
             if (needed <= 0 || have >= needed) return null
-            return needs(needed, track.steps[2].name)
+            return needs(needed, track.steps.last().name)
         }
 
     fun mastery(tier: Int): String? {
@@ -51,21 +52,21 @@ fun categoryStats(t: GameTracker, category: WeaponCategory, mode: String): List<
     val track = t.completionist(mode)
     val locks = Locks(t, mode)
     val gold = t.goldWeaponCount(category, mode)
-    val platinum = track.steps[1]
-    val platinumCount = t.categoryCompletionistCount(category, mode, 1)
-    val harmonic = track.steps[2]
-    val harmonicCount = t.categoryCompletionistCount(category, mode, 2)
     val final = track.final
     val finalCount = t.categoryFinalCount(category, mode)
     val stats = mutableListOf(
         Stat("$gold/$count", track.steps[0].name, if (count > 0 && gold == count) track.steps[0].colors else null,
             t.weaponCategoryProgressFraction(category, mode), CamoGold),
-        Stat("$platinumCount/$count", platinum.name, if (count > 0 && platinumCount == count) platinum.colors else null,
-            fraction(platinumCount), platinum.tint, platinum.colors,
-            lockedHint = if (platinumCount == 0 && gold < count) Locks.needs(count, track.steps[0].name) else null),
-        Stat("$harmonicCount/$count", harmonic.name, if (count > 0 && harmonicCount == count) harmonic.colors else null,
-            fraction(harmonicCount), harmonic.tint, harmonic.colors, lockedHint = if (harmonicCount == 0) locks.harmonic else null),
     )
+    // Platinum, then Harmonic Break (a two-step game has just the one)
+    for (step in 1 until track.steps.size) {
+        val camo = track.steps[step]
+        val has = t.categoryCompletionistCount(category, mode, step)
+        val hint = if (step == 1) (if (has == 0 && gold < count) Locks.needs(count, track.steps[0].name) else null)
+        else (if (has == 0) locks.harmonic else null)
+        stats += Stat("$has/$count", camo.name, if (count > 0 && has == count) camo.colors else null,
+            fraction(has), camo.tint, camo.colors, lockedHint = hint)
+    }
     if (t.finalEnabled(mode)) {
         stats += Stat("$finalCount/$count", final.name, if (count > 0 && finalCount == count) final.colors else null,
             fraction(finalCount), final.tint, final.colors, lockedHint = if (finalCount == 0) locks.final else null)
@@ -80,7 +81,6 @@ fun summaryStats(t: GameTracker, mode: String): List<Stat> {
     fun fraction(done: Int, of: Int) = if (of > 0) done.toDouble() / of else 0.0
     val track = t.completionist(mode)
     val completeCount = capped(t.totalGoldWeaponCount(mode))
-    val harmonic = track.steps[2]
     val harmonicCount = capped(t.harmonicBreakCount(mode))
     val final = track.final
     val finalCount = capped(t.finalCamoCount(mode))
@@ -90,16 +90,16 @@ fun summaryStats(t: GameTracker, mode: String): List<Stat> {
     val masteryDone = t.isMasteryAchieved(mode, tier)
     val locks = Locks(t, mode)
     val gold = track.steps[0]
-    val platinum = track.steps[1]
-    val platinumCount = capped(t.completionistCount(mode, 1))
     val stats = mutableListOf(
         Stat("$completeCount/$total", gold.name, if (total > 0 && completeCount == total) gold.colors else null,
             fraction(completeCount, total), CamoGold),
-        Stat("$platinumCount/$total", platinum.name, if (total > 0 && platinumCount == total) platinum.colors else null,
-            fraction(platinumCount, total), platinum.tint, platinum.colors),
-        Stat("$harmonicCount/$total", harmonic.name, if (total > 0 && harmonicCount == total) harmonic.colors else null,
-            fraction(harmonicCount, total), harmonic.tint, harmonic.colors, lockedHint = if (harmonicCount == 0) locks.harmonic else null),
     )
+    for (step in 1 until track.steps.size) {
+        val camo = track.steps[step]
+        val count = capped(t.completionistCount(mode, step))
+        stats += Stat("$count/$total", camo.name, if (total > 0 && count == total) camo.colors else null,
+            fraction(count, total), camo.tint, camo.colors, lockedHint = if (step == 2 && count == 0) locks.harmonic else null)
+    }
     val hasFinal = t.finalEnabled(mode)
     val divergenceDone = !hasFinal || (total > 0 && finalCount >= total)
     val hasMastery = t.game.hasAccountMastery

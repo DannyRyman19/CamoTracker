@@ -191,6 +191,10 @@ struct CompletionistConfig: Codable {
     /// rest on their built-in names with no challenge.
     var steps: [CompletionistStepConfig]?
     var final: CompletionistFinalConfig?
+    /// How many of the three steps the game has, for one with fewer (Black
+    /// Ops II stops at Gold and Diamond: 2). Such a track has no final camo.
+    /// Absent: all three.
+    var stepCount: Int?
 }
 
 struct CompletionistStepConfig: Codable {

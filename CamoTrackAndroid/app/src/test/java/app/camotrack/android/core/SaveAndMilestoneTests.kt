@@ -84,6 +84,34 @@ class SaveTests {
         assertNull(bo7.store.getString("mw4_progress_v2"))
     }
 
+    /** Black Ops II: nine camos on one count, five behind Kryptek: Typhon, and a track that stops at Diamond. */
+    @Test fun aTwoStepGameStopsAtDiamond() {
+        val m = Harness(Fixtures.game("bo2")).plain()
+        val mode = "multiplayer"
+        assertEquals(2, m.stepCount(mode))
+        assertEquals(false, m.finalEnabled(mode))
+        assertEquals(2, m.completionist(mode).steps.size)
+        val rifles = m.catalog!!.categories.first()
+        val mtar = rifles.weapons.first().weaponId
+        val camos = m.camos(mtar, mode)
+        assertEquals(14, camos.size)
+        assertEquals(false, m.isCamoAvailable(mode, mtar, camos[9]))
+        m.setCamoAmount(mode, mtar, camos[0], 100)
+        assertEquals(true, camos.take(9).all { m.isCamoComplete(mode, mtar, it) })
+        assertEquals(true, camos.drop(9).all { m.isCamoAvailable(mode, mtar, it) })
+        for (weapon in rifles.weapons) {
+            for (camo in m.camos(weapon.weaponId, mode)) m.setCamoAmount(mode, weapon.weaponId, camo, camo.requirement?.amount ?: 1)
+            assertEquals(false, m.isCompletionistAvailable(mode, weapon.weaponId, 1))
+            m.toggleCompletionist(mode, weapon.weaponId, 0)
+        }
+        assertEquals(true, m.isCompletionistAvailable(mode, mtar, 1))
+        m.toggleCompletionist(mode, mtar, 1)
+        assertEquals(1, m.highestCompletionist(mode, mtar))
+        assertEquals(1, m.lastCompletionistCount(mode))
+        // Six SMGs: the Peacekeeper isn't needed
+        assertEquals(6, m.completionistCategoryGateProgress(m.catalog!!.categories[1], mode, 1).total)
+    }
+
     @Test fun firstEarnedDatesAreExactForNewTicksAndUnknownForOldOnes() {
         h.store.putString("mw4_progress_v2", """{"weaponLevels":{"0":72},"amounts":{},"completed":[]}""")
         val m = h.plain()

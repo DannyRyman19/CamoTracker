@@ -1300,3 +1300,85 @@ struct IconUnlockTests {
         #expect(IconUnlocks.newlyEarned(model, defaults: notes) == nil)
     }
 }
+
+/// The games from before MW4's kind of grind: categories of camos on one
+/// running count, and Mastery camos that are earned, not counted.
+@Suite("Older games", .serialized)
+struct OlderGamesTests {
+    @MainActor private func model(_ id: String) throws -> TrackerViewModel {
+        let game = try #require(GameRegistry.game(id))
+        let suite = "older-\(id)-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        let cache = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+        return TrackerViewModel(game: game, dataService: DataService(game: game, cacheDir: cache), defaults: defaults)
+    }
+
+    @MainActor @Test func blackOpsIIStopsAtDiamond() throws {
+        let model = try model("bo2")
+        let mode = "multiplayer"
+        #expect(model.stepCount(mode: mode) == 2)
+        #expect(!model.finalEnabled(mode: mode))
+        let rifles = try #require(model.catalog?.categories.first)
+        #expect(rifles.weapons.count == 9)
+        let mtar = rifles.weapons[0]
+        let camos = model.camos(weaponId: mtar.weaponId, mode: mode)
+        #expect(camos.count == 14)
+        // The last five wait for Kryptek: Typhon, then open together
+        #expect(!model.isCamoAvailable(mode: mode, weaponId: mtar.weaponId, camo: camos[9]))
+        model.setCamoAmount(mode: mode, weaponId: mtar.weaponId, camo: camos[0], amount: 100)
+        #expect(camos.prefix(9).allSatisfy { model.isCamoComplete(mode: mode, weaponId: mtar.weaponId, camo: $0) })
+        #expect(camos.suffix(5).allSatisfy { model.isCamoAvailable(mode: mode, weaponId: mtar.weaponId, camo: $0) })
+        #expect(!model.isCompletionistAvailable(mode: mode, weaponId: mtar.weaponId, step: 0))
+        // Gold on every Assault Rifle opens their Diamond, the end of the track
+        for weapon in rifles.weapons {
+            for camo in model.camos(weaponId: weapon.weaponId, mode: mode) {
+                model.setCamoAmount(mode: mode, weaponId: weapon.weaponId, camo: camo, amount: camo.requirement?.amount ?? 1)
+            }
+            #expect(!model.isCompletionistAvailable(mode: mode, weaponId: weapon.weaponId, step: 1))
+            model.toggleCompletionist(mode: mode, weaponId: weapon.weaponId, step: 0)
+        }
+        #expect(model.isCompletionistAvailable(mode: mode, weaponId: mtar.weaponId, step: 1))
+        model.toggleCompletionist(mode: mode, weaponId: mtar.weaponId, step: 1)
+        #expect(model.highestCompletionist(mode: mode, weaponId: mtar.weaponId) == 1)
+        #expect(model.hasLastCompletionist(mode: mode, weaponId: mtar.weaponId))
+        #expect(model.lastCompletionistCount(mode: mode) == 1)
+        // Six SMGs: the Peacekeeper isn't needed
+        let smgs = try #require(model.catalog?.categories.dropFirst().first)
+        #expect(model.completionistCategoryGateProgress(smgs, mode: mode, step: 1).total == 6)
+    }
+
+    @MainActor @Test func aCategoryIsOneCountAndItsFirstCamoComesWithIt() throws {
+        let model = try model("mw19")
+        let mode = "multiplayer"
+        #expect(model.stepCount(mode: mode) == 3)
+        #expect(model.baseWeaponCount == 39)
+        let kilo = try #require(model.catalog?.categories.first?.weapons.first)
+        let camos = model.camos(weaponId: kilo.weaponId, mode: mode)
+        #expect(camos.count == 100)
+        // Every category is open from the start, whatever the one before holds
+        #expect(camos.allSatisfy { model.isCamoAvailable(mode: mode, weaponId: kilo.weaponId, camo: $0) })
+        // 100 kills: Spray Paint's 25, 50 and 100, not its 150
+        model.setCamoAmount(mode: mode, weaponId: kilo.weaponId, camo: camos[1], amount: 100)
+        #expect(camos.prefix(10).map { model.isCamoComplete(mode: mode, weaponId: kilo.weaponId, camo: $0) }
+                == [false, true, true, true, false, false, false, false, false, false])
+        // Obsidian waits for Gold
+        let obsidian = try #require(model.allCamos(weaponId: kilo.weaponId, mode: mode).first { $0.extra == true })
+        #expect(!model.isCamoAvailable(mode: mode, weaponId: kilo.weaponId, camo: obsidian))
+    }
+
+    @MainActor @Test func aCategoryOpensAtItsWeaponLevel() throws {
+        for (id, last) in [("bocw", 50), ("vanguard", 70)] {
+            let model = try model(id)
+            let weapon = try #require(model.catalog?.categories.first?.weapons.first)
+            for mode in ["multiplayer", "zombies"] {
+                let camos = model.camos(weaponId: weapon.weaponId, mode: mode)
+                let final = try #require(camos.last)
+                #expect(final.unlockLevel == last, "\(id) \(mode)")
+                #expect(!model.isCamoAvailable(mode: mode, weaponId: weapon.weaponId, camo: final))
+            }
+            model.setLevel(last, for: weapon)
+            let camos = model.camos(weaponId: weapon.weaponId, mode: "zombies")
+            #expect(camos.allSatisfy { model.isCamoAvailable(mode: "zombies", weaponId: weapon.weaponId, camo: $0) }, "\(id)")
+        }
+    }
+}

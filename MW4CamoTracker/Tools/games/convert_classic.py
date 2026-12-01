@@ -1,0 +1,717 @@
+#!/usr/bin/env python3
+"""Builds Camo Track's data for the older games from the first trackers' lists:
+
+    mw19      Modern Warfare (2019)   Data/ModernWarfareCamos.json
+    bocw      Black Ops Cold War      Data/1_0_9MultiplayerCamos.json, 1_0_9ZombiesCamos.json
+    vanguard  Vanguard                Data/MultiplayerVanguardCamos.json, ZombiesVanguardCamos.json
+    bo2       Black Ops II            Data/BO2/Multiplayer_Camos.json
+
+into MW4CamoTracker/Resources/<id>_weapons.json and <id>_<mode>.json, then
+`publish_data.py --game <id>` copies them to Data/CT/.
+
+These games grind differently from MW4, and the files say how:
+
+  A camo category is one running count. Spray Paint is ten camos on one kill
+  count (25, 50, 100...), opening at a weapon level. Each category is a
+  `section` on the weapon's page; its camos share a `counter` (the first
+  camo's itemId) and the category's `unlockLevel`.
+
+  itemIds: category index x 10 + the camo's place in it (Black Ops II: the
+  camo's place in its list of 14), so a category can gain a camo without
+  renumbering the next. Extras (Obsidian) start at 1000.
+
+  Mastery camos are earned, not counted: Gold when the weapon's camos are
+  done, the class camo (Platinum, Diamond) when the class's weapons have
+  Gold, the last (Damascus, DM Ultra, Atomic) when every class has its
+  class camo. So each step is a tick box behind its gate. Black Ops II
+  stops at Diamond (`stepCount` 2).
+
+  Weapon ids: launch weapons first, in class order, then the weapons added
+  later in the order they came, so `baseWeaponCount` is the launch roster.
+
+What the old lists had wrong or left out is corrected in CORRECTIONS below,
+each with where the right number comes from.
+
+Run: /usr/bin/python3 MW4CamoTracker/Tools/games/convert_classic.py [game ...]
+"""
+import difflib
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+DATA = ROOT / "Data"
+RES = ROOT / "MW4CamoTracker" / "Resources"
+SITE = "https://camo-track.app/"
+VERSION = "1.0.0"
+
+
+def load(path):
+    return json.loads((DATA / path).read_text(encoding="utf-8-sig"))
+
+
+def site_image(url):
+    """An old link as camo-track.app serves it, when the repo has the file."""
+    if not url:
+        return None
+    path = re.sub(r"^https?://camotracker\.djr\.li/", "", url, flags=re.I)
+    path = path.replace("%20", " ")
+    if not path.lower().startswith("images/"):
+        return None
+    path = "Images/" + path[7:]
+    if not (ROOT / path).exists():
+        # The old links' case didn't always match the file's
+        folder = ROOT / path.rsplit("/", 1)[0]
+        name = path.rsplit("/", 1)[1].lower()
+        names = [p.name for p in folder.glob("*")] if folder.is_dir() else []
+        match = next((n for n in names if n.lower() == name), None)
+        if not match:
+            # A few old links had typos: the closest file there
+            close = difflib.get_close_matches(name, names, n=1, cutoff=0.8)
+            match = close[0] if close else None
+        if not match:
+            return None
+        path = path.rsplit("/", 1)[0] + "/" + match
+    return SITE + path.replace(" ", "%20")
+
+
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower().replace("'", "")).strip("-")
+
+
+def wiki_image(folder, name, fallback=None):
+    """A picture saved from the Call of Duty Wiki (Tools/games/wiki_images),
+    when it's there: the file named for `name`, or the closest in the folder
+    (the wiki's "Shard" is the game's "Shards")."""
+    names = [p.stem for p in (ROOT / folder).glob("*.png")]
+    close = difflib.get_close_matches(slug(name), names, n=1, cutoff=0.85)
+    return f"{SITE}{folder}/{close[0]}.png" if close else fallback
+
+
+def sentence(template, amount, times=None):
+    """The category's challenge with a camo's own number in it: "Get kills."
+    at 25 is "Get 25 kills."; one that already counts something ("Kill 3
+    enemies without dying.") is done a number of times."""
+    text = template.strip().rstrip(".").strip()
+    if "{0}" in text:
+        return text.replace("{0}", str(amount)) + "."
+    if re.search(r"\d", text) if times is None else times:
+        return f"{text} {amount} time{'' if amount == 1 else 's'}."
+    for lead in ("Shoot and kill", "Get", "Kill", "Destroy", "Earn", "Execute", "Exectute"):
+        if text.startswith(lead + " "):
+            rest = text[len(lead) + 1:]
+            if amount == 1:
+                rest = singular(rest)
+            return f"{lead.replace('Exectute', 'Execute')} {amount} {rest}."
+    return f"{text} ({amount})."
+
+
+def singular(rest):
+    first, _, tail = rest.partition(" ")
+    first = {"kills": "kill", "Kills": "Kill", "enemies": "enemy", "eliminations": "elimination",
+             "Eliminations": "Elimination", "Headshots": "Headshot", "medals": "medal"}.get(first, first)
+    return f"{first} {tail}".strip()
+
+
+def unit(text):
+    t = text.lower()
+    if "headshot" in t or "critical" in t:
+        return "headshots"
+    if "destroy" in t:
+        return "destroyed"
+    if re.search(r"\d", t) or "medal" in t or "award" in t or "finishing" in t:
+        return "times"
+    return "kills"
+
+
+def write(name, data):
+    (RES / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("wrote", name, f"{(RES / name).stat().st_size // 1024} KB")
+
+
+# ── What a game is, once read ────────────────────────────────────────────
+#
+# classes: [{"name": str, "weapons": [weapon]}]
+# weapon:  {"name", "launch": bool, "maxLevel", "unlock": str, "acquiredBy": str|None, "image": url|None,
+#           "modes": {mode: [category]}, "extras": {mode: [extra camo item]}}
+# category: {"name", "level": int|None, "challenge": str, "camos": [{"name", "amount", "image", "text"?}]}
+
+
+def emit(game, spec, classes):
+    """Writes the catalog and one file per mode."""
+    # Launch weapons take the first ids, class by class; the rest follow in
+    # the order the game added them (`order` in the spec, else as listed)
+    later = spec.get("later", [])
+    flat = [(ci, w) for ci, c in enumerate(classes) for w in c["weapons"]]
+    launch = [w for _, w in flat if w["launch"]]
+    rest = [w for _, w in flat if not w["launch"]]
+    rest.sort(key=lambda w: later.index(w["name"]) if w["name"] in later else len(later))
+    for i, w in enumerate(launch + rest):
+        w["id"] = i
+
+    categories = []
+    for ci, c in enumerate(classes):
+        weapons = []
+        for w in c["weapons"]:
+            entry = {"weaponId": w["id"], "name": {"en": w["name"]}, "maxLevel": w["maxLevel"],
+                     "unlockRequirement": {"en": w["unlock"]}, "imageURL": w["image"]}
+            if w.get("acquiredBy"):
+                entry["acquiredBy"] = w["acquiredBy"]
+            weapons.append(entry)
+        categories.append({"categoryId": ci, "name": {"en": c["name"]}, "weapons": weapons})
+    write(f"{game}_weapons.json", {
+        "version": VERSION, "baseWeaponCount": len(launch), "weaponPrestige": [], "prestigeCamos": [],
+        "_note": "Built from the first trackers' lists by Tools/games/convert_classic.py.",
+        "categories": categories,
+    })
+
+    for mode, track in spec["modes"].items():
+        weapon_camos = []
+        for ci, c in enumerate(classes):
+            for w in c["weapons"]:
+                camos = []
+                for k, cat in enumerate(w["modes"].get(mode, [])):
+                    base = cat.get("base", k * 10)
+                    for j, camo in enumerate(cat["camos"]):
+                        item = {"itemId": base + j, "name": {"en": camo["name"]}, "tier": len(camos) + 1,
+                                "unlockLevel": cat.get("level"), "requirement": None, "children": [],
+                                "imageURL": camo.get("image")}
+                        if camo.get("amount"):
+                            challenge = camo.get("challenge") or cat["challenge"]
+                            text = camo.get("text") or sentence(challenge, camo["amount"], cat.get("times"))
+                            item["requirement"] = {"amount": camo["amount"],
+                                                   "unit": "times" if cat.get("times") else unit(challenge) if cat.get("times") is None else unit(re.sub(r"\d", "", challenge)),
+                                                   "description": {"en": text}}
+                            # One running count for the category; a camo with its
+                            # own count names itself, which keeps it out of the
+                            # "finish the one above" order
+                            item["counter"] = (base + next(i for i, x in enumerate(cat["camos"]) if x.get("amount"))
+                                               if cat.get("counted", True) else base + j)
+                        if cat.get("after") is not None:
+                            item["afterItem"] = cat["after"]
+                        if cat.get("name"):
+                            item["section"] = {"en": cat["name"]}
+                        camos.append(item)
+                camos += w.get("extras", {}).get(mode, [])
+                weapon_camos.append({"weaponId": w["id"], "camos": camos})
+        weapon_camos.sort(key=lambda e: e["weaponId"])
+
+        steps = []
+        for k, step in enumerate(track["steps"]):
+            out = {"unlock": step["unlock"], "name": {"en": step["name"]}, "colors": step["colors"]}
+            if step.get("image"):
+                out["imageURL"] = step["image"]
+            if step["unlock"] == "category":
+                # Every launch weapon of the class, where a later one can stand in
+                out["neededByCategory"] = {
+                    str(ci): step.get("neededByClass", {}).get(c["name"], sum(1 for w in c["weapons"] if w["launch"]) or len(c["weapons"]))
+                    for ci, c in enumerate(classes)}
+            if step["unlock"] == "mode":
+                out["needed"] = step.get("needed", len(launch))
+            steps.append(out)
+        completionist = {"steps": steps, "final": {"enabled": False}}
+        if len(steps) < 3:
+            completionist["stepCount"] = len(steps)
+        write(f"{game}_{mode}.json", {
+            "version": VERSION, "mode": mode, "completionist": completionist,
+            "weaponCamos": weapon_camos, "objectives": [],
+            "_note": "Built from the first trackers' lists by Tools/games/convert_classic.py.",
+        })
+
+
+GOLD = ["#D4AF37", "#F6E7A1", "#8A6A12"]
+
+GAMES = {}
+
+
+def game(name):
+    def register(fn):
+        GAMES[name] = fn
+        return fn
+    return register
+
+
+# ── Black Ops II ─────────────────────────────────────────────────────────
+#
+# Numbers from the game's own challenge table (statsmilestones1.csv in
+# github.com/akaTrxgic/CoD-Tables, BO2), which the Call of Duty Wiki and a
+# 2013 Steam guide written from the in-game screens agree with. The first
+# tracker's list had the SMAW, FHJ-18 AA and RPG ladders, the FAL OSW's
+# rank and a few names wrong; it is used for the pictures only.
+#
+# The first nine camos are one count; the last five open with Kryptek:
+# Typhon and are done in any order. Gold is all fourteen. Diamond is Gold on
+# the class's launch weapons (six SMGs: the Peacekeeper isn't needed).
+# Nothing comes after Diamond.
+
+BO2_CAMOS = ["DEVGRU", "A-TACS AU", "ERDL", "Siberia", "Choco", "Blue Tiger", "Bloodshot", "Ghostex: Delta 6",
+             "Kryptek: Typhon", "Carbon Fiber", "Cherry Blossom", "Art of War", "Ronin", "Skulls"]
+HEADSHOT_LADDER = [5, 10, 15, 20, 30, 40, 50, 75, 100]
+ONE_SHOT_LADDER = [5, 10, 25, 50, 75, 100, 150, 200, 250]
+LONGSHOT = ("Get {0} Longshot medals.", 10)
+REVENGE30 = ("Get {0} Revenge medals.", 30)
+DOUBLE20 = ("Get {0} Double Kill medals.", 20)
+BLOODTHIRSTY10 = ("Get {0} Bloodthirsty medals.", 10)
+
+
+def bo2_set(first, ladder, carbon, plain, double):
+    """A class's fourteen: the ladder's challenge and numbers, then the five."""
+    return (first, ladder, [carbon, ("Get {0} kills with no attachments.", plain),
+                            ("Get {0} kills with no perks.", plain), ("Get {0} Double Kill medals.", double), BLOODTHIRSTY10])
+
+
+BO2_AUTO = bo2_set("Get {0} headshots.", HEADSHOT_LADDER, LONGSHOT, 150, 20)
+BO2_AUTO_REVENGE = bo2_set("Get {0} headshots.", HEADSHOT_LADDER, REVENGE30, 150, 20)
+BO2_SHOTGUN = bo2_set("Get {0} one-hit kills.", ONE_SHOT_LADDER, REVENGE30, 50, 5)
+BO2_SNIPER = bo2_set("Get {0} one-shot kills.", ONE_SHOT_LADDER, LONGSHOT, 50, 5)
+AIRCRAFT = [5, 10, 20, 30, 40, 50, 60, 75, 100]
+CAR = ("Get {0} kill from a car explosion.", 1)
+
+# (class, [(weapon, picture, unlock rank or how it's got, max level, its fourteen)])
+BO2 = [
+    ("Assault Rifles", BO2_AUTO, [("MTAR", "mtar", 4), ("Type 25", "type-25", 4), ("SWAT-556", "swat-556", 10),
+                                  ("FAL OSW", "fal-osw", 22), ("M27", "m27", 31), ("SCAR-H", "scar-h", 40),
+                                  ("SMR", "smr", 46), ("M8A1", "m8a1", 49), ("AN-94", "an-94", 55)], 17),
+    ("SMGs", BO2_AUTO_REVENGE, [("MP7", "mp7", 4), ("PDW-57", "pdw-57", 4), ("Vector K10", "vector-k10", 16),
+                                ("MSMC", "msmc", 28), ("Chicom CQB", "chicom-cqb", 37), ("Skorpion EVO", "skorpion-evo", 46),
+                                ("Peacekeeper", "peacekeeper", "Comes with the Revolution map pack.")], 16),
+    ("LMGs", BO2_AUTO, [("Mk 48", "mk48", 4), ("QBB LSW", "qbb-lsw", 4), ("LSAT", "lsat", 13), ("HAMR", "hamr", 37)], 16),
+    ("Shotguns", BO2_SHOTGUN, [("R870 MCS", "r870-mcs", 4), ("S12", "s12", 4), ("KSG", "ksg", 34), ("M1216", "m1216", 52)], 10),
+    ("Sniper Rifles", BO2_SNIPER, [("SVU-AS", "svu-as", 4), ("DSR 50", "dsr-50", 4), ("Ballista", "ballista", 43, 11),
+                                   ("XPR-50", "xpr-50", 52)], 10),
+    ("Pistols", BO2_AUTO_REVENGE, [("Five-seven", "five-seven", 4), ("Tac-45", "tac-45", 4), ("B23R", "b23r", 19),
+                                   ("Executioner", "executioner", 31, 9), ("KAP-40", "kap-40", 43)], 10),
+    ("Launchers", None, [
+        ("SMAW", "smaw", 4, 11, ("Destroy {0} enemy aircraft.", AIRCRAFT, [
+            ("Get {0} direct impact kills.", 10), ("Destroy 5 aircraft in one game.", 1), CAR,
+            ("Get {0} Double Kill medals.", 5), ("Destroy {0} Dragonfire.", 1)])),
+        ("FHJ-18 AA", "fhj-18-aa", 4, 11, ("Destroy {0} enemy aircraft.", AIRCRAFT, [
+            ("Destroy {0} aircraft shortly after they arrive.", 10), ("Destroy 5 aircraft in one game.", 1),
+            ("Destroy 2 aircraft back to back.", 1), ("Destroy {0} player-controlled scorestreaks.", 10),
+            ("Destroy {0} A.G.R.", 1)])),
+        ("RPG", "rpg", 40, 11, ("Get {0} kills.", [10, 20, 30, 40, 50, 60, 70, 80, 100], [
+            ("Get {0} direct impact kills.", 10), ("Destroy {0} aircraft.", 1), CAR,
+            ("Get {0} Double Kill medals.", 5), ("Get {0} Triple Kill medal.", 1)])),
+    ], 11),
+    ("Specials", None, [
+        ("Combat Knife", "combat-knife", "Always there: leave the weapon slot empty.", 0, (
+            "Get {0} kills with the knife in hand.", [10, 20, 40, 60, 80, 100, 120, 160, 200], [
+                ("Get {0} Backstabber medals.", 10), ("Get {0} Survivor medals.", 5), ("Get {0} Revenge medals.", 5),
+                ("Knife an enemy, then kill them with their own weapon, {0} times.", 5), ("Get {0} Bloodthirsty medals.", 5)])),
+        ("Crossbow", "crossbow", 25, 11, ("Get {0} kills.", [25, 50, 75, 100, 125, 150, 200, 250, 300], [
+            ("Get {0} Double Kill medal.", 1), ("Get {0} Revenge medals.", 5), CAR,
+            ("Get {0} Bloodthirsty medal.", 1), ("Kill an enemy with every bolt in a clip.", 1)])),
+        ("Assault Shield", "assault-shield", 34, 6, ("Get {0} kills.", HEADSHOT_LADDER, [
+            ("Earn {0} score from blocking enemy fire.", 1000), ("Get {0} Combat Axe kills while holding the shield.", 25),
+            ("Get {0} Shield Bash kills on an enemy who was shooting your shield.", 25), ("Get {0} kills with no perks.", 25),
+            ("Get {0} kills with no weapons equipped.", 25)])),
+        ("Ballistic Knife", "ballistic-knife", 49, 11, ("Get {0} kills.", [25, 50, 75, 100, 125, 150, 200, 250, 300], [
+            ("Get {0} Revenge medals.", 5), ("Get {0} melee kills.", 25), ("Get {0} kills with retrieved blades.", 25),
+            ("Get {0} Double Kill medal.", 1), ("Get {0} Bloodthirsty medals.", 2)])),
+    ], 11),
+]
+
+
+@game("bo2")
+def bo2():
+    camo_image = lambda name: SITE + "Images/Camos/BO2/" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") + ".png"
+    classes = []
+    for class_name, shared, weapons, class_max in BO2:
+        entries = []
+        for weapon in weapons:
+            name, picture, unlock = weapon[:3]
+            own = weapon[4] if len(weapon) > 4 else None
+            max_level = weapon[3] if len(weapon) > 3 else class_max
+            first, ladder, five = own or shared
+            assert (ROOT / "Images/BO2" / f"{picture}.png").exists(), picture
+            entries.append({
+                "name": name, "launch": isinstance(unlock, int) or name == "Combat Knife", "maxLevel": max(1, max_level),
+                "unlock": f"Unlocked at level {unlock}." if isinstance(unlock, int) else unlock,
+                "acquiredBy": None if isinstance(unlock, int) else ("challenge" if name == "Peacekeeper" else None),
+                "image": f"{SITE}Images/BO2/{picture}.png",
+                "modes": {"multiplayer": [
+                    {"challenge": first, "base": 0,
+                     "camos": [{"name": BO2_CAMOS[i], "amount": n, "image": camo_image(BO2_CAMOS[i])} for i, n in enumerate(ladder)]},
+                    # Each its own challenge, all five open once Kryptek: Typhon is earned
+                    {"challenge": "", "base": 9, "counted": False, "after": 8,
+                     "camos": [{"name": BO2_CAMOS[9 + i], "amount": n, "challenge": text, "text": text.replace("{0}", f"{n:,}"),
+                                "image": camo_image(BO2_CAMOS[9 + i])}
+                               for i, (text, n) in enumerate(five)]},
+                ]},
+            })
+        classes.append({"name": class_name, "weapons": entries})
+    emit("bo2", {"modes": {"multiplayer": {"steps": [
+        {"name": "Gold", "unlock": "weapon", "colors": GOLD, "image": SITE + "Images/Camos/BO2/gold.png"},
+        {"name": "Diamond", "unlock": "category", "colors": ["#BFE6FF", "#FFFFFF", "#6FA8D6"],
+         "image": SITE + "Images/Camos/BO2/diamond.png"},
+    ]}}}, classes)
+
+
+# ── Modern Warfare (2019) ────────────────────────────────────────────────
+#
+# Ten categories of ten camos per weapon. A category's first camo comes with
+# the category (the game opens each at a weapon level of its own, which no
+# source lists, so it is a tick box); the other nine are one running count.
+# Gold: all hundred. Platinum: Gold on the class's launch weapons. Damascus:
+# Gold on the 39 launch weapons. Obsidian: its own challenge once the weapon
+# is Gold.
+#
+# The first tracker's numbers held up against the Damascus tracker
+# (github.com/carlssonemil/damascus), ggrecon's guide and Activision's posts.
+# Corrected here: Marksman and Sniper Rifles are two classes; seven launch
+# weapons' ranks (hxchector.com and diamondlobby.com's weapon lists); the
+# launchers' seventh Topo count (15 for 30); Marksman Obsidian is 150 times
+# (Activision's Obsidian post), not 125.
+
+MW19_RANKS = {
+    "Kilo 141": 1, "FAL": 1, "M4A1": 6, "FR 5.56": 16, "Oden": 28, "M13": 39, "FN Scar 17": 47, "AK-47": 53,
+    "AUG": 1, "P90": 1, "MP5": 12, "Uzi": 34, "PP19 Bizon": 42, "MP7": 54,
+    "Model 680": 1, "R9-0 Shotgun": 1, "725": 17, "Origin 12": 31,
+    "PKM": 1, "SA87": 24, "M91": 25, "MG34": 49,
+    "EBR-14": 1, "MK2 Carbine": 15, "Kar98k": 33, "Dragunov": 1, "HDR": 11, "AX-50": 37,
+    "Riot Shield": 22, "Combat Knife": 22,
+    "X16": 1, "1911": 1, ".357": 21, "M19": 37, ".50 GS": 52,
+    "PILA": 1, "Strela-P": 17, "JOKR": 35, "RPG-7": 44,
+}
+# The weapons added after launch, in the order they came
+MW19_LATER = ["RAM-7", "Holger-26", "Crossbow", "Grau 5.56", "Striker 45", "VLK Rogue", "Bruen Mk9", "SKS", "Renetti",
+              "CR-56 AMAX", "Fennec", "Kali Sticks", "Rytec AMR", "AN-94", "ISO", "Dual Kodachis", "FiNN LMG",
+              "AS VAL", "SP-R 208", "JAK-12", "CX-9", "RAAL MG", "Sykov"]
+MW19_NAMES = {"Aug": "AUG", "CR-56 Amax": "CR-56 AMAX", "Bruen MK9": "Bruen Mk9"}
+MW19_CAMO_NAMES = {"Artic Abstract": "Arctic Abstract", "Artic Digital": "Arctic Digital", "H20": "H2O", "bullsnake": "Bullsnake"}
+MW19_SNIPERS = {"Dragunov", "HDR", "AX-50", "Rytec AMR"}
+MW19_CHALLENGES = {
+    "Get Buzzkills, ending enemy killstreak.": "End {0} enemy killstreaks (Buzzkill).",
+    "Earn Attacker awards wih launcher kills.": "Earn {0} Attacker awards with launcher kills.",
+    "Kill enemies in a single shot.": "Kill {0} enemies with a single shot.",
+}
+
+
+def list_classes(data, names, camo_names, challenges, image_of):
+    """The MW 2019 and Vanguard lists: classes of weapons, each with its
+    categories of camos."""
+    classes = []
+    for cat in data:
+        weapons = []
+        for w in cat["Weapons"]:
+            categories = []
+            for k in w["Camos"]:
+                text = k["CategoryDescription"].strip()
+                categories.append({
+                    "name": k["CategoryName"], "level": k.get("CategoryUnlockLevel") or k.get("UnlockLevel") or None,
+                    "challenge": challenges.get(text, text),
+                    "camos": [{"name": camo_names.get(c["CamoName"], c["CamoName"]), "amount": c["Amount"],
+                               "image": image_of(c.get("CamoURL"))} for c in k["CategoryCamos"]],
+                })
+            req = w["UnlockRequirements"]
+            weapons.append({"name": names.get(w["WeaponName"], w["WeaponName"]), "maxLevel": w["MaxLevel"],
+                            "image": image_of(w.get("WeaponImageURL")), "default": req["IsDefault"],
+                            "level": req.get("UnlockLevel"), "challenge": (req.get("ChallengeDescription") or "").strip(),
+                            "categories": categories})
+        classes.append({"name": cat["WeaponCategoryTitle"], "weapons": weapons})
+    return classes
+
+
+def extra(item_id, name, text, amount, image, section, after_step):
+    return {"itemId": item_id, "name": {"en": name}, "tier": None, "unlockLevel": None,
+            "requirement": {"amount": amount, "unit": unit(text), "description": {"en": text}},
+            "children": [], "imageURL": image, "section": {"en": section}, "extra": True,
+            "afterCompletionist": after_step}
+
+
+@game("mw19")
+def mw19():
+    read = list_classes(load("ModernWarfareCamos.json"), MW19_NAMES, MW19_CAMO_NAMES, MW19_CHALLENGES, site_image)
+    classes = []
+    for c in read:
+        if c["name"] == "Marksman & Sniper Rifles":
+            classes.append({"name": "Marksman Rifles", "weapons": [w for w in c["weapons"] if w["name"] not in MW19_SNIPERS]})
+            classes.append({"name": "Sniper Rifles", "weapons": [w for w in c["weapons"] if w["name"] in MW19_SNIPERS]})
+        else:
+            classes.append(c)
+    assert sum(len(c["weapons"]) for c in classes) == 62
+    for c in classes:
+        for w in c["weapons"]:
+            w["launch"] = w["name"] in MW19_RANKS
+            assert w["launch"] or w["name"] in MW19_LATER, w["name"]
+            w["unlock"] = f"Unlocked at level {MW19_RANKS[w['name']]}." if w["launch"] else w["challenge"]
+            w["acquiredBy"] = None if w["launch"] else "challenge"
+            categories = [k for k in w["categories"] if k["name"] != "Obsidian"]
+            assert len(categories) == 10, w["name"]
+            for k in categories:
+                k["level"] = None
+                assert k["camos"][0]["amount"] == 0 and len(k["camos"]) == 10, (w["name"], k["name"])
+                if c["name"] == "Launchers" and k["name"] == "Topo":
+                    assert k["camos"][6]["amount"] == 15
+                    k["camos"][6]["amount"] = 30
+                amounts = [x["amount"] for x in k["camos"]]
+                assert amounts == sorted(amounts), (w["name"], k["name"], amounts)
+            obsidian = next(k for k in w["categories"] if k["name"] == "Obsidian")
+            amount = obsidian["camos"][0]["amount"]
+            text = obsidian["challenge"].rstrip(".") + "."
+            if c["name"] == "Marksman Rifles":
+                assert amount == 125 and "125" in text, w["name"]
+                amount, text = 150, text.replace("125", "150")
+            w["modes"] = {"multiplayer": categories}
+            w["extras"] = {"multiplayer": [extra(1000, "Obsidian", text, amount, obsidian["camos"][0]["image"], "Obsidian", 0)]}
+    art = SITE + "Images/Camos/"
+    emit("mw19", {"later": MW19_LATER, "modes": {"multiplayer": {"steps": [
+        {"name": "Gold", "unlock": "weapon", "colors": GOLD, "image": art + "gold.png"},
+        {"name": "Platinum", "unlock": "category", "colors": ["#C7D1DB", "#F4F8FB", "#7C8790"], "image": art + "platinum.png"},
+        {"name": "Damascus", "unlock": "mode", "colors": ["#4FA3FF", "#E0457B", "#F2B84B"], "image": art + "damascus.png"},
+    ]}}}, classes)
+
+
+# ── Black Ops Cold War ───────────────────────────────────────────────────
+#
+# Seven categories of five camos per weapon and mode, each a running count
+# opening at a weapon level. Gold (Golden Viper in Zombies): all 35. Diamond
+# (Plague Diamond): Gold on as many of the class's weapons as it had at
+# launch, any of them. DM Ultra (Dark Aether): Diamond in all nine classes,
+# so 29 weapons. Melee and Special are one class for Diamond (two weapons),
+# which is why they are one class here.
+#
+# The first tracker's amounts held up (charlieintel, PCGamesN and video
+# guides side with it where the wiki differs). Corrected here: the Scythe was
+# missing (given the other melee weapons' challenges); M79, R1 Shadowhunter,
+# Ballistic Knife and Nail Gun were filed under Melee; "Marshall"; the Cane's
+# Multiplayer unlock; and the categories that had a final count in their
+# wording. The camo pictures were bundled in the old app and aren't in the
+# repo: they, the mastery icons and the gun renders come from the Call of
+# Duty Wiki (Tools/games/wiki_images), and a camo has none until they're saved.
+
+BOCW_CLASSES = [("AssaultRifles", "Assault Rifles"), ("SubmachineGuns", "SMGs"), ("TacticalRifles", "Tactical Rifles"),
+                ("LightMachineGuns", "LMGs"), ("SniperRifles", "Sniper Rifles"), ("Pistols", "Pistols"),
+                ("Shotguns", "Shotguns"), ("Launchers", "Launchers"), ("Melee", "Special & Melee")]
+BOCW_NAMES = {"Marshall": "Marshal", "Ak-74u": "AK-74u", "Tec-9": "TEC-9", "Lapa": "LAPA", "Grav": "Grav", "EM2": "EM2"}
+BOCW_LATER = ["Groza", "MAC-10", "Streetsweeper", "Sledgehammer", "Wakizashi", "FARA 83", "LC10", "Machete", "E-Tool",
+              "R1 Shadowhunter", "ZRG 20mm", "PPSh-41", "Swiss K31", "Ballistic Knife", "CARV.2", "Baseball Bat", "AMP63",
+              "C58", "MG 82", "Nail Gun", "OTs 9", "Mace", "EM2", "TEC-9", "Cane", "Marshal", "Sai", "Grav",
+              ".410 Ironhide", "Battle Axe", "LAPA", "Hammer and Sickle", "Vargo 52", "UGR", "Scythe"]
+BOCW_UNLOCKS = {
+    "Cane": "Using a Melee weapon, kill an enemy disorientated or blinded by your Stun Grenade or Flashbang in 15 different completed matches.",
+    "Scythe": "Using a Melee weapon, get 2 kills while Ninja or Dead Silence are active in 15 different completed matches.",
+}
+BOCW_ZM_UNLOCKS = {"Scythe": "Using a primary Melee weapon, kill 200 enemies while Insta-Kill is active."}
+BOCW_CHALLENGES = {
+    "Get 2 kills without dying 20 times with all kills coming from the R1 Shadowhunter": "Get 2 kills without dying with all kills coming from this weapon",
+    "Get 3 kills without dying 20 times with all kills coming from the Ballistic Knife": "Get 3 kills without dying with all kills coming from this weapon",
+    "Get 50 Headshot medals with the R1 Shadowhunter": "Get {0} Headshot medals",
+    "Get both a melee kill and projectile kill with the Ballistic Kife in the same life 25 times": "Get a melee kill and a projectile kill in the same life {0} times",
+    "Get 25 backstabber medals (kill from behind)": "Get {0} Backstabber medals",
+    "Get 5 kills while sliding": "Get {0} kills while sliding",
+    "Get 5 kills with the Ballistic Knife against enemies disoriented by your smoke, flash, or stun grenade": "Kill {0} enemies disoriented by your smoke, flash or stun grenades",
+    "Get Special or Elite Eliminations (Bosses count as 3 Eliminations)": "Get {0} Special or Elite eliminations (a boss counts as 3)",
+    "Exectute finishing moves": "Execute {0} Finishing Moves",
+    "Get kills with the knife against enemies who are affected by Frost Blast or Ring of Fire or while you have Aether Shroud Active": "Get {0} kills against enemies affected by Frost Blast or Ring of Fire, or while Aether Shroud is active",
+    "Get kills with the Ballistic Knife against enemies who are affected by Frost Blast, or Ring of Fire or while you have Aether Shroud active": "Get {0} kills against enemies affected by Frost Blast or Ring of Fire, or while Aether Shroud is active",
+    "Get kills with the Ballistic Knife against enemies who are disoriented by a Stun Grenade, Cymbal Monkey, or Decoy": "Get {0} kills against enemies who are disoriented by a Stun Grenade, Monkey Bomb or Decoy",
+    "Get Kills with the Ballistic Knife when it's Pack-A-Punched": "Get {0} kills while Pack-A-Punched",
+}
+
+
+def bocw_challenge(text):
+    text = re.sub(r"\s+in (Multiplayer|Zombies)\b", "", text.strip().rstrip(".")).strip()
+    return BOCW_CHALLENGES.get(text, text) + "."
+
+
+@game("bocw")
+def bocw():
+    files = {"multiplayer": load("1_0_9MultiplayerCamos.json"), "zombies": load("1_0_9ZombiesCamos.json")}
+    classes = []
+    for key, title in BOCW_CLASSES:
+        weapons = []
+        for wi, w in enumerate(files["multiplayer"][key]):
+            z = files["zombies"][key][wi]
+            assert z["WeaponName"] == w["WeaponName"]
+            name = BOCW_NAMES.get(w["WeaponName"], w["WeaponName"])
+            launch = bool(w["IsDefault"])
+            assert launch or name in BOCW_LATER, name
+            modes = {}
+            for mode, source in (("multiplayer", w), ("zombies", z)):
+                assert len(source["Camos"]) == 7
+                modes[mode] = [{
+                    "name": k["CategoryName"], "level": k["CategoryUnlockLevel"],
+                    "challenge": bocw_challenge(k["CategoryDescription"]),
+                    "camos": [{"name": c["CamoName"], "amount": c["Amount"],
+                               "image": wiki_image(f"Images/Camos/BOCW/{mode}", c["CamoName"])} for c in k["CategoryCamos"]],
+                } for k in source["Camos"]]
+                for k in modes[mode]:
+                    amounts = [x["amount"] for x in k["camos"]]
+                    assert len(amounts) == 5 and amounts == sorted(amounts) and amounts[0] > 0, (name, mode, k["name"], amounts)
+            if launch:
+                unlock = f"Unlocked at level {w['UnlockLevel']}."
+            else:
+                mp = BOCW_UNLOCKS.get(name) or (w.get("UnlockDescription") or "").strip()
+                zm = BOCW_ZM_UNLOCKS.get(name) or (z.get("UnlockDescription") or "").strip()
+                mp = mp.split("Warzone")[0].replace("CW Multiplayer:", "").strip(" \n-:")
+                unlock = f"Multiplayer: {mp}" + (f" Zombies: {zm}" if zm and zm != mp else "")
+            image = SITE + "Images/" + next(p.name for p in (ROOT / "Images").glob("*.png")
+                                            if p.name.lower() == w["WeaponURL"].rsplit("/", 1)[-1].lower())
+            weapons.append({"name": name, "launch": launch, "maxLevel": w["MaxLevel"], "unlock": unlock,
+                            "acquiredBy": None if launch else "challenge",
+                            "image": wiki_image("Images/Guns/BOCW", name, image), "modes": modes})
+        classes.append({"name": title, "weapons": weapons})
+    # The Scythe (August 2022) came after the first tracker's last update:
+    # the melee weapons share their challenges, so it takes the Mace's
+    melee = classes[-1]["weapons"]
+    mace = next(w for w in melee if w["name"] == "Mace")
+    melee.append({**mace, "name": "Scythe", "image": wiki_image("Images/Guns/BOCW", "Scythe"),
+                  "unlock": f"Multiplayer: {BOCW_UNLOCKS['Scythe']} Zombies: {BOCW_ZM_UNLOCKS['Scythe']}",
+                  "modes": json.loads(json.dumps(mace["modes"]))})
+    assert sum(len(c["weapons"]) for c in classes) == 64 and sum(w["launch"] for c in classes for w in c["weapons"]) == 29
+
+    def steps(mode, gold, diamond, last, colors):
+        art = lambda name: wiki_image(f"Images/Camos/BOCW/{mode}", name)
+        return {"steps": [
+            {"name": gold, "unlock": "weapon", "colors": colors[0], "image": art(gold)},
+            {"name": diamond, "unlock": "category", "colors": colors[1], "image": art(diamond)},
+            {"name": last, "unlock": "mode", "colors": colors[2], "image": art(last)},
+        ]}
+    emit("bocw", {"later": BOCW_LATER, "modes": {
+        "multiplayer": steps("multiplayer", "Gold", "Diamond", "DM Ultra", [GOLD, ["#BFE6FF", "#FFFFFF", "#6FA8D6"], ["#7A4DFF", "#FF5AC8", "#35E0D0"]]),
+        "zombies": steps("zombies", "Golden Viper", "Plague Diamond", "Dark Aether",
+                         [["#D9B44A", "#FFF1B8", "#7A5A10"], ["#B45CFF", "#F0C6FF", "#4A1A7A"], ["#B02BFF", "#FF7A1A", "#2A0A4A"]]),
+    }}, classes)
+
+
+# ── Vanguard ─────────────────────────────────────────────────────────────
+#
+# Ten categories of ten camos per gun (five on launchers and melee), each a
+# running count opening at a weapon level; the last three name attachments
+# per weapon in Multiplayer. Gold (Golden Viper): every category. Diamond
+# (Plague Diamond): Gold on as many of the class's weapons as it had at
+# launch, any of them (AR 7, SMG 6...). Atomic (Dark Aether): Diamond in
+# every class, so 38 weapons.
+#
+# The first tracker's roster, ranks, levels and counts held up (PC Gamer,
+# PCGamesN, Sledgehammer's patch notes). Corrected here: the Combat Shield's
+# Surgical ladder; Berserker is point blank kills and Reptilian is 5 kills
+# without dying; "Chlorphyll"; Zombies' last Deadeye camo is Hemoglobin; the
+# Marco 5, UGM-8 and M1916 unlocks.
+#
+# Season Five's EX1, BP50, RA 225, Lienna 57 and Valois Revolver came after
+# the first tracker's last update. Nobody published their camo challenges
+# (not the wiki, nor github.com/carlssonemil/vanguard, which says "Kills with
+# Certain Attachments Equipped"). So each takes its class's newest weapon's
+# categories, an assumption, and its three attachment categories (and the
+# Valois Revolver's Zombies Survivalist, which Sledgehammer changed to melee
+# kills) are tick boxes with no count, to be filled in from the game.
+
+VG_LATER = ["Cooper Carbine", "Gorenko Anti-Tank Rifle", "Sawtooth", "Welgun", "Katana", "KG M40", "Whitley",
+            "Armaguerra 43", "Ice Axe", "Nikita AVT", "M1916", "Sledgehammer", "Skål Crusher", "H4 Blixen",
+            "Marco 5", "UGM-8", "Push Dagger", "Vargo-S",
+            "EX1", "RA 225", "Valois Revolver", "BP50", "Lienna 57"]
+# (class, weapon, the weapon whose categories it takes, picture, Multiplayer unlock, Zombies unlock)
+VG_SEASON_FIVE = [
+    ("Assault Rifles", "EX1", "Vargo-S", "ex1", "Get 15 Hipfire Kills while moving",
+     "Get 100 Eliminations using Assault Rifles bought off walls"),
+    ("Assault Rifles", "BP50", "Vargo-S", "bp50", "Get 15 ADS Kills with an Acog Optic Equipped",
+     "Earn an Extermination medal (25 or more rapid kills) using Assault Rifles"),
+    ("Submachine Guns", "RA 225", "Marco 5", "ra_225", "Get 15 Headshot Kills", "Use SMGs to eliminate 10 Sturmkriegers"),
+    ("Light Machine Guns", "Lienna 57", "UGM-8", "lienna_57", "Get 15 Long Range Kills",
+     "Get 500 Eliminations using LMGs in a single match"),
+    ("Handguns", "Valois Revolver", "Machine Pistol", "valois_revolver", "Get 15 Melee Kills",
+     "Get Eliminations using Pistols that have been Pack-a-Punched"),
+]
+VG_ATTACHMENT_CATEGORIES = ("Survivalist", "Mindgames", "Death Artist")
+VG_NAMES = {"PPSH-41": "PPSh-41", "MP40": "MP-40", "Kar98K": "Kar98k"}
+VG_CAMO_NAMES = {"Chlorphyll": "Chlorophyll"}
+VG_CHALLENGES = {
+    "Get Close Range Kills": "Get Point Blank Kills",
+    "Get Kills without dying": "Get 5 kills without dying",
+    "Get kills": "Get Eliminations",
+    "Get 20 kills withought getting hit.": "Get 20 kills without getting hit.",
+}
+# Counted in times, not kills; every other number in a challenge is part of
+# what it asks ("with 10 attachments", a barrel's length)
+VG_TIMES = {"Get 5 kills without dying", "Destroy 3 Enemy Killstreaks in 1 game", "Get 10 rapid kills.",
+            "Get 3 or more rapid Critical Kills.", "Get 20 or more consecutive kills without getting hit.",
+            "Get 20 kills without getting hit.", "Get 5 or more kills with a single shot."}
+VG_UNLOCKS = {
+    "multiplayer": {"M1916": "Get 10 One Shot One Kill in a single match 15 times", "Marco 5": "Get 15 Hipfire Kills",
+                    "UGM-8": "Get 15 Bullet Penetration Kills", "Sawtooth": "Get 5 kills on Stunned Enemies in a single match 15 times"},
+    "zombies": {"Marco 5": "Get 25 kills using SMGs while Insta-Kill is active", "UGM-8": "Use LMGs to Eliminate 10 Sturmkriegers",
+                "KG M40": "Get 5 rapid Critical Kills with Assault Rifles during 50 different Portal Objectives"},
+}
+
+
+@game("vanguard")
+def vanguard():
+    read = {mode: list_classes(load(f"{name}VanguardCamos.json"), VG_NAMES, VG_CAMO_NAMES, VG_CHALLENGES, site_image)
+            for mode, name in (("multiplayer", "Multiplayer"), ("zombies", "Zombies"))}
+    classes = []
+    for ci, c in enumerate(read["multiplayer"]):
+        weapons = []
+        for wi, w in enumerate(c["weapons"]):
+            z = read["zombies"][ci]["weapons"][wi]
+            assert z["name"] == w["name"]
+            launch = w["default"]
+            assert launch or w["name"] in VG_LATER, w["name"]
+            modes = {}
+            for mode, source in (("multiplayer", w), ("zombies", z)):
+                assert len(source["categories"]) in (5, 10), w["name"]
+                for k in source["categories"]:
+                    k["times"] = k["challenge"] in VG_TIMES
+                    k["challenge"] = k["challenge"].replace("Barrekl", "Barrel")
+                    if w["maxLevel"] <= 1:
+                        k["level"] = None  # no weapon levels: every category is there from the start
+                    if w["name"] == "Combat Shield" and mode == "multiplayer" and k["name"] == "Surgical":
+                        for i, camo in enumerate(k["camos"]):
+                            camo["amount"] = 5 * (i + 1)
+                    if mode == "zombies" and k["name"] == "Deadeye":
+                        assert k["camos"][9]["name"] == "Verdure"
+                        k["camos"][9]["name"] = "Hemoglobin"
+                        k["camos"][9]["image"] = SITE + "Images/Camos/Vanguard/Deadeye/Zombies/hemoglobin.png"
+                    amounts = [x["amount"] for x in k["camos"]]
+                    assert len(amounts) == 10 and amounts == sorted(amounts) and amounts[0] > 0, (w["name"], mode, k["name"], amounts)
+                modes[mode] = source["categories"]
+            if launch:
+                unlock = f"Unlocked at level {w['level']}."
+            else:
+                mp = VG_UNLOCKS["multiplayer"].get(w["name"], w["challenge"]).rstrip(".")
+                zm = re.sub(r"^In Zombies, ", "", VG_UNLOCKS["zombies"].get(w["name"], z["challenge"])).rstrip(".")
+                zm = zm[:1].upper() + zm[1:]
+                assert mp and zm and "Battle Pass" not in mp + zm, w["name"]
+                unlock = f"Multiplayer: {mp}. Zombies: {zm}."
+            weapons.append({"name": w["name"], "launch": launch, "maxLevel": max(1, w["maxLevel"]), "unlock": unlock,
+                            "acquiredBy": None if launch else "challenge", "image": w["image"], "modes": modes})
+        classes.append({"name": c["name"], "weapons": weapons})
+    assert sum(w["launch"] for c in classes for w in c["weapons"]) == 38
+    for class_name, name, like, picture, mp, zm in VG_SEASON_FIVE:
+        weapons = next(c["weapons"] for c in classes if c["name"] == class_name)
+        model = json.loads(json.dumps(next(w for w in weapons if w["name"] == like)))
+        for mode, categories in model["modes"].items():
+            for k in categories:
+                unknown = (mode == "multiplayer" and k["name"] in VG_ATTACHMENT_CATEGORIES) or \
+                          (mode == "zombies" and name == "Valois Revolver" and k["name"] == "Survivalist")
+                if unknown:
+                    for camo in k["camos"]:
+                        camo["amount"] = 0
+        file = ROOT / "Images/Guns/Vanguard" / f"{picture}.png"
+        weapons.append({**model, "name": name, "launch": False, "unlock": f"Multiplayer: {mp}. Zombies: {zm}.",
+                        "acquiredBy": "challenge", "image": f"{SITE}Images/Guns/Vanguard/{picture}.png" if file.exists() else None})
+    assert sum(len(c["weapons"]) for c in classes) == 61
+
+    def steps(gold, diamond, last, colors):
+        art = lambda name: wiki_image("Images/Camos/Vanguard/Mastery", name)
+        return {"steps": [
+            {"name": gold, "unlock": "weapon", "colors": colors[0], "image": art(gold)},
+            {"name": diamond, "unlock": "category", "colors": colors[1], "image": art(diamond)},
+            {"name": last, "unlock": "mode", "colors": colors[2], "image": art(last)},
+        ]}
+    emit("vanguard", {"later": VG_LATER, "modes": {
+        "multiplayer": steps("Gold", "Diamond", "Atomic", [GOLD, ["#BFE6FF", "#FFFFFF", "#6FA8D6"], ["#3DFF8A", "#C8FF3D", "#0F6B3A"]]),
+        "zombies": steps("Golden Viper", "Plague Diamond", "Dark Aether",
+                         [["#D9B44A", "#FFF1B8", "#7A5A10"], ["#B45CFF", "#F0C6FF", "#4A1A7A"], ["#B02BFF", "#FF7A1A", "#2A0A4A"]]),
+    }}, classes)
+
+
+def main():
+    for name in sys.argv[1:] or GAMES:
+        GAMES[name]()
+
+
+if __name__ == "__main__":
+    main()

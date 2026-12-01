@@ -176,7 +176,7 @@ enum ShareCard {
             camos.append(.init(name: item.name.resolved(), swatch: await fetch(item.imageURL),
                                done: viewModel.isCamoComplete(mode: m, weaponId: id, camo: item)))
         }
-        var track = (0..<TrackerViewModel.completionistStepCount).map {
+        var track = (0..<mode.stepCount).map {
             (camo: mode.completionist.steps[$0], done: viewModel.isCompletionistComplete(mode: m, weaponId: id, step: $0))
         }
         if mode.hasFinalCamo {

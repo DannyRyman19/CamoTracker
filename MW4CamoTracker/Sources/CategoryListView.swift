@@ -178,7 +178,6 @@ struct CategoryListView: View {
                     let capped: (Int) -> Int = { viewModel.launchProgress($0, mode: mode.rawValue).done }
                     let fraction: (Int, Int) -> Double = { done, of in of > 0 ? Double(done) / Double(of) : 0 }
                     let completeCount = capped(viewModel.totalGoldWeaponCount(mode: mode.rawValue))
-                    let harmonic = mode.completionist.steps[2]
                     let harmonicCount = capped(viewModel.harmonicBreakCount(mode: mode.rawValue))
                     let final = mode.completionist.final
                     let finalCount = capped(viewModel.finalCamoCount(mode: mode.rawValue))
@@ -193,13 +192,17 @@ struct CategoryListView: View {
                     // Divergence; once Divergence is on every weapon, the
                     // Mastery camo being worked on takes its place
                     let locks = CategoryStats.Locks(viewModel: viewModel, mode: mode)
-                    let gold = mode.completionist.steps[0], platinum = mode.completionist.steps[1]
-                    let platinumCount = capped(viewModel.completionistCount(mode: mode.rawValue, step: 1))
+                    let steps = mode.completionist.steps
+                    let gold = steps[0]
                     var stats: [StatSummaryCard.Stat] = [
-                        .init(value: "\(completeCount)/\(total)", label: gold.name, labelGradient: total > 0 && completeCount == total ? gold.gradient : nil, ringFraction: fraction(completeCount, total), ringColor: .camoGold),
-                        .init(value: "\(platinumCount)/\(total)", label: platinum.name, labelGradient: total > 0 && platinumCount == total ? platinum.gradient : nil, ringFraction: fraction(platinumCount, total), ringColor: platinum.color, ringGradient: platinum.gradient),
-                        .init(value: "\(harmonicCount)/\(total)", label: harmonic.name, labelGradient: total > 0 && harmonicCount == total ? harmonic.gradient : nil, ringFraction: fraction(harmonicCount, total), ringColor: harmonic.color, ringGradient: harmonic.gradient, lockedHint: harmonicCount == 0 ? locks.harmonic : nil)
+                        .init(value: "\(completeCount)/\(total)", label: gold.name, labelGradient: total > 0 && completeCount == total ? gold.gradient : nil, ringFraction: fraction(completeCount, total), ringColor: .camoGold)
                     ]
+                    // Platinum, then Harmonic Break (a two-step game has just the one)
+                    for step in steps.indices.dropFirst() {
+                        let camo = steps[step]
+                        let count = capped(viewModel.completionistCount(mode: mode.rawValue, step: step))
+                        stats.append(.init(value: "\(count)/\(total)", label: camo.name, labelGradient: total > 0 && count == total ? camo.gradient : nil, ringFraction: fraction(count, total), ringColor: camo.color, ringGradient: camo.gradient, lockedHint: step == 2 && count == 0 ? locks.harmonic : nil))
+                    }
                     let divergenceDone = !mode.hasFinalCamo || (total > 0 && finalCount >= total)
                     if divergenceDone {
                         if GameRegistry.hasMastery { stats.append(.init(value: "\(masteryProgress.done)/\(masteryProgress.total)", label: mastery.name, labelGradient: masteryDone ? mastery.gradient : nil, ringFraction: fraction(masteryProgress.done, masteryProgress.total), ringColor: mastery.color, ringGradient: mastery.gradient, lockedHint: masteryProgress.done == 0 ? locks.mastery(tier: tier) : nil)) }
@@ -457,7 +460,7 @@ private struct WeaponCategoryRow: View {
         guard !category.weapons.isEmpty else { return nil }
         let count = category.weapons.count
         if mode.hasFinalCamo, viewModel.categoryFinalCount(category, mode: mode.rawValue) == count { return mode.completionist.final.color }
-        if viewModel.categoryCompletionistCount(category, mode: mode.rawValue, step: 2) == count { return mode.completionist.steps[2].color }
+        if viewModel.categoryCompletionistCount(category, mode: mode.rawValue, step: mode.lastStepIndex) == count { return mode.lastStep.color }
         return nil
     }
 
@@ -572,6 +575,7 @@ enum CategoryStats {
         }
 
         var harmonic: String? {
+            guard mode.stepCount > 2 else { return nil }
             let gate = viewModel.completionistModeGateProgress(mode: mode.rawValue, step: 2)
             guard gate.done < gate.total else { return nil }
             return Self.needs(gate.total, mode.completionist.steps[1].name)
@@ -581,7 +585,7 @@ enum CategoryStats {
             let needed = viewModel.harmonicBreaksNeeded(mode: mode.rawValue)
             let have = viewModel.harmonicBreakCount(mode: mode.rawValue)
             guard needed > 0, have < needed else { return nil }
-            return Self.needs(needed, mode.completionist.steps[2].name)
+            return Self.needs(needed, mode.lastStep.name)
         }
 
         func mastery(tier: Int) -> String? {
@@ -601,19 +605,19 @@ enum CategoryStats {
         let fraction: (Int) -> Double = { count > 0 ? Double($0) / Double(count) : 0 }
         let gold = viewModel.goldWeaponCount(in: category, mode: mode.rawValue)
         let locks = Locks(viewModel: viewModel, mode: mode)
-        let platinum = mode.completionist.steps[1]
-        let platinumCount = viewModel.categoryCompletionistCount(category, mode: mode.rawValue, step: 1)
-        let harmonic = mode.completionist.steps[2]
-        let harmonicCount = viewModel.categoryCompletionistCount(category, mode: mode.rawValue, step: 2)
         let final = mode.completionist.final
         let finalCount = viewModel.categoryFinalCount(category, mode: mode.rawValue)
         var stats: [StatSummaryCard.Stat] = [
             .init(value: "\(gold)/\(count)", label: mode.completionist.steps[0].name, labelGradient: count > 0 && gold == count ? mode.completionist.steps[0].gradient : nil, ringFraction: viewModel.weaponCategoryProgressFraction(category, mode: mode.rawValue), ringColor: .camoGold),
-            // Platinum opens when every weapon in the class has Gold
-            .init(value: "\(platinumCount)/\(count)", label: platinum.name, labelGradient: count > 0 && platinumCount == count ? platinum.gradient : nil, ringFraction: fraction(platinumCount), ringColor: platinum.color, ringGradient: platinum.gradient,
-                  lockedHint: platinumCount == 0 && gold < count ? Locks.needs(count, mode.completionist.steps[0].name) : nil),
-            .init(value: "\(harmonicCount)/\(count)", label: harmonic.name, labelGradient: count > 0 && harmonicCount == count ? harmonic.gradient : nil, ringFraction: fraction(harmonicCount), ringColor: harmonic.color, ringGradient: harmonic.gradient, lockedHint: harmonicCount == 0 ? locks.harmonic : nil)
         ]
+        for step in mode.completionist.steps.indices.dropFirst() {
+            let camo = mode.completionist.steps[step]
+            let has = viewModel.categoryCompletionistCount(category, mode: mode.rawValue, step: step)
+            // Platinum opens when every weapon in the class has Gold
+            let hint = step == 1 ? (has == 0 && gold < count ? Locks.needs(count, mode.completionist.steps[0].name) : nil)
+                : (has == 0 ? locks.harmonic : nil)
+            stats.append(.init(value: "\(has)/\(count)", label: camo.name, labelGradient: count > 0 && has == count ? camo.gradient : nil, ringFraction: fraction(has), ringColor: camo.color, ringGradient: camo.gradient, lockedHint: hint))
+        }
         // The final camo's ring, when the track has one.
         if mode.hasFinalCamo {
             stats.append(.init(value: "\(finalCount)/\(count)", label: final.name, labelGradient: count > 0 && finalCount == count ? final.gradient : nil, ringFraction: fraction(finalCount), ringColor: final.color, ringGradient: final.gradient, lockedHint: finalCount == 0 ? locks.final : nil))

@@ -242,7 +242,7 @@ block is what the publish flags write:
 
 or `"notification": { "silent": true }`.
 
-## Other games (BO7, BO6, MW3, MW2)
+## Other games (BO7, BO6, MW3, MW2, Vanguard, Cold War, MW 2019, BO2)
 
 Each game in `Resources/games.json` has its own data folder (`path`, e.g.
 `Data/CT/MW3/`) and bundled copies named with its `seedPrefix`
@@ -257,6 +257,36 @@ MW3 (Multiplayer and MW3 Zombies), with their own Gold > Platinum >
 Polyatomic > Orion and Golden Ivory > Spinel Husk > Arachnida >
 Bioluminescent. Each game's weapon ids put its launch weapons first (MW3's
 36, MW2's 51), so a season weapon added later takes the next id.
+
+Vanguard, Black Ops Cold War, Modern Warfare (2019) and Black Ops II (`vanguard`,
+`bocw`, `mw19`, `bo2`) come from the first trackers' lists through
+`Tools/games/convert_classic.py`, whose notes say what each game's rules are,
+where each number was checked and what the old lists had wrong. Edit the
+script (or its source list) and rerun it rather than the JSON, then publish
+each game with `--game`. They grind differently from MW4:
+
+- **A camo category is one running count.** Spray Paint is ten camos on one
+  kill count. Each category is a `section` on the weapon's page; its camos
+  share a `counter` (the first counted camo's `itemId`) and the category's
+  `unlockLevel`. A camo with a `counter` and a `section` (or an `afterItem`)
+  is open with its category rather than after the camo above it. MW 2019's
+  first camo in each category comes with the category and is a tick box (no
+  source lists the weapon level each category opens at).
+- **Mastery camos are tick boxes behind their gates**: Gold once the weapon's
+  camos are done, the class camo once enough of the class has Gold
+  (`neededByCategory`: the class's launch count, and any weapon counts), the
+  last once `needed` weapons have the class camo.
+- **Black Ops II stops at Diamond**: `"completionist": {"stepCount": 2}`
+  gives a track of two steps and no final camo.
+- Pictures from the Call of Duty Wiki (Cold War's camo swatches, mastery
+  icons and gun renders; Vanguard's mastery camos and Season Five guns): its
+  picture host turns scripts away, so they are saved by hand. Open
+  `Tools/games/wiki_images/images.html` in Chrome and follow `place.py`.
+  The converter uses whichever are there.
+- Known gaps: Vanguard's Season Five weapons (EX1, BP50, RA 225, Lienna 57,
+  Valois Revolver) take their class's newest weapon's categories, and their
+  attachment categories are tick boxes with no count: nobody published
+  those challenges. MW 2019's category unlock levels aren't published either.
 
 A mode in `games.json` can also list the weapon `categories` it covers, for
 a game whose modes track different guns; every count in such a mode is over

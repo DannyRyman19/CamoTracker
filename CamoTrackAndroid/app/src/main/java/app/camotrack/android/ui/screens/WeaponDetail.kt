@@ -192,7 +192,7 @@ fun WeaponDetailScreen(startMode: String, weapon: WeaponEntry) {
                 }
                 Part.Completionist -> {
                     item(key = "spacer-c") { Spacer(Modifier.height(8.dp)) }
-                    items(GameTracker.COMPLETIONIST_STEP_COUNT, key = { "step$it" }) { step -> SurfaceRow { CompletionistStepRow(mode, weapon, step) } }
+                    items(t.stepCount(mode), key = { "step$it" }) { step -> SurfaceRow { CompletionistStepRow(mode, weapon, step) } }
                     if (t.finalEnabled(mode)) item(key = "final") { SurfaceRow { FinalCamoRow(mode, weapon) } }
                 }
                 Part.Mastery -> {
@@ -321,10 +321,10 @@ private fun FinalCamoRow(mode: String, weapon: WeaponEntry) {
     val id = weapon.weaponId
     val track = t.completionist(mode)
     val camo = track.final
-    val harmonic = track.steps[2].name
+    val harmonic = track.steps.last().name
     val needed = t.harmonicBreaksNeeded(mode)
     val done = t.harmonicBreakCount(mode)
-    val detail = if (!t.isCompletionistComplete(mode, id, 2)) {
+    val detail = if (!t.isCompletionistComplete(mode, id, t.lastStep(mode))) {
         if (needed > 1) L("mw4.ui.completionist.final_locked_count", harmonic, needed, minOf(done, needed))
         else L("mw4.ui.completionist.locked_previous", harmonic)
     } else L("mw4.ui.completionist.final_count", minOf(done, maxOf(needed, 1)), maxOf(needed, 1), harmonic)
@@ -358,7 +358,7 @@ internal fun MasteryRow(mode: String, weapon: WeaponEntry, tier: Int) {
             }
             if (t.modeMasteryCountsItself(mode, tier)) {
                 val p = t.masteryProgress(mode, tier)
-                val counted = t.modeMasteryCountedCamo(mode, tier) ?: t.completionist(mode).steps[2]
+                val counted = t.modeMasteryCountedCamo(mode, tier) ?: t.completionist(mode).steps.last()
                 StatusRow(
                     camo.name, t.isMasteryAchieved(mode, tier), camo.tint, camo.colors,
                     if (t.isModeMasteryAvailable(mode, tier)) L("mw4.ui.mastery.self_count", p.done, p.total, counted.name) else lockedReason,

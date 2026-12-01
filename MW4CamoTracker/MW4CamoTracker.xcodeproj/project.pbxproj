@@ -118,6 +118,16 @@
 		A11CB27D14FE54C464BD050A /* mw2_multiplayer.json in Resources */ = {isa = PBXBuildFile; fileRef = 34F2E4F168630AE5BBFCF0E5 /* mw2_multiplayer.json */; };
 		B454B9B7D322B32B27B01A63 /* mw2_zombies.json in Resources */ = {isa = PBXBuildFile; fileRef = AA4B08CC2C28D26AEF536736 /* mw2_zombies.json */; };
 		6F26F7E3F55A7701461C0927 /* mw2_weapons.json in Resources */ = {isa = PBXBuildFile; fileRef = E1F4ECA7C1F0FAAF499DF430 /* mw2_weapons.json */; };
+		16CDADF7CB9E53010D5E8E7E /* mw19_weapons.json in Resources */ = {isa = PBXBuildFile; fileRef = FA3ED108B1397A391030D68A /* mw19_weapons.json */; };
+		DC7FFC235AE8053AF06157F2 /* mw19_multiplayer.json in Resources */ = {isa = PBXBuildFile; fileRef = 05051B2AAAF0A246D0EBDA5F /* mw19_multiplayer.json */; };
+		4A966CC7FAD515F78E58DF2A /* bocw_weapons.json in Resources */ = {isa = PBXBuildFile; fileRef = 720B910C97D171B41F9FC261 /* bocw_weapons.json */; };
+		415850ADA38D42A42548C404 /* bocw_multiplayer.json in Resources */ = {isa = PBXBuildFile; fileRef = E5536CDF5268FB7F359C59A0 /* bocw_multiplayer.json */; };
+		F0FB59FF43BBA24C81F03496 /* bocw_zombies.json in Resources */ = {isa = PBXBuildFile; fileRef = 4FADAF2EA0D2330FD399B364 /* bocw_zombies.json */; };
+		82BA36D62555CC5C2819F760 /* vanguard_weapons.json in Resources */ = {isa = PBXBuildFile; fileRef = 4E01981BCDB49695E8EAEE5B /* vanguard_weapons.json */; };
+		69A57D5B2111E980E58F0A33 /* vanguard_multiplayer.json in Resources */ = {isa = PBXBuildFile; fileRef = 29B9DEF42671BF4F3C14E71B /* vanguard_multiplayer.json */; };
+		F1550EE1FB888BA5AC98EA81 /* vanguard_zombies.json in Resources */ = {isa = PBXBuildFile; fileRef = 4558437E3322FB724AE36FF3 /* vanguard_zombies.json */; };
+		13C104FB5FD9959B3960206B /* bo2_weapons.json in Resources */ = {isa = PBXBuildFile; fileRef = F8E860783F8E1045E96B2B82 /* bo2_weapons.json */; };
+		5421503960C8E04AF91A977D /* bo2_multiplayer.json in Resources */ = {isa = PBXBuildFile; fileRef = EDEE27C592D138C3C06DF454 /* bo2_multiplayer.json */; };
 		E5D477BF08C34A7DEE0B4C11 /* stash_tile_r2c0.png in Resources */ = {isa = PBXBuildFile; fileRef = A2113858AE231E57620D9C91 /* stash_tile_r2c0.png */; };
 		EA76D1EE791EC486AE90AD08 /* fr.lproj in Resources */ = {isa = PBXBuildFile; fileRef = A2E8CFFC9E147140CB22B860 /* fr.lproj */; };
 		F007641376295D2DE45C6967 /* HajinTraitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD87D3E1EB0474E855A5E907 /* HajinTraitsView.swift */; };
@@ -294,6 +304,16 @@
 		34F2E4F168630AE5BBFCF0E5 /* mw2_multiplayer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "mw2_multiplayer.json"; sourceTree = "<group>"; };
 		AA4B08CC2C28D26AEF536736 /* mw2_zombies.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "mw2_zombies.json"; sourceTree = "<group>"; };
 		E1F4ECA7C1F0FAAF499DF430 /* mw2_weapons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "mw2_weapons.json"; sourceTree = "<group>"; };
+		FA3ED108B1397A391030D68A /* mw19_weapons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "mw19_weapons.json"; sourceTree = "<group>"; };
+		05051B2AAAF0A246D0EBDA5F /* mw19_multiplayer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "mw19_multiplayer.json"; sourceTree = "<group>"; };
+		720B910C97D171B41F9FC261 /* bocw_weapons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "bocw_weapons.json"; sourceTree = "<group>"; };
+		E5536CDF5268FB7F359C59A0 /* bocw_multiplayer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "bocw_multiplayer.json"; sourceTree = "<group>"; };
+		4FADAF2EA0D2330FD399B364 /* bocw_zombies.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "bocw_zombies.json"; sourceTree = "<group>"; };
+		4E01981BCDB49695E8EAEE5B /* vanguard_weapons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "vanguard_weapons.json"; sourceTree = "<group>"; };
+		29B9DEF42671BF4F3C14E71B /* vanguard_multiplayer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "vanguard_multiplayer.json"; sourceTree = "<group>"; };
+		4558437E3322FB724AE36FF3 /* vanguard_zombies.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "vanguard_zombies.json"; sourceTree = "<group>"; };
+		F8E860783F8E1045E96B2B82 /* bo2_weapons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "bo2_weapons.json"; sourceTree = "<group>"; };
+		EDEE27C592D138C3C06DF454 /* bo2_multiplayer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "bo2_multiplayer.json"; sourceTree = "<group>"; };
 		ECE376FB912D5E08B09A2AA8 /* MW4CamoTracker.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = MW4CamoTracker.entitlements; sourceTree = "<group>"; };
 		EF2C14F801A0EEEEB2AD34E1 /* HajinItemViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HajinItemViews.swift; sourceTree = "<group>"; };
 		F6CB4645B82983468D4BB939 /* HajinGuideTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HajinGuideTests.swift; sourceTree = "<group>"; };
@@ -363,6 +383,16 @@
 				34F2E4F168630AE5BBFCF0E5 /* mw2_multiplayer.json */,
 				AA4B08CC2C28D26AEF536736 /* mw2_zombies.json */,
 				E1F4ECA7C1F0FAAF499DF430 /* mw2_weapons.json */,
+				FA3ED108B1397A391030D68A /* mw19_weapons.json */,
+				05051B2AAAF0A246D0EBDA5F /* mw19_multiplayer.json */,
+				720B910C97D171B41F9FC261 /* bocw_weapons.json */,
+				E5536CDF5268FB7F359C59A0 /* bocw_multiplayer.json */,
+				4FADAF2EA0D2330FD399B364 /* bocw_zombies.json */,
+				4E01981BCDB49695E8EAEE5B /* vanguard_weapons.json */,
+				29B9DEF42671BF4F3C14E71B /* vanguard_multiplayer.json */,
+				4558437E3322FB724AE36FF3 /* vanguard_zombies.json */,
+				F8E860783F8E1045E96B2B82 /* bo2_weapons.json */,
+				EDEE27C592D138C3C06DF454 /* bo2_multiplayer.json */,
 				D6D4CDA89124982F18FDAA90 /* multiplayer.json */,
 				87E24B1D1EBDC96E0CE57DEE /* nl.lproj */,
 				1A7C3E9F2B4D5F6071829305 /* it.lproj */,
@@ -688,6 +718,16 @@
 				A11CB27D14FE54C464BD050A /* mw2_multiplayer.json in Resources */,
 				B454B9B7D322B32B27B01A63 /* mw2_zombies.json in Resources */,
 				6F26F7E3F55A7701461C0927 /* mw2_weapons.json in Resources */,
+				16CDADF7CB9E53010D5E8E7E /* mw19_weapons.json in Resources */,
+				DC7FFC235AE8053AF06157F2 /* mw19_multiplayer.json in Resources */,
+				4A966CC7FAD515F78E58DF2A /* bocw_weapons.json in Resources */,
+				415850ADA38D42A42548C404 /* bocw_multiplayer.json in Resources */,
+				F0FB59FF43BBA24C81F03496 /* bocw_zombies.json in Resources */,
+				82BA36D62555CC5C2819F760 /* vanguard_weapons.json in Resources */,
+				69A57D5B2111E980E58F0A33 /* vanguard_multiplayer.json in Resources */,
+				F1550EE1FB888BA5AC98EA81 /* vanguard_zombies.json in Resources */,
+				13C104FB5FD9959B3960206B /* bo2_weapons.json in Resources */,
+				5421503960C8E04AF91A977D /* bo2_multiplayer.json in Resources */,
 				99B580FC66079179AA15A449 /* de.lproj in Resources */,
 				57E1E10B61A7903CDC964565 /* dmz.json in Resources */,
 				D48BE5C4D4E07D400C1EB04B /* en.lproj in Resources */,

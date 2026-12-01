@@ -793,7 +793,7 @@ final class TrackerViewModel: ObservableObject {
                     out[firstEarnedCamoKey(mode, id, camo.itemId)] = (isCamoComplete(mode: mode, weaponId: id, camo: camo),
                         stamped ? camoEarnedDate(mode: mode, weaponId: id, camo: camo) : nil)
                 }
-                for step in 0..<Self.completionistStepCount {
+                for step in 0..<stepCount(mode: mode) {
                     out[firstEarnedStepKey(mode, id, step)] = (isCompletionistComplete(mode: mode, weaponId: id, step: step),
                         stamped ? completionistEarnedDate(mode: mode, weaponId: id, step: step) : nil)
                 }
@@ -947,7 +947,13 @@ final class TrackerViewModel: ObservableObject {
         if let unlockLevel = camo.unlockLevel {
             return hasReached(unlockLevel, weaponId: weaponId)
         }
-        let siblings = camos(weaponId: weaponId, mode: mode)
+        // The older games' categories: a camo on a running count, under its
+        // category's heading or behind another camo, is open with it (ten
+        // Spray Paint camos on one kill count; Black Ops II's last five once
+        // Kryptek: Typhon is earned)
+        if camo.counter != nil, camo.section != nil || camo.afterItem != nil { return true }
+        // "Finish the one above" stays inside a category
+        let siblings = camos(weaponId: weaponId, mode: mode).filter { $0.section?.values == camo.section?.values }
         guard let index = siblings.firstIndex(where: { $0.itemId == camo.itemId }), index > 0 else { return true }
         return isCamoComplete(mode: mode, weaponId: weaponId, camo: siblings[index - 1])
     }
@@ -1083,7 +1089,17 @@ final class TrackerViewModel: ObservableObject {
     //   the weapon earns it once it has its own Harmonic Break and the mode
     //   has `harmonicBreaksNeeded` Harmonic Breaks across all its weapons.
 
-    static let completionistStepCount = 3
+    /// The most steps a track has, and so the final camo's place after them.
+    nonisolated static let completionistStepCount = 3
+
+    /// How many steps this mode's track has (see `AppMode.stepCount`).
+    func stepCount(mode: String) -> Int {
+        let count = CompletionistOverrides.byMode[trackMode(mode)]?.stepCount ?? Self.completionistStepCount
+        return min(Self.completionistStepCount, max(1, count))
+    }
+
+    /// The last step's index: Harmonic Break, or Diamond in a two-step game.
+    func lastStep(mode: String) -> Int { stepCount(mode: mode) - 1 }
 
     /// The mode whose camo list and Completionist progress this mode uses:
     /// itself, or the one its file's `trackFrom` names for a grind shared
@@ -1107,7 +1123,8 @@ final class TrackerViewModel: ObservableObject {
 
     /// Whether this mode's track has the final camo after Harmonic Break.
     func finalEnabled(mode: String) -> Bool {
-        CompletionistOverrides.byMode[trackMode(mode)]?.final?.enabled ?? true
+        stepCount(mode: mode) == Self.completionistStepCount
+            && (CompletionistOverrides.byMode[trackMode(mode)]?.final?.enabled ?? true)
     }
 
     private func completionistKey(_ mode: String, _ weaponId: Int, _ step: Int) -> String {
@@ -1241,7 +1258,7 @@ final class TrackerViewModel: ObservableObject {
         let wasDone = isCompletionistComplete(mode: mode, weaponId: weaponId, step: step)
         // Quick tick: the camos it builds on come with it
         if quickTick, !wasDone { completeCamoList(mode: mode, weaponId: weaponId) }
-        for each in run(step, through: Self.completionistStepCount, done: !wasDone) {
+        for each in run(step, through: stepCount(mode: mode), done: !wasDone) {
             // Unticking clears it in every mode; ticking marks this mode
             for other in wasDone ? countingModes(mode) : [mode] {
                 mark(completionistKey(other, weaponId, each),
@@ -1271,7 +1288,7 @@ final class TrackerViewModel: ObservableObject {
 
     /// How many weapons have their Harmonic Break in this mode.
     func harmonicBreakCount(mode: String) -> Int {
-        weapons(mode: mode).filter { isCompletionistComplete(mode: mode, weaponId: $0.weaponId, step: 2) }.count
+        weapons(mode: mode).filter { isCompletionistComplete(mode: mode, weaponId: $0.weaponId, step: lastStep(mode: mode)) }.count
     }
 
     /// Harmonic Breaks across the mode that open the final camo. Zero (no
@@ -1282,7 +1299,7 @@ final class TrackerViewModel: ObservableObject {
 
     func hasFinalCamo(mode: String, weaponId: Int) -> Bool {
         finalEnabled(mode: mode)
-            && isCompletionistComplete(mode: mode, weaponId: weaponId, step: 2)
+            && isCompletionistComplete(mode: mode, weaponId: weaponId, step: lastStep(mode: mode))
             && harmonicBreakCount(mode: mode) >= harmonicBreaksNeeded(mode: mode)
     }
 
@@ -1296,7 +1313,7 @@ final class TrackerViewModel: ObservableObject {
     func hasLastCompletionist(mode: String, weaponId: Int) -> Bool {
         finalEnabled(mode: mode)
             ? hasFinalCamo(mode: mode, weaponId: weaponId)
-            : isCompletionistComplete(mode: mode, weaponId: weaponId, step: 2)
+            : isCompletionistComplete(mode: mode, weaponId: weaponId, step: lastStep(mode: mode))
     }
 
     func lastCompletionistCount(mode: String) -> Int {
@@ -1321,7 +1338,7 @@ final class TrackerViewModel: ObservableObject {
     /// 1 Platinum, 2 Harmonic Break, 3 the final camo; nil for none yet.
     func highestCompletionist(mode: String, weaponId: Int) -> Int? {
         if hasFinalCamo(mode: mode, weaponId: weaponId) { return 3 }
-        return (0..<Self.completionistStepCount).last { isCompletionistComplete(mode: mode, weaponId: weaponId, step: $0) }
+        return (0..<stepCount(mode: mode)).last { isCompletionistComplete(mode: mode, weaponId: weaponId, step: $0) }
     }
 
     var allWeapons: [WeaponEntry] { catalog?.categories.flatMap(\.weapons) ?? [] }
@@ -1347,7 +1364,7 @@ final class TrackerViewModel: ObservableObject {
                 && isCamoAvailable(mode: mode, weaponId: weaponId, camo: camo)
         }
         if openSpecial { return true }
-        let openStep = (0..<Self.completionistStepCount).contains { step in
+        let openStep = (0..<stepCount(mode: mode)).contains { step in
             !isCompletionistComplete(mode: mode, weaponId: weaponId, step: step)
                 && isCompletionistAvailable(mode: mode, weaponId: weaponId, step: step)
         }
@@ -1678,7 +1695,7 @@ final class TrackerViewModel: ObservableObject {
         // Quick tick: the camo list and every Completionist camo come with it
         if quickTick, !wasDone {
             completeCamoList(mode: mode, weaponId: weaponId)
-            for step in 0..<Self.completionistStepCount {
+            for step in 0..<stepCount(mode: mode) {
                 mark(completionistKey(mode, weaponId, step),
                      requirement: completionistRequirement(mode: mode, weaponId: weaponId, step: step), done: true)
             }
@@ -1790,7 +1807,7 @@ final class TrackerViewModel: ObservableObject {
         }
         if total > 0 { stages.append(Double(done) / Double(total)) }
 
-        for step in 0..<Self.completionistStepCount {
+        for step in 0..<stepCount(mode: mode) {
             stages.append(share { isCompletionistComplete(mode: mode, weaponId: $0, step: step) })
         }
         if finalEnabled(mode: mode) {

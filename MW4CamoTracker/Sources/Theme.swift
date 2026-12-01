@@ -168,7 +168,7 @@ struct AppMode: Hashable, Identifiable, RawRepresentable {
             MasteryCamo(nameKey: "mw4.ui.completionist.platinum", color: .camoPlatinum, gradient: .platinum),
             MasteryCamo(nameKey: "mw4.ui.completionist.harmonic_break", color: .camoHarmonicBreak, gradient: .harmonicBreak),
         ]
-        let steps = builtIn.enumerated().map { index, camo in
+        let steps = builtIn.prefix(source.stepCount).enumerated().map { index, camo in
             let step = config?.steps.flatMap { $0.indices.contains(index) ? $0[index] : nil }
             return camo.overriding(name: step?.name, colors: step?.colors, imageURL: step?.imageURL)
         }
@@ -185,8 +185,20 @@ extension AppMode {
     /// Whether the track has the final camo after Harmonic Break.
     var hasFinalCamo: Bool {
         let source = TrackSharing.byMode[rawValue] ?? rawValue
-        return CompletionistOverrides.byMode[source]?.final?.enabled ?? true
+        return stepCount == TrackerViewModel.completionistStepCount && (CompletionistOverrides.byMode[source]?.final?.enabled ?? true)
     }
+
+    /// How many Completionist steps this mode's track has before any final
+    /// camo: three, or fewer where the mode file says so (Black Ops II: 2).
+    var stepCount: Int {
+        let source = TrackSharing.byMode[rawValue] ?? rawValue
+        let count = CompletionistOverrides.byMode[source]?.stepCount ?? TrackerViewModel.completionistStepCount
+        return min(TrackerViewModel.completionistStepCount, max(1, count))
+    }
+
+    /// The last step (Harmonic Break; Diamond in a two-step game) and its place.
+    var lastStepIndex: Int { stepCount - 1 }
+    var lastStep: MasteryCamo { completionist.steps[lastStepIndex] }
 
     /// Gold, Platinum, Harmonic Break, and the final camo when there is one.
     var completionistCamos: [MasteryCamo] {

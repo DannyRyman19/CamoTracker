@@ -58,7 +58,7 @@ extension TrackerViewModel {
                 let weaponId = weapon.weaponId
                 if allCamosComplete(weaponId: weaponId, mode: mode) {
                     // The next Completionist camo still to earn, if any.
-                    guard let next = (0..<Self.completionistStepCount).first(where: {
+                    guard let next = (0..<stepCount(mode: mode)).first(where: {
                         !isCompletionistComplete(mode: mode, weaponId: weaponId, step: $0)
                     }) else {
                         // Past Harmonic Break: an open Mastery challenge, if any.
@@ -143,7 +143,7 @@ extension TrackerViewModel {
         let completionist = appMode.completionist
         let icons = ["medal.fill", "seal.fill", "waveform.path"]
 
-        for step in (0..<Self.completionistStepCount).reversed()
+        for step in (0..<stepCount(mode: mode)).reversed()
         where !before.steps[step] && isCompletionistComplete(mode: mode, weaponId: weaponId, step: step) {
             let camo = completionist.steps[step]
             announce(mode: mode, title: String(format: "mw4.ui.milestone.unlocked_title".localized(), camo.name),

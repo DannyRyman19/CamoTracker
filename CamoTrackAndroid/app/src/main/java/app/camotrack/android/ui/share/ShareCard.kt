@@ -220,7 +220,7 @@ object ShareCard {
             WeaponCamo(item.name.resolved(), swatch, t.isCamoComplete(mode, id, item))
         }
         val track = t.completionist(mode)
-        val chain = (0 until GameTracker.COMPLETIONIST_STEP_COUNT).map { track.steps[it] to t.isCompletionistComplete(mode, id, it) } +
+        val chain = (0 until t.stepCount(mode)).map { track.steps[it] to t.isCompletionistComplete(mode, id, it) } +
             (if (t.finalEnabled(mode)) listOf(track.final to t.hasFinalCamo(mode, id)) else emptyList())
         val steps = chain.mapIndexedNotNull { step, (camo, done) ->
             if (!done) null else Step(camo.name, camo.colors, t.completionistUnlockedDate(mode, id, step), t.completionistDuration(mode, id, step)?.text())

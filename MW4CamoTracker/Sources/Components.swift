@@ -553,17 +553,38 @@ struct CamoPipRow: View {
 
     /// MW4 has 11 camos a gun before its Completionist diamonds, so a long
     /// row packs tighter to leave the weapon's name its room.
-    private var dense: Bool { camos.count > 8 }
+    private var dense: Bool { pips.count > 8 }
+
+    /// One pip a camo, until there are too many for a row (the older games'
+    /// hundred a gun): then one a category, or failing that an even share.
+    private var pips: [[ChallengeItem]] {
+        guard camos.count > 20 else { return camos.map { [$0] } }
+        var groups: [[ChallengeItem]] = []
+        for camo in camos {
+            if let last = groups.indices.last, camo.section != nil,
+               groups[last][0].section?.values == camo.section?.values {
+                groups[last].append(camo)
+            } else {
+                groups.append([camo])
+            }
+        }
+        guard groups.count > 20 else { return groups }
+        let size = Int((Double(camos.count) / 12).rounded(.up))
+        return stride(from: 0, to: camos.count, by: size).map { Array(camos[$0..<min($0 + size, camos.count)]) }
+    }
 
     var body: some View {
         HStack(spacing: dense ? 2 : 3) {
-            ForEach(camos) { camo in
+            ForEach(pips.indices, id: \.self) { index in
+                let done = pips[index].filter(isComplete).count
+                let full = done == pips[index].count
                 Circle()
-                    .fill(isComplete(camo) ? filledColor : Color.clear)
-                    .overlay(Circle().strokeBorder(Color.appInkMuted.opacity(0.5), lineWidth: isComplete(camo) ? 0 : 1))
+                    // A category part done shows faint
+                    .fill(full ? filledColor : done > 0 ? filledColor.opacity(0.35) : Color.clear)
+                    .overlay(Circle().strokeBorder(Color.appInkMuted.opacity(0.5), lineWidth: full ? 0 : 1))
                     .frame(width: dense ? 5 : 6, height: dense ? 5 : 6)
-                    .scaleEffect(isComplete(camo) ? 1 : 0.85)
-                    .animation(.spring(response: 0.3, dampingFraction: 0.5), value: isComplete(camo))
+                    .scaleEffect(full ? 1 : 0.85)
+                    .animation(.spring(response: 0.3, dampingFraction: 0.5), value: done)
             }
             ForEach(masteryTiers.indices, id: \.self) { index in
                 let tier = masteryTiers[index]

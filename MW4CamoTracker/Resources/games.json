@@ -192,5 +192,123 @@
       "accent": "#7CC32D"
     },
     "legacyApp": "MW2 / MW3 Camo Tracker"
+  },
+  {
+    "id": "vanguard",
+    "name": {
+      "en": "Vanguard"
+    },
+    "shortName": "VG",
+    "path": "Data/CT/VG/",
+    "seedPrefix": "vanguard_",
+    "hasMastery": false,
+    "modes": [
+      {
+        "id": "multiplayer",
+        "accent": "#D9A441"
+      },
+      {
+        "id": "zombies",
+        "accent": "#C0392B"
+      }
+    ],
+    "theme": {
+      "background": "#0D0C0A",
+      "surface": "#191713",
+      "surface2": "#24211B",
+      "tint": "#D9A441",
+      "mark": "VG",
+      "markWhite": 0,
+      "markColor": "#D9A441",
+      "accent": "#D9A441"
+    }
+  },
+  {
+    "id": "bocw",
+    "name": {
+      "en": "Black Ops Cold War"
+    },
+    "shortName": "CW",
+    "path": "Data/CT/BOCW/",
+    "seedPrefix": "bocw_",
+    "hasMastery": false,
+    "modes": [
+      {
+        "id": "multiplayer",
+        "accent": "#E8452C"
+      },
+      {
+        "id": "zombies",
+        "accent": "#9B5DE5"
+      }
+    ],
+    "theme": {
+      "background": "#0C0A0A",
+      "surface": "#181414",
+      "surface2": "#231D1D",
+      "font": "Teko",
+      "fontScale": 1.3,
+      "fontWeight": "semibold",
+      "tint": "#E8452C",
+      "mark": "CW",
+      "markWhite": 0,
+      "markColor": "#E8452C",
+      "accent": "#E8452C"
+    }
+  },
+  {
+    "id": "mw19",
+    "name": {
+      "en": "Modern Warfare (2019)"
+    },
+    "shortName": "MW",
+    "path": "Data/CT/MW19/",
+    "seedPrefix": "mw19_",
+    "hasMastery": false,
+    "modes": [
+      {
+        "id": "multiplayer",
+        "accent": "#8FD46A"
+      }
+    ],
+    "theme": {
+      "background": "#0A0C0B",
+      "surface": "#141816",
+      "surface2": "#1D2320",
+      "tint": "#8FD46A",
+      "mark": "MW",
+      "markWhite": 0,
+      "markColor": "#8FD46A",
+      "accent": "#8FD46A"
+    }
+  },
+  {
+    "id": "bo2",
+    "name": {
+      "en": "Black Ops II"
+    },
+    "shortName": "BO2",
+    "path": "Data/CT/BO2/",
+    "seedPrefix": "bo2_",
+    "hasMastery": false,
+    "modes": [
+      {
+        "id": "multiplayer",
+        "accent": "#FF7A1A"
+      }
+    ],
+    "theme": {
+      "background": "#0B0B0C",
+      "surface": "#161618",
+      "surface2": "#212124",
+      "font": "Teko",
+      "fontScale": 1.3,
+      "fontWeight": "semibold",
+      "tint": "#FF7A1A",
+      "mark": "BO2",
+      "markWhite": 2,
+      "markColor": "#FF7A1A",
+      "accent": "#FF7A1A"
+    }
   }
 ]
