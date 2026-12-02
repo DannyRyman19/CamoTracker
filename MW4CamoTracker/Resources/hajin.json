@@ -1428,7 +1428,7 @@
    "name": "The Citadel South Wing",
    "x": 0.182,
    "y": 0.3402,
-   "note": "Uncommon key. Opens the South Wing of the Citadel inside the prison."
+   "note": "Uncommon key, grid B3. Opens the outside door into the South Wing of the Citadel inside the prison."
   },
   {
    "id": "k-reeducation-annex",
@@ -5178,7 +5178,7 @@
     },
     {
      "title": "UAV",
-     "subtitle": "Epic. 30 Electronics, 2 Structural Alloy, 5 Electronic Sensors. Shows enemies on the minimap",
+     "subtitle": "Epic. 30 Electronics, 2 Structural Alloy, 5 Electronic Sensors. Shows enemies on the minimap. Disabled inside X01 since the 10 November update",
      "group": "Fire Support",
      "value": "Lv 31",
      "item": "uav"
@@ -5206,7 +5206,7 @@
     },
     {
      "title": "Advanced UAV",
-     "subtitle": "Legendary. 2 Comms Module, 3 Nitro Compounds, 5 Electronic Sensors. An orbital UAV that can't be shot down; shows which way enemies face",
+     "subtitle": "Legendary. 2 Comms Module, 3 Nitro Compounds, 5 Electronic Sensors. An orbital UAV that can't be shot down; shows which way enemies face. Disabled inside X01 since the 10 November update",
      "group": "Fire Support",
      "value": "Find",
      "item": "advanced-uav"
@@ -5288,6 +5288,13 @@
      "value": "Find",
      "image": "https://camo-track.app/Images/DMZ/parachute.png?v=1",
      "item": "parachute"
+    },
+    {
+     "title": "Encodable Blank Keycard",
+     "subtitle": "8 Control Unit, 6 Printed Circuit Board. Season 1. Printed only at the X01 3D Printer in Production Assembly, or looted in X01, then encoded at a Keycard Encoder Station in the Supply Depot or the Data Center. Cost from guides, not confirmed in game yet",
+     "group": "Gear",
+     "value": "X01 printer",
+     "item": "encodable-blank-keycard"
     },
     {
      "title": "Biomaterials",
@@ -5629,7 +5636,7 @@
     {
      "title": "Vendor",
      "value": "Lv 5",
-     "subtitle": "Sells weapons and gear for DMZ Cash, restocking daily. More slots unlock with DMZ level and Vendor Item Upgrades. Seen on day one: night vision goggles $7,000, a built rifle $46,250",
+     "subtitle": "Sells weapons and gear for DMZ Cash, restocking daily. More slots unlock with DMZ level and Vendor Item Upgrades. Seen on day one: night vision goggles $7,000, a built rifle $46,250. Season 1 BlackCell owners get a vendor of their own with extra weapons and gear",
      "links": [
       "night-vision-goggles"
      ]
@@ -6174,7 +6181,7 @@
    "id": "bosses",
    "title": "Bosses",
    "symbol": "scope",
-   "intro": "Lieutenants drop lots of cash, a Dog Tag (picking it up shows your position), sometimes a Key and rarely their weapon. Commanders roam the map; the first kill of each pays cash, and extracting after a kill gives ingredients. Tick a boss once you've taken it down.",
+   "intro": "Lieutenants drop lots of cash, a Dog Tag (picking it up shows your position), sometimes a Key and rarely their weapon. Since the 16 November update a Lieutenant Dog Tag's cash pays every squad member. Commanders roam the map; the first kill of each pays cash, and extracting after a kill gives ingredients. Since Season 1 both finish off downed players, so don't lie near one waiting for a revive. Tick a boss once you've taken it down.",
    "rows": [
     {
      "title": "Gorani",
@@ -6563,7 +6570,7 @@
     {
      "title": "The Citadel South Wing",
      "value": "B3",
-     "subtitle": "Uncommon. The outside door of the Citadel's South Wing, 14th Political Prison. The cell keypad inside is a separate puzzle. A player found the key on a prison guard",
+     "subtitle": "Uncommon. The outside door into the Citadel's South Wing, the Y-shaped building in the 14th Political Prison. Random loot. The keypad to the inner cells is separate and needs its code, not another key. A player found the key on a prison guard",
      "item": "the-citadel-south-wing"
     },
     {
@@ -6628,7 +6635,7 @@
     {
      "title": "Hoesik Supply Room",
      "value": "D8",
-     "subtitle": "Epic. The upstairs supply room in the small office building at the south edge of the Rice Mill, Imjin Farmland: a brown single door beside a pale-blue wall. The grid square is a search area, not an exact door",
+     "subtitle": "Epic. The locked room upstairs in the southernmost two-storey office building at the Rice Mill, Imjin Farmland, not the main mill building: a brown single door beside a pale-blue wall; guides don't agree which floor. Random loot, and used up when you open the door",
      "item": "hoesik-supply-room"
     },
     {
@@ -6649,7 +6656,7 @@
     },
     {
      "title": "Downtown Branch Lobby Main",
-     "subtitle": "Uncommon. Found on bodies and in jackets and military duffles. Where its door is isn't known yet",
+     "subtitle": "Uncommon. Found on bodies and in jackets and military duffles. One video guide says it opens a bank branch lobby in The Grid; the exact door isn't pinned yet",
      "item": "downtown-branch-lobby-main"
     },
     {
@@ -6673,7 +6680,7 @@
     {
      "title": "Gangbyeon Apartment B",
      "value": "G7",
-     "subtitle": "Uncommon. Opens Gangbyeon Apartment B in the Hajin River Heights compound",
+     "subtitle": "Uncommon. Opens Gangbyeon Apartment B in the Hajin River Heights compound. One guide reports the key turning up in Gangbyeon Apartment A next door",
      "item": "gangbyeon-apartment-b"
     },
     {
@@ -8556,7 +8563,7 @@
     },
     {
      "title": "Possum",
-     "subtitle": "Once per match, self-revive from death into Last Stand with full health",
+     "subtitle": "Once per match, self-revive from death into Last Stand with full health. It only fires once the squad that killed you is far enough away; Season 1 widened that radius 2.5 times and raised its failsafe timer from 4 to 5 minutes",
      "group": "Warfighter: fixed",
      "value": "Row 9",
      "image": "https://camo-track.app/Images/DMZ/traits/possum.png?v=2"
@@ -8692,7 +8699,7 @@
     },
     {
      "title": "Thermal Padding",
-     "subtitle": "Hides you from UAVs and drops Advanced UAVs to normal UAV detection",
+     "subtitle": "Hides you from UAVs and drops Advanced UAVs to normal UAV detection. Since the 7 November fix it hides you from UAV Towers too",
      "group": "Scout: fixed",
      "value": "Row 9",
      "image": "https://camo-track.app/Images/DMZ/traits/thermal-padding.png?v=2"
@@ -8994,7 +9001,7 @@
     },
     {
      "title": "UAV Upgrade Pro",
-     "subtitle": "Longer-lasting, longer-range Advanced UAVs, and a bigger minimap",
+     "subtitle": "Longer-lasting, longer-range Advanced UAVs, and a bigger minimap: zoomed out 1.5 times since the 16 November update, down from 3",
      "group": "Prestige traits",
      "value": "Scout"
     },
@@ -9241,7 +9248,7 @@
      "qty": 5
     }
    ],
-   "effect": "An orbital UAV that can't be shot down; shows which way enemies face",
+   "effect": "An orbital UAV that can't be shot down; shows which way enemies face. Disabled inside X01 since the 10 November update",
    "image": "https://camo-track.app/Images/DMZ/advanced-uav.png?v=1"
   },
   {
@@ -10361,7 +10368,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "Found on bodies and in jackets and military duffles. Where its door is isn't known yet",
+   "note": "Found on bodies and in jackets and military duffles. One video guide says it opens a bank branch lobby in The Grid; the exact door isn't pinned yet",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1"
   },
@@ -10471,6 +10478,18 @@
    "id": "encodable-blank-keycard",
    "name": "Encodable Blank Keycard",
    "kind": "Key",
+   "unlock": "X01 printer",
+   "cost": [
+    {
+     "item": "control-unit",
+     "qty": 8
+    },
+    {
+     "item": "printed-circuit-board",
+     "qty": 6
+    }
+   ],
+   "effect": "Season 1. Printed only at the X01 3D Printer in Production Assembly, or looted in X01, then encoded at a Keycard Encoder Station in the Supply Depot or the Data Center. Cost from guides, not confirmed in game yet",
    "symbol": "key.fill",
    "note": "Loot one in X01 or print it at the X01 3D Printer in Production Assembly, then encode it at a Keycard Encoder Station: the Supply Depot station (F2) makes Maintenance Access or Executive Access, the Data Center station (I5) makes Engineering Access or Audit Officer Access. What Engineering Access opens isn't known yet",
    "grid": "X01",
@@ -10658,7 +10677,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "Opens Gangbyeon Apartment B in the Hajin River Heights compound",
+   "note": "Opens Gangbyeon Apartment B in the Hajin River Heights compound. One guide reports the key turning up in Gangbyeon Apartment A next door",
    "grid": "G7",
    "marker": "k-gangbyeon-apartment-b",
    "value": 100,
@@ -10959,7 +10978,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Epic",
-   "note": "The upstairs supply room in the small office building at the south edge of the Rice Mill, Imjin Farmland: a brown single door beside a pale-blue wall. The grid square is a search area, not an exact door",
+   "note": "The locked room upstairs in the southernmost two-storey office building at the Rice Mill, Imjin Farmland, not the main mill building: a brown single door beside a pale-blue wall; guides don't agree which floor. Random loot, and used up when you open the door",
    "grid": "D8",
    "marker": "k-hoesik-supply-room",
    "value": 100,
@@ -11057,7 +11076,8 @@
    "name": "Irradiated Container",
    "kind": "Ingredient",
    "rarity": "Ultra",
-   "note": "An Ultra item listed on dmzhub.gg. What it does isn't known yet",
+   "found": "Chemical Storage lockers",
+   "note": "A sealed loot box you can't open in the field. Carry it to the decontamination machine at Reactor 02, Haneul Nuclear Reactor, run the cycle and loot it like any loot box; players report Legendary gear inside, but nothing is guaranteed. Bank Upgrade XII wants 3",
    "image": "https://camo-track.app/Images/DMZ/irradiated-container.png?v=1"
   },
   {
@@ -12929,7 +12949,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "The outside door of the Citadel's South Wing, 14th Political Prison. The cell keypad inside is a separate puzzle. A player found the key on a prison guard",
+   "note": "The outside door into the Citadel's South Wing, the Y-shaped building in the 14th Political Prison. Random loot. The keypad to the inner cells is separate and needs its code, not another key. A player found the key on a prison guard",
    "grid": "B3",
    "marker": "k-citadel-south",
    "value": 100,
@@ -13106,7 +13126,7 @@
      "qty": 5
     }
    ],
-   "effect": "Shows enemies on the minimap",
+   "effect": "Shows enemies on the minimap. Disabled inside X01 since the 10 November update",
    "image": "https://camo-track.app/Images/DMZ/uav.png?v=1"
   },
   {
@@ -13693,7 +13713,7 @@
    "id": "possum",
    "tree": "Warfighter",
    "name": "Possum",
-   "effect": "Once per match, self-revive from death into Last Stand with full health",
+   "effect": "Once per match, self-revive from death into Last Stand with full health. It only fires once the squad that killed you is far enough away; Season 1 widened that radius 2.5 times and raised its failsafe timer from 4 to 5 minutes",
    "icon": "https://camo-track.app/Images/DMZ/traits/possum.png?v=2"
   },
   {
@@ -13797,7 +13817,7 @@
    "id": "thermal-padding",
    "name": "Thermal Padding",
    "tree": "Scout",
-   "effect": "Hides you from UAVs and drops Advanced UAVs to normal UAV detection",
+   "effect": "Hides you from UAVs and drops Advanced UAVs to normal UAV detection. Since the 7 November fix it hides you from UAV Towers too",
    "icon": "https://camo-track.app/Images/DMZ/traits/thermal-padding.png?v=2"
   },
   {
