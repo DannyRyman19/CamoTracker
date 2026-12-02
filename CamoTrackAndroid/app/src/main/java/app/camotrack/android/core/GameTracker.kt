@@ -567,12 +567,13 @@ class GameTracker(
 
     val gameCamoProgress: List<GameCamoProgress>
         get() {
-            if (game.hasMastery != false) return emptyList()
             val rows = prestigeCamos.mapIndexedNotNull { index, camo ->
                 val needed = camo.weaponsNeeded ?: return@mapIndexedNotNull null
                 GameCamoProgress(camo.name, BuiltInColors.prestige(camo, index), minOf(prestigeCamoWeaponCount(camo), needed), needed)
             }.toMutableList()
-            game.capstone?.let { capstone ->
+            // With account Mastery (MW4) the capstone has its own card; the
+            // Prestige camos counted across weapons (Deepfield) still show here
+            if (game.hasMastery == false) game.capstone?.let { capstone ->
                 val parts = capstoneModes
                 val colors = HexColor.parseAll(capstone.colors)
                 rows += GameCamoProgress(capstone.name, colors.ifEmpty { BuiltInColors.goldGradient }, parts.count { it.second }, parts.size)

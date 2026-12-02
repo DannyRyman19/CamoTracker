@@ -483,9 +483,11 @@ private fun Tile(gradient: List<Color>, done: Int, modifier: Modifier, content: 
 @Composable
 private fun ProgressCardView(data: ShareCard.Progress, icon: ImageBitmap?) {
     val compact = data.tracks.size > 1
+    // Tighter gaps when there's a row more than the card was drawn for (MW4's Deepfield)
+    val tight = compact || (data.hasMastery && data.gameCamos.isNotEmpty())
     CardFrame(data.modes.firstOrNull()?.accent ?: ModeColors.multiplayer) {
         CardHeader(icon)
-        Spacer(Modifier.height(if (compact) 8.dp else 14.dp))
+        Spacer(Modifier.height(if (tight) 8.dp else 14.dp))
         if (compact) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
@@ -527,7 +529,7 @@ private fun ProgressCardView(data: ShareCard.Progress, icon: ImageBitmap?) {
                 }
             }
         }
-        Spacer(Modifier.height(if (compact) 8.dp else 14.dp))
+        Spacer(Modifier.height(if (tight) 8.dp else 14.dp))
         Column(verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 0.dp)) {
             for (track in data.tracks) {
                 if (track.name != null) {
@@ -558,7 +560,7 @@ private fun ProgressCardView(data: ShareCard.Progress, icon: ImageBitmap?) {
             }
         }
         if (data.gameCamos.isNotEmpty()) {
-            Spacer(Modifier.height(if (compact) 8.dp else 14.dp))
+            Spacer(Modifier.height(if (tight) 8.dp else 14.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (camo in data.gameCamos) {
                     Tile(camo.gradient, camo.done, Modifier.weight(1f)) {

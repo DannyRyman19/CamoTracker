@@ -458,13 +458,14 @@ final class TrackerViewModel: ObservableObject {
     }
 
     var gameCamoProgress: [GameCamoProgress] {
-        guard game.hasMastery == false else { return [] }
         var rows = prestigeCamos.enumerated().compactMap { index, camo -> GameCamoProgress? in
             guard let needed = camo.weaponsNeeded else { return nil }
             return GameCamoProgress(name: camo.name.resolved(), gradient: [Color].prestige(camo, index: index),
                                     done: min(prestigeCamoWeaponCount(camo), needed), total: needed)
         }
-        if let capstone = game.capstone {
+        // With account Mastery (MW4) the capstone has its own card; the
+        // Prestige camos counted across weapons (Deepfield) still show here
+        if game.hasMastery == false, let capstone = game.capstone {
             let parts = capstoneModes
             let colors = (capstone.colors ?? []).compactMap(Color.init(hex:))
             rows.append(GameCamoProgress(name: capstone.name.resolved(), gradient: colors.isEmpty ? .gold : colors,

@@ -716,6 +716,20 @@ struct TrackerViewModelTests {
         #expect(model.isCompletionistAvailable(mode: mp, weaponId: ids[2], step: 1) == false)
     }
 
+    /// Deepfield is on Stats and the share card with its count; Flashpoint
+    /// keeps its own card there, so it isn't listed twice.
+    @Test func deepfieldIsAGameCamoOnStatsAndTheShareCard() throws {
+        let model = try model()
+        for weapon in model.allWeapons.prefix(12) {
+            model.setLevel(weapon.maxLevel, for: weapon)
+            model.prestigeUp(weapon)
+            model.setLevel(250, for: weapon)
+        }
+        #expect(model.gameCamoProgress.map(\.name) == ["Deepfield"])
+        #expect(model.gameCamoProgress.first?.done == 12)
+        #expect(model.gameCamoProgress.first?.total == 33)
+    }
+
     /// The count is capped at the class's size: three Sniper Rifles can't need five.
     @Test func aGateCountIsCappedAtTheClass() throws {
         let model = try model(["completionist": #"{"steps": [{}, {"needed": 5}]}"#])

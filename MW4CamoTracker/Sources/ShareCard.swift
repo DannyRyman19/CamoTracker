@@ -347,7 +347,9 @@ struct ProgressCardView: View {
     let data: ShareCard.Progress
 
     var body: some View {
-        VStack(alignment: .leading, spacing: data.tracks.count > 1 ? 8 : 14) {
+        // Tighter when there's a row more than the card was drawn for: a mode
+        // row per track, or MW4's Deepfield above its DMZ block
+        VStack(alignment: .leading, spacing: data.tracks.count > 1 || (!data.gameCamos.isEmpty && !data.dmz.isEmpty) ? 8 : 14) {
             CardHeader(trailing: Date.now.formatted(date: .abbreviated, time: .omitted))
 
             if data.tracks.count > 1 {
@@ -468,7 +470,7 @@ struct ProgressCardView: View {
             }
 
             if !data.gameCamos.isEmpty {
-                // Black Ops' camos earned across the game
+                // Camos earned across the game: Black Ops' Cold Snap and Nexus Horizon, MW4's Deepfield
                 HStack(spacing: 6) {
                     ForEach(data.gameCamos, id: \.name) { camo in
                         HStack(spacing: 6) {
