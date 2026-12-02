@@ -29,6 +29,10 @@ enum WhatsNew {
             Item(id: "icons", symbol: "app.badge.fill", action: .appIcons),
             Item(id: "peek", symbol: "hand.tap.fill"),
         ],
+        "1.0.8": [
+            Item(id: "games", symbol: "gamecontroller.fill"),
+            Item(id: "deepfield", symbol: "crown.fill"),
+        ],
     ]
 
     static let seenKey = "ct_whats_new_seen"
