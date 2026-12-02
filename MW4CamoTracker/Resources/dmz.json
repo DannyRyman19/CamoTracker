@@ -1,5 +1,5 @@
 {
- "version": "0.8.45",
+ "version": "0.8.46",
  "mode": "dmz",
  "weaponCamos": [
   {
@@ -9417,7 +9417,7 @@
      "tier": 3,
      "unlockLevel": null,
      "requirement": null,
-     "starts": "2026-11-16",
+     "starts": "2026-12-08",
      "ordered": false,
      "children": [
       {
@@ -9982,8 +9982,7 @@
        "children": [],
        "afterSiblings": true
       }
-     ],
-     "ends": "2026-11-23"
+     ]
     },
     {
      "itemId": 104,
@@ -10062,7 +10061,7 @@
        "children": []
       }
      ],
-     "ends": "2027-01-04"
+     "ends": "2027-01-05"
     }
    ]
   },
@@ -10159,7 +10158,7 @@
    ]
   }
  ],
- "_note": "Mastery is DMZ's own, from the same blog: Chiral 2,500 Tier 3+ enemy kills, Ripple Tide exfil 2 LT dog tags in one deployment 50 times, Helio 25,000 Legendary weapon kills on a max-level Operator. Military and Special unlockLevels copied from Multiplayer's in-game screens (16 Oct 2026; weapon level is shared). Special challenges read off DMZ's own camo screens (video, 20 Oct 2026). Mastery images are real; tier 2/3 challenges in game: 'Get &&2 Tier 3+ enemy kills and then successfully exfil &&1 times', 'Get &&2 1 shot headshot enemy kills with max level operators and then successfully exfil &&1 times'. DMZ Mastery 2 (Ripple Tide) and 3 (Helio) from @brokealx on 17 Oct 2026, with a clip: these replace the recording's placeholder wording (Tier 3+ kills then exfil; one-shot headshots on max-level operators then exfil), which the game appears to have changed. JAK 12 and ZLR Talonhawk (2 Dec 2026) from the user's in-game recordings of this mode: the Talonhawk's levels and challenges are the Carbon Edge's with its own Special names (Chemical Remix, Peat, Reef Wash); the JAK 12 wasn't owned, so the game showed 'Earn N more weapon unlocks' and those counts (7 to 29, Specials 12, 21, 30) stand in as its levels; its LowTac is copied as shown (sliding in Multiplayer, jumping in DMZ and Warzone). Gold, Platinum and Harmonic Break read the same as their classes'. War on Christmas (Events, 2 Dec 2026 to 4 Jan 2027, 6pm; the user read 'ends in 33 days' in game on 2 Dec): its two Event Pass weapons as tick boxes, ids 40 and 41, so the next event starts at 50.",
+ "_note": "Mastery is DMZ's own, from the same blog: Chiral 2,500 Tier 3+ enemy kills, Ripple Tide exfil 2 LT dog tags in one deployment 50 times, Helio 25,000 Legendary weapon kills on a max-level Operator. Military and Special unlockLevels copied from Multiplayer's in-game screens (16 Oct 2026; weapon level is shared). Special challenges read off DMZ's own camo screens (video, 20 Oct 2026). Mastery images are real; tier 2/3 challenges in game: 'Get &&2 Tier 3+ enemy kills and then successfully exfil &&1 times', 'Get &&2 1 shot headshot enemy kills with max level operators and then successfully exfil &&1 times'. DMZ Mastery 2 (Ripple Tide) and 3 (Helio) from @brokealx on 17 Oct 2026, with a clip: these replace the recording's placeholder wording (Tier 3+ kills then exfil; one-shot headshots on max-level operators then exfil), which the game appears to have changed. JAK 12 and ZLR Talonhawk (2 Dec 2026) from the user's in-game recordings of this mode: the Talonhawk's levels and challenges are the Carbon Edge's with its own Special names (Chemical Remix, Peat, Reef Wash); the JAK 12 wasn't owned, so the game showed 'Earn N more weapon unlocks' and those counts (7 to 29, Specials 12, 21, 30) stand in as its levels; its LowTac is copied as shown (sliding in Multiplayer, jumping in DMZ and Warzone). Gold, Platinum and Harmonic Break read the same as their classes'. War on Christmas (Events, 2 Dec 2026 to 5 Jan 2027, 6pm: the in-game Events screen read 'Ends in 33d 23h' at 18:56 on 2 Dec): its two Event Pass weapons as tick boxes, ids 40 and 41, so the next event starts at 50. Natural Concealment returns 8 Dec 2026, 6pm (the same screen: 'Starts in 5d 23h', a recurring event that carries progress forward; its first run was 16 to 23 Nov): starts moved to 2026-12-08 and ends removed until the game shows one.",
  "mastery": {
   "tier1": {
    "imageURL": "https://camo-track.app/Images/Camos/MW4/chiral.png?v=wiki",
