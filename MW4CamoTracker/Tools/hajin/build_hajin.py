@@ -389,7 +389,7 @@ guide = [
    ("The Wrench (Chol-Min)", "Lieutenant", "New in Season 1, in X01. The Motor Pool: when you push in he runs and climbs into one of the parked tanks, and every tank has to be destroyed, not just disabled, to get at him. Drops the key to Chol-Min's Stash Room on the Motor Pool's upper level"),
    ("Blix", "Lieutenant", "New in Season 1. Only in X01's Deep Vault, and not every match. Players report he drops his dog tag, a Rezi 12 and a backpack"),
    ("The Captain", "Commander", "New in Season 1. A Juggernaut with an elite guard inside X01. Usually drops the Deep Vault 301 Keycard, the way into the Deep Vault. During the Threat Briefing: The Captain event, loot helmet sections from him; they pay out when you exfil, for the whole squad"),
-   ("Wheelson", "Commander", "New in Season 1. An autonomous robot vehicle in the X01 Logistics Tunnel; destroying it is part of the X01 Door Opener order. What it drops isn't known yet"),
+   ("Wheelson", "Commander", "New in Season 1. An autonomous robot vehicle in the X01 Logistics Tunnel; destroying it is part of the X01 Door Opener order. Drops a Remote Module, not a keycard: it shuts down the Power Generators console so the emergency gate can be cranked open. One player reported an Epic Power Regulator from the wreck. Since 16 November it no longer targets operators running Viper Sense"),
   ])},
  {"id": "keys", "title": "Keys", "symbol": "key.fill",
   "intro": "Keys open locked loot rooms; Lieutenants can drop them. Each key's description names its Tac Map grid square. Locations reported by players, more as they're found.",
@@ -433,7 +433,7 @@ guide = [
    ("Hoesik Supply Room", "D8", "Epic. The locked room upstairs in the southernmost two-storey office building at the Rice Mill, Imjin Farmland, not the main mill building: a brown single door beside a pale-blue wall; guides don't agree which floor. Random loot, and used up when you open the door"),
    ("Mill Explosives Lab", "D8", "Uncommon. The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six). The exact doorway isn't known yet"),
    # in the game's loot tables (dmz.tips atlas, 2026-11-12); doors not found yet
-   ("The Citadel Side Access", None, "Uncommon. Found on bodies and in jackets and military duffles. Where its door is isn't known yet"),
+   ("The Citadel Side Access", "B3", "Uncommon. Found on bodies and in jackets and military duffles. Reported to open the Citadel's side and roof doors, security grilles with Korean text above them, 14th Political Prison. One guide still lists the door as unconfirmed"),
    ("The Grid Side Access", None, "Uncommon. Found on bodies and in jackets and military duffles. Where its door is isn't known yet"),
    ("Downtown Branch Lobby Main", None, "Uncommon. Found on bodies and in jackets and military duffles. One video guide says it opens a bank branch lobby in The Grid; the exact door isn't pinned yet"),
    ("Field Depot", "B5", "Rare. The Field Depot, a locked room players have reported. Found on bodies and in jackets and military duffles"),
@@ -451,6 +451,8 @@ guide = [
    ("Jin-Tae's Private Lounge", "F4", "The upper-floor lounge of the Heavenly Luck Casino: take the lobby elevator to the penthouse. Reported as a drop from Jin-Tae"),
    ("Gorani's Scout Overlook", "D8", "The Scout Overlook, reached from the Rice Mill roof, Imjin Farmland. Gorani sometimes drops it"),
    ("The Citadel Main Control Room", "B3", "Uncommon. The Citadel's main control room. Players find it after the East Wing's four-core K9 terminal sequence"),
+   # X01 (2026-11-21, dmzcodex.com, dmzmap.com, codcentral.net, thebasedotaku.com)
+   ("Small Test Chamber Keycard", "X01 F4", "Epic. Made by encoding an Encodable Blank Keycard as Engineering Access at the Data Center's Keycard Encoder Station (X01 I5); the Supply Depot station doesn't offer it. Opens a room in the Tech Lab, in front of the security checkpoints: a safe and two weapon lockers reported. Used up when the door opens. One player saw Engineering Access show X0 afterwards, so it may be one per deployment"),
    ("The Citadel Secondary Control Room", "B3", "Uncommon. The Citadel's secondary control room and its security station. Players find it after the South Wing controls"),
    ("Kang's Arms Incinerator", "B3", "Legendary. Reported to open the fortified incinerator room in the Citadel's northwestern wing, 14th Political Prison. B3 is a search square, not an exact door. Where to get the key isn't known yet"),
    ("South Block Armory", "B3", "Legendary. An armory in the Citadel. Players have found the key on the main control room's counter"),
