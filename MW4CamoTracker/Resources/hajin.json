@@ -1,6 +1,6 @@
 {
- "version": "0.9.55",
- "updated": "2026-11-12",
+ "version": "0.9.62",
+ "updated": "2026-12-02",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -6839,6 +6839,18 @@
      "value": "X01 C2",
      "subtitle": "Ultra. New in Season 1. The DRC Weapons Locker in the Deep Vault's Core Room, X01. The Hajin DRC keys and the numbered Deep Vault keycards don't open it. Where it drops isn't known yet; players report rare finds in X01 lockers and containers",
      "item": "x01-vault-drc-locker"
+    },
+    {
+     "title": "Superintendent's Office",
+     "value": "X01 F4",
+     "subtitle": "Epic. Season 1, in X01. Opens the office across the raised platform in the Main Warehouse: climb the crate and low wall, follow the railing past the blue barrels and look for the green card reader. One opening gave Human Trial Records: R-18 from a shelf. Where to find the card isn't known yet",
+     "item": "superintendents-office"
+    },
+    {
+     "title": "Archive Closet",
+     "value": "X01",
+     "subtitle": "Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Players report it as Epic with H5 on the card. Where to find the card isn't known yet",
+     "item": "archive-closet"
     }
    ]
   },
@@ -6988,6 +7000,12 @@
      "item": "cash-bag"
     },
     {
+     "title": "North Korean Bayonet",
+     "value": "$1,000",
+     "subtitle": "Uncommon. Players report it in the trench line between Hajin City and the Haneul Nuclear Reactor; it isn't always there",
+     "item": "north-korean-bayonet"
+    },
+    {
      "title": "Keys",
      "value": "$100",
      "subtitle": "Every key sells for $100"
@@ -7098,9 +7116,14 @@
      "subtitle": "Pick your exact drop point. Unlocked by Operation Fallen Ember"
     },
     {
+     "title": "Neutral or Contested lobby",
+     "value": "Season 1 Reloaded",
+     "subtitle": "Hajin only, from 2 December. Pick it before you deploy. In a Neutral lobby there are no fights between operators: everyone else is marked friendly, and Story Missions run there. A Contested lobby keeps PvP and pays 20% more Player and Weapon XP, rarer container loot and more Lieutenant weapon and key drops; one roadmap also lists Danger Pay cash. X01 is always PvP, even when you go down from a Neutral lobby"
+    },
+    {
      "title": "X01 (Season 1)",
      "value": "Elevator",
-     "subtitle": "An underground GRANIT Arms facility in Hajin's far north-west, just north of the 14th Political Prison (the Iron Citadel spawn is closest). Open the gate on the east side with the wall switch, use the keypad, and the squad readies up in the elevator. No keycard needed. Inside: Cargo Bay, Control Room, Power Generators, Admin Offices, Main Warehouse, Motor Pool, Data Center, Medical Wing and the Deep Vault. One exfil plus the Final Exfil; toxic gas spreads after 20 minutes"
+     "subtitle": "An underground GRANIT Arms facility in Hajin's far north-west, just north of the 14th Political Prison (the Iron Citadel spawn is closest). Open the gate on the east side with the wall switch, use the keypad, and the squad readies up in the elevator. No keycard needed. Inside: Cargo Bay, Control Room, Power Generators, Admin Offices, Main Warehouse and Motor Pool. One exfil plus the Final Exfil; toxic gas spreads after 20 minutes"
     }
    ]
   },
@@ -8398,6 +8421,32 @@
      ]
     },
     {
+     "title": "Domino Protocol",
+     "group": "Dynamic Ops",
+     "objectives": [
+      "Kill the two marked HVTs and collect their intel",
+      "Follow the Lieutenant marker it gives",
+      "Kill the Lieutenant"
+     ],
+     "rewards": [
+      "$10,000 to $20,000",
+      "Supply Drop"
+     ]
+    },
+    {
+     "title": "Toxic Intercept",
+     "group": "Dynamic Ops",
+     "objectives": [
+      "Recover the drive and decrypt it, defending the transfer",
+      "Request fuel at the marked UAV Tower",
+      "Take the marked fuel tanker and deliver it"
+     ],
+     "rewards": [
+      "$10,000 to $20,000",
+      "Supply Drop"
+     ]
+    },
+    {
      "title": "Chemical Denial",
      "group": "Dynamic Ops",
      "place": "Tank Depot, Chang-san Air Base bunker",
@@ -8644,6 +8693,72 @@
      "rewards": [
       "Started 24 November; one wiki says it runs to 2 December",
       "Reported rewards: 1 helmet 2 Large Backpacks, 3 helmets 2 Self-Revive Kits, 5 helmets 2 Tempered Armor Vests, 7 helmets Argonaut Armor, 10 helmets the Advanced SERE Kit"
+     ]
+    },
+    {
+     "title": "Threat Briefing: Deathstalker",
+     "group": "Threat Briefings",
+     "place": "Hajin",
+     "objectives": [
+      "Shoot down the Deathstalker Commander; launchers or heavy weapons work best",
+      "Search the wreck for the Agentic Targeting Core",
+      "Extract with it, over as many deployments as it takes"
+     ],
+     "links": [
+      "fulton-drop-marker",
+      "medkit",
+      "3-plate-ballistic-gel-vest",
+      "medium-secure-backpack"
+     ],
+     "rewards": [
+      "Runs 3 to 15 December",
+      "Rewards: 1 core 2 Fulton Drop Markers, 3 cores 2 Medkits, 5 cores 2 3-Plate Ballistic Gel Vests, 7 cores 2 Medium Secure Backpacks, 10 cores the Advanced SERE Kit"
+     ]
+    },
+    {
+     "title": "Resupply Run: X01",
+     "group": "Seasonal events",
+     "place": "X01",
+     "objectives": [
+      "Collect the resources each supply request asks for in X01",
+      "Hand them in"
+     ],
+     "links": [
+      "survivor-box",
+      "35-plate-armor-vest"
+     ],
+     "rewards": [
+      "Runs 15 December to 5 January",
+      "Hand-ins trade for high-value items: guides name Large Weapon Backpacks, Survivor Boxes, 3.5-Plate Armor Vests and Deep Vault 406 keycards. Finishing every request earns the Advanced SERE Kit"
+     ]
+    },
+    {
+     "title": "Christmas Truce",
+     "group": "Seasonal events",
+     "place": "Any helicopter exfil",
+     "objectives": [
+      "Two squads leave on the same helicopter",
+      "At least one operator in each squad carries a Lieutenant Dog Tag"
+     ],
+     "links": [
+      "lieutenant-dog-tag-case"
+     ],
+     "rewards": [
+      "From 7 December",
+      "A special gift; what it is isn't known yet"
+     ]
+    },
+    {
+     "title": "Seasonal Contraband",
+     "group": "Seasonal events",
+     "place": "Hajin",
+     "objectives": [
+      "Find Seasonal Contraband and extract with it",
+      "Use it at the 3D Printer for high-value gear"
+     ],
+     "rewards": [
+      "From 11 December (one guide says 9 December)",
+      "What it prints isn't known yet"
      ]
     }
    ],
@@ -9522,6 +9637,15 @@
    "found": "Modern computers, server racks and safes",
    "note": "Sells for $3,000",
    "image": "https://camo-track.app/Images/DMZ/animal-trial-records-r-4.png?v=1"
+  },
+  {
+   "id": "archive-closet",
+   "name": "Archive Closet",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "note": "Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Players report it as Epic with H5 on the card. Where to find the card isn't known yet",
+   "grid": "X01",
+   "value": 100
   },
   {
    "id": "argonaut-armor",
@@ -11159,6 +11283,13 @@
    "effect": "A tablet showing roughly where enemies are"
   },
   {
+   "id": "helicopter-key",
+   "name": "Helicopter Key",
+   "kind": "Other",
+   "note": "A mission item in one version of the Sky Heist op: kill the marked pilot, take his key and use it to start the op's heavy helicopter. Whether it works on any other helicopter isn't known",
+   "symbol": "cube.fill"
+  },
+  {
    "id": "high-tenacity-fibers",
    "name": "High-Tenacity Fibers",
    "rarity": "Rare",
@@ -11834,6 +11965,14 @@
    "value": 500
   },
   {
+   "id": "north-korean-bayonet",
+   "name": "North Korean Bayonet",
+   "kind": "Valuable",
+   "value": 1000,
+   "rarity": "Uncommon",
+   "symbol": "diamond.fill"
+  },
+  {
    "id": "nuclear-program-files",
    "name": "Nuclear Program Files",
    "rarity": "Rare",
@@ -12053,6 +12192,14 @@
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1",
    "found": "Loot containers around Hajin"
+  },
+  {
+   "id": "prototype-k9-core-v2",
+   "name": "Prototype K9-Core V2",
+   "kind": "Other",
+   "rarity": "Epic",
+   "note": "Players report it in a NuriGO Mall stash. What it's for isn't known yet, and reports put its sell value anywhere from $5,000 to $10,000. Not the same as the K9 Battery Core",
+   "symbol": "cube.fill"
   },
   {
    "id": "prototype-rf-module",
@@ -13028,6 +13175,17 @@
    "value": 500
   },
   {
+   "id": "superintendents-office",
+   "name": "Superintendent's Office",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Epic",
+   "note": "Season 1, in X01. Opens the office across the raised platform in the Main Warehouse: climb the crate and low wall, follow the railing past the blue barrels and look for the green card reader. One opening gave Human Trial Records: R-18 from a shelf. Where to find the card isn't known yet",
+   "grid": "X01 F4",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/vault-armory.png?v=1"
+  },
+  {
    "id": "supreme-leaders-bunker-access-card",
    "name": "Supreme Leader's Bunker Access Card",
    "kind": "Key",
@@ -13080,6 +13238,15 @@
    "note": "One of the four parts that repair the tank in the Chang-san Air Base Tank Depot; fit them at the back of the tank",
    "found": "Guides disagree: the Air Base Armory inside the bunker (open during Operation Iron Citadel) or the bunkers across the north of Chang-san Air Base. The spot changes between deployments",
    "image": "https://camo-track.app/Images/DMZ/tank-alternator.png?v=1"
+  },
+  {
+   "id": "tank-battery",
+   "name": "Tank Battery",
+   "kind": "Gear",
+   "rarity": "Legendary",
+   "value": 100,
+   "note": "Used to repair heavy military tanks. Found at Chang-san Air Base; the exact spot isn't known yet",
+   "symbol": "bag.fill"
   },
   {
    "id": "tank-water-pump",

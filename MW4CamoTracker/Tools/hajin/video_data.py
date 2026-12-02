@@ -447,7 +447,11 @@ EXTRA_ITEMS = [
   "found": "Guides place it on the north side of Chang-san Air Base, near the fuel tanks and the hangar entrance, on rooftops, shelves and in building corners. The spot changes between deployments"},
  {"id": "tank-alternator", "name": "Tank Alternator", "kind": "Gear", "rarity": "Legendary", "value": 100, "note": "One of the four parts that repair the tank in the Chang-san Air Base Tank Depot; fit them at the back of the tank",
   "found": "Guides disagree: the Air Base Armory inside the bunker (open during Operation Iron Citadel) or the bunkers across the north of Chang-san Air Base. The spot changes between deployments"},
+ {"id": "tank-battery", "name": "Tank Battery", "kind": "Gear", "rarity": "Legendary", "value": 100, "note": "Used to repair heavy military tanks. Found at Chang-san Air Base; the exact spot isn't known yet"},
  {"id": "night-vision-goggles", "name": "Night Vision Goggles", "kind": "Gear", "value": None, "note": "On sale at the Vendor for $7,000 on day one, and a reward from Shopping Hacks. Useful in the dark casino and the underground mall"},
+ # dmzcodex.com/items (2026-12-02)
+ {"id": "prototype-k9-core-v2", "name": "Prototype K9-Core V2", "kind": "Other", "rarity": "Epic", "note": "Players report it in a NuriGO Mall stash. What it's for isn't known yet, and reports put its sell value anywhere from $5,000 to $10,000. Not the same as the K9 Battery Core"},
+ {"id": "helicopter-key", "name": "Helicopter Key", "kind": "Other", "note": "A mission item in one version of the Sky Heist op: kill the marked pilot, take his key and use it to start the op's heavy helicopter. Whether it works on any other helicopter isn't known"},
  # dmzcodex.com/items (2026-10-27)
  {"id": "radiation-gear", "name": "Radiation Gear", "kind": "Gear", "rarity": "Legendary", "note": "Also called the Hazmat Suit. Protects you in radiation; the Haneul Nuclear Reactor needs it and a Gas Mask. Search Fire Stations for it. Discarded on exfil, so it never reaches your Stash"},
  {"id": "lieutenant-dog-tag-case", "name": "Lieutenant Dog Tag Case", "kind": "Valuable", "rarity": "Legendary", "note": "Dropped when you kill a Lieutenant. Extract it for Boss Board progress"},
@@ -732,6 +736,8 @@ OPS = [
  ("DMZ Orders", "Chapter 2", None, "Eye in the Sky, Watch for Bumps, Triangulation, Dead Battery, Death from Above, Operation Shopping Hacks"),
  ("Dynamic Ops", "Dynamic Operations", "$10-20K", "Paid into your Bank per op, plus a Supply Drop that improves with each success in the same deployment"),
  ("Dynamic Ops", "Dead Man's Cache", None, "Cheongun Outskirts. Find the enemy comms server and collect the Encrypted Drive"),
+ ("Dynamic Ops", "Domino Protocol", None, "Kill two marked HVTs and take their intel, then follow it to a Lieutenant and kill him"),
+ ("Dynamic Ops", "Toxic Intercept", None, "Recover and decrypt a drive while you defend the transfer, call for fuel at the marked UAV Tower, then take the marked fuel tanker and deliver it"),
  ("Dynamic Ops", "Chemical Denial", None, "Investigate the power outage at the Tank Depot and Chang-san Air Base bunker"),
  ("Dynamic Ops", "Hunt Operators", None, "Take out a rival squad of Operators"),
  ("Dynamic Ops", "Broken Resupply", None, "Hack the comms server"),
@@ -1052,6 +1058,8 @@ MISSIONS = [
  ('DMZ Orders: Page 23, other route', 'Rule of Three', None, ['Build a Legendary sniper rifle with at least 5 attachments at the Gunsmith', 'Kill 100 enemies with it'], None, [], []),
  ('DMZ Orders: Page 23, other route', 'Rule of Three', None, ['Earn $250,000 from Story Missions or Dynamic Ops'], None, [], []),
  ("Dynamic Ops", "Dead Man's Cache", "Cheongun Outskirts", ["Find the enemy comms server", "Collect the Encrypted Drive"], None, [], ["$10,000 to $20,000", "Supply Drop"]),
+ ("Dynamic Ops", "Domino Protocol", None, ["Kill the two marked HVTs and collect their intel", "Follow the Lieutenant marker it gives", "Kill the Lieutenant"], None, [], ["$10,000 to $20,000", "Supply Drop"]),
+ ("Dynamic Ops", "Toxic Intercept", None, ["Recover the drive and decrypt it, defending the transfer", "Request fuel at the marked UAV Tower", "Take the marked fuel tanker and deliver it"], None, [], ["$10,000 to $20,000", "Supply Drop"]),
  ("Dynamic Ops", "Chemical Denial", "Tank Depot, Chang-san Air Base bunker", ["Investigate the power outage"], None, [], ["$10,000 to $20,000", "Supply Drop"]),
  ("Dynamic Ops", "Hunt Operators", None, ["Take out a rival squad of Operators"], None, [], ["$10,000 to $20,000", "Supply Drop"]),
  ("Dynamic Ops", "Broken Resupply", None, ["Hack the comms server"], None, [], ["$10,000 to $20,000", "Supply Drop"]),
@@ -1079,6 +1087,18 @@ MISSIONS = [
  ("Threat Briefings", "Threat Briefing: The Captain", "X01", ["Kill The Captain", "Loot the Prototype Helmet sections he drops", "Extract with them; they pay out for the whole squad"], None,
   ["large-backpack", "self-revive-kit", "tempered-armor-vest", "argonaut-armor"],
   ["Started 24 November; one wiki says it runs to 2 December", "Reported rewards: 1 helmet 2 Large Backpacks, 3 helmets 2 Self-Revive Kits, 5 helmets 2 Tempered Armor Vests, 7 helmets Argonaut Armor, 10 helmets the Advanced SERE Kit"]),
+ # Season 1 Reloaded events (2 December 2026), from the Call of Duty blog as quoted by dmzmap, Dexerto, Dot Esports, gamebeacon and Insider Gaming
+ ("Threat Briefings", "Threat Briefing: Deathstalker", "Hajin", ["Shoot down the Deathstalker Commander; launchers or heavy weapons work best", "Search the wreck for the Agentic Targeting Core", "Extract with it, over as many deployments as it takes"], None,
+  ["fulton-drop-marker", "medkit", "3-plate-ballistic-gel-vest", "medium-secure-backpack"],
+  ["Runs 3 to 15 December", "Rewards: 1 core 2 Fulton Drop Markers, 3 cores 2 Medkits, 5 cores 2 3-Plate Ballistic Gel Vests, 7 cores 2 Medium Secure Backpacks, 10 cores the Advanced SERE Kit"]),
+ ("Seasonal events", "Resupply Run: X01", "X01", ["Collect the resources each supply request asks for in X01", "Hand them in"], None,
+  ["survivor-box", "35-plate-armor-vest"],
+  ["Runs 15 December to 5 January", "Hand-ins trade for high-value items: guides name Large Weapon Backpacks, Survivor Boxes, 3.5-Plate Armor Vests and Deep Vault 406 keycards. Finishing every request earns the Advanced SERE Kit"]),
+ ("Seasonal events", "Christmas Truce", "Any helicopter exfil", ["Two squads leave on the same helicopter", "At least one operator in each squad carries a Lieutenant Dog Tag"], None,
+  ["lieutenant-dog-tag-case"],
+  ["From 7 December", "A special gift; what it is isn't known yet"]),
+ ("Seasonal events", "Seasonal Contraband", "Hajin", ["Find Seasonal Contraband and extract with it", "Use it at the 3D Printer for high-value gear"], None, [],
+  ["From 11 December (one guide says 9 December)", "What it prints isn't known yet"]),
 ]
 OPS_NOTES = [
  ("Weekly Story Missions", "Finish a random Story Mission three times a week for the weekly rewards"),
@@ -1171,7 +1191,7 @@ ORDER_PAGES = {
     "DMZ Orders: Page 23, other route": (23.5, "DMZ Orders: Page 23, other route"),
 }
 # Repeatable ops: guide reading, not ticked
-REPEATABLE = ("Dynamic Ops", "Side Ops", "Threat Briefings")
+REPEATABLE = ("Dynamic Ops", "Side Ops", "Threat Briefings", "Seasonal events")
 
 def structured_ops(guide):
     sec = next(s for s in guide if s["id"] == "ops")

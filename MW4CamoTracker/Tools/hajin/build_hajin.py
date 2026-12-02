@@ -470,6 +470,9 @@ guide = [
    ("Deep Vault 406 Keycard", "X01", "Season 1, in X01. One of the three Deep Vault keycards: on the desk in the Executive Room, which needs an Executive Access keycard. The Executive card alone doesn't open the vault"),
    # web guides (2026-11-24); dmzhub.gg and dmzcodex.com were not reachable
    ("X01 Vault DRC Locker", "X01 C2", "Ultra. New in Season 1. The DRC Weapons Locker in the Deep Vault's Core Room, X01. The Hajin DRC keys and the numbered Deep Vault keycards don't open it. Where it drops isn't known yet; players report rare finds in X01 lockers and containers"),
+   # dmzcodex.com/items (2026-12-02); X01 has its own grid
+   ("Superintendent's Office", "X01 F4", "Epic. Season 1, in X01. Opens the office across the raised platform in the Main Warehouse: climb the crate and low wall, follow the railing past the blue barrels and look for the green card reader. One opening gave Human Trial Records: R-18 from a shelf. Where to find the card isn't known yet"),
+   ("Archive Closet", "X01", "Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Players report it as Epic with H5 on the card. Where to find the card isn't known yet"),
   ])},
  {"id": "valuables", "title": "Valuables", "symbol": "diamond.fill",
   "intro": "Gem-icon loot: sell it for DMZ Cash or put it toward FOB upgrades.",
@@ -490,7 +493,8 @@ guide = [
    ("Medal of Unquestioning Service", "$2,500", "Rare. Safes, supply crates and weapons lockers"),
    ("Revive Pistol", "$2,500", "Legendary"), ("Fulton Drop Marker", "$2,500", "Ultra"),
    ("Encrypted Archive", "$2,000", "Rare. Found in the Heavenly Luck Casino storage and counting rooms, and the Mirae Electrical Room"), ("Medkit", "$2,000", "Epic"),
-   ("Cash Bag", "$1,500", "Rare. Carried out of the casino vault during Silent Ledger"), ("Keys", "$100", "Every key sells for $100"),
+   ("Cash Bag", "$1,500", "Rare. Carried out of the casino vault during Silent Ledger"),
+   ("North Korean Bayonet", "$1,000", "Uncommon. Players report it in the trench line between Hajin City and the Haneul Nuclear Reactor; it isn't always there"), ("Keys", "$100", "Every key sells for $100"),
   ])},
  {"id": "threat", "title": "Threat levels", "symbol": "exclamationmark.triangle.fill",
   "rows": rows([
@@ -506,7 +510,8 @@ guide = [
    ("LTV", "$25,000", "Random spot. Unlocked by Operation Iron Citadel"),
    ("Helicopter", "$50,000", "Flown in from the FOB. Unlocked by Operation Grid Assault"),
    ("Cargo Plane", "$100,000", "Pick your exact drop point. Unlocked by Operation Fallen Ember"),
-   ("X01 (Season 1)", "Elevator", "An underground GRANIT Arms facility in Hajin's far north-west, just north of the 14th Political Prison (the Iron Citadel spawn is closest). Open the gate on the east side with the wall switch, use the keypad, and the squad readies up in the elevator. No keycard needed. Inside: Cargo Bay, Control Room, Power Generators, Admin Offices, Main Warehouse, Motor Pool, Data Center, Medical Wing and the Deep Vault. One exfil plus the Final Exfil; toxic gas spreads after 20 minutes"),
+   ("Neutral or Contested lobby", "Season 1 Reloaded", "Hajin only, from 2 December. Pick it before you deploy. In a Neutral lobby there are no fights between operators: everyone else is marked friendly, and Story Missions run there. A Contested lobby keeps PvP and pays 20% more Player and Weapon XP, rarer container loot and more Lieutenant weapon and key drops; one roadmap also lists Danger Pay cash. X01 is always PvP, even when you go down from a Neutral lobby"),
+   ("X01 (Season 1)", "Elevator", "An underground GRANIT Arms facility in Hajin's far north-west, just north of the 14th Political Prison (the Iron Citadel spawn is closest). Open the gate on the east side with the wall switch, use the keypad, and the squad readies up in the elevator. No keycard needed. Inside: Cargo Bay, Control Room, Power Generators, Admin Offices, Main Warehouse and Motor Pool. One exfil plus the Final Exfil; toxic gas spreads after 20 minutes"),
   ])},
  {"id": "ops", "title": "Missions & payouts", "symbol": "target",
   "rows": rows([
@@ -563,7 +568,7 @@ _vd.fob_pictures(items)
 _vd.key_sources(items, markers, CODEX["keys"])
 
 cats = [{"id": c[0], "name": c[1], "symbol": c[2], "color": c[3], "visible": c[5], **({"blurb": CAT_BLURB[c[0]]} if c[0] in CAT_BLURB else {})} for c in CATS]
-data = {"version": "0.9.55", "updated": "2026-11-12",
+data = {"version": "0.9.62", "updated": "2026-12-02",
         "map": {"image": "hajin_map", "credit": "Map: Activision Hajin DMZ Tac Map"},
         "threatLevels": ["Low", "Medium", "High", "Critical", "Extreme"],
         "categories": cats, "markers": markers, "guide": guide, "items": items, "traitTrees": trees, "traits": traits}
