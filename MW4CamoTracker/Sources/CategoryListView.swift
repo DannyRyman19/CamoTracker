@@ -542,7 +542,7 @@ private struct ObjectiveCategoryRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("\(category.items.count) \("mw4.ui.section.objectives".localized())")
+            Text(String(format: "mw4.ui.objective.count".localized(), category.items.count))
                 .scaledFont(11, weight: .bold)
                 .textCase(.uppercase)
                 .foregroundStyle(Color.appInkMuted)

@@ -448,7 +448,7 @@ private fun ObjectiveCategoryRow(mode: String, category: ObjectiveCategory, onCl
         Modifier.fillMaxWidth().borderedCard(accent = if (complete) accent else null).clickable(onClick = onClick).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Eyebrow("${category.items.size} ${L("mw4.ui.section.objectives")}")
+        Eyebrow(L("mw4.ui.objective.count", category.items.size))
         Text(category.name.resolved(), style = displayStyle(16.sp), color = Ink.text)
         ProgressBar(fraction, accent)
     }
