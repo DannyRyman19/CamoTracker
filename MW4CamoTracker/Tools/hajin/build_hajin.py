@@ -450,6 +450,9 @@ guide = [
    ("The Citadel Main Control Room", None, "Uncommon. The Citadel's main control room. Players find it after the East Wing's four-core K9 terminal sequence"),
    ("The Citadel Secondary Control Room", "B3", "Uncommon. The Citadel's secondary control room and its security station. Players find it after the South Wing controls"),
    ("South Block Armory", None, "Legendary. An armory in the Citadel. Players have found the key on the main control room's counter"),
+   # dmzcodex.com/items (2026-12-02); X01 has its own grid
+   ("Superintendent's Office", "X01 F4", "Epic. Season 1, in X01. Opens the office across the raised platform in the Main Warehouse: climb the crate and low wall, follow the railing past the blue barrels and look for the green card reader. One opening gave Human Trial Records: R-18 from a shelf. Where to find the card isn't known yet"),
+   ("Archive Closet", "X01", "Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Players report it as Epic with H5 on the card. Where to find the card isn't known yet"),
   ])},
  {"id": "valuables", "title": "Valuables", "symbol": "diamond.fill",
   "intro": "Gem-icon loot: sell it for DMZ Cash or put it toward FOB upgrades.",
@@ -469,7 +472,8 @@ guide = [
    ("R-4 Bio-Compound", "$3,000", "Rare. Modern computers, server racks and crashed UAV hatches"),
    ("Medal of Unquestioning Service", "$2,500", "Rare. Safes, supply crates and weapons lockers"),
    ("Revive Pistol", "$2,500", "Legendary"), ("Fulton Drop Marker", "$2,500", "Ultra"),
-   ("Encrypted Archive", "$2,000", "Rare. Found in the Heavenly Luck Casino storage and counting rooms, and the Mirae Electrical Room"), ("Medkit", "$2,000", "Epic"), ("Keys", "$100", "Every key sells for $100"),
+   ("Encrypted Archive", "$2,000", "Rare. Found in the Heavenly Luck Casino storage and counting rooms, and the Mirae Electrical Room"), ("Medkit", "$2,000", "Epic"),
+   ("North Korean Bayonet", "$1,000", "Uncommon. Players report it in the trench line between Hajin City and the Haneul Nuclear Reactor; it isn't always there"), ("Keys", "$100", "Every key sells for $100"),
   ])},
  {"id": "threat", "title": "Threat levels", "symbol": "exclamationmark.triangle.fill",
   "rows": rows([
@@ -543,7 +547,7 @@ _vd.fob_pictures(items)
 _vd.key_sources(items, markers, CODEX["keys"])
 
 cats = [{"id": c[0], "name": c[1], "symbol": c[2], "color": c[3], "visible": c[5], **({"blurb": CAT_BLURB[c[0]]} if c[0] in CAT_BLURB else {})} for c in CATS]
-data = {"version": "0.9.61", "updated": "2026-12-02",
+data = {"version": "0.9.62", "updated": "2026-12-02",
         "map": {"image": "hajin_map", "credit": "Map: Activision Hajin DMZ Tac Map"},
         "threatLevels": ["Low", "Medium", "High", "Critical", "Extreme"],
         "categories": cats, "markers": markers, "guide": guide, "items": items, "traitTrees": trees, "traits": traits}
