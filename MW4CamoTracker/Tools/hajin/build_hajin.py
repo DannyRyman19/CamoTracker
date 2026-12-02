@@ -485,6 +485,7 @@ guide = [
    ("LTV", "$25,000", "Random spot. Unlocked by Operation Iron Citadel"),
    ("Helicopter", "$50,000", "Flown in from the FOB. Unlocked by Operation Grid Assault"),
    ("Cargo Plane", "$100,000", "Pick your exact drop point. Unlocked by Operation Fallen Ember"),
+   ("Neutral or Contested lobby", "Season 1 Reloaded", "Hajin only, from 2 December. Pick it before you deploy. In a Neutral lobby there are no fights between operators: everyone else is marked friendly, and Story Missions run there. A Contested lobby keeps PvP and pays 20% more Player and Weapon XP, rarer container loot and more Lieutenant weapon and key drops; one roadmap also lists Danger Pay cash. X01 is always PvP, even when you go down from a Neutral lobby"),
    ("X01 (Season 1)", "Elevator", "An underground GRANIT Arms facility in Hajin's far north-west, just north of the 14th Political Prison (the Iron Citadel spawn is closest). Open the gate on the east side with the wall switch, use the keypad, and the squad readies up in the elevator. No keycard needed. Inside: Cargo Bay, Control Room, Power Generators, Admin Offices, Main Warehouse and Motor Pool. One exfil plus the Final Exfil; toxic gas spreads after 20 minutes"),
   ])},
  {"id": "ops", "title": "Missions & payouts", "symbol": "target",
@@ -542,7 +543,7 @@ _vd.fob_pictures(items)
 _vd.key_sources(items, markers, CODEX["keys"])
 
 cats = [{"id": c[0], "name": c[1], "symbol": c[2], "color": c[3], "visible": c[5], **({"blurb": CAT_BLURB[c[0]]} if c[0] in CAT_BLURB else {})} for c in CATS]
-data = {"version": "0.9.54", "updated": "2026-11-12",
+data = {"version": "0.9.61", "updated": "2026-12-02",
         "map": {"image": "hajin_map", "credit": "Map: Activision Hajin DMZ Tac Map"},
         "threatLevels": ["Low", "Medium", "High", "Critical", "Extreme"],
         "categories": cats, "markers": markers, "guide": guide, "items": items, "traitTrees": trees, "traits": traits}

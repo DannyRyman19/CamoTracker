@@ -1044,6 +1044,18 @@ MISSIONS = [
  ("Side Ops", "Download Intel to Locate Lieutenant", None, ["Download the intel"], None, [], ["A Lieutenant's location"]),
  ("Side Ops", "Secure Lost Supply Drop", None, ["Find and open a lost supply drop"], None, [], []),
  ("Side Ops", "Repair a Truck", None, ["Fix a useful truck you come across"], None, [], ["A working truck"]),
+ # Season 1 Reloaded events (2 December 2026), from the Call of Duty blog as quoted by dmzmap, Dexerto, Dot Esports, gamebeacon and Insider Gaming
+ ("Threat Briefings", "Threat Briefing: Deathstalker", "Hajin", ["Shoot down the Deathstalker Commander; launchers or heavy weapons work best", "Search the wreck for the Agentic Targeting Core", "Extract with it, over as many deployments as it takes"], None,
+  ["fulton-drop-marker", "medkit", "3-plate-ballistic-gel-vest", "medium-secure-backpack"],
+  ["Runs 3 to 15 December", "Rewards: 1 core 2 Fulton Drop Markers, 3 cores 2 Medkits, 5 cores 2 3-Plate Ballistic Gel Vests, 7 cores 2 Medium Secure Backpacks, 10 cores the Advanced SERE Kit"]),
+ ("Seasonal events", "Resupply Run: X01", "X01", ["Collect the resources each supply request asks for in X01", "Hand them in"], None,
+  ["survivor-box", "35-plate-armor-vest"],
+  ["Runs 15 December to 5 January", "Hand-ins trade for high-value items: guides name Large Weapon Backpacks, Survivor Boxes, 3.5-Plate Armor Vests and Deep Vault 406 keycards. Finishing every request earns the Advanced SERE Kit"]),
+ ("Seasonal events", "Christmas Truce", "Any helicopter exfil", ["Two squads leave on the same helicopter", "At least one operator in each squad carries a Lieutenant Dog Tag"], None,
+  ["lieutenant-dog-tag-case"],
+  ["From 7 December", "A special gift; what it is isn't known yet"]),
+ ("Seasonal events", "Seasonal Contraband", "Hajin", ["Find Seasonal Contraband and extract with it", "Use it at the 3D Printer for high-value gear"], None, [],
+  ["From 11 December (one guide says 9 December)", "What it prints isn't known yet"]),
 ]
 OPS_NOTES = [
  ("Weekly Story Missions", "Finish a random Story Mission three times a week for the weekly rewards"),
@@ -1136,7 +1148,7 @@ ORDER_PAGES = {
     "DMZ Orders: Page 23, other route": (23.5, "DMZ Orders: Page 23, other route"),
 }
 # Repeatable ops: guide reading, not ticked
-REPEATABLE = ("Dynamic Ops", "Side Ops")
+REPEATABLE = ("Dynamic Ops", "Side Ops", "Threat Briefings", "Seasonal events")
 
 def structured_ops(guide):
     sec = next(s for s in guide if s["id"] == "ops")
@@ -1187,7 +1199,8 @@ def structured_ops(guide):
         "id": "dynamic-ops", "title": "Dynamic & Side Ops", "symbol": "bolt.fill", "rows": wiki,
         "intro": ("Finish a random Story Mission three times a week for the weekly rewards. "
                   "Dynamic Ops pay $10,000 to $20,000 into your Bank, plus a Supply Drop that gets better with each one you finish in the same deployment. "
-                  "A Bounty Station clears your bounty for $5,000; four kills make you Wanted.")})
+                  "A Bounty Station clears your bounty for $5,000; four kills make you Wanted. "
+                  "Threat Briefings are limited-time events: extract the items they ask for and the rewards step up with the count.")})
 
 # ---- Where keys turn up, from the sources players report (dmzcodex.com/map)
 KEY_ALIASES = {"supremeleaderaccesscard": "supreme-leaders-bunker-access-card"}

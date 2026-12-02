@@ -1,6 +1,6 @@
 {
- "version": "0.9.55",
- "updated": "2026-11-12",
+ "version": "0.9.61",
+ "updated": "2026-12-02",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -6967,6 +6967,11 @@
      "subtitle": "Pick your exact drop point. Unlocked by Operation Fallen Ember"
     },
     {
+     "title": "Neutral or Contested lobby",
+     "value": "Season 1 Reloaded",
+     "subtitle": "Hajin only, from 2 December. Pick it before you deploy. In a Neutral lobby there are no fights between operators: everyone else is marked friendly, and Story Missions run there. A Contested lobby keeps PvP and pays 20% more Player and Weapon XP, rarer container loot and more Lieutenant weapon and key drops; one roadmap also lists Danger Pay cash. X01 is always PvP, even when you go down from a Neutral lobby"
+    },
+    {
      "title": "X01 (Season 1)",
      "value": "Elevator",
      "subtitle": "An underground GRANIT Arms facility in Hajin's far north-west, just north of the 14th Political Prison (the Iron Citadel spawn is closest). Open the gate on the east side with the wall switch, use the keypad, and the squad readies up in the elevator. No keycard needed. Inside: Cargo Bay, Control Room, Power Generators, Admin Offices, Main Warehouse and Motor Pool. One exfil plus the Final Exfil; toxic gas spreads after 20 minutes"
@@ -8348,9 +8353,75 @@
      "rewards": [
       "A working truck"
      ]
+    },
+    {
+     "title": "Threat Briefing: Deathstalker",
+     "group": "Threat Briefings",
+     "place": "Hajin",
+     "objectives": [
+      "Shoot down the Deathstalker Commander; launchers or heavy weapons work best",
+      "Search the wreck for the Agentic Targeting Core",
+      "Extract with it, over as many deployments as it takes"
+     ],
+     "links": [
+      "fulton-drop-marker",
+      "medkit",
+      "3-plate-ballistic-gel-vest",
+      "medium-secure-backpack"
+     ],
+     "rewards": [
+      "Runs 3 to 15 December",
+      "Rewards: 1 core 2 Fulton Drop Markers, 3 cores 2 Medkits, 5 cores 2 3-Plate Ballistic Gel Vests, 7 cores 2 Medium Secure Backpacks, 10 cores the Advanced SERE Kit"
+     ]
+    },
+    {
+     "title": "Resupply Run: X01",
+     "group": "Seasonal events",
+     "place": "X01",
+     "objectives": [
+      "Collect the resources each supply request asks for in X01",
+      "Hand them in"
+     ],
+     "links": [
+      "survivor-box",
+      "35-plate-armor-vest"
+     ],
+     "rewards": [
+      "Runs 15 December to 5 January",
+      "Hand-ins trade for high-value items: guides name Large Weapon Backpacks, Survivor Boxes, 3.5-Plate Armor Vests and Deep Vault 406 keycards. Finishing every request earns the Advanced SERE Kit"
+     ]
+    },
+    {
+     "title": "Christmas Truce",
+     "group": "Seasonal events",
+     "place": "Any helicopter exfil",
+     "objectives": [
+      "Two squads leave on the same helicopter",
+      "At least one operator in each squad carries a Lieutenant Dog Tag"
+     ],
+     "links": [
+      "lieutenant-dog-tag-case"
+     ],
+     "rewards": [
+      "From 7 December",
+      "A special gift; what it is isn't known yet"
+     ]
+    },
+    {
+     "title": "Seasonal Contraband",
+     "group": "Seasonal events",
+     "place": "Hajin",
+     "objectives": [
+      "Find Seasonal Contraband and extract with it",
+      "Use it at the 3D Printer for high-value gear"
+     ],
+     "rewards": [
+      "From 11 December (one guide says 9 December)",
+      "What it prints isn't known yet"
+     ]
     }
    ],
-   "intro": "Finish a random Story Mission three times a week for the weekly rewards. Dynamic Ops pay $10,000 to $20,000 into your Bank, plus a Supply Drop that gets better with each one you finish in the same deployment. A Bounty Station clears your bounty for $5,000; four kills make you Wanted."
+   "intro": "Finish a random Story Mission three times a week for the weekly rewards. Dynamic Ops pay $10,000 to $20,000 into your Bank, plus a Supply Drop that gets better with each one you finish in the same deployment. A Bounty Station clears your bounty for $5,000; four kills make you Wanted. Threat Briefings are limited-time events: extract the items they ask for and the rewards step up with the count."
   },
   {
    "id": "rules",
