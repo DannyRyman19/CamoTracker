@@ -436,8 +436,8 @@ guide = [
    ("Mill Explosives Lab", "D8", "Uncommon. The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six). The exact doorway isn't known yet"),
    # in the game's loot tables (dmz.tips atlas, 2026-11-12); doors not found yet
    ("The Citadel Side Access", "B3", "Uncommon. Found on bodies and in jackets and military duffles. Reported to open the Citadel's side and roof doors, security grilles with Korean text above them, 14th Political Prison. One guide still lists the door as unconfirmed"),
-   ("The Grid Side Access", None, "Uncommon. Found on bodies and in jackets and military duffles. Where its door is isn't known yet"),
    ("Downtown Branch Lobby Main", "G6", "Uncommon. Found on bodies and in jackets and military duffles. Players report it opens the glass doors up the front steps of the Hanex Bank branch in The Grid, across the street from NuriGO West"),
+   ("The Grid Side Access", "G6", "Uncommon. Players report it opens the door on the west side of The Grid, past the security blockade, straight into the Netshin Tech Complex. Found on bodies and in jackets and military duffles"),
    ("Field Depot", "B5", "Rare. The Field Depot, a locked room players have reported. Found on bodies and in jackets and military duffles"),
    ("Prison Encampment Storage", "C3", "Rare. The ordnance storage on the southeast side of the prison camp, 14th Political Prison"),
    ("Utility Maintenance Storage", "H4", "Rare. The maintenance room under the transformer area next to Reactor 01, Haneul Nuclear Reactor"),
@@ -468,6 +468,8 @@ guide = [
    ("X01 Executive Room Keycard", "X01 C5", "Legendary. Season 1, in X01. Encoded as Executive Access at the Supply Depot station. Opens the Executive Room on the second floor of the Admin Offices; players report the Deep Vault 406 Keycard on its desk every time"),
    ("Deep Vault 106 Keycard", "X01", "Season 1, in X01. One of the three Deep Vault keycards. Players report it drops from the Data Center's Lieutenant, Knuckle, though one guide names a different Lieutenant"),
    ("Deep Vault 406 Keycard", "X01", "Season 1, in X01. One of the three Deep Vault keycards: on the desk in the Executive Room, which needs an Executive Access keycard. The Executive card alone doesn't open the vault"),
+   # web guides (2026-11-24); dmzhub.gg and dmzcodex.com were not reachable
+   ("X01 Vault DRC Locker", "X01 C2", "Ultra. New in Season 1. The DRC Weapons Locker in the Deep Vault's Core Room, X01. The Hajin DRC keys and the numbered Deep Vault keycards don't open it. Where it drops isn't known yet; players report rare finds in X01 lockers and containers"),
   ])},
  {"id": "valuables", "title": "Valuables", "symbol": "diamond.fill",
   "intro": "Gem-icon loot: sell it for DMZ Cash or put it toward FOB upgrades.",
