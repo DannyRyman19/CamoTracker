@@ -444,6 +444,7 @@ EXTRA_ITEMS = [
  # dmzcodex.com/items (2026-10-27)
  {"id": "radiation-gear", "name": "Radiation Gear", "kind": "Gear", "note": "Protects you in radiation; the Haneul Nuclear Reactor needs it and a Gas Mask. Search Fire Stations for it"},
  {"id": "lieutenant-dog-tag-case", "name": "Lieutenant Dog Tag Case", "kind": "Valuable", "rarity": "Legendary", "note": "Dropped when you kill a Lieutenant. Extract it for Boss Board progress"},
+ {"id": "cash-bag", "name": "Cash Bag", "kind": "Valuable", "rarity": "Rare", "value": 1500, "note": "Carry it to extraction in Operation Silent Ledger to bank its money. The casino vault is reported to hold twelve optional bags"},
  {"id": "weapon-insurance-contract", "name": "Weapon Insurance Contract", "kind": "Gear", "note": "Gets back an insured weapon you lose, up to the number of contracts you hold. Two come with the Vault Edition, and some DMZ Order pages give one"},
  {"id": "operator-rescue-beacon", "name": "Operator Rescue Beacon", "kind": "Gear", "note": "Recovers an MIA operator without paying DMZ Cash. Two come with the Vault Edition, and some DMZ Order pages give one"},
  {"id": "recipe", "name": "Recipe", "kind": "Gear", "note": "A recipe found in Hajin. Extract with it to add it to your 3D Printer; it's used up when you do"},
@@ -466,8 +467,6 @@ EXTRA_ITEMS = [
  {"id": "animal-trial-records-r-4", "name": "Animal Trial Records: R-4", "kind": "Valuable", "rarity": "Rare", "value": 3000, "found": "Modern computers, server racks and safes", "note": "Sells for $3,000"},
  {"id": "r-4-bio-compound", "name": "R-4 Bio-Compound", "kind": "Valuable", "rarity": "Rare", "value": 3000, "found": "Modern computers, server racks and crashed UAV hatches", "note": "Sells for $3,000"},
  {"id": "medal-of-unquestioning-service", "name": "Medal of Unquestioning Service", "kind": "Valuable", "rarity": "Rare", "value": 2500, "found": "Safes, supply crates and weapons lockers", "note": "Sells for $2,500"},
- # dmzcodex.com/items/cash-bag (2026-11-01)
- {"id": "cash-bag", "name": "Cash Bag", "kind": "Valuable", "rarity": "Rare", "value": 1500, "note": "Carry it to extraction in Operation Silent Ledger to bank its money. The casino vault is reported to hold twelve optional bags"},
  {"id": "consumable-box", "name": "Consumable Box", "kind": "Gear", "rarity": "Epic", "value": 1000, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "What it holds isn't known yet."},
  {"id": "medical-box", "name": "Medical Box", "kind": "Gear", "rarity": "Legendary", "value": 2500, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "What it holds isn't known yet."},
  {"id": "hazmat-box", "name": "Hazmat Box", "kind": "Gear", "rarity": "Legendary", "value": 2500, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "What it holds isn't known yet."},
