@@ -6249,9 +6249,10 @@
     },
     {
      "title": "The Chemist",
-     "subtitle": "Based around the Haneul Nuclear Reactor. The Chemist's Secure Armory key opens a bunker by the reactor boathouse",
+     "subtitle": "Based around the Haneul Nuclear Reactor. Drops The Chemist's Dog Tag (Legendary, reported). The Chemist's Secure Armory key opens a bunker by the reactor boathouse",
      "links": [
-      "the-chemists-secure-armory"
+      "the-chemists-secure-armory",
+      "the-chemists-dog-tag"
      ],
      "group": "Lieutenants",
      "check": "boss-the-chemist"
@@ -6548,6 +6549,12 @@
      "value": "B3",
      "subtitle": "Uncommon. The outside door of the Citadel's South Wing, 14th Political Prison. The cell keypad inside is a separate puzzle. A player found the key on a prison guard",
      "item": "the-citadel-south-wing"
+    },
+    {
+     "title": "Hospital Chemical Lab Key",
+     "value": "F5",
+     "subtitle": "Rare. The chemical lab in the basement morgue of Mirae General Hospital. The chemical lockers inside need their own keys",
+     "item": "hospital-chemical-lab-key"
     },
     {
      "title": "Bank Branch Vault Access",
@@ -10847,6 +10854,17 @@
    "found": "Loot containers around Hajin"
   },
   {
+   "id": "hospital-chemical-lab-key",
+   "name": "Hospital Chemical Lab Key",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Rare",
+   "note": "The chemical lab in the basement morgue of Mirae General Hospital. The chemical lockers inside need their own keys",
+   "grid": "F5",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
+  },
+  {
    "id": "human-trial-records-r-18",
    "name": "Human Trial Records: R-18",
    "kind": "Valuable",
@@ -12733,6 +12751,14 @@
     }
    ],
    "effect": "Heavy carrier that takes enhanced plates"
+  },
+  {
+   "id": "the-chemists-dog-tag",
+   "name": "The Chemist's Dog Tag",
+   "kind": "Valuable",
+   "rarity": "Legendary",
+   "note": "Dropped by The Chemist (reported). Extract his Lieutenant case for Boss Board progress. Carrying the case shows your position to other squads",
+   "symbol": "diamond.fill"
   },
   {
    "id": "the-chemists-secure-armory",
