@@ -457,6 +457,13 @@ guide = [
    # X01 (Season 1) keys players report (dmzmap, codcentral, gamerant, 2026-11-13); X01 has its own grid
    ("Chol-Min's Stash Room", "X01 E7", "Legendary. Season 1, in X01: the stash room on the Motor Pool's upper level (floor 2), west of the tanks The Wrench hides in. Players report a Legendary Swaegolja LMG inside. The Wrench drops the key, though some say Knuckle does"),
    ("Deep Vault 301 Keycard", "X01", "Legendary. Season 1, in X01: the way into the Deep Vault. The Captain usually drops it, and it isn't used up when you open the gate, so keep it in a Secure Slot"),
+   # X01 (Season 1) keycards players report (dmzcodex news and vault guide, codcentral, dmzmap, thebasedotaku, 2026-11-15); X01 has its own grid
+   ("Encodable Blank Keycard", "X01", "Season 1, in X01. Loot one in X01 or print it at the X01 3D Printer in Production Assembly, then encode it at a Keycard Encoder Station: the Supply Depot station (F2) makes Maintenance Access or Executive Access, the Data Center station (I5) makes Engineering Access or Audit Officer Access. What Engineering Access opens isn't known yet"),
+   ("X01 Maintenance Room Keycard", "X01 E5", "Season 1, in X01. Encoded at the Supply Depot station. Opens the Maintenance Room at the top of Production Assembly, next to fenced pipework; guides don't agree which floor, or whether the card is Rare or Epic"),
+   ("X01 Audit Room Keycard", "X01 G5", "Epic. Season 1, in X01. Encoded as Audit Officer Access at the Data Center station. Opens the Audit Room up the stairwell on the east side of the Main Warehouse hall"),
+   ("X01 Executive Room Keycard", "X01 C5", "Legendary. Season 1, in X01. Encoded as Executive Access at the Supply Depot station. Opens the Executive Room on the second floor of the Admin Offices; players report the Deep Vault 406 Keycard on its desk every time"),
+   ("Deep Vault 106 Keycard", "X01", "Season 1, in X01. One of the three Deep Vault keycards. Players report it drops from the Data Center's Lieutenant, Knuckle, though one guide names a different Lieutenant"),
+   ("Deep Vault 406 Keycard", "X01", "Season 1, in X01. One of the three Deep Vault keycards: on the desk in the Executive Room, which needs an Executive Access keycard. The Executive card alone doesn't open the vault"),
   ])},
  {"id": "valuables", "title": "Valuables", "symbol": "diamond.fill",
   "intro": "Gem-icon loot: sell it for DMZ Cash or put it toward FOB upgrades.",
