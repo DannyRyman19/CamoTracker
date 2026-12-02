@@ -1,5 +1,5 @@
 {
- "version": "0.8.93",
+ "version": "0.8.94",
  "mode": "warzone",
  "weaponCamos": [
   {
@@ -8366,6 +8366,484 @@
      "group": "special"
     }
    ]
+  },
+  {
+   "weaponId": 35,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Military 1",
+      "fr": "Militaire 1",
+      "es": "Militar 1",
+      "de": "Militär 1",
+      "nl": "Militair 1",
+      "it": "Militare 1",
+      "pt": "Militar 1"
+     },
+     "tier": 1,
+     "unlockLevel": 7,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_1.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Military 2",
+      "fr": "Militaire 2",
+      "es": "Militar 2",
+      "de": "Militär 2",
+      "nl": "Militair 2",
+      "it": "Militare 2",
+      "pt": "Militar 2"
+     },
+     "tier": 2,
+     "unlockLevel": 11,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_2.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "Military 3",
+      "fr": "Militaire 3",
+      "es": "Militar 3",
+      "de": "Militär 3",
+      "nl": "Militair 3",
+      "it": "Militare 3",
+      "pt": "Militar 3"
+     },
+     "tier": 3,
+     "unlockLevel": 14,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_3.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Military 4",
+      "fr": "Militaire 4",
+      "es": "Militar 4",
+      "de": "Militär 4",
+      "nl": "Militair 4",
+      "it": "Militare 4",
+      "pt": "Militar 4"
+     },
+     "tier": 4,
+     "unlockLevel": 17,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_4.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 4,
+     "name": {
+      "en": "Military 5",
+      "fr": "Militaire 5",
+      "es": "Militar 5",
+      "de": "Militär 5",
+      "nl": "Militair 5",
+      "it": "Militare 5",
+      "pt": "Militar 5"
+     },
+     "tier": 5,
+     "unlockLevel": 20,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_5.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 5,
+     "name": {
+      "en": "Military 6",
+      "fr": "Militaire 6",
+      "es": "Militar 6",
+      "de": "Militär 6",
+      "nl": "Militair 6",
+      "it": "Militare 6",
+      "pt": "Militar 6"
+     },
+     "tier": 6,
+     "unlockLevel": 23,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_6.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 6,
+     "name": {
+      "en": "Military 7",
+      "fr": "Militaire 7",
+      "es": "Militar 7",
+      "de": "Militär 7",
+      "nl": "Militair 7",
+      "it": "Militare 7",
+      "pt": "Militar 7"
+     },
+     "tier": 7,
+     "unlockLevel": 26,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_7.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 7,
+     "name": {
+      "en": "Military 8",
+      "fr": "Militaire 8",
+      "es": "Militar 8",
+      "de": "Militär 8",
+      "nl": "Militair 8",
+      "it": "Militare 8",
+      "pt": "Militar 8"
+     },
+     "tier": 8,
+     "unlockLevel": 29,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_8.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 8,
+     "name": {
+      "en": "Landfall",
+      "fr": "Landfall",
+      "es": "Landfall",
+      "de": "Landfall",
+      "nl": "Landfall",
+      "it": "Landfall",
+      "pt": "Landfall"
+     },
+     "tier": 9,
+     "unlockLevel": 12,
+     "requirement": {
+      "amount": 15,
+      "unit": "kills",
+      "description": {
+       "en": "Get 15 Player Kills while Jumping",
+       "fr": "Éliminez 15 joueur(s) en sautant.",
+       "es": "Consigue 15 bajas de jugadores mientras saltas.",
+       "de": "Erreiche 15 Spieler-Abschüsse beim Springen",
+       "nl": "Behaal 15 spelerkills terwijl je springt.",
+       "it": "Esegui 15 uccisioni di giocatori mentre salti.",
+       "pt": "Obtenha 15 baixas de jogadores enquanto pula."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/jak_12_landfall.png",
+     "group": "special"
+    },
+    {
+     "itemId": 9,
+     "name": {
+      "en": "High Woods",
+      "fr": "High Woods",
+      "es": "High Woods",
+      "de": "High Woods",
+      "nl": "High Woods",
+      "it": "High Woods",
+      "pt": "High Woods"
+     },
+     "tier": 10,
+     "unlockLevel": 21,
+     "requirement": {
+      "amount": 15,
+      "unit": "kills",
+      "description": {
+       "en": "Get 15 Kills while Not Moving against Players",
+       "fr": "Éliminez 15 joueur(s) en restant immobile.",
+       "es": "Consigue 15 bajas contra jugadores sin moverte.",
+       "de": "Erreiche 15 Abschüsse gegen Spieler, ohne dich zu bewegen",
+       "nl": "Behaal 15 kills tegen spelers terwijl je stilstaat.",
+       "it": "Esegui 15 uccisioni contro i giocatori da fermo.",
+       "pt": "Obtenha 15 baixas contra jogadores sem se mover."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/jak_12_high_woods.png",
+     "group": "special"
+    },
+    {
+     "itemId": 10,
+     "name": {
+      "en": "LowTac",
+      "fr": "LowTac",
+      "es": "LowTac",
+      "de": "LowTac",
+      "nl": "LowTac",
+      "it": "LowTac",
+      "pt": "LowTac"
+     },
+     "tier": 11,
+     "unlockLevel": 30,
+     "requirement": {
+      "amount": 20,
+      "unit": "kills",
+      "description": {
+       "en": "Get 20 Player Kills while Jumping",
+       "fr": "Éliminez 20 joueur(s) en sautant.",
+       "es": "Consigue 20 bajas de jugadores mientras saltas.",
+       "de": "Erreiche 20 Spieler-Abschüsse beim Springen",
+       "nl": "Behaal 20 spelerkills terwijl je springt.",
+       "it": "Esegui 20 uccisioni di giocatori mentre salti.",
+       "pt": "Obtenha 20 baixas de jogadores enquanto pula."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/jak_12_lowtac.png",
+     "group": "special"
+    }
+   ]
+  },
+  {
+   "weaponId": 36,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Military 1",
+      "fr": "Militaire 1",
+      "es": "Militar 1",
+      "de": "Militär 1",
+      "nl": "Militair 1",
+      "it": "Militare 1",
+      "pt": "Militar 1"
+     },
+     "tier": 1,
+     "unlockLevel": 6,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_1.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Military 2",
+      "fr": "Militaire 2",
+      "es": "Militar 2",
+      "de": "Militär 2",
+      "nl": "Militair 2",
+      "it": "Militare 2",
+      "pt": "Militar 2"
+     },
+     "tier": 2,
+     "unlockLevel": 11,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_2.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "Military 3",
+      "fr": "Militaire 3",
+      "es": "Militar 3",
+      "de": "Militär 3",
+      "nl": "Militair 3",
+      "it": "Militare 3",
+      "pt": "Militar 3"
+     },
+     "tier": 3,
+     "unlockLevel": 16,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_3.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Military 4",
+      "fr": "Militaire 4",
+      "es": "Militar 4",
+      "de": "Militär 4",
+      "nl": "Militair 4",
+      "it": "Militare 4",
+      "pt": "Militar 4"
+     },
+     "tier": 4,
+     "unlockLevel": 21,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_4.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 4,
+     "name": {
+      "en": "Military 5",
+      "fr": "Militaire 5",
+      "es": "Militar 5",
+      "de": "Militär 5",
+      "nl": "Militair 5",
+      "it": "Militare 5",
+      "pt": "Militar 5"
+     },
+     "tier": 5,
+     "unlockLevel": 26,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_5.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 5,
+     "name": {
+      "en": "Military 6",
+      "fr": "Militaire 6",
+      "es": "Militar 6",
+      "de": "Militär 6",
+      "nl": "Militair 6",
+      "it": "Militare 6",
+      "pt": "Militar 6"
+     },
+     "tier": 6,
+     "unlockLevel": 31,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_6.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 6,
+     "name": {
+      "en": "Military 7",
+      "fr": "Militaire 7",
+      "es": "Militar 7",
+      "de": "Militär 7",
+      "nl": "Militair 7",
+      "it": "Militare 7",
+      "pt": "Militar 7"
+     },
+     "tier": 7,
+     "unlockLevel": 36,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_7.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 7,
+     "name": {
+      "en": "Military 8",
+      "fr": "Militaire 8",
+      "es": "Militar 8",
+      "de": "Militär 8",
+      "nl": "Militair 8",
+      "it": "Militare 8",
+      "pt": "Militar 8"
+     },
+     "tier": 8,
+     "unlockLevel": 41,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_8.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 8,
+     "name": {
+      "en": "Chemical Remix",
+      "fr": "Chemical Remix",
+      "es": "Chemical Remix",
+      "de": "Chemical Remix",
+      "nl": "Chemical Remix",
+      "it": "Chemical Remix",
+      "pt": "Chemical Remix"
+     },
+     "tier": 9,
+     "unlockLevel": 16,
+     "requirement": {
+      "amount": 15,
+      "unit": "kills",
+      "description": {
+       "en": "Get 15 Player Kills while Jumping",
+       "fr": "Éliminez 15 joueur(s) en sautant.",
+       "es": "Consigue 15 bajas de jugadores mientras saltas.",
+       "de": "Erreiche 15 Spieler-Abschüsse beim Springen",
+       "nl": "Behaal 15 spelerkills terwijl je springt.",
+       "it": "Esegui 15 uccisioni di giocatori mentre salti.",
+       "pt": "Obtenha 15 baixas de jogadores enquanto pula."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/zlr_talonhawk_chemical_remix.png",
+     "group": "special"
+    },
+    {
+     "itemId": 9,
+     "name": {
+      "en": "Peat",
+      "fr": "Peat",
+      "es": "Peat",
+      "de": "Peat",
+      "nl": "Peat",
+      "it": "Peat",
+      "pt": "Peat"
+     },
+     "tier": 10,
+     "unlockLevel": 31,
+     "requirement": {
+      "amount": 15,
+      "unit": "kills",
+      "description": {
+       "en": "Get 15 Player Kills using the Heavy Melee Finisher",
+       "fr": "Éliminez 15 joueurs(s) en utilisant l'exécution au corps à corps lourde.",
+       "es": "Consigue 15 bajas de jugadores con el remate cuerpo a cuerpo pesado.",
+       "de": "Erreiche 15 Spieler-Abschüsse mit dem schweren Nahkampf-Vollstrecker",
+       "nl": "Behaal 15 spelerkills met de zware melee-finisher.",
+       "it": "Esegui 15 uccisioni contro i giocatori usando il colpo di grazia corpo a corpo pesante.",
+       "pt": "Obtenha 15 baixas de jogadores usando o finalizador de corpo a corpo pesado."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/zlr_talonhawk_peat.png",
+     "group": "special"
+    },
+    {
+     "itemId": 10,
+     "name": {
+      "en": "Reef Wash",
+      "fr": "Reef Wash",
+      "es": "Reef Wash",
+      "de": "Reef Wash",
+      "nl": "Reef Wash",
+      "it": "Reef Wash",
+      "pt": "Reef Wash"
+     },
+     "tier": 11,
+     "unlockLevel": 46,
+     "requirement": {
+      "amount": 15,
+      "unit": "times",
+      "description": {
+       "en": "Get 2 Kills in 5 seconds against Players 15 times",
+       "fr": "Éliminez 15 fois 2 joueurs(s) en 5 secondes.",
+       "es": "Consigue 2 bajas de jugadores en 5 segundos 15 veces.",
+       "de": "Erreiche 15-mal 2 Abschüsse innerhalb von 5 Sekunden gegen Spieler",
+       "nl": "Behaal 15 keer 2 spelerkills binnen 5 seconden.",
+       "it": "Esegui 2 uccisioni in 5 secondi contro i giocatori, 15 volte.",
+       "pt": "Obtenha 2 baixas em 5 segundos contra jogadores 15 vezes."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/zlr_talonhawk_reef_wash.png",
+     "group": "special"
+    }
+   ]
   }
  ],
  "objectives": [
@@ -9815,7 +10293,7 @@
    ]
   }
  ],
- "_note": "Mastery challenges from the Call of Duty blog's Warzone Season 1 post (2 Nov 2026): Parallax 5 kills in a match x300, Damascus Reforged 2 kills without plating x200, Empyros top 5 with 6+ kills x75. Military and Special unlockLevels copied from Multiplayer's in-game screens (16 Oct 2026; weapon level is shared). Special names match MP/DMZ; their challenges and amounts, and the Completionist (Gold, Platinum, Harmonic Break) challenges, are PLACEHOLDERS copied from Multiplayer (2 Nov 2026) until Warzone's own camo screens are seen in Season 1. Mode shown early (2 Nov) for checking. Season 1 (6 Nov 2026): Warzone's own Special and Completionist challenges still aren't published anywhere (codmunity shows 'Coming soon'), so the placeholders stay. Cronen Osprey and CSG-35 added with unknown Military levels and Special names (tick boxes) in every mode. Season 1 BlackCell track added as Objectives. Seen in game on the Cronen Osprey (6 Nov): Gold 8 player kills in a match (set for every weapon), Platinum 25 headshots and Harmonic Break 2 kills within 10 seconds x15 (set for all Assault Rifles; other classes still placeholders). Also seen in game: Cronen Squall's Warzone Specials are 10 each; SMG Platinum 15 kills from behind, Harmonic Break 25 hipfire kills. Shotgun Platinum 25 hipfire kills (Warlord too), Harmonic Break 2 kills without reloading x15; Rezi 12 Specials 10 point blank, 5 longshot, 20 while jumping. LMG Platinum 3 kills without dying x10, Harmonic Break 2 kills without releasing the trigger x15. Marksman Rifle Platinum 35 prone kills, Harmonic Break 45 kills without taking damage from the target. Sniper Platinum 35 prone kills, Harmonic Break 35 one shot kills. Pistol Platinum 10 kills from behind, Harmonic Break 20 hipfire kills. Launcher Platinum 2 kills without taking damage x8, Harmonic Break 10 kills in a match x5. Melee Platinum 3 kills without dying x10, Harmonic Break 15 kills from behind. All nine classes' Gold, Platinum and Harmonic Break are now from the game. FSS Carbon Edge 1095 Specials 15 each. Sang 9mm Specials 15, 3, 25. Krait P68 Specials 10, 10, 25. Krait P68 Off Grid is sliding kills in Warzone. KG-7 Vulcan Specials 5, 10, 10. Astaroth .57 Specials 5, 10, 10. Signal 50 Specials 5, 10, 20. MAR-9 Specials 10, 15, 15. ORIS 8.6 Specials 5, 10, 10. ORIS 8.6 Fire Topo is 2 kills within 10 seconds x10 in Warzone. Mosin-Nagant Specials 15, 5, 45. Type 73 Specials 10, 5, 20. FINN LMG Specials 10, 5, 15. ISO Nightshade Specials 25, 5, 10. ISO Nightshade Black Topo is 2 kills within 10 seconds x5 in Warzone. ISO Nightshade Brown is 10 longshot kills in Warzone. VEL 46 Specials 25, 10, 10. WZ.55 Striga Specials 25, 10, 20. PPSh-41 Specials 5, 10, 45. Warzone has no Double Kill challenge: every one reads 2 kills within 10 seconds, same count. X-58 Nyx Specials 10, 10, 20. HAN 86 Specials 10, 25, 8. Warlord Specials 10, 5, 25. .50 GS Specials 10, 5, 15. Mojave .357 Specials 10, 5, 15. APOC-338 Specials 10, 10, 45. M4 Specials 10, 10, 15. Hyeon Burst Specials 5, 10, 45. Kastov 762 Specials 5, 10, 15. Patriot XMR Specials 10, 25, 15. Oden Specials 15, 5, 45. Axion Specials 10, 10, 15. RPG-8 Specials 5, 5, 15. PILA Specials 5, 3, 15. JOKR Specials 3, 5, 15. PM-40 Anvil Specials 10, 3, 20. Every weapon's Warzone Specials are now from the game.",
+ "_note": "Mastery challenges from the Call of Duty blog's Warzone Season 1 post (2 Nov 2026): Parallax 5 kills in a match x300, Damascus Reforged 2 kills without plating x200, Empyros top 5 with 6+ kills x75. Military and Special unlockLevels copied from Multiplayer's in-game screens (16 Oct 2026; weapon level is shared). Special names match MP/DMZ; their challenges and amounts, and the Completionist (Gold, Platinum, Harmonic Break) challenges, are PLACEHOLDERS copied from Multiplayer (2 Nov 2026) until Warzone's own camo screens are seen in Season 1. Mode shown early (2 Nov) for checking. Season 1 (6 Nov 2026): Warzone's own Special and Completionist challenges still aren't published anywhere (codmunity shows 'Coming soon'), so the placeholders stay. Cronen Osprey and CSG-35 added with unknown Military levels and Special names (tick boxes) in every mode. Season 1 BlackCell track added as Objectives. Seen in game on the Cronen Osprey (6 Nov): Gold 8 player kills in a match (set for every weapon), Platinum 25 headshots and Harmonic Break 2 kills within 10 seconds x15 (set for all Assault Rifles; other classes still placeholders). Also seen in game: Cronen Squall's Warzone Specials are 10 each; SMG Platinum 15 kills from behind, Harmonic Break 25 hipfire kills. Shotgun Platinum 25 hipfire kills (Warlord too), Harmonic Break 2 kills without reloading x15; Rezi 12 Specials 10 point blank, 5 longshot, 20 while jumping. LMG Platinum 3 kills without dying x10, Harmonic Break 2 kills without releasing the trigger x15. Marksman Rifle Platinum 35 prone kills, Harmonic Break 45 kills without taking damage from the target. Sniper Platinum 35 prone kills, Harmonic Break 35 one shot kills. Pistol Platinum 10 kills from behind, Harmonic Break 20 hipfire kills. Launcher Platinum 2 kills without taking damage x8, Harmonic Break 10 kills in a match x5. Melee Platinum 3 kills without dying x10, Harmonic Break 15 kills from behind. All nine classes' Gold, Platinum and Harmonic Break are now from the game. FSS Carbon Edge 1095 Specials 15 each. Sang 9mm Specials 15, 3, 25. Krait P68 Specials 10, 10, 25. Krait P68 Off Grid is sliding kills in Warzone. KG-7 Vulcan Specials 5, 10, 10. Astaroth .57 Specials 5, 10, 10. Signal 50 Specials 5, 10, 20. MAR-9 Specials 10, 15, 15. ORIS 8.6 Specials 5, 10, 10. ORIS 8.6 Fire Topo is 2 kills within 10 seconds x10 in Warzone. Mosin-Nagant Specials 15, 5, 45. Type 73 Specials 10, 5, 20. FINN LMG Specials 10, 5, 15. ISO Nightshade Specials 25, 5, 10. ISO Nightshade Black Topo is 2 kills within 10 seconds x5 in Warzone. ISO Nightshade Brown is 10 longshot kills in Warzone. VEL 46 Specials 25, 10, 10. WZ.55 Striga Specials 25, 10, 20. PPSh-41 Specials 5, 10, 45. Warzone has no Double Kill challenge: every one reads 2 kills within 10 seconds, same count. X-58 Nyx Specials 10, 10, 20. HAN 86 Specials 10, 25, 8. Warlord Specials 10, 5, 25. .50 GS Specials 10, 5, 15. Mojave .357 Specials 10, 5, 15. APOC-338 Specials 10, 10, 45. M4 Specials 10, 10, 15. Hyeon Burst Specials 5, 10, 45. Kastov 762 Specials 5, 10, 15. Patriot XMR Specials 10, 25, 15. Oden Specials 15, 5, 45. Axion Specials 10, 10, 15. RPG-8 Specials 5, 5, 15. PILA Specials 5, 3, 15. JOKR Specials 3, 5, 15. PM-40 Anvil Specials 10, 3, 20. Every weapon's Warzone Specials are now from the game. JAK 12 and ZLR Talonhawk (2 Dec 2026) from the user's in-game recordings of this mode: the Talonhawk's levels and challenges are the Carbon Edge's with its own Special names (Chemical Remix, Peat, Reef Wash); the JAK 12 wasn't owned, so the game showed 'Earn N more weapon unlocks' and those counts (7 to 29, Specials 12, 21, 30) stand in as its levels; its LowTac is copied as shown (sliding in Multiplayer, jumping in DMZ and Warzone). Gold, Platinum and Harmonic Break read the same as their classes'.",
  "mastery": {
   "tier1": {
    "imageURL": "https://camo-track.app/Images/Camos/MW4/parallax.png?v=wiki",

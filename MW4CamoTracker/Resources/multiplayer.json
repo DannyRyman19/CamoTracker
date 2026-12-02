@@ -1,5 +1,5 @@
 {
- "version": "0.8.40",
+ "version": "0.8.41",
  "mode": "multiplayer",
  "weaponCamos": [
   {
@@ -8366,6 +8366,484 @@
      "group": "special"
     }
    ]
+  },
+  {
+   "weaponId": 35,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Military 1",
+      "fr": "Militaire 1",
+      "es": "Militar 1",
+      "de": "Militär 1",
+      "nl": "Militair 1",
+      "it": "Militare 1",
+      "pt": "Militar 1"
+     },
+     "tier": 1,
+     "unlockLevel": 7,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_1.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Military 2",
+      "fr": "Militaire 2",
+      "es": "Militar 2",
+      "de": "Militär 2",
+      "nl": "Militair 2",
+      "it": "Militare 2",
+      "pt": "Militar 2"
+     },
+     "tier": 2,
+     "unlockLevel": 11,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_2.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "Military 3",
+      "fr": "Militaire 3",
+      "es": "Militar 3",
+      "de": "Militär 3",
+      "nl": "Militair 3",
+      "it": "Militare 3",
+      "pt": "Militar 3"
+     },
+     "tier": 3,
+     "unlockLevel": 14,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_3.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Military 4",
+      "fr": "Militaire 4",
+      "es": "Militar 4",
+      "de": "Militär 4",
+      "nl": "Militair 4",
+      "it": "Militare 4",
+      "pt": "Militar 4"
+     },
+     "tier": 4,
+     "unlockLevel": 17,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_4.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 4,
+     "name": {
+      "en": "Military 5",
+      "fr": "Militaire 5",
+      "es": "Militar 5",
+      "de": "Militär 5",
+      "nl": "Militair 5",
+      "it": "Militare 5",
+      "pt": "Militar 5"
+     },
+     "tier": 5,
+     "unlockLevel": 20,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_5.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 5,
+     "name": {
+      "en": "Military 6",
+      "fr": "Militaire 6",
+      "es": "Militar 6",
+      "de": "Militär 6",
+      "nl": "Militair 6",
+      "it": "Militare 6",
+      "pt": "Militar 6"
+     },
+     "tier": 6,
+     "unlockLevel": 23,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_6.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 6,
+     "name": {
+      "en": "Military 7",
+      "fr": "Militaire 7",
+      "es": "Militar 7",
+      "de": "Militär 7",
+      "nl": "Militair 7",
+      "it": "Militare 7",
+      "pt": "Militar 7"
+     },
+     "tier": 7,
+     "unlockLevel": 26,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_7.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 7,
+     "name": {
+      "en": "Military 8",
+      "fr": "Militaire 8",
+      "es": "Militar 8",
+      "de": "Militär 8",
+      "nl": "Militair 8",
+      "it": "Militare 8",
+      "pt": "Militar 8"
+     },
+     "tier": 8,
+     "unlockLevel": 29,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_8.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 8,
+     "name": {
+      "en": "Landfall",
+      "fr": "Landfall",
+      "es": "Landfall",
+      "de": "Landfall",
+      "nl": "Landfall",
+      "it": "Landfall",
+      "pt": "Landfall"
+     },
+     "tier": 9,
+     "unlockLevel": 12,
+     "requirement": {
+      "amount": 20,
+      "unit": "kills",
+      "description": {
+       "en": "Get 20 Player Kills while Jumping",
+       "fr": "Éliminez 20 joueur(s) en sautant.",
+       "es": "Consigue 20 bajas de jugadores mientras saltas.",
+       "de": "Erreiche 20 Spieler-Abschüsse beim Springen",
+       "nl": "Behaal 20 spelerkills terwijl je springt.",
+       "it": "Esegui 20 uccisioni di giocatori mentre salti.",
+       "pt": "Obtenha 20 baixas de jogadores enquanto pula."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/jak_12_landfall.png",
+     "group": "special"
+    },
+    {
+     "itemId": 9,
+     "name": {
+      "en": "High Woods",
+      "fr": "High Woods",
+      "es": "High Woods",
+      "de": "High Woods",
+      "nl": "High Woods",
+      "it": "High Woods",
+      "pt": "High Woods"
+     },
+     "tier": 10,
+     "unlockLevel": 21,
+     "requirement": {
+      "amount": 30,
+      "unit": "kills",
+      "description": {
+       "en": "Get 30 Kills while Not Moving against Players",
+       "fr": "Éliminez 30 joueur(s) en restant immobile.",
+       "es": "Consigue 30 bajas contra jugadores sin moverte.",
+       "de": "Erreiche 30 Abschüsse gegen Spieler, ohne dich zu bewegen",
+       "nl": "Behaal 30 kills tegen spelers terwijl je stilstaat.",
+       "it": "Esegui 30 uccisioni contro i giocatori da fermo.",
+       "pt": "Obtenha 30 baixas contra jogadores sem se mover."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/jak_12_high_woods.png",
+     "group": "special"
+    },
+    {
+     "itemId": 10,
+     "name": {
+      "en": "LowTac",
+      "fr": "LowTac",
+      "es": "LowTac",
+      "de": "LowTac",
+      "nl": "LowTac",
+      "it": "LowTac",
+      "pt": "LowTac"
+     },
+     "tier": 11,
+     "unlockLevel": 30,
+     "requirement": {
+      "amount": 40,
+      "unit": "kills",
+      "description": {
+       "en": "Get 40 Player Kills while Sliding",
+       "fr": "Éliminez 40 joueur(s) en glissant.",
+       "es": "Consigue 40 bajas de jugadores mientras te deslizas.",
+       "de": "Erreiche 40 Spieler-Abschüsse beim Rutschen",
+       "nl": "Behaal 40 spelerkills terwijl je glijdt.",
+       "it": "Esegui 40 uccisioni di giocatori in scivolata.",
+       "pt": "Obtenha 40 baixas de jogadores enquanto desliza."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/jak_12_lowtac.png",
+     "group": "special"
+    }
+   ]
+  },
+  {
+   "weaponId": 36,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Military 1",
+      "fr": "Militaire 1",
+      "es": "Militar 1",
+      "de": "Militär 1",
+      "nl": "Militair 1",
+      "it": "Militare 1",
+      "pt": "Militar 1"
+     },
+     "tier": 1,
+     "unlockLevel": 6,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_1.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Military 2",
+      "fr": "Militaire 2",
+      "es": "Militar 2",
+      "de": "Militär 2",
+      "nl": "Militair 2",
+      "it": "Militare 2",
+      "pt": "Militar 2"
+     },
+     "tier": 2,
+     "unlockLevel": 11,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_2.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "Military 3",
+      "fr": "Militaire 3",
+      "es": "Militar 3",
+      "de": "Militär 3",
+      "nl": "Militair 3",
+      "it": "Militare 3",
+      "pt": "Militar 3"
+     },
+     "tier": 3,
+     "unlockLevel": 16,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_3.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Military 4",
+      "fr": "Militaire 4",
+      "es": "Militar 4",
+      "de": "Militär 4",
+      "nl": "Militair 4",
+      "it": "Militare 4",
+      "pt": "Militar 4"
+     },
+     "tier": 4,
+     "unlockLevel": 21,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_4.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 4,
+     "name": {
+      "en": "Military 5",
+      "fr": "Militaire 5",
+      "es": "Militar 5",
+      "de": "Militär 5",
+      "nl": "Militair 5",
+      "it": "Militare 5",
+      "pt": "Militar 5"
+     },
+     "tier": 5,
+     "unlockLevel": 26,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_5.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 5,
+     "name": {
+      "en": "Military 6",
+      "fr": "Militaire 6",
+      "es": "Militar 6",
+      "de": "Militär 6",
+      "nl": "Militair 6",
+      "it": "Militare 6",
+      "pt": "Militar 6"
+     },
+     "tier": 6,
+     "unlockLevel": 31,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_6.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 6,
+     "name": {
+      "en": "Military 7",
+      "fr": "Militaire 7",
+      "es": "Militar 7",
+      "de": "Militär 7",
+      "nl": "Militair 7",
+      "it": "Militare 7",
+      "pt": "Militar 7"
+     },
+     "tier": 7,
+     "unlockLevel": 36,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_7.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 7,
+     "name": {
+      "en": "Military 8",
+      "fr": "Militaire 8",
+      "es": "Militar 8",
+      "de": "Militär 8",
+      "nl": "Militair 8",
+      "it": "Militare 8",
+      "pt": "Militar 8"
+     },
+     "tier": 8,
+     "unlockLevel": 41,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_8.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 8,
+     "name": {
+      "en": "Chemical Remix",
+      "fr": "Chemical Remix",
+      "es": "Chemical Remix",
+      "de": "Chemical Remix",
+      "nl": "Chemical Remix",
+      "it": "Chemical Remix",
+      "pt": "Chemical Remix"
+     },
+     "tier": 9,
+     "unlockLevel": 16,
+     "requirement": {
+      "amount": 25,
+      "unit": "kills",
+      "description": {
+       "en": "Get 25 Player Kills while Jumping",
+       "fr": "Éliminez 25 joueur(s) en sautant.",
+       "es": "Consigue 25 bajas de jugadores mientras saltas.",
+       "de": "Erreiche 25 Spieler-Abschüsse beim Springen",
+       "nl": "Behaal 25 spelerkills terwijl je springt.",
+       "it": "Esegui 25 uccisioni di giocatori mentre salti.",
+       "pt": "Obtenha 25 baixas de jogadores enquanto pula."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/zlr_talonhawk_chemical_remix.png",
+     "group": "special"
+    },
+    {
+     "itemId": 9,
+     "name": {
+      "en": "Peat",
+      "fr": "Peat",
+      "es": "Peat",
+      "de": "Peat",
+      "nl": "Peat",
+      "it": "Peat",
+      "pt": "Peat"
+     },
+     "tier": 10,
+     "unlockLevel": 31,
+     "requirement": {
+      "amount": 25,
+      "unit": "kills",
+      "description": {
+       "en": "Get 25 Player Kills using the Heavy Melee Finisher",
+       "fr": "Éliminez 25 joueurs(s) en utilisant l'exécution au corps à corps lourde.",
+       "es": "Consigue 25 bajas de jugadores con el remate cuerpo a cuerpo pesado.",
+       "de": "Erreiche 25 Spieler-Abschüsse mit dem schweren Nahkampf-Vollstrecker",
+       "nl": "Behaal 25 spelerkills met de zware melee-finisher.",
+       "it": "Esegui 25 uccisioni contro i giocatori usando il colpo di grazia corpo a corpo pesante.",
+       "pt": "Obtenha 25 baixas de jogadores usando o finalizador de corpo a corpo pesado."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/zlr_talonhawk_peat.png",
+     "group": "special"
+    },
+    {
+     "itemId": 10,
+     "name": {
+      "en": "Reef Wash",
+      "fr": "Reef Wash",
+      "es": "Reef Wash",
+      "de": "Reef Wash",
+      "nl": "Reef Wash",
+      "it": "Reef Wash",
+      "pt": "Reef Wash"
+     },
+     "tier": 11,
+     "unlockLevel": 46,
+     "requirement": {
+      "amount": 25,
+      "unit": "times",
+      "description": {
+       "en": "Get 2 Kills in 5 seconds against Players 25 times",
+       "fr": "Éliminez 25 fois 2 joueurs(s) en 5 secondes.",
+       "es": "Consigue 2 bajas de jugadores en 5 segundos 25 veces.",
+       "de": "Erreiche 25-mal 2 Abschüsse innerhalb von 5 Sekunden gegen Spieler",
+       "nl": "Behaal 25 keer 2 spelerkills binnen 5 seconden.",
+       "it": "Esegui 2 uccisioni in 5 secondi contro i giocatori, 25 volte.",
+       "pt": "Obtenha 2 baixas em 5 segundos contra jogadores 25 vezes."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/zlr_talonhawk_reef_wash.png",
+     "group": "special"
+    }
+   ]
   }
  ],
  "objectives": [
@@ -9602,7 +10080,7 @@
    ]
   }
  ],
- "_note": "Every weapon's Military levels, Special names, levels and challenges, and the Completionist challenges, are from the in-game Multiplayer camo screens (screen recording, 16 Oct 2026). The game shows no level for the Mosin-Nagant's Brown and Gunmetal, so they have none here; FINN LMG's Thunderhead reads 'Get 0 Player Kills without Dying 30 times' in game and is copied as shown. The Warlord's Platinum is its own (byWeapon \"24\": 50 hipfire kills, not the Shotguns' 125). Mastery: tier 1 opens after Divergence ('Complete &&1 Harmonic Break Challenges'), tier 2 (Polyatomic Reforged) 10 kills in a match 250 times and tier 3 (Orion Reforged) 5 kills without dying 250 times (user, correcting @cs_buh's '3 kills without taking damage'), tier 2 from @cs_buh on 17 Oct 2026 (that post names them a tier early; the recording shows Mercurial Drift needs Divergence). Tier 1's Harmonic Break count is still the game's placeholder &&1, so it's a tick box. Mastery is mode-wide (unlock \"mode\"): Harmonic Break on every weapon is the weapon side; after that the three Mastery challenges count with any weapon. Divergence's final.harmonicBreaksNeeded (33, every weapon) is confirmed by @cs_buh. UPDATE 19 Oct 2026: Mastery from the official launch blog (callofduty.com, 'Ready for Launch: Progression and Prestige'): tier 1 Mercurial Drift opens with Divergence and is 10 kills in a match 250 times, tier 2 Polyatomic Reforged 3 kills without taking damage 300 times, tier 3 Orion Reforged 5 kills without dying 500 times. The same blog says a camo completed in any mode unlocks in all modes; each mode keeps its own counts (an app change, not data).",
+ "_note": "Every weapon's Military levels, Special names, levels and challenges, and the Completionist challenges, are from the in-game Multiplayer camo screens (screen recording, 16 Oct 2026). The game shows no level for the Mosin-Nagant's Brown and Gunmetal, so they have none here; FINN LMG's Thunderhead reads 'Get 0 Player Kills without Dying 30 times' in game and is copied as shown. The Warlord's Platinum is its own (byWeapon \"24\": 50 hipfire kills, not the Shotguns' 125). Mastery: tier 1 opens after Divergence ('Complete &&1 Harmonic Break Challenges'), tier 2 (Polyatomic Reforged) 10 kills in a match 250 times and tier 3 (Orion Reforged) 5 kills without dying 250 times (user, correcting @cs_buh's '3 kills without taking damage'), tier 2 from @cs_buh on 17 Oct 2026 (that post names them a tier early; the recording shows Mercurial Drift needs Divergence). Tier 1's Harmonic Break count is still the game's placeholder &&1, so it's a tick box. Mastery is mode-wide (unlock \"mode\"): Harmonic Break on every weapon is the weapon side; after that the three Mastery challenges count with any weapon. Divergence's final.harmonicBreaksNeeded (33, every weapon) is confirmed by @cs_buh. UPDATE 19 Oct 2026: Mastery from the official launch blog (callofduty.com, 'Ready for Launch: Progression and Prestige'): tier 1 Mercurial Drift opens with Divergence and is 10 kills in a match 250 times, tier 2 Polyatomic Reforged 3 kills without taking damage 300 times, tier 3 Orion Reforged 5 kills without dying 500 times. The same blog says a camo completed in any mode unlocks in all modes; each mode keeps its own counts (an app change, not data). JAK 12 and ZLR Talonhawk (2 Dec 2026) from the user's in-game recordings of this mode: the Talonhawk's levels and challenges are the Carbon Edge's with its own Special names (Chemical Remix, Peat, Reef Wash); the JAK 12 wasn't owned, so the game showed 'Earn N more weapon unlocks' and those counts (7 to 29, Specials 12, 21, 30) stand in as its levels; its LowTac is copied as shown (sliding in Multiplayer, jumping in DMZ and Warzone). Gold, Platinum and Harmonic Break read the same as their classes'.",
  "completionist": {
   "steps": [
    {

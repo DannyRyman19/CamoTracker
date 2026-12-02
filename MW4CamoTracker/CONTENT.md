@@ -153,6 +153,11 @@ The publish script enforces the first three.
   weapon's own `maxLevel` instead (73 on the HAN 86). No level means
   reaching the stage is enough (Pyroclast). `byWeapon` (keyed by `weaponId`
   as a string) can give one weapon its own `name`, `imageURL` or `level`.
+  `weaponsNeeded` makes it one camo across weapons: it ticks itself on
+  every weapon once that many have reached its stage and level (MW4's
+  Deepfield, level 250 on 33; BO7's Cold Snap) and has a row on the
+  Mastery tab (in MW4 from the build after 1.0.7; before that it shows on
+  each weapon only).
 
 `multiplayer.json`, `warzone.json`, `dmz.json` (one per mode):
 

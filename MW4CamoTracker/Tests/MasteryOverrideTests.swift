@@ -707,15 +707,29 @@ struct TrackerViewModelTests {
     @Test func aGateCanNeedACount() throws {
         let model = try model(["completionist": #"{"steps": [{}, {"needed": 2}]}"#])
         let rifles = try #require(model.catalog?.categories.first { $0.categoryId == 0 })
-        let melee = try #require(model.catalog?.categories.first { $0.weapons.count == 1 })
         #expect(model.completionistCategoryGateProgress(rifles, mode: mp, step: 1).total == 2)
-        #expect(model.completionistCategoryGateProgress(melee, mode: mp, step: 1).total == 1)
         let ids = rifles.weapons.map(\.weaponId)
         model.toggleCompletionist(mode: mp, weaponId: ids[0], step: 0)
         model.toggleCompletionist(mode: mp, weaponId: ids[1], step: 0)
         #expect(model.isCompletionistAvailable(mode: mp, weaponId: ids[0], step: 1))
         // Its own Gold is still needed.
         #expect(model.isCompletionistAvailable(mode: mp, weaponId: ids[2], step: 1) == false)
+    }
+
+    /// The count is capped at the class's size: three Sniper Rifles can't need five.
+    @Test func aGateCountIsCappedAtTheClass() throws {
+        let model = try model(["completionist": #"{"steps": [{}, {"needed": 5}]}"#])
+        let snipers = try #require(model.catalog?.categories.first { $0.weapons.count == 3 })
+        #expect(model.completionistCategoryGateProgress(snipers, mode: mp, step: 1).total == 3)
+    }
+
+    /// With no count a class gate is its launch size: Melee stays at one
+    /// Gold with the ZLR Talonhawk added ("Complete the Gold Camo Challenge").
+    @Test func aLaterWeaponDoesNotRaiseItsClassGate() throws {
+        let model = try model()
+        let melee = try #require(model.catalog?.categories.first { $0.categoryId == 8 })
+        #expect(melee.weapons.count == 2)
+        #expect(model.completionistCategoryGateProgress(melee, mode: mp, step: 1).total == 1)
     }
 
     /// A mode tier counted in Platinums counts itself; one can wait for more
@@ -909,7 +923,7 @@ struct TrackerViewModelTests {
         let model = try model()
         let weapon = try anyWeapon(model)
         let id = weapon.weaponId
-        #expect(model.prestigeCamos.count == 4)
+        #expect(model.prestigeCamos.count == 5)
         #expect(model.prestigeCamoLevel(model.prestigeCamos[1], weaponId: id) == weapon.maxLevel + 1)
         #expect(!model.isPrestigeCamoComplete(weaponId: id, index: 0))
 
@@ -922,6 +936,31 @@ struct TrackerViewModelTests {
         #expect(model.isPrestigeCamoComplete(weaponId: id, index: 1))
         #expect(model.isPrestigeCamoComplete(weaponId: id, index: 2))
         #expect(!model.isPrestigeCamoComplete(weaponId: id, index: 3))
+    }
+
+    /// Deepfield: Prestige Master level 250 on 33 weapons, earned on every
+    /// weapon at once and not by one weapon alone.
+    @Test func deepfieldNeedsThirtyThreeWeaponsAtPrestigeMaster250() throws {
+        let model = try model()
+        let deepfield = try #require(model.prestigeCamos.last)
+        #expect(deepfield.weaponsNeeded == 33 && deepfield.level == 250)
+        let index = model.prestigeCamos.count - 1
+        let weapons = model.allWeapons
+        try #require(weapons.count >= 33)
+        for weapon in weapons.prefix(32) {
+            model.setLevel(weapon.maxLevel, for: weapon)
+            model.prestigeUp(weapon)
+            model.setLevel(250, for: weapon)
+        }
+        #expect(model.prestigeCamoWeaponCount(deepfield) == 32)
+        #expect(!model.isPrestigeCamoComplete(weaponId: weapons[0].weaponId, index: index))
+
+        let last = weapons[32]
+        model.setLevel(last.maxLevel, for: last)
+        model.prestigeUp(last)
+        model.setLevel(250, for: last)
+        #expect(model.isPrestigeCamoComplete(weaponId: weapons[0].weaponId, index: index))
+        #expect(model.isPrestigeCamoComplete(weaponId: weapons.last!.weaponId, index: index))
     }
 
     /// Tapping one sets Prestige and level to it; tapping it again steps

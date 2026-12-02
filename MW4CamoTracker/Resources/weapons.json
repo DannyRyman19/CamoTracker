@@ -1,5 +1,5 @@
 {
-  "version": "0.9.24",
+  "version": "0.9.25",
   "baseWeaponCount": 33,
   "weaponPrestige": [
     {
@@ -66,6 +66,25 @@
       },
       "level": 250,
       "imageURL": "https://camo-track.app/Images/Camos/MW4/pyroclast_cascade.png?v=wiki"
+    },
+    {
+      "name": {
+        "en": "Deepfield",
+        "fr": "Deepfield",
+        "es": "Deepfield",
+        "de": "Deepfield",
+        "nl": "Deepfield",
+        "it": "Deepfield",
+        "pt": "Deepfield"
+      },
+      "level": 250,
+      "weaponsNeeded": 33,
+      "imageURL": "https://camo-track.app/Images/Camos/MW4/deepfield.png",
+      "colors": [
+        "#D9531E",
+        "#C9C21E",
+        "#1B2A0A"
+      ]
     }
   ],
   "categories": [
@@ -501,6 +520,30 @@
             "pt": "Desbloqueia no nível 31."
           },
           "imageURL": "https://camo-track.app/Images/Guns/MW4/WARLORD.png"
+        },
+        {
+          "weaponId": 35,
+          "name": {
+            "en": "JAK 12",
+            "fr": "JAK 12",
+            "es": "JAK 12",
+            "de": "JAK 12",
+            "nl": "JAK 12",
+            "it": "JAK 12",
+            "pt": "JAK 12"
+          },
+          "maxLevel": 60,
+          "unlockRequirement": {
+            "en": "Unlocked by completing the War on Christmas Event Pass.",
+            "fr": "Débloqué en terminant le passe d'événement War on Christmas.",
+            "es": "Se desbloquea al completar el pase de evento War on Christmas.",
+            "de": "Freischaltung durch Abschließen des Event-Passes von War on Christmas.",
+            "nl": "Ontgrendel door de Event Pass van War on Christmas te voltooien.",
+            "it": "Si sblocca completando il Pass evento War on Christmas.",
+            "pt": "Desbloqueia ao completar o Passe de Evento War on Christmas."
+          },
+          "imageURL": "https://camo-track.app/Images/Guns/MW4/JAK_12.png",
+          "acquiredBy": "event"
         }
       ]
     },
@@ -999,9 +1042,33 @@
             "pt": "Desbloqueada por padrão."
           },
           "imageURL": "https://camo-track.app/Images/Guns/MW4/COMBAT_KNIFE.png"
+        },
+        {
+          "weaponId": 36,
+          "name": {
+            "en": "ZLR Talonhawk",
+            "fr": "ZLR Talonhawk",
+            "es": "ZLR Talonhawk",
+            "de": "ZLR Talonhawk",
+            "nl": "ZLR Talonhawk",
+            "it": "ZLR Talonhawk",
+            "pt": "ZLR Talonhawk"
+          },
+          "maxLevel": 46,
+          "unlockRequirement": {
+            "en": "Unlocked at the third tier of the War on Christmas Event Pass.",
+            "fr": "Débloqué au troisième palier du passe d'événement War on Christmas.",
+            "es": "Se desbloquea en el tercer nivel del pase de evento War on Christmas.",
+            "de": "Freischaltung auf der dritten Stufe des Event-Passes von War on Christmas.",
+            "nl": "Ontgrendel op de derde tier van de Event Pass van War on Christmas.",
+            "it": "Si sblocca al terzo livello del Pass evento War on Christmas.",
+            "pt": "Desbloqueia no terceiro nível do Passe de Evento War on Christmas."
+          },
+          "imageURL": "https://camo-track.app/Images/Guns/MW4/ZLR_TALONHAWK.png",
+          "acquiredBy": "event"
         }
       ]
     }
   ],
-  "_note": "weaponPrestige is a placeholder copied from BO7's shape (Prestige 1, Prestige 2, then Prestige Master to 250) until MW4's real stages are visible in-game. Add or remove entries to change how many times a weapon can prestige; maxLevel null means the weapon's own maxLevel. Unlock levels from the official launch blog's Multiplayer Level Unlocks appendix (19 Oct 2026); weapons not in it keep their entry."
+  "_note": "weaponPrestige is a placeholder copied from BO7's shape (Prestige 1, Prestige 2, then Prestige Master to 250) until MW4's real stages are visible in-game. Add or remove entries to change how many times a weapon can prestige; maxLevel null means the weapon's own maxLevel. Unlock levels from the official launch blog's Multiplayer Level Unlocks appendix (19 Oct 2026); weapons not in it keep their entry. Deepfield (2 Dec 2026): the camo for Prestige Master level 250 on 33 weapons, from @Jambino6_'s post (the first to unlock it; 'for 33 250 guns'); picture cropped from that screenshot. The in-game wording isn't seen yet. JAK 12 (35) and ZLR Talonhawk (36), 2 Dec 2026: War on Christmas Event Pass weapons, max levels 60 and 46 from the Season 1 Reloaded post. Unlocks (user, 2 Dec): the Talonhawk at the pass's third tier, the JAK 12 for completing it; the XP each tier needs isn't known."
 }

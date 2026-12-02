@@ -77,6 +77,8 @@ fun MasteryScreen() {
                             colors.firstOrNull() ?: CamoGold, colors,
                             L("ct.mastery.global.detail", names, progress.done, progress.total), capstone.imageURL,
                         )
+                        // Deepfield: Prestige Master level 250 on 33 weapons
+                        PrestigeGameCamoRows(t, first = false)
                     }
                 }
             }
@@ -136,19 +138,7 @@ private fun MasteryTierRow(t: GameTracker, mode: String, tier: Int) {
 /** Cold Snap and Nexus Horizon: camos for progress across every weapon or mode. */
 @Composable
 private fun GameCamoRows(t: GameTracker) {
-    var first = true
-    t.prestigeCamos.forEachIndexed { index, camo ->
-        val needed = camo.weaponsNeeded ?: return@forEachIndexed
-        val done = minOf(t.prestigeCamoWeaponCount(camo), needed)
-        val stage = t.prestigeCamoStage(camo)?.let { t.prestigeStages[it - 1].name.resolved() } ?: ""
-        val colors = colorsOf(BuiltInColors.prestige(camo, index))
-        if (!first) RowRule()
-        first = false
-        StatusRow(
-            camo.name.resolved(), done >= needed, colors.firstOrNull() ?: CamoGold, colors,
-            L("ct.ui.prestige_camo.weapons", stage, camo.level ?: 1, needed, done), camo.imageURL,
-        )
-    }
+    var first = PrestigeGameCamoRows(t, first = true)
     t.game.capstone?.let { capstone ->
         val parts = t.capstoneModes
         val colors = colorsOf(HexColor.parseAll(capstone.colors))
@@ -236,4 +226,26 @@ private fun ClassCounts(t: GameTracker, mode: String, step: Int) {
             }
         }
     }
+}
+
+/**
+ * The Prestige camos counted across weapons (Cold Snap, Deepfield). [first]
+ * is whether the card is still empty; returns whether it still is.
+ */
+@Composable
+private fun PrestigeGameCamoRows(t: GameTracker, first: Boolean): Boolean {
+    @Suppress("NAME_SHADOWING") var first = first
+    t.prestigeCamos.forEachIndexed { index, camo ->
+        val needed = camo.weaponsNeeded ?: return@forEachIndexed
+        val done = minOf(t.prestigeCamoWeaponCount(camo), needed)
+        val stage = t.prestigeCamoStage(camo)?.let { t.prestigeStages[it - 1].name.resolved() } ?: ""
+        val colors = colorsOf(BuiltInColors.prestige(camo, index))
+        if (!first) RowRule()
+        first = false
+        StatusRow(
+            camo.name.resolved(), done >= needed, colors.firstOrNull() ?: CamoGold, colors,
+            L("ct.ui.prestige_camo.weapons", stage, camo.level ?: 1, needed, done), camo.imageURL,
+        )
+    }
+    return first
 }

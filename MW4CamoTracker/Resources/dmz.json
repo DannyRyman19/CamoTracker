@@ -1,5 +1,5 @@
 {
- "version": "0.8.43",
+ "version": "0.8.44",
  "mode": "dmz",
  "weaponCamos": [
   {
@@ -8366,6 +8366,484 @@
      "group": "special"
     }
    ]
+  },
+  {
+   "weaponId": 35,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Military 1",
+      "fr": "Militaire 1",
+      "es": "Militar 1",
+      "de": "Militär 1",
+      "nl": "Militair 1",
+      "it": "Militare 1",
+      "pt": "Militar 1"
+     },
+     "tier": 1,
+     "unlockLevel": 7,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_1.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Military 2",
+      "fr": "Militaire 2",
+      "es": "Militar 2",
+      "de": "Militär 2",
+      "nl": "Militair 2",
+      "it": "Militare 2",
+      "pt": "Militar 2"
+     },
+     "tier": 2,
+     "unlockLevel": 11,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_2.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "Military 3",
+      "fr": "Militaire 3",
+      "es": "Militar 3",
+      "de": "Militär 3",
+      "nl": "Militair 3",
+      "it": "Militare 3",
+      "pt": "Militar 3"
+     },
+     "tier": 3,
+     "unlockLevel": 14,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_3.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Military 4",
+      "fr": "Militaire 4",
+      "es": "Militar 4",
+      "de": "Militär 4",
+      "nl": "Militair 4",
+      "it": "Militare 4",
+      "pt": "Militar 4"
+     },
+     "tier": 4,
+     "unlockLevel": 17,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_4.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 4,
+     "name": {
+      "en": "Military 5",
+      "fr": "Militaire 5",
+      "es": "Militar 5",
+      "de": "Militär 5",
+      "nl": "Militair 5",
+      "it": "Militare 5",
+      "pt": "Militar 5"
+     },
+     "tier": 5,
+     "unlockLevel": 20,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_5.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 5,
+     "name": {
+      "en": "Military 6",
+      "fr": "Militaire 6",
+      "es": "Militar 6",
+      "de": "Militär 6",
+      "nl": "Militair 6",
+      "it": "Militare 6",
+      "pt": "Militar 6"
+     },
+     "tier": 6,
+     "unlockLevel": 23,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_6.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 6,
+     "name": {
+      "en": "Military 7",
+      "fr": "Militaire 7",
+      "es": "Militar 7",
+      "de": "Militär 7",
+      "nl": "Militair 7",
+      "it": "Militare 7",
+      "pt": "Militar 7"
+     },
+     "tier": 7,
+     "unlockLevel": 26,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_7.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 7,
+     "name": {
+      "en": "Military 8",
+      "fr": "Militaire 8",
+      "es": "Militar 8",
+      "de": "Militär 8",
+      "nl": "Militair 8",
+      "it": "Militare 8",
+      "pt": "Militar 8"
+     },
+     "tier": 8,
+     "unlockLevel": 29,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_8.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 8,
+     "name": {
+      "en": "Landfall",
+      "fr": "Landfall",
+      "es": "Landfall",
+      "de": "Landfall",
+      "nl": "Landfall",
+      "it": "Landfall",
+      "pt": "Landfall"
+     },
+     "tier": 9,
+     "unlockLevel": 12,
+     "requirement": {
+      "amount": 75,
+      "unit": "kills",
+      "description": {
+       "en": "Get 75 Enemy Kills while Jumping",
+       "fr": "Éliminez 75 ennemi(s) en sautant.",
+       "es": "Consigue 75 bajas de enemigos mientras saltas.",
+       "de": "Erreiche 75 Feind-Abschüsse beim Springen",
+       "nl": "Behaal 75 vijandkills terwijl je springt.",
+       "it": "Esegui 75 uccisioni di nemici mentre salti.",
+       "pt": "Obtenha 75 baixas de inimigos enquanto pula."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/jak_12_landfall.png",
+     "group": "special"
+    },
+    {
+     "itemId": 9,
+     "name": {
+      "en": "High Woods",
+      "fr": "High Woods",
+      "es": "High Woods",
+      "de": "High Woods",
+      "nl": "High Woods",
+      "it": "High Woods",
+      "pt": "High Woods"
+     },
+     "tier": 10,
+     "unlockLevel": 21,
+     "requirement": {
+      "amount": 150,
+      "unit": "kills",
+      "description": {
+       "en": "Get 150 Kills while Not Moving against Enemies",
+       "fr": "Éliminez 150 ennemi(s) en restant immobile.",
+       "es": "Consigue 150 bajas contra enemigos sin moverte.",
+       "de": "Erreiche 150 Abschüsse gegen Feinde, ohne dich zu bewegen",
+       "nl": "Behaal 150 kills tegen vijanden terwijl je stilstaat.",
+       "it": "Esegui 150 uccisioni contro i nemici da fermo.",
+       "pt": "Obtenha 150 baixas contra inimigos sem se mover."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/jak_12_high_woods.png",
+     "group": "special"
+    },
+    {
+     "itemId": 10,
+     "name": {
+      "en": "LowTac",
+      "fr": "LowTac",
+      "es": "LowTac",
+      "de": "LowTac",
+      "nl": "LowTac",
+      "it": "LowTac",
+      "pt": "LowTac"
+     },
+     "tier": 11,
+     "unlockLevel": 30,
+     "requirement": {
+      "amount": 100,
+      "unit": "kills",
+      "description": {
+       "en": "Get 100 Enemy Kills while Jumping",
+       "fr": "Éliminez 100 ennemi(s) en sautant.",
+       "es": "Consigue 100 bajas de enemigos mientras saltas.",
+       "de": "Erreiche 100 Feind-Abschüsse beim Springen",
+       "nl": "Behaal 100 vijandkills terwijl je springt.",
+       "it": "Esegui 100 uccisioni di nemici mentre salti.",
+       "pt": "Obtenha 100 baixas de inimigos enquanto pula."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/jak_12_lowtac.png",
+     "group": "special"
+    }
+   ]
+  },
+  {
+   "weaponId": 36,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Military 1",
+      "fr": "Militaire 1",
+      "es": "Militar 1",
+      "de": "Militär 1",
+      "nl": "Militair 1",
+      "it": "Militare 1",
+      "pt": "Militar 1"
+     },
+     "tier": 1,
+     "unlockLevel": 6,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_1.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Military 2",
+      "fr": "Militaire 2",
+      "es": "Militar 2",
+      "de": "Militär 2",
+      "nl": "Militair 2",
+      "it": "Militare 2",
+      "pt": "Militar 2"
+     },
+     "tier": 2,
+     "unlockLevel": 11,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_2.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "Military 3",
+      "fr": "Militaire 3",
+      "es": "Militar 3",
+      "de": "Militär 3",
+      "nl": "Militair 3",
+      "it": "Militare 3",
+      "pt": "Militar 3"
+     },
+     "tier": 3,
+     "unlockLevel": 16,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_3.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Military 4",
+      "fr": "Militaire 4",
+      "es": "Militar 4",
+      "de": "Militär 4",
+      "nl": "Militair 4",
+      "it": "Militare 4",
+      "pt": "Militar 4"
+     },
+     "tier": 4,
+     "unlockLevel": 21,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_4.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 4,
+     "name": {
+      "en": "Military 5",
+      "fr": "Militaire 5",
+      "es": "Militar 5",
+      "de": "Militär 5",
+      "nl": "Militair 5",
+      "it": "Militare 5",
+      "pt": "Militar 5"
+     },
+     "tier": 5,
+     "unlockLevel": 26,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_5.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 5,
+     "name": {
+      "en": "Military 6",
+      "fr": "Militaire 6",
+      "es": "Militar 6",
+      "de": "Militär 6",
+      "nl": "Militair 6",
+      "it": "Militare 6",
+      "pt": "Militar 6"
+     },
+     "tier": 6,
+     "unlockLevel": 31,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_6.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 6,
+     "name": {
+      "en": "Military 7",
+      "fr": "Militaire 7",
+      "es": "Militar 7",
+      "de": "Militär 7",
+      "nl": "Militair 7",
+      "it": "Militare 7",
+      "pt": "Militar 7"
+     },
+     "tier": 7,
+     "unlockLevel": 36,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_7.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 7,
+     "name": {
+      "en": "Military 8",
+      "fr": "Militaire 8",
+      "es": "Militar 8",
+      "de": "Militär 8",
+      "nl": "Militair 8",
+      "it": "Militare 8",
+      "pt": "Militar 8"
+     },
+     "tier": 8,
+     "unlockLevel": 41,
+     "requirement": null,
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/military_8.png?v=wiki",
+     "group": "military"
+    },
+    {
+     "itemId": 8,
+     "name": {
+      "en": "Chemical Remix",
+      "fr": "Chemical Remix",
+      "es": "Chemical Remix",
+      "de": "Chemical Remix",
+      "nl": "Chemical Remix",
+      "it": "Chemical Remix",
+      "pt": "Chemical Remix"
+     },
+     "tier": 9,
+     "unlockLevel": 16,
+     "requirement": {
+      "amount": 100,
+      "unit": "kills",
+      "description": {
+       "en": "Get 100 Enemy Kills while Jumping",
+       "fr": "Éliminez 100 ennemi(s) en sautant.",
+       "es": "Consigue 100 bajas de enemigos mientras saltas.",
+       "de": "Erreiche 100 Feind-Abschüsse beim Springen",
+       "nl": "Behaal 100 vijandkills terwijl je springt.",
+       "it": "Esegui 100 uccisioni di nemici mentre salti.",
+       "pt": "Obtenha 100 baixas de inimigos enquanto pula."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/zlr_talonhawk_chemical_remix.png",
+     "group": "special"
+    },
+    {
+     "itemId": 9,
+     "name": {
+      "en": "Peat",
+      "fr": "Peat",
+      "es": "Peat",
+      "de": "Peat",
+      "nl": "Peat",
+      "it": "Peat",
+      "pt": "Peat"
+     },
+     "tier": 10,
+     "unlockLevel": 31,
+     "requirement": {
+      "amount": 75,
+      "unit": "kills",
+      "description": {
+       "en": "Get 75 Enemy Kills using the Heavy Melee Finisher",
+       "fr": "Éliminez 75 ennemi(s) en utilisant l'exécution au corps à corps lourde.",
+       "es": "Consigue 75 bajas de enemigos con el remate cuerpo a cuerpo pesado.",
+       "de": "Erreiche 75 Feind-Abschüsse mit dem schweren Nahkampf-Vollstrecker",
+       "nl": "Behaal 75 vijandkills met de zware melee-finisher.",
+       "it": "Esegui 75 uccisioni contro i nemici usando il colpo di grazia corpo a corpo pesante.",
+       "pt": "Obtenha 75 baixas de inimigos usando o finalizador corpo a corpo pesado."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/zlr_talonhawk_peat.png",
+     "group": "special"
+    },
+    {
+     "itemId": 10,
+     "name": {
+      "en": "Reef Wash",
+      "fr": "Reef Wash",
+      "es": "Reef Wash",
+      "de": "Reef Wash",
+      "nl": "Reef Wash",
+      "it": "Reef Wash",
+      "pt": "Reef Wash"
+     },
+     "tier": 11,
+     "unlockLevel": 46,
+     "requirement": {
+      "amount": 50,
+      "unit": "times",
+      "description": {
+       "en": "Get 2 Kills in 5 seconds against Enemies 50 times",
+       "fr": "Éliminez 50 fois 2 ennemi(s) en 5 secondes.",
+       "es": "Consigue 2 bajas de enemigos en 5 segundos 50 veces.",
+       "de": "Erziele 50-mal 2 Abschüsse innerhalb von 5 Sekunden gegen Feinde",
+       "nl": "Behaal 50 keer 2 vijandkills binnen 5 seconden.",
+       "it": "Esegui 2 uccisioni in 5 secondi contro i nemici, 50 volte.",
+       "pt": "Obtenha 2 baixas em 5 segundos contra inimigos 50 vezes."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/MW4/zlr_talonhawk_reef_wash.png",
+     "group": "special"
+    }
+   ]
   }
  ],
  "objectives": [
@@ -9602,7 +10080,7 @@
    ]
   }
  ],
- "_note": "Mastery is DMZ's own, from the same blog: Chiral 2,500 Tier 3+ enemy kills, Ripple Tide exfil 2 LT dog tags in one deployment 50 times, Helio 25,000 Legendary weapon kills on a max-level Operator. Military and Special unlockLevels copied from Multiplayer's in-game screens (16 Oct 2026; weapon level is shared). Special challenges read off DMZ's own camo screens (video, 20 Oct 2026). Mastery images are real; tier 2/3 challenges in game: 'Get &&2 Tier 3+ enemy kills and then successfully exfil &&1 times', 'Get &&2 1 shot headshot enemy kills with max level operators and then successfully exfil &&1 times'. DMZ Mastery 2 (Ripple Tide) and 3 (Helio) from @brokealx on 17 Oct 2026, with a clip: these replace the recording's placeholder wording (Tier 3+ kills then exfil; one-shot headshots on max-level operators then exfil), which the game appears to have changed.",
+ "_note": "Mastery is DMZ's own, from the same blog: Chiral 2,500 Tier 3+ enemy kills, Ripple Tide exfil 2 LT dog tags in one deployment 50 times, Helio 25,000 Legendary weapon kills on a max-level Operator. Military and Special unlockLevels copied from Multiplayer's in-game screens (16 Oct 2026; weapon level is shared). Special challenges read off DMZ's own camo screens (video, 20 Oct 2026). Mastery images are real; tier 2/3 challenges in game: 'Get &&2 Tier 3+ enemy kills and then successfully exfil &&1 times', 'Get &&2 1 shot headshot enemy kills with max level operators and then successfully exfil &&1 times'. DMZ Mastery 2 (Ripple Tide) and 3 (Helio) from @brokealx on 17 Oct 2026, with a clip: these replace the recording's placeholder wording (Tier 3+ kills then exfil; one-shot headshots on max-level operators then exfil), which the game appears to have changed. JAK 12 and ZLR Talonhawk (2 Dec 2026) from the user's in-game recordings of this mode: the Talonhawk's levels and challenges are the Carbon Edge's with its own Special names (Chemical Remix, Peat, Reef Wash); the JAK 12 wasn't owned, so the game showed 'Earn N more weapon unlocks' and those counts (7 to 29, Specials 12, 21, 30) stand in as its levels; its LowTac is copied as shown (sliding in Multiplayer, jumping in DMZ and Warzone). Gold, Platinum and Harmonic Break read the same as their classes'.",
  "mastery": {
   "tier1": {
    "imageURL": "https://camo-track.app/Images/Camos/MW4/chiral.png?v=wiki",

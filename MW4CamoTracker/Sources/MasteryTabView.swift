@@ -73,6 +73,8 @@ struct MasteryTabView: View {
                     // MW4: the camo for every mode's Mastery, under them as in the game
                     Section {
                         GlobalMasteryRow(capstone: capstone)
+                        // Deepfield: Prestige Master level 250 on 33 weapons
+                        PrestigeGameCamoRows()
                     } header: {
                         Label("ct.mastery.global".localized(), systemImage: "crown.fill")
                             .foregroundStyle(Palette.accent ?? .camoGold)
@@ -117,15 +119,7 @@ private struct GameCamoRows: View {
     @EnvironmentObject private var viewModel: TrackerViewModel
 
     var body: some View {
-        ForEach(Array(viewModel.prestigeCamos.enumerated()).filter { $0.element.weaponsNeeded != nil }, id: \.offset) { index, camo in
-            let needed = camo.weaponsNeeded ?? 1
-            let done = min(viewModel.prestigeCamoWeaponCount(camo), needed)
-            let stage = viewModel.prestigeCamoStage(camo).map { viewModel.prestigeStages[$0 - 1].name.resolved() } ?? ""
-            let colors = [Color].prestige(camo, index: index)
-            StatusRow(name: camo.name.resolved(), achieved: done >= needed, color: colors.first ?? .camoGold, gradient: colors,
-                      detail: String(format: "ct.ui.prestige_camo.weapons".localized(), stage, camo.level ?? 1, needed, done),
-                      imageURL: camo.imageURL)
-        }
+        PrestigeGameCamoRows()
         if let capstone = GameRegistry.current.capstone {
             let parts = viewModel.capstoneModes
             let colors = (capstone.colors ?? []).compactMap(Color.init(hex:))
@@ -237,6 +231,24 @@ private struct TrackCamoRows: View {
                 .scaledFont(12)
                 .foregroundStyle(p.done >= p.total ? mode.accent : Color.appInkMuted)
             }
+        }
+    }
+}
+
+/// The Prestige camos counted across weapons (Cold Snap, Deepfield): how
+/// many weapons have reached the camo's stage and level, of those it needs.
+private struct PrestigeGameCamoRows: View {
+    @EnvironmentObject private var viewModel: TrackerViewModel
+
+    var body: some View {
+        ForEach(Array(viewModel.prestigeCamos.enumerated()).filter { $0.element.weaponsNeeded != nil }, id: \.offset) { index, camo in
+            let needed = camo.weaponsNeeded ?? 1
+            let done = min(viewModel.prestigeCamoWeaponCount(camo), needed)
+            let stage = viewModel.prestigeCamoStage(camo).map { viewModel.prestigeStages[$0 - 1].name.resolved() } ?? ""
+            let colors = [Color].prestige(camo, index: index)
+            StatusRow(name: camo.name.resolved(), achieved: done >= needed, color: colors.first ?? .camoGold, gradient: colors,
+                      detail: String(format: "ct.ui.prestige_camo.weapons".localized(), stage, camo.level ?? 1, needed, done),
+                      imageURL: camo.imageURL)
         }
     }
 }
