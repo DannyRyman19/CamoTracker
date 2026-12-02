@@ -1535,6 +1535,14 @@
    "note": "Ultra key, grid B6. Opens the DRC Weapons Locker in the secure armory deep in the Chang-san Air Base bunker."
   },
   {
+   "id": "k-downtown-branch-lobby",
+   "cat": "key",
+   "name": "Downtown Branch Lobby Main",
+   "x": 0.6744,
+   "y": 0.6906,
+   "note": "Uncommon key, grid G6. Players report it opens the glass doors up the front steps of the Hanex Bank branch, across the street from NuriGO West."
+  },
+  {
    "id": "k-locked-room",
    "cat": "key",
    "name": "Locked room",
@@ -6272,7 +6280,7 @@
     },
     {
      "title": "Knuckle (Tae-Hyun)",
-     "subtitle": "New in Season 1, in X01. Holds the Data Center's dark server room behind reinforced glass, hiding behind a riot shield; bring night vision. Players report he drops a Legendary X01 key, but they don't agree which: Chol-Min's Stash Room or a Deep Vault key",
+     "subtitle": "New in Season 1, in X01. Holds the Data Center's dark server room behind reinforced glass, hiding behind a riot shield; bring night vision. Players report he drops a Legendary X01 key, but they don't agree which: Chol-Min's Stash Room or a Deep Vault key. Others report a Rezi 12, his backpack and his Dog Tag",
      "links": [
       "chol-mins-stash-room",
       "riot-shield"
@@ -6282,7 +6290,7 @@
     },
     {
      "title": "The Wrench (Chol-Min)",
-     "subtitle": "New in Season 1, in X01. The Motor Pool: when you push in he runs and climbs into one of the parked tanks, and every tank has to be destroyed, not just disabled, to get at him. Drops the key to Chol-Min's Stash Room on the Motor Pool's upper level",
+     "subtitle": "New in Season 1, in X01. The Motor Pool: when you push in he runs and climbs into one of the parked tanks, and every tank has to be destroyed, not just disabled, to get at him. Drops the key to Chol-Min's Stash Room on the Motor Pool's upper level; players also report a Type 73, his backpack and his Dog Tag",
      "links": [
       "chol-mins-stash-room"
      ],
@@ -6660,7 +6668,8 @@
     },
     {
      "title": "Downtown Branch Lobby Main",
-     "subtitle": "Uncommon. Found on bodies and in jackets and military duffles. One video guide says it opens a bank branch lobby in The Grid; the exact door isn't pinned yet",
+     "value": "G6",
+     "subtitle": "Uncommon. Found on bodies and in jackets and military duffles. Players report it opens the glass doors up the front steps of the Hanex Bank branch in The Grid, across the street from NuriGO West",
      "item": "downtown-branch-lobby-main"
     },
     {
@@ -10376,7 +10385,7 @@
      "qty": 3
     }
    ],
-   "effect": "Single-use charge that breaches a locked door"
+   "effect": "Single-use charge that breaches a locked key door. Players report it won't open keycard doors"
   },
   {
    "id": "downtown-branch-lobby-main",
@@ -10384,7 +10393,9 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "Found on bodies and in jackets and military duffles. One video guide says it opens a bank branch lobby in The Grid; the exact door isn't pinned yet",
+   "note": "Found on bodies and in jackets and military duffles. Players report it opens the glass doors up the front steps of the Hanex Bank branch in The Grid, across the street from NuriGO West",
+   "grid": "G6",
+   "marker": "k-downtown-branch-lobby",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1"
   },

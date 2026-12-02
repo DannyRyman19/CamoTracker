@@ -126,6 +126,8 @@ KEY_ROOMS = [
     ("k-mechanics-shack", "Mechanic's Shack", "Cheongun Village", "poiLabel", "Rare key, grid F5. Opens the standalone shack south of the clinic.", (-30, 30)),
     ("k-militia-depot", "Militia Arms Depot", "Hajin River Heights", "poiLabel", "Rare key, grid G7. Opens the lower-floor armory in Gangbyeon Apartment B.", (30, 30)),
     ("k-airbase-drc", "Air Base DRC Weapons Locker", "Admin Complex No. 2", "dmz_fortress_adminComplexNo2", "Ultra key, grid B6. Opens the DRC Weapons Locker in the secure armory deep in the Chang-san Air Base bunker."),
+    # community key guides, 2026-11-23
+    ("k-downtown-branch-lobby", "Downtown Branch Lobby Main", "Hanex Bank", "poiLabelSecondary", "Uncommon key, grid G6. Players report it opens the glass doors up the front steps of the Hanex Bank branch, across the street from NuriGO West.", (-34, 30)),
 ]
 
 def cat_of(c):
@@ -385,8 +387,8 @@ guide = [
    ("Colossus", "Commander", "A seven-foot armored soldier with a minigun. Drops Military Composites, and now and then Experimental Compounds. The first kill pays $50,000."),
    ("Deathstalker", "Commander", "A huge autonomous drone with twin machine-gun turrets. A captured SAM site can shoot it. Drops a Prototype RF Module, and the first kill pays $50,000"),
    ("NK Battle Tank", "Commander", "Roams the roads and highways across Hajin. Drops Nano-Structured Alloy, and the first kill pays $50,000"),
-   ("Knuckle (Tae-Hyun)", "Lieutenant", "New in Season 1, in X01. Holds the Data Center's dark server room behind reinforced glass, hiding behind a riot shield; bring night vision. Players report he drops a Legendary X01 key, but they don't agree which: Chol-Min's Stash Room or a Deep Vault key"),
-   ("The Wrench (Chol-Min)", "Lieutenant", "New in Season 1, in X01. The Motor Pool: when you push in he runs and climbs into one of the parked tanks, and every tank has to be destroyed, not just disabled, to get at him. Drops the key to Chol-Min's Stash Room on the Motor Pool's upper level"),
+   ("Knuckle (Tae-Hyun)", "Lieutenant", "New in Season 1, in X01. Holds the Data Center's dark server room behind reinforced glass, hiding behind a riot shield; bring night vision. Players report he drops a Legendary X01 key, but they don't agree which: Chol-Min's Stash Room or a Deep Vault key. Others report a Rezi 12, his backpack and his Dog Tag"),
+   ("The Wrench (Chol-Min)", "Lieutenant", "New in Season 1, in X01. The Motor Pool: when you push in he runs and climbs into one of the parked tanks, and every tank has to be destroyed, not just disabled, to get at him. Drops the key to Chol-Min's Stash Room on the Motor Pool's upper level; players also report a Type 73, his backpack and his Dog Tag"),
    ("Blix", "Lieutenant", "New in Season 1. Only in X01's Deep Vault, and not every match. Players report he drops his dog tag, a Rezi 12 and a backpack"),
    ("The Captain", "Commander", "New in Season 1. A Juggernaut with an elite guard inside X01. Usually drops the Deep Vault 301 Keycard, the way into the Deep Vault. During the Threat Briefing: The Captain event, loot helmet sections from him; they pay out when you exfil, for the whole squad"),
    ("Wheelson", "Commander", "New in Season 1. An autonomous robot vehicle in the X01 Logistics Tunnel; destroying it is part of the X01 Door Opener order. Drops a Remote Module, not a keycard: it shuts down the Power Generators console so the emergency gate can be cranked open. One player reported an Epic Power Regulator from the wreck. Since 16 November it no longer targets operators running Viper Sense"),
@@ -435,7 +437,7 @@ guide = [
    # in the game's loot tables (dmz.tips atlas, 2026-11-12); doors not found yet
    ("The Citadel Side Access", "B3", "Uncommon. Found on bodies and in jackets and military duffles. Reported to open the Citadel's side and roof doors, security grilles with Korean text above them, 14th Political Prison. One guide still lists the door as unconfirmed"),
    ("The Grid Side Access", None, "Uncommon. Found on bodies and in jackets and military duffles. Where its door is isn't known yet"),
-   ("Downtown Branch Lobby Main", None, "Uncommon. Found on bodies and in jackets and military duffles. One video guide says it opens a bank branch lobby in The Grid; the exact door isn't pinned yet"),
+   ("Downtown Branch Lobby Main", "G6", "Uncommon. Found on bodies and in jackets and military duffles. Players report it opens the glass doors up the front steps of the Hanex Bank branch in The Grid, across the street from NuriGO West"),
    ("Field Depot", "B5", "Rare. The Field Depot, a locked room players have reported. Found on bodies and in jackets and military duffles"),
    ("Prison Encampment Storage", "C3", "Rare. The ordnance storage on the southeast side of the prison camp, 14th Political Prison"),
    ("Utility Maintenance Storage", "H4", "Rare. The maintenance room under the transformer area next to Reactor 01, Haneul Nuclear Reactor"),
