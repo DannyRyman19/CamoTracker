@@ -1,5 +1,5 @@
 {
- "version": "0.8.41",
+ "version": "0.8.42",
  "mode": "multiplayer",
  "weaponCamos": [
   {
@@ -9984,6 +9984,85 @@
       }
      ],
      "ends": "2026-11-23"
+    },
+    {
+     "itemId": 104,
+     "name": {
+      "en": "War on Christmas",
+      "fr": "War on Christmas",
+      "es": "War on Christmas",
+      "de": "War on Christmas",
+      "nl": "War on Christmas",
+      "it": "War on Christmas",
+      "pt": "War on Christmas"
+     },
+     "imageURL": null,
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": null,
+     "starts": "2026-12-02",
+     "ordered": false,
+     "children": [
+      {
+       "itemId": 40,
+       "name": {
+        "en": "ZLR Talonhawk",
+        "fr": "ZLR Talonhawk",
+        "es": "ZLR Talonhawk",
+        "de": "ZLR Talonhawk",
+        "nl": "ZLR Talonhawk",
+        "it": "ZLR Talonhawk",
+        "pt": "ZLR Talonhawk"
+       },
+       "imageURL": "https://camo-track.app/Images/Guns/MW4/ZLR_TALONHAWK.png",
+       "tier": null,
+       "unlockLevel": null,
+       "requirement": {
+        "amount": 1,
+        "unit": "times",
+        "description": {
+         "en": "Reach the third tier of the War on Christmas Event Pass to unlock the ZLR Talonhawk.",
+         "fr": "Atteignez le troisième palier du passe d'événement War on Christmas pour débloquer le ZLR Talonhawk.",
+         "es": "Alcanza el tercer nivel del pase de evento War on Christmas para desbloquear el ZLR Talonhawk.",
+         "de": "Erreiche die dritte Stufe des Event-Passes von War on Christmas, um den ZLR Talonhawk freizuschalten.",
+         "nl": "Bereik de derde tier van de Event Pass van War on Christmas om de ZLR Talonhawk te ontgrendelen.",
+         "it": "Raggiungi il terzo livello del Pass evento War on Christmas per sbloccare lo ZLR Talonhawk.",
+         "pt": "Alcance o terceiro nível do Passe de Evento War on Christmas para desbloquear o ZLR Talonhawk."
+        }
+       },
+       "children": []
+      },
+      {
+       "itemId": 41,
+       "name": {
+        "en": "JAK 12",
+        "fr": "JAK 12",
+        "es": "JAK 12",
+        "de": "JAK 12",
+        "nl": "JAK 12",
+        "it": "JAK 12",
+        "pt": "JAK 12"
+       },
+       "imageURL": "https://camo-track.app/Images/Guns/MW4/JAK_12.png",
+       "tier": null,
+       "unlockLevel": null,
+       "requirement": {
+        "amount": 1,
+        "unit": "times",
+        "description": {
+         "en": "Complete the War on Christmas Event Pass to unlock the JAK 12.",
+         "fr": "Terminez le passe d'événement War on Christmas pour débloquer le JAK 12.",
+         "es": "Completa el pase de evento War on Christmas para desbloquear la JAK 12.",
+         "de": "Schließe den Event-Pass von War on Christmas ab, um die JAK 12 freizuschalten.",
+         "nl": "Voltooi de Event Pass van War on Christmas om de JAK 12 te ontgrendelen.",
+         "it": "Completa il Pass evento War on Christmas per sbloccare il JAK 12.",
+         "pt": "Complete o Passe de Evento War on Christmas para desbloquear a JAK 12."
+        }
+       },
+       "children": []
+      }
+     ],
+     "ends": "2027-01-04"
     }
    ]
   },
@@ -10080,7 +10159,7 @@
    ]
   }
  ],
- "_note": "Every weapon's Military levels, Special names, levels and challenges, and the Completionist challenges, are from the in-game Multiplayer camo screens (screen recording, 16 Oct 2026). The game shows no level for the Mosin-Nagant's Brown and Gunmetal, so they have none here; FINN LMG's Thunderhead reads 'Get 0 Player Kills without Dying 30 times' in game and is copied as shown. The Warlord's Platinum is its own (byWeapon \"24\": 50 hipfire kills, not the Shotguns' 125). Mastery: tier 1 opens after Divergence ('Complete &&1 Harmonic Break Challenges'), tier 2 (Polyatomic Reforged) 10 kills in a match 250 times and tier 3 (Orion Reforged) 5 kills without dying 250 times (user, correcting @cs_buh's '3 kills without taking damage'), tier 2 from @cs_buh on 17 Oct 2026 (that post names them a tier early; the recording shows Mercurial Drift needs Divergence). Tier 1's Harmonic Break count is still the game's placeholder &&1, so it's a tick box. Mastery is mode-wide (unlock \"mode\"): Harmonic Break on every weapon is the weapon side; after that the three Mastery challenges count with any weapon. Divergence's final.harmonicBreaksNeeded (33, every weapon) is confirmed by @cs_buh. UPDATE 19 Oct 2026: Mastery from the official launch blog (callofduty.com, 'Ready for Launch: Progression and Prestige'): tier 1 Mercurial Drift opens with Divergence and is 10 kills in a match 250 times, tier 2 Polyatomic Reforged 3 kills without taking damage 300 times, tier 3 Orion Reforged 5 kills without dying 500 times. The same blog says a camo completed in any mode unlocks in all modes; each mode keeps its own counts (an app change, not data). JAK 12 and ZLR Talonhawk (2 Dec 2026) from the user's in-game recordings of this mode: the Talonhawk's levels and challenges are the Carbon Edge's with its own Special names (Chemical Remix, Peat, Reef Wash); the JAK 12 wasn't owned, so the game showed 'Earn N more weapon unlocks' and those counts (7 to 29, Specials 12, 21, 30) stand in as its levels; its LowTac is copied as shown (sliding in Multiplayer, jumping in DMZ and Warzone). Gold, Platinum and Harmonic Break read the same as their classes'.",
+ "_note": "Every weapon's Military levels, Special names, levels and challenges, and the Completionist challenges, are from the in-game Multiplayer camo screens (screen recording, 16 Oct 2026). The game shows no level for the Mosin-Nagant's Brown and Gunmetal, so they have none here; FINN LMG's Thunderhead reads 'Get 0 Player Kills without Dying 30 times' in game and is copied as shown. The Warlord's Platinum is its own (byWeapon \"24\": 50 hipfire kills, not the Shotguns' 125). Mastery: tier 1 opens after Divergence ('Complete &&1 Harmonic Break Challenges'), tier 2 (Polyatomic Reforged) 10 kills in a match 250 times and tier 3 (Orion Reforged) 5 kills without dying 250 times (user, correcting @cs_buh's '3 kills without taking damage'), tier 2 from @cs_buh on 17 Oct 2026 (that post names them a tier early; the recording shows Mercurial Drift needs Divergence). Tier 1's Harmonic Break count is still the game's placeholder &&1, so it's a tick box. Mastery is mode-wide (unlock \"mode\"): Harmonic Break on every weapon is the weapon side; after that the three Mastery challenges count with any weapon. Divergence's final.harmonicBreaksNeeded (33, every weapon) is confirmed by @cs_buh. UPDATE 19 Oct 2026: Mastery from the official launch blog (callofduty.com, 'Ready for Launch: Progression and Prestige'): tier 1 Mercurial Drift opens with Divergence and is 10 kills in a match 250 times, tier 2 Polyatomic Reforged 3 kills without taking damage 300 times, tier 3 Orion Reforged 5 kills without dying 500 times. The same blog says a camo completed in any mode unlocks in all modes; each mode keeps its own counts (an app change, not data). JAK 12 and ZLR Talonhawk (2 Dec 2026) from the user's in-game recordings of this mode: the Talonhawk's levels and challenges are the Carbon Edge's with its own Special names (Chemical Remix, Peat, Reef Wash); the JAK 12 wasn't owned, so the game showed 'Earn N more weapon unlocks' and those counts (7 to 29, Specials 12, 21, 30) stand in as its levels; its LowTac is copied as shown (sliding in Multiplayer, jumping in DMZ and Warzone). Gold, Platinum and Harmonic Break read the same as their classes'. War on Christmas (Events, 2 Dec 2026 to 4 Jan 2027, 6pm; the user read 'ends in 33 days' in game on 2 Dec): its two Event Pass weapons as tick boxes, ids 40 and 41, so the next event starts at 50.",
  "completionist": {
   "steps": [
    {
