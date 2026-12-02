@@ -460,16 +460,16 @@ guide = [
    ("South Block Armory", "B3", "Legendary. An armory in the Citadel. Players have found the key on the main control room's counter"),
    # X01 (Season 1) keys players report (dmzmap, codcentral, gamerant, 2026-11-13); X01 has its own grid
    ("Chol-Min's Stash Room", "X01 E7", "Legendary. Season 1, in X01: the stash room on the Motor Pool's upper level (floor 2), west of the tanks The Wrench hides in. Players report a Legendary Swaegolja LMG inside. The Wrench drops the key, though some say Knuckle does"),
-   ("Deep Vault 301 Keycard", "X01", "Legendary. Season 1, in X01: the way into the Deep Vault. The Captain usually drops it, and it isn't used up when you open the gate, so keep it in a Secure Slot"),
+   ("Deep Vault 301 Keycard", "X01 C2", "Legendary. Season 1, in X01: the way into the Deep Vault, and Room 301 inside. The Captain usually drops it. Opening the gate doesn't use it up, so keep it in a Secure Slot; opening Room 301 is reported to"),
    # X01 (Season 1) keycards players report (dmzcodex news and vault guide, codcentral, dmzmap, thebasedotaku, 2026-11-15); X01 has its own grid
-   ("Encodable Blank Keycard", "X01", "Season 1, in X01. Loot one in X01 or print it at the X01 3D Printer in Production Assembly, then encode it at a Keycard Encoder Station: the Supply Depot station (F2) makes Maintenance Access or Executive Access, the Data Center station (I5) makes Engineering Access or Audit Officer Access. What Engineering Access opens isn't known yet"),
-   ("X01 Maintenance Room Keycard", "X01 E5", "Season 1, in X01. Encoded at the Supply Depot station. Opens the Maintenance Room at the top of Production Assembly, next to fenced pipework; guides don't agree which floor, or whether the card is Rare or Epic"),
+   ("Encodable Blank Keycard", "X01", "Epic. Season 1, in X01. Loot one in X01 or print it at the X01 3D Printer in Production Assembly, then encode it at a Keycard Encoder Station: the Supply Depot station (F2) makes Maintenance Access or Executive Access, the Data Center station (I5) makes Engineering Access or Audit Officer Access. Engineering Access makes the Small Test Chamber Keycard"),
+   ("X01 Maintenance Room Keycard", "X01 E5", "Rare. Season 1, in X01. Encoded as Maintenance Access at the Supply Depot station. Opens the Maintenance Room on the third floor of Production Assembly, next to fenced pipework. A few guides list the card as Epic"),
    ("X01 Audit Room Keycard", "X01 G5", "Epic. Season 1, in X01. Encoded as Audit Officer Access at the Data Center station. Opens the Audit Room up the stairwell on the east side of the Main Warehouse hall"),
-   ("X01 Executive Room Keycard", "X01 C5", "Legendary. Season 1, in X01. Encoded as Executive Access at the Supply Depot station. Opens the Executive Room on the second floor of the Admin Offices; players report the Deep Vault 406 Keycard on its desk every time"),
-   ("Deep Vault 106 Keycard", "X01", "Season 1, in X01. One of the three Deep Vault keycards. Players report it drops from the Data Center's Lieutenant, Knuckle, though one guide names a different Lieutenant"),
-   ("Deep Vault 406 Keycard", "X01", "Season 1, in X01. One of the three Deep Vault keycards: on the desk in the Executive Room, which needs an Executive Access keycard. The Executive card alone doesn't open the vault"),
+   ("X01 Executive Room Keycard", "X01 C5", "Legendary. Season 1, in X01. Encoded as Executive Access at the Supply Depot station. Opens the Executive Room on the second floor of the Admin Offices; players report the Deep Vault 406 Keycard on its desk, though not every match"),
+   ("Deep Vault 106 Keycard", "X01 D2", "Legendary. Season 1, in X01. Opens the Deep Vault gate and Room 106. Some guides say the Data Center's Lieutenant, Knuckle, drops it; where it first turns up isn't confirmed"),
+   ("Deep Vault 406 Keycard", "X01", "Legendary. Season 1, in X01. Opens the Deep Vault gate and Room 406 (up the stairs marked 4); opening the room uses it up. Reported on the desk in the Executive Room, which needs an Executive Access keycard, though not every match"),
    # web guides (2026-11-24); dmzhub.gg and dmzcodex.com were not reachable
-   ("X01 Vault DRC Locker", "X01 C2", "Ultra. New in Season 1. The DRC Weapons Locker in the Deep Vault's Core Room, X01. The Hajin DRC keys and the numbered Deep Vault keycards don't open it. Where it drops isn't known yet; players report rare finds in X01 lockers and containers"),
+   ("X01 Vault DRC Locker", "X01 C2", "Ultra. New in Season 1. The DRC Weapons Locker in the Deep Vault's Core Room, X01. The Hajin DRC keys and the numbered Deep Vault keycards don't open it. Where it drops isn't confirmed: one player reports it from Blix and another from a jacket"),
    # dmzcodex.com/items (2026-12-02); X01 has its own grid
    ("Superintendent's Office", "X01 F4", "Epic. Season 1, in X01. Opens the office across the raised platform in the Main Warehouse: climb the crate and low wall, follow the railing past the blue barrels and look for the green card reader. One opening gave Human Trial Records: R-18 from a shelf. Where to find the card isn't known yet"),
    ("Archive Closet", "X01", "Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Players report it as Epic with H5 on the card. Where to find the card isn't known yet"),
@@ -510,7 +510,7 @@ guide = [
    ("LTV", "$25,000", "Random spot. Unlocked by Operation Iron Citadel"),
    ("Helicopter", "$50,000", "Flown in from the FOB. Unlocked by Operation Grid Assault"),
    ("Cargo Plane", "$100,000", "Pick your exact drop point. Unlocked by Operation Fallen Ember"),
-   ("Neutral or Contested lobby", "Season 1 Reloaded", "Hajin only, from 2 December. Pick it before you deploy. In a Neutral lobby there are no fights between operators: everyone else is marked friendly, and Story Missions run there. A Contested lobby keeps PvP and pays 20% more Player and Weapon XP, rarer container loot and more Lieutenant weapon and key drops; one roadmap also lists Danger Pay cash. X01 is always PvP, even when you go down from a Neutral lobby"),
+   ("Neutral or Contested lobby", "Season 1 Reloaded", "Hajin only, from 2 December. Pick it before you deploy. In a Neutral lobby there are no fights between operators: everyone else is marked friendly, and Story Missions run there. A Contested lobby keeps PvP and pays 20% more Player and Weapon XP, rarer container loot and more Lieutenant weapon and key drops, plus Danger Pay bonus cash each match. X01 is always PvP, even when you go down from a Neutral lobby"),
    ("X01 (Season 1)", "Elevator", "An underground GRANIT Arms facility in Hajin's far north-west, just north of the 14th Political Prison (the Iron Citadel spawn is closest). Open the gate on the east side with the wall switch, use the keypad, and the squad readies up in the elevator. No keycard needed. Inside: Cargo Bay, Control Room, Power Generators, Admin Offices, Main Warehouse and Motor Pool. One exfil plus the Final Exfil; toxic gas spreads after 20 minutes"),
   ])},
  {"id": "ops", "title": "Missions & payouts", "symbol": "target",
@@ -568,7 +568,7 @@ _vd.fob_pictures(items)
 _vd.key_sources(items, markers, CODEX["keys"])
 
 cats = [{"id": c[0], "name": c[1], "symbol": c[2], "color": c[3], "visible": c[5], **({"blurb": CAT_BLURB[c[0]]} if c[0] in CAT_BLURB else {})} for c in CATS]
-data = {"version": "0.9.62", "updated": "2026-12-02",
+data = {"version": "0.9.63", "updated": "2026-12-02",
         "map": {"image": "hajin_map", "credit": "Map: Activision Hajin DMZ Tac Map"},
         "threatLevels": ["Low", "Medium", "High", "Critical", "Extreme"],
         "categories": cats, "markers": markers, "guide": guide, "items": items, "traitTrees": trees, "traits": traits}

@@ -1,5 +1,5 @@
 {
- "version": "0.9.62",
+ "version": "0.9.63",
  "updated": "2026-12-02",
  "map": {
   "image": "hajin_map",
@@ -6794,20 +6794,20 @@
     },
     {
      "title": "Deep Vault 301 Keycard",
-     "value": "X01",
-     "subtitle": "Legendary. Season 1, in X01: the way into the Deep Vault. The Captain usually drops it, and it isn't used up when you open the gate, so keep it in a Secure Slot",
+     "value": "X01 C2",
+     "subtitle": "Legendary. Season 1, in X01: the way into the Deep Vault, and Room 301 inside. The Captain usually drops it. Opening the gate doesn't use it up, so keep it in a Secure Slot; opening Room 301 is reported to",
      "item": "deep-vault-301-keycard"
     },
     {
      "title": "Encodable Blank Keycard",
      "value": "X01",
-     "subtitle": "Season 1, in X01. Loot one in X01 or print it at the X01 3D Printer in Production Assembly, then encode it at a Keycard Encoder Station: the Supply Depot station (F2) makes Maintenance Access or Executive Access, the Data Center station (I5) makes Engineering Access or Audit Officer Access. What Engineering Access opens isn't known yet",
+     "subtitle": "Epic. Season 1, in X01. Loot one in X01 or print it at the X01 3D Printer in Production Assembly, then encode it at a Keycard Encoder Station: the Supply Depot station (F2) makes Maintenance Access or Executive Access, the Data Center station (I5) makes Engineering Access or Audit Officer Access. Engineering Access makes the Small Test Chamber Keycard",
      "item": "encodable-blank-keycard"
     },
     {
      "title": "X01 Maintenance Room Keycard",
      "value": "X01 E5",
-     "subtitle": "Season 1, in X01. Encoded at the Supply Depot station. Opens the Maintenance Room at the top of Production Assembly, next to fenced pipework; guides don't agree which floor, or whether the card is Rare or Epic",
+     "subtitle": "Rare. Season 1, in X01. Encoded as Maintenance Access at the Supply Depot station. Opens the Maintenance Room on the third floor of Production Assembly, next to fenced pipework. A few guides list the card as Epic",
      "item": "x01-maintenance-room-keycard"
     },
     {
@@ -6819,25 +6819,25 @@
     {
      "title": "X01 Executive Room Keycard",
      "value": "X01 C5",
-     "subtitle": "Legendary. Season 1, in X01. Encoded as Executive Access at the Supply Depot station. Opens the Executive Room on the second floor of the Admin Offices; players report the Deep Vault 406 Keycard on its desk every time",
+     "subtitle": "Legendary. Season 1, in X01. Encoded as Executive Access at the Supply Depot station. Opens the Executive Room on the second floor of the Admin Offices; players report the Deep Vault 406 Keycard on its desk, though not every match",
      "item": "x01-executive-room-keycard"
     },
     {
      "title": "Deep Vault 106 Keycard",
-     "value": "X01",
-     "subtitle": "Season 1, in X01. One of the three Deep Vault keycards. Players report it drops from the Data Center's Lieutenant, Knuckle, though one guide names a different Lieutenant",
+     "value": "X01 D2",
+     "subtitle": "Legendary. Season 1, in X01. Opens the Deep Vault gate and Room 106. Some guides say the Data Center's Lieutenant, Knuckle, drops it; where it first turns up isn't confirmed",
      "item": "deep-vault-106-keycard"
     },
     {
      "title": "Deep Vault 406 Keycard",
      "value": "X01",
-     "subtitle": "Season 1, in X01. One of the three Deep Vault keycards: on the desk in the Executive Room, which needs an Executive Access keycard. The Executive card alone doesn't open the vault",
+     "subtitle": "Legendary. Season 1, in X01. Opens the Deep Vault gate and Room 406 (up the stairs marked 4); opening the room uses it up. Reported on the desk in the Executive Room, which needs an Executive Access keycard, though not every match",
      "item": "deep-vault-406-keycard"
     },
     {
      "title": "X01 Vault DRC Locker",
      "value": "X01 C2",
-     "subtitle": "Ultra. New in Season 1. The DRC Weapons Locker in the Deep Vault's Core Room, X01. The Hajin DRC keys and the numbered Deep Vault keycards don't open it. Where it drops isn't known yet; players report rare finds in X01 lockers and containers",
+     "subtitle": "Ultra. New in Season 1. The DRC Weapons Locker in the Deep Vault's Core Room, X01. The Hajin DRC keys and the numbered Deep Vault keycards don't open it. Where it drops isn't confirmed: one player reports it from Blix and another from a jacket",
      "item": "x01-vault-drc-locker"
     },
     {
@@ -7118,7 +7118,7 @@
     {
      "title": "Neutral or Contested lobby",
      "value": "Season 1 Reloaded",
-     "subtitle": "Hajin only, from 2 December. Pick it before you deploy. In a Neutral lobby there are no fights between operators: everyone else is marked friendly, and Story Missions run there. A Contested lobby keeps PvP and pays 20% more Player and Weapon XP, rarer container loot and more Lieutenant weapon and key drops; one roadmap also lists Danger Pay cash. X01 is always PvP, even when you go down from a Neutral lobby"
+     "subtitle": "Hajin only, from 2 December. Pick it before you deploy. In a Neutral lobby there are no fights between operators: everyone else is marked friendly, and Story Missions run there. A Contested lobby keeps PvP and pays 20% more Player and Weapon XP, rarer container loot and more Lieutenant weapon and key drops, plus Danger Pay bonus cash each match. X01 is always PvP, even when you go down from a Neutral lobby"
     },
     {
      "title": "X01 (Season 1)",
@@ -8092,7 +8092,7 @@
      "tips": [
       "Nylon Laminate you bring in, drop and pick up again counts"
      ],
-     "pageReward": "$20,000, a Triage Kit (Basic, by one guide), an Operator Rescue Beacon and a Weapon Insurance Contract",
+     "pageReward": "$20,000 and a Basic Triage Kit; some guides add an Operator Rescue Beacon and a Weapon Insurance Contract",
      "objectives": [
       "Print or extract 2 Nylon Laminate (you can bring them in, drop them and pick them up)",
       "Gather Structural Alloy",
@@ -8106,7 +8106,7 @@
      "tips": [
       "Rice Mills usually has an enemy with an RPG"
      ],
-     "pageReward": "$20,000, a Triage Kit (Basic, by one guide), an Operator Rescue Beacon and a Weapon Insurance Contract",
+     "pageReward": "$20,000 and a Basic Triage Kit; some guides add an Operator Rescue Beacon and a Weapon Insurance Contract",
      "place": "The Grid",
      "objectives": [
       "Take a SAM site at the edge of The Grid",
@@ -8117,7 +8117,7 @@
      "title": "Operation Fallen Ember",
      "group": "DMZ Orders: Page 21",
      "check": "op-operation-fallen-ember-2",
-     "pageReward": "$20,000, a Triage Kit (Basic, by one guide), an Operator Rescue Beacon and a Weapon Insurance Contract",
+     "pageReward": "$20,000 and a Basic Triage Kit; some guides add an Operator Rescue Beacon and a Weapon Insurance Contract",
      "place": "Haneul Nuclear Reactor",
      "objectives": [
       "Complete the Operation Fallen Ember Story Mission"
@@ -8729,7 +8729,7 @@
      ],
      "rewards": [
       "Runs 15 December to 5 January",
-      "Hand-ins trade for high-value items: guides name Large Weapon Backpacks, Survivor Boxes, 3.5-Plate Armor Vests and Deep Vault 406 keycards. Finishing every request earns the Advanced SERE Kit"
+      "Hand-ins trade for high-value items: Call of Duty names Gilded Guardians of Allegiance, Survivor Boxes, Deep Vault 406 Keycards, Large Weapon Backpacks, Door Breacher Charges and 3.5-Plate Armor Vests. Finishing every request earns the Advanced SERE Kit"
      ]
     },
     {
@@ -8757,7 +8757,7 @@
       "Use it at the 3D Printer for high-value gear"
      ],
      "rewards": [
-      "From 11 December (one guide says 9 December)",
+      "From 11 December",
       "What it prints isn't known yet"
      ]
     }
@@ -10475,9 +10475,11 @@
    "name": "Deep Vault 106 Keycard",
    "kind": "Key",
    "symbol": "key.fill",
-   "note": "One of the three Deep Vault keycards. Players report it drops from the Data Center's Lieutenant, Knuckle, though one guide names a different Lieutenant",
-   "grid": "X01",
-   "value": 100
+   "rarity": "Legendary",
+   "note": "Season 1, in X01. Opens the Deep Vault gate and Room 106. Some guides say the Data Center's Lieutenant, Knuckle, drops it; where it first turns up isn't confirmed",
+   "grid": "X01 D2",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1"
   },
   {
    "id": "deep-vault-301-keycard",
@@ -10485,8 +10487,8 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Legendary",
-   "note": "Season 1, in X01: the way into the Deep Vault. The Captain usually drops it, and it isn't used up when you open the gate, so keep it in a Secure Slot",
-   "grid": "X01",
+   "note": "Season 1, in X01: the way into the Deep Vault, and Room 301 inside. The Captain usually drops it. Opening the gate doesn't use it up, so keep it in a Secure Slot; opening Room 301 is reported to",
+   "grid": "X01 C2",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1"
   },
@@ -10495,9 +10497,11 @@
    "name": "Deep Vault 406 Keycard",
    "kind": "Key",
    "symbol": "key.fill",
-   "note": "One of the three Deep Vault keycards: on the desk in the Executive Room, which needs an Executive Access keycard. The Executive card alone doesn't open the vault",
+   "rarity": "Legendary",
+   "note": "Season 1, in X01. Opens the Deep Vault gate and Room 406 (up the stairs marked 4); opening the room uses it up. Reported on the desk in the Executive Room, which needs an Executive Access keycard, though not every match",
    "grid": "X01",
-   "value": 100
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1"
   },
   {
    "id": "defibrillator",
@@ -10813,9 +10817,11 @@
    ],
    "effect": "Season 1. Printed only at the X01 3D Printer in Production Assembly, or looted in X01, then encoded at a Keycard Encoder Station in the Supply Depot or the Data Center. Cost from guides, not confirmed in game yet",
    "symbol": "key.fill",
-   "note": "Loot one in X01 or print it at the X01 3D Printer in Production Assembly, then encode it at a Keycard Encoder Station: the Supply Depot station (F2) makes Maintenance Access or Executive Access, the Data Center station (I5) makes Engineering Access or Audit Officer Access. What Engineering Access opens isn't known yet",
+   "rarity": "Epic",
+   "note": "Season 1, in X01. Loot one in X01 or print it at the X01 3D Printer in Production Assembly, then encode it at a Keycard Encoder Station: the Supply Depot station (F2) makes Maintenance Access or Executive Access, the Data Center station (I5) makes Engineering Access or Audit Officer Access. Engineering Access makes the Small Test Chamber Keycard",
    "grid": "X01",
-   "value": 100
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/vault-armory.png?v=1"
   },
   {
    "id": "encrypted-archive",
@@ -13764,7 +13770,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Legendary",
-   "note": "Season 1, in X01. Encoded as Executive Access at the Supply Depot station. Opens the Executive Room on the second floor of the Admin Offices; players report the Deep Vault 406 Keycard on its desk every time",
+   "note": "Season 1, in X01. Encoded as Executive Access at the Supply Depot station. Opens the Executive Room on the second floor of the Admin Offices; players report the Deep Vault 406 Keycard on its desk, though not every match",
    "grid": "X01 C5",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1"
@@ -13774,9 +13780,11 @@
    "name": "X01 Maintenance Room Keycard",
    "kind": "Key",
    "symbol": "key.fill",
-   "note": "Encoded at the Supply Depot station. Opens the Maintenance Room at the top of Production Assembly, next to fenced pipework; guides don't agree which floor, or whether the card is Rare or Epic",
+   "rarity": "Rare",
+   "note": "Season 1, in X01. Encoded as Maintenance Access at the Supply Depot station. Opens the Maintenance Room on the third floor of Production Assembly, next to fenced pipework. A few guides list the card as Epic",
    "grid": "X01 E5",
-   "value": 100
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
   },
   {
    "id": "x01-vault-drc-locker",
@@ -13784,7 +13792,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Ultra",
-   "note": "New in Season 1. The DRC Weapons Locker in the Deep Vault's Core Room, X01. The Hajin DRC keys and the numbered Deep Vault keycards don't open it. Where it drops isn't known yet; players report rare finds in X01 lockers and containers",
+   "note": "New in Season 1. The DRC Weapons Locker in the Deep Vault's Core Room, X01. The Hajin DRC keys and the numbered Deep Vault keycards don't open it. Where it drops isn't confirmed: one player reports it from Blix and another from a jacket",
    "grid": "X01 C2",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/air-base-drc-weapons-locker.png?v=1"
