@@ -993,7 +993,7 @@ final class TrackerViewModel: ObservableObject {
         return carrying.count == withObjectives.count ? .allModes : .only(carrying)
     }
 
-    func liveObjectives(mode: String, at now: Date = Date()) -> [LiveObjective] {
+    func liveObjectives(mode: String, at now: Date = .appNow) -> [LiveObjective] {
         (modes[mode]?.objectives ?? []).flatMap { category in
             category.items
                 .filter { $0.window(at: now) == .live }

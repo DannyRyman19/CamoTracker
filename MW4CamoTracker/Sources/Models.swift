@@ -353,7 +353,7 @@ struct ChallengeItem: Codable, Identifiable {
 
     enum Window { case undated, upcoming, live, ended }
 
-    func window(at now: Date = Date()) -> Window {
+    func window(at now: Date = .appNow) -> Window {
         let day = ChallengeItem.dayFormatter
         let start = starts.flatMap(day.date(from:))
         // `ends` is inclusive: live until the end of that day (UTC).
@@ -422,4 +422,18 @@ struct LiveObjective: Identifiable, Hashable {
 
     static func == (a: LiveObjective, b: LiveObjective) -> Bool { a.id == b.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
+}
+
+extension Date {
+    /// Now, or in a DEBUG screenshot run the day `SS_NOW` names (yyyy-MM-dd,
+    /// at noon), so a store shot isn't dated by an event ending that day.
+    static var appNow: Date {
+        #if DEBUG
+        if let day = ProcessInfo.processInfo.environment["SS_NOW"],
+           let date = ChallengeItem.dayFormatter.date(from: day) {
+            return date.addingTimeInterval(12 * 3600)
+        }
+        #endif
+        return Date()
+    }
 }

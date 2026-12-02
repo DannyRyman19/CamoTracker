@@ -47,6 +47,10 @@ object AdConfig {
         "bo6" to ("1ywez0xfa0xzi8it" to "j47i6t7zagu5se2r"),
         "mw3" to ("vfknqgmoft8o1l50" to "8qj6g78pxzlp6imj"),
         "mw2" to ("mxnu45pzxiusesjx" to "s38bz26eyr7x6rf3"),
+        "vanguard" to ("xqoa231t5ayexx79" to "gno9rnwv3ps0rult"),
+        "bocw" to ("ks5uojh0mhwwu9d2" to "o8v0sb3mosd9br7j"),
+        "mw19" to ("mq2x13nezfxutdqm" to "qgfyupc1y8gw6a4d"),
+        "bo2" to ("t9t5y4nrode33b85" to "jrc5f4y6s0vzltjn"),
     )
     val isConfigured: Boolean get() = appKey.isNotEmpty() && defaultBannerUnit.isNotEmpty()
 

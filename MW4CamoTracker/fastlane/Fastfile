@@ -231,6 +231,30 @@ platform :ios do
     )
   end
 
+  desc "Replace only the screenshots that changed (no text, no binary)"
+  lane :screenshots do
+    api_key = app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_content: ENV.fetch("ASC_KEY_P8"),
+      is_key_content_base64: true,
+      in_house: false
+    )
+    # sync_screenshots compares checksums and leaves identical pictures
+    # alone, so a retake of two shots uploads two per language.
+    upload_to_app_store(
+      api_key: api_key,
+      app_identifier: APP_IDENTIFIER,
+      skip_binary_upload: true,
+      skip_metadata: true,
+      sync_screenshots: true,
+      submit_for_review: false,
+      precheck_include_in_app_purchases: false,
+      run_precheck_before_submit: false,
+      force: true
+    )
+  end
+
   desc "Upload the app preview videos to the version being prepared"
   lane :previews do
     # deliver has no support for app previews, so this talks to the App Store

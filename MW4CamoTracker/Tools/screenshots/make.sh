@@ -192,8 +192,13 @@ for LANG_CODE in "${LANGS[@]}"; do
   mkdir -p "$RAW" "$FRAMED"
 
   shot () { # <screen> <name> [category-id] [weapon-id] [KEY=value launch env...]
+    # SS_ONLY="multiplayer games": retake just those shots (the rest keep
+    # the pictures already there). SS_NOW=2026-12-03: the day the app thinks
+    # it is, so an event that ends today doesn't date the shot.
+    if [[ -n "${SS_ONLY:-}" && " $SS_ONLY " != *" $2 "* ]]; then return 0; fi
     local extra=()
     for kv in "${@:5}"; do extra+=("SIMCTL_CHILD_$kv"); done
+    if [[ -n "${SS_NOW:-}" ]]; then extra+=("SIMCTL_CHILD_SS_NOW=$SS_NOW"); fi
     xcrun simctl terminate "$UDID" "$BID" 2>/dev/null || true; sleep 1
     # MW4_PREMIUM=1: no banner and no upsell cards in a store shot
     env SIMCTL_CHILD_MW4_PREMIUM=1 SIMCTL_CHILD_SS_SCREEN="$1" SIMCTL_CHILD_SS_CAT="${3:-}" SIMCTL_CHILD_SS_WEAPON="${4:-}" \
@@ -235,6 +240,21 @@ if [[ $DEVICE == ipad ]]; then MAP_VIEW="1.8,0.52,0.56"; else MAP_VIEW="3.0,0.52
   shot multiplayer category 0 ""    # Assault Rifles list
 
   echo "==> frame [$LANG_CODE, $DEVICE] -> $FRAMED"
+  if [[ -n "${SS_ONLY:-}" ]]; then
+    # Frame only the retaken shots, into a side folder, then move them in
+    ONLY_RAW="$RAW-only"; ONLY_OUT="$RAW-only-framed"
+    rm -rf "$ONLY_RAW" "$ONLY_OUT"; mkdir -p "$ONLY_RAW" "$ONLY_OUT"
+    for n in $SS_ONLY; do cp "$RAW/$n.png" "$ONLY_RAW/"; done
+    SS_DEVICE="$DEVICE" swift Tools/screenshots/frame.swift "$ONLY_RAW" "$ONLY_OUT" "$LANG_CODE"
+    i=1
+    for n in multiplayer games dmzmap scan stats weapon icons widgets category; do
+      if [[ -f "$ONLY_OUT/$n.png" ]]; then
+        if [[ $ALL -eq 1 ]]; then mv "$ONLY_OUT/$n.png" "$FRAMED/${SHOT_PREFIX}${i}_$n${SHOT_SUFFIX}.png"; else mv "$ONLY_OUT/$n.png" "$FRAMED/$n.png"; fi
+      fi
+      i=$((i + 1))
+    done
+    continue
+  fi
   SS_DEVICE="$DEVICE" swift Tools/screenshots/frame.swift "$RAW" "$FRAMED" "$LANG_CODE"
 
   if [[ $ALL -eq 1 ]]; then

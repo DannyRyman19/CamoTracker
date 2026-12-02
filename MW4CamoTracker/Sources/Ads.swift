@@ -24,6 +24,10 @@ enum AdConfig {
         "bo7": (banner: "ptql35gzi327ljk0", interstitial: "cjumwhahmkvyqb0p"),
         "mw3": (banner: "fzh0m7bvvjd7u5rg", interstitial: "t5rixa2399wftbly"),
         "mw2": (banner: "impfaytqdb01ovju", interstitial: "slla2w42dt4pkdun"),
+        "vanguard": (banner: "wmprfass43u3im43", interstitial: "wsrpg85bpn6vzxgt"),
+        "bocw": (banner: "71odc9mm49keza1x", interstitial: "x0y9r8hr48n6ur7n"),
+        "mw19": (banner: "z3k3uz140rz5nqhp", interstitial: "c10err9fhfd4uqlw"),
+        "bo2": (banner: "ic7fi1ajznge1rxk", interstitial: "y8lmubb05lwy4u9x"),
     ]
 
     /// The placement names set up in the dashboard ("weapons", "stats"...):
