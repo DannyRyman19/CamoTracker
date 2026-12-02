@@ -7811,6 +7811,7 @@
      "title": "How Bulletproof?",
      "group": "DMZ Orders: Page 18",
      "check": "op-how-bulletproof",
+     "pageReward": "$20,000, 2 Nitro Compounds and a SERE Kit",
      "objectives": [
       "Kill 30 soldiers",
       "Kill 15 armored soldiers",
@@ -7824,6 +7825,7 @@
      "tips": [
       "Get to a K9's body before it explodes"
      ],
+     "pageReward": "$20,000, 2 Nitro Compounds and a SERE Kit",
      "place": "NuriGO Mall",
      "objectives": [
       "Kill 10 K9 enemies during Operation Shopping Hacks",
@@ -7837,6 +7839,7 @@
      "tips": [
       "Keys you bring in, drop and pick up again count"
      ],
+     "pageReward": "$20,000, 2 Nitro Compounds and a SERE Kit",
      "objectives": [
       "Find 5 keys (opening any 3 locked doors also counts)"
      ]
@@ -7851,6 +7854,7 @@
        "qty": 1
       }
      ],
+     "pageReward": "$20,000, 2 Binding Catalyst and an Explosives Equipment Kit",
      "objectives": [
       "Find or print 5 Electronic Sensors and Structural Alloy",
       "Print a UAV"
@@ -7860,6 +7864,7 @@
      "title": "Philanthropist",
      "group": "DMZ Orders: Page 19",
      "check": "op-philanthropist",
+     "pageReward": "$20,000, 2 Binding Catalyst and an Explosives Equipment Kit",
      "objectives": [
       "Complete the weekly Random Mission Deploy 3 times"
      ]
@@ -7871,6 +7876,7 @@
      "tips": [
       "The same SAM site can be taken again"
      ],
+     "pageReward": "$20,000, 2 Binding Catalyst and an Explosives Equipment Kit",
      "objectives": [
       "Capture 6 SAM sites",
       "Clear 4 Compounds",
@@ -7952,6 +7958,7 @@
      "title": "DRC",
      "group": "DMZ Orders: Page 22",
      "check": "op-drc",
+     "pageReward": "$20,000, 2 High-Tenacity Fibers and an Explosives Equipment Kit",
      "objectives": [
       "Loot a DRC Weapon Locker (Chang-san Air Base Armory, Haneul Nuclear Reactor or NuriGO Mall labs)"
      ]
@@ -7960,6 +7967,7 @@
      "title": "Unstoppable",
      "group": "DMZ Orders: Page 22",
      "check": "op-unstoppable",
+     "pageReward": "$20,000, 2 High-Tenacity Fibers and an Explosives Equipment Kit",
      "objectives": [
       "Kill 10 Commanders",
       "Kill 15 Lieutenants",
@@ -7973,6 +7981,7 @@
      "tips": [
       "Stay until the final exfil once the timer runs out"
      ],
+     "pageReward": "$20,000, 2 High-Tenacity Fibers and an Explosives Equipment Kit",
      "place": "Haneul Nuclear Reactor",
      "objectives": [
       "Loot containers at the reactor with at least a purple Gas Mask",
@@ -9762,6 +9771,15 @@
    ],
    "effect": "Calls in a supply drop",
    "image": "https://camo-track.app/Images/DMZ/care-package.png?v=1"
+  },
+  {
+   "id": "cash-bag",
+   "name": "Cash Bag",
+   "kind": "Valuable",
+   "rarity": "Rare",
+   "value": 1500,
+   "note": "Carry it to extraction in Operation Silent Ledger to bank its money. The casino vault is reported to hold twelve optional bags",
+   "symbol": "diamond.fill"
   },
   {
    "id": "ceramic-pup-of-loyalty",
