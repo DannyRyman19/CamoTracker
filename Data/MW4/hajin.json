@@ -1,6 +1,6 @@
 {
- "version": "0.9.55",
- "updated": "2026-11-12",
+ "version": "0.9.63",
+ "updated": "2026-12-02",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -1428,7 +1428,7 @@
    "name": "The Citadel South Wing",
    "x": 0.182,
    "y": 0.3402,
-   "note": "Uncommon key. Opens the South Wing of the Citadel inside the prison."
+   "note": "Uncommon key, grid B3. Opens the outside door into the South Wing of the Citadel inside the prison."
   },
   {
    "id": "k-reeducation-annex",
@@ -1533,6 +1533,14 @@
    "x": 0.1233,
    "y": 0.5846,
    "note": "Ultra key, grid B6. Opens the DRC Weapons Locker in the secure armory deep in the Chang-san Air Base bunker."
+  },
+  {
+   "id": "k-downtown-branch-lobby",
+   "cat": "key",
+   "name": "Downtown Branch Lobby Main",
+   "x": 0.6744,
+   "y": 0.6906,
+   "note": "Uncommon key, grid G6. Players report it opens the glass doors up the front steps of the Hanex Bank branch, across the street from NuriGO West."
   },
   {
    "id": "k-locked-room",
@@ -5178,7 +5186,7 @@
     },
     {
      "title": "UAV",
-     "subtitle": "Epic. 30 Electronics, 2 Structural Alloy, 5 Electronic Sensors. Shows enemies on the minimap",
+     "subtitle": "Epic. 30 Electronics, 2 Structural Alloy, 5 Electronic Sensors. Shows enemies on the minimap. Disabled inside X01 since the 10 November update",
      "group": "Fire Support",
      "value": "Lv 31",
      "item": "uav"
@@ -5206,7 +5214,7 @@
     },
     {
      "title": "Advanced UAV",
-     "subtitle": "Legendary. 2 Comms Module, 3 Nitro Compounds, 5 Electronic Sensors. An orbital UAV that can't be shot down; shows which way enemies face",
+     "subtitle": "Legendary. 2 Comms Module, 3 Nitro Compounds, 5 Electronic Sensors. An orbital UAV that can't be shot down; shows which way enemies face. Disabled inside X01 since the 10 November update",
      "group": "Fire Support",
      "value": "Find",
      "item": "advanced-uav"
@@ -5288,6 +5296,20 @@
      "value": "Find",
      "image": "https://camo-track.app/Images/DMZ/parachute.png?v=1",
      "item": "parachute"
+    },
+    {
+     "title": "Encodable Blank Keycard",
+     "subtitle": "8 Control Unit, 6 Printed Circuit Board. Season 1. Printed only at the X01 3D Printer in Production Assembly, or looted in X01, then encoded at a Keycard Encoder Station in the Supply Depot or the Data Center. Cost from guides, not confirmed in game yet",
+     "group": "Gear",
+     "value": "X01 printer",
+     "item": "encodable-blank-keycard"
+    },
+    {
+     "title": "Survivor Box",
+     "subtitle": "Ultra. 1 SR-16 Bio Agent Sample, 2 Ballistic Fabric, 3 High-Tenacity Fibers. Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; one guide says the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead",
+     "group": "Gear",
+     "value": "X01 printer",
+     "item": "survivor-box"
     },
     {
      "title": "Biomaterials",
@@ -5558,7 +5580,7 @@
     },
     {
      "title": "SR-16 Bio Agent Sample",
-     "subtitle": "Survivor Box (X01). Where it's found isn't known yet",
+     "subtitle": "Survivor Box (X01). Reported loose on the lab table in Deep Vault Room 406 in X01, though not every match. Some guides also list it as an X01 orders page reward; others say it isn't",
      "value": "Legendary",
      "item": "sr-16-bio-agent-sample"
     },
@@ -5629,7 +5651,7 @@
     {
      "title": "Vendor",
      "value": "Lv 5",
-     "subtitle": "Sells weapons and gear for DMZ Cash, restocking daily. More slots unlock with DMZ level and Vendor Item Upgrades. Seen on day one: night vision goggles $7,000, a built rifle $46,250",
+     "subtitle": "Sells weapons and gear for DMZ Cash, restocking daily. More slots unlock with DMZ level and Vendor Item Upgrades. Seen on day one: night vision goggles $7,000, a built rifle $46,250. Season 1 BlackCell owners get a vendor of their own with extra weapons and gear",
      "links": [
       "night-vision-goggles"
      ]
@@ -6174,7 +6196,7 @@
    "id": "bosses",
    "title": "Bosses",
    "symbol": "scope",
-   "intro": "Lieutenants drop lots of cash, a Dog Tag (picking it up shows your position), sometimes a Key and rarely their weapon. Commanders roam the map; the first kill of each pays cash, and extracting after a kill gives ingredients. Tick a boss once you've taken it down.",
+   "intro": "Lieutenants drop lots of cash, a Dog Tag (picking it up shows your position), sometimes a Key and rarely their weapon. Since the 16 November update a Lieutenant Dog Tag's cash pays every squad member. Commanders roam the map; the first kill of each pays cash, and extracting after a kill gives ingredients. Since Season 1 both finish off downed players, so don't lie near one waiting for a revive. Tick a boss once you've taken it down.",
    "rows": [
     {
      "title": "Gorani",
@@ -6249,9 +6271,10 @@
     },
     {
      "title": "The Chemist",
-     "subtitle": "Based around the Haneul Nuclear Reactor. The Chemist's Secure Armory key opens a bunker by the reactor boathouse",
+     "subtitle": "Based around the Haneul Nuclear Reactor. Drops The Chemist's Dog Tag (Legendary, reported). The Chemist's Secure Armory key opens a bunker by the reactor boathouse",
      "links": [
-      "the-chemists-secure-armory"
+      "the-chemists-secure-armory",
+      "the-chemists-dog-tag"
      ],
      "group": "Lieutenants",
      "check": "boss-the-chemist"
@@ -6264,15 +6287,28 @@
     },
     {
      "title": "Knuckle (Tae-Hyun)",
-     "subtitle": "New in Season 1, with intel on the Boss Board. Where he spawns and what he drops isn't known yet",
+     "subtitle": "New in Season 1, in X01. Holds the Data Center's dark server room behind reinforced glass, hiding behind a riot shield; bring night vision. Players report he drops a Legendary X01 key, but they don't agree which: Chol-Min's Stash Room or a Deep Vault key. Others report a Rezi 12, his backpack and his Dog Tag",
+     "links": [
+      "chol-mins-stash-room",
+      "riot-shield"
+     ],
      "group": "Lieutenants",
      "check": "boss-knuckle-tae-hyun"
     },
     {
      "title": "The Wrench (Chol-Min)",
-     "subtitle": "New in Season 1, with intel on the Boss Board. Where he spawns and what he drops isn't known yet",
+     "subtitle": "New in Season 1, in X01. The Motor Pool: when you push in he runs and climbs into one of the parked tanks, and every tank has to be destroyed, not just disabled, to get at him. Drops the key to Chol-Min's Stash Room on the Motor Pool's upper level; players also report a Type 73, his backpack and his Dog Tag",
+     "links": [
+      "chol-mins-stash-room"
+     ],
      "group": "Lieutenants",
      "check": "boss-the-wrench-chol-min"
+    },
+    {
+     "title": "Blix",
+     "subtitle": "New in Season 1. Only in X01's Deep Vault, and not every match. Players report he drops his dog tag, a Rezi 12 and a backpack",
+     "group": "Lieutenants",
+     "check": "boss-blix"
     },
     {
      "title": "Colossus",
@@ -6304,13 +6340,19 @@
     },
     {
      "title": "The Captain",
-     "subtitle": "New in Season 1. A Juggernaut with an elite guard inside X01. During the Threat Briefing: The Captain event, loot helmet sections from him; they pay out when you exfil, for the whole squad",
+     "subtitle": "New in Season 1. A Juggernaut with an elite guard inside X01. Usually drops the Deep Vault 301 Keycard, the way into the Deep Vault. During the Threat Briefing: The Captain event, loot helmet sections from him; they pay out when you exfil, for the whole squad",
+     "links": [
+      "deep-vault-301-keycard"
+     ],
      "group": "Commanders",
      "check": "boss-the-captain"
     },
     {
      "title": "Wheelson",
-     "subtitle": "New in Season 1. An autonomous robot vehicle in the X01 Logistics Tunnel; destroying it is part of the X01 Door Opener order. What it drops isn't known yet",
+     "subtitle": "New in Season 1. An autonomous robot vehicle in the X01 Logistics Tunnel; destroying it is part of the X01 Door Opener order. Drops a Remote Module, not a keycard: it shuts down the Power Generators console so the emergency gate can be cranked open. One player reported an Epic Power Regulator from the wreck. Since 16 November it no longer targets operators running Viper Sense",
+     "links": [
+      "power-regulator"
+     ],
      "group": "Commanders",
      "check": "boss-wheelson"
     }
@@ -6450,7 +6492,7 @@
     },
     {
      "title": "Gun Store Weapons Locker",
-     "subtitle": "Rare. Opens the three locked cabinets in a gun store basement. Comes in the Explosives and Trap Equipment Kits (DMZ levels 16 and 42)",
+     "subtitle": "Rare. Opens one of the three green lockers in a gun store basement, and is used up. The gun stores are in western Cheongun Village (E4, west of the Police Station toward the casino) and northern Songdo Wharf (I6); look for the winking cartoon mascot holding a gun on the sign. Comes in the Explosives and Trap Equipment Kits (DMZ levels 16 and 42)",
      "item": "gun-store-weapons-locker"
     },
     {
@@ -6479,12 +6521,14 @@
     },
     {
      "title": "Blackmarket Weapons Locker",
-     "subtitle": "Rare. Comes in DMZ level reward kits. Where its door is isn't known yet",
+     "value": "C2",
+     "subtitle": "Rare. A locker in the Black Market stockroom of the Hanrim Village shop, through the green double doors behind the counter; a second Black Market is in the basement in southern Deadtown, B7. Each room has two lockers and a key opens one. Comes in the Recon Equipment Kit (DMZ level 46)",
      "item": "blackmarket-weapons-locker"
     },
     {
      "title": "Underground Propaganda Store Room",
-     "subtitle": "Rare. Where its door is isn't known yet",
+     "value": "B7",
+     "subtitle": "Rare. A blue door among the cells in the Re-Education Center's basement, Deadtown: two doors on separate levers, so pick one. The key turns up as random loot, often in the Re-Education Center's crates",
      "item": "underground-propaganda-store-room"
     },
     {
@@ -6543,8 +6587,15 @@
     },
     {
      "title": "The Citadel South Wing",
-     "subtitle": "Uncommon. The Citadel's South Wing, 14th Political Prison",
+     "value": "B3",
+     "subtitle": "Uncommon. The outside door into the Citadel's South Wing, the Y-shaped building in the 14th Political Prison. Random loot. The keypad to the inner cells is separate and needs its code, not another key. A player found the key on a prison guard",
      "item": "the-citadel-south-wing"
+    },
+    {
+     "title": "Hospital Chemical Lab Key",
+     "value": "F5",
+     "subtitle": "Rare. The chemical lab in the basement morgue of Mirae General Hospital. The chemical lockers inside need their own keys",
+     "item": "hospital-chemical-lab-key"
     },
     {
      "title": "Bank Branch Vault Access",
@@ -6601,28 +6652,33 @@
     },
     {
      "title": "Hoesik Supply Room",
-     "subtitle": "Epic. Reported to open a key-marked building around the rice mill, Imjin Farmland. The exact door isn't known yet",
+     "value": "D8",
+     "subtitle": "Epic. The locked room upstairs in the southernmost two-storey office building at the Rice Mill, Imjin Farmland, not the main mill building: a brown single door beside a pale-blue wall; guides don't agree which floor. Random loot, and used up when you open the door",
      "item": "hoesik-supply-room"
     },
     {
      "title": "Mill Explosives Lab",
-     "subtitle": "Uncommon. The Explosives Lab in the Rice Mill, Imjin Farmland. Its grid square isn't on the key yet",
+     "value": "D8",
+     "subtitle": "Uncommon. The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six). The exact doorway isn't known yet",
      "item": "mill-explosives-lab"
     },
     {
      "title": "The Citadel Side Access",
-     "subtitle": "Uncommon. Found on bodies and in jackets and military duffles. Where its door is isn't known yet",
+     "value": "B3",
+     "subtitle": "Uncommon. Found on bodies and in jackets and military duffles. Reported to open the Citadel's side and roof doors, security grilles with Korean text above them, 14th Political Prison. One guide still lists the door as unconfirmed",
      "item": "the-citadel-side-access"
     },
     {
-     "title": "The Grid Side Access",
-     "subtitle": "Uncommon. Found on bodies and in jackets and military duffles. Where its door is isn't known yet",
-     "item": "the-grid-side-access"
+     "title": "Downtown Branch Lobby Main",
+     "value": "G6",
+     "subtitle": "Uncommon. Found on bodies and in jackets and military duffles. Players report it opens the glass doors up the front steps of the Hanex Bank branch in The Grid, across the street from NuriGO West",
+     "item": "downtown-branch-lobby-main"
     },
     {
-     "title": "Downtown Branch Lobby Main",
-     "subtitle": "Uncommon. Found on bodies and in jackets and military duffles. Where its door is isn't known yet",
-     "item": "downtown-branch-lobby-main"
+     "title": "The Grid Side Access",
+     "value": "G6",
+     "subtitle": "Uncommon. Players report it opens the door on the west side of The Grid, past the security blockade, straight into the Netshin Tech Complex. Found on bodies and in jackets and military duffles",
+     "item": "the-grid-side-access"
     },
     {
      "title": "Field Depot",
@@ -6645,7 +6701,7 @@
     {
      "title": "Gangbyeon Apartment B",
      "value": "G7",
-     "subtitle": "Uncommon. Opens Gangbyeon Apartment B in the Hajin River Heights compound",
+     "subtitle": "Uncommon. Opens Gangbyeon Apartment B in the Hajin River Heights compound. One guide reports the key turning up in Gangbyeon Apartment A next door",
      "item": "gangbyeon-apartment-b"
     },
     {
@@ -6655,7 +6711,7 @@
     },
     {
      "title": "Police Station Key",
-     "subtitle": "Comes in the Recon Equipment Kit (DMZ level 19). Where its door is isn't known yet",
+     "subtitle": "Comes in the Recon Equipment Kit (DMZ level 19). Reported to open the Police Station Armory in the basement of the Pyonghwa Village station, and some say the Revolution Dam one too",
      "item": "police-station-key"
     },
     {
@@ -6684,6 +6740,7 @@
     },
     {
      "title": "Hanwoori Art Records Room",
+     "value": "G7",
      "subtitle": "Rare. The ground-floor records room of the Hanwoori Design Complex, The Grid",
      "item": "hanwoori-art-records-room"
     },
@@ -6701,8 +6758,15 @@
     },
     {
      "title": "The Citadel Main Control Room",
+     "value": "B3",
      "subtitle": "Uncommon. The Citadel's main control room. Players find it after the East Wing's four-core K9 terminal sequence",
      "item": "the-citadel-main-control-room"
+    },
+    {
+     "title": "Small Test Chamber Keycard",
+     "value": "X01 F4",
+     "subtitle": "Epic. Made by encoding an Encodable Blank Keycard as Engineering Access at the Data Center's Keycard Encoder Station (X01 I5); the Supply Depot station doesn't offer it. Opens a room in the Tech Lab, in front of the security checkpoints: a safe and two weapon lockers reported. Used up when the door opens. One player saw Engineering Access show X0 afterwards, so it may be one per deployment",
+     "item": "small-test-chamber-keycard"
     },
     {
      "title": "The Citadel Secondary Control Room",
@@ -6711,9 +6775,82 @@
      "item": "the-citadel-secondary-control-room"
     },
     {
+     "title": "Kang's Arms Incinerator",
+     "value": "B3",
+     "subtitle": "Legendary. Reported to open the fortified incinerator room in the Citadel's northwestern wing, 14th Political Prison. B3 is a search square, not an exact door. Where to get the key isn't known yet",
+     "item": "kangs-arms-incinerator"
+    },
+    {
      "title": "South Block Armory",
+     "value": "B3",
      "subtitle": "Legendary. An armory in the Citadel. Players have found the key on the main control room's counter",
      "item": "south-block-armory"
+    },
+    {
+     "title": "Chol-Min's Stash Room",
+     "value": "X01 E7",
+     "subtitle": "Legendary. Season 1, in X01: the stash room on the Motor Pool's upper level (floor 2), west of the tanks The Wrench hides in. Players report a Legendary Swaegolja LMG inside. The Wrench drops the key, though some say Knuckle does",
+     "item": "chol-mins-stash-room"
+    },
+    {
+     "title": "Deep Vault 301 Keycard",
+     "value": "X01 C2",
+     "subtitle": "Legendary. Season 1, in X01: the way into the Deep Vault, and Room 301 inside. The Captain usually drops it. Opening the gate doesn't use it up, so keep it in a Secure Slot; opening Room 301 is reported to",
+     "item": "deep-vault-301-keycard"
+    },
+    {
+     "title": "Encodable Blank Keycard",
+     "value": "X01",
+     "subtitle": "Epic. Season 1, in X01. Loot one in X01 or print it at the X01 3D Printer in Production Assembly, then encode it at a Keycard Encoder Station: the Supply Depot station (F2) makes Maintenance Access or Executive Access, the Data Center station (I5) makes Engineering Access or Audit Officer Access. Engineering Access makes the Small Test Chamber Keycard",
+     "item": "encodable-blank-keycard"
+    },
+    {
+     "title": "X01 Maintenance Room Keycard",
+     "value": "X01 E5",
+     "subtitle": "Rare. Season 1, in X01. Encoded as Maintenance Access at the Supply Depot station. Opens the Maintenance Room on the third floor of Production Assembly, next to fenced pipework. A few guides list the card as Epic",
+     "item": "x01-maintenance-room-keycard"
+    },
+    {
+     "title": "X01 Audit Room Keycard",
+     "value": "X01 G5",
+     "subtitle": "Epic. Season 1, in X01. Encoded as Audit Officer Access at the Data Center station. Opens the Audit Room up the stairwell on the east side of the Main Warehouse hall",
+     "item": "x01-audit-room-keycard"
+    },
+    {
+     "title": "X01 Executive Room Keycard",
+     "value": "X01 C5",
+     "subtitle": "Legendary. Season 1, in X01. Encoded as Executive Access at the Supply Depot station. Opens the Executive Room on the second floor of the Admin Offices; players report the Deep Vault 406 Keycard on its desk, though not every match",
+     "item": "x01-executive-room-keycard"
+    },
+    {
+     "title": "Deep Vault 106 Keycard",
+     "value": "X01 D2",
+     "subtitle": "Legendary. Season 1, in X01. Opens the Deep Vault gate and Room 106. Some guides say the Data Center's Lieutenant, Knuckle, drops it; where it first turns up isn't confirmed",
+     "item": "deep-vault-106-keycard"
+    },
+    {
+     "title": "Deep Vault 406 Keycard",
+     "value": "X01",
+     "subtitle": "Legendary. Season 1, in X01. Opens the Deep Vault gate and Room 406 (up the stairs marked 4); opening the room uses it up. Reported on the desk in the Executive Room, which needs an Executive Access keycard, though not every match",
+     "item": "deep-vault-406-keycard"
+    },
+    {
+     "title": "X01 Vault DRC Locker",
+     "value": "X01 C2",
+     "subtitle": "Ultra. New in Season 1. The DRC Weapons Locker in the Deep Vault's Core Room, X01. The Hajin DRC keys and the numbered Deep Vault keycards don't open it. Where it drops isn't confirmed: one player reports it from Blix and another from a jacket",
+     "item": "x01-vault-drc-locker"
+    },
+    {
+     "title": "Superintendent's Office",
+     "value": "X01 F4",
+     "subtitle": "Epic. Season 1, in X01. Opens the office across the raised platform in the Main Warehouse: climb the crate and low wall, follow the railing past the blue barrels and look for the green card reader. One opening gave Human Trial Records: R-18 from a shelf. Where to find the card isn't known yet",
+     "item": "superintendents-office"
+    },
+    {
+     "title": "Archive Closet",
+     "value": "X01",
+     "subtitle": "Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Players report it as Epic with H5 on the card. Where to find the card isn't known yet",
+     "item": "archive-closet"
     }
    ]
   },
@@ -6857,6 +6994,18 @@
      "item": "medkit"
     },
     {
+     "title": "Cash Bag",
+     "value": "$1,500",
+     "subtitle": "Rare. Carried out of the casino vault during Silent Ledger",
+     "item": "cash-bag"
+    },
+    {
+     "title": "North Korean Bayonet",
+     "value": "$1,000",
+     "subtitle": "Uncommon. Players report it in the trench line between Hajin City and the Haneul Nuclear Reactor; it isn't always there",
+     "item": "north-korean-bayonet"
+    },
+    {
      "title": "Keys",
      "value": "$100",
      "subtitle": "Every key sells for $100"
@@ -6965,6 +7114,11 @@
      "title": "Cargo Plane",
      "value": "$100,000",
      "subtitle": "Pick your exact drop point. Unlocked by Operation Fallen Ember"
+    },
+    {
+     "title": "Neutral or Contested lobby",
+     "value": "Season 1 Reloaded",
+     "subtitle": "Hajin only, from 2 December. Pick it before you deploy. In a Neutral lobby there are no fights between operators: everyone else is marked friendly, and Story Missions run there. A Contested lobby keeps PvP and pays 20% more Player and Weapon XP, rarer container loot and more Lieutenant weapon and key drops, plus Danger Pay bonus cash each match. X01 is always PvP, even when you go down from a Neutral lobby"
     },
     {
      "title": "X01 (Season 1)",
@@ -7811,6 +7965,7 @@
      "title": "How Bulletproof?",
      "group": "DMZ Orders: Page 18",
      "check": "op-how-bulletproof",
+     "pageReward": "$20,000, 2 Nitro Compounds and a SERE Kit",
      "objectives": [
       "Kill 30 soldiers",
       "Kill 15 armored soldiers",
@@ -7824,6 +7979,7 @@
      "tips": [
       "Get to a K9's body before it explodes"
      ],
+     "pageReward": "$20,000, 2 Nitro Compounds and a SERE Kit",
      "place": "NuriGO Mall",
      "objectives": [
       "Kill 10 K9 enemies during Operation Shopping Hacks",
@@ -7837,6 +7993,7 @@
      "tips": [
       "Keys you bring in, drop and pick up again count"
      ],
+     "pageReward": "$20,000, 2 Nitro Compounds and a SERE Kit",
      "objectives": [
       "Find 5 keys (opening any 3 locked doors also counts)"
      ]
@@ -7851,6 +8008,7 @@
        "qty": 1
       }
      ],
+     "pageReward": "$20,000, 2 Binding Catalyst and an Explosives Equipment Kit",
      "objectives": [
       "Find or print 5 Electronic Sensors and Structural Alloy",
       "Print a UAV"
@@ -7860,6 +8018,7 @@
      "title": "Philanthropist",
      "group": "DMZ Orders: Page 19",
      "check": "op-philanthropist",
+     "pageReward": "$20,000, 2 Binding Catalyst and an Explosives Equipment Kit",
      "objectives": [
       "Complete the weekly Random Mission Deploy 3 times"
      ]
@@ -7871,6 +8030,7 @@
      "tips": [
       "The same SAM site can be taken again"
      ],
+     "pageReward": "$20,000, 2 Binding Catalyst and an Explosives Equipment Kit",
      "objectives": [
       "Capture 6 SAM sites",
       "Clear 4 Compounds",
@@ -7881,6 +8041,7 @@
      "title": "Ears Everywhere",
      "group": "DMZ Orders: Page 20",
      "check": "op-ears-everywhere",
+     "pageReward": "$20,000, a 3-Plate Armor Vest and a Bomb Glider",
      "place": "Cheonwang Peak Array",
      "objectives": [
       "Hack the Communications Broadcast System on the OBN TV building's second floor",
@@ -7891,6 +8052,7 @@
      "title": "The Vault",
      "group": "DMZ Orders: Page 20",
      "check": "op-the-vault-2",
+     "pageReward": "$20,000, a 3-Plate Armor Vest and a Bomb Glider",
      "place": "Wolves Stadium, Hanex Branch Bank",
      "objectives": [
       "Find a Battery and put it in the Electric Panel",
@@ -7905,6 +8067,7 @@
      "tips": [
       "A Shock Stick works on it once the DDOS is used up"
      ],
+     "pageReward": "$20,000, a 3-Plate Armor Vest and a Bomb Glider",
      "objectives": [
       "Hit a tank with a DDOS 3 times",
       "Destroy it with a rocket launcher (RPG or JOKR)"
@@ -7929,6 +8092,7 @@
      "tips": [
       "Nylon Laminate you bring in, drop and pick up again counts"
      ],
+     "pageReward": "$20,000 and a Basic Triage Kit; some guides add an Operator Rescue Beacon and a Weapon Insurance Contract",
      "objectives": [
       "Print or extract 2 Nylon Laminate (you can bring them in, drop them and pick them up)",
       "Gather Structural Alloy",
@@ -7942,6 +8106,7 @@
      "tips": [
       "Rice Mills usually has an enemy with an RPG"
      ],
+     "pageReward": "$20,000 and a Basic Triage Kit; some guides add an Operator Rescue Beacon and a Weapon Insurance Contract",
      "place": "The Grid",
      "objectives": [
       "Take a SAM site at the edge of The Grid",
@@ -7949,9 +8114,20 @@
      ]
     },
     {
+     "title": "Operation Fallen Ember",
+     "group": "DMZ Orders: Page 21",
+     "check": "op-operation-fallen-ember-2",
+     "pageReward": "$20,000 and a Basic Triage Kit; some guides add an Operator Rescue Beacon and a Weapon Insurance Contract",
+     "place": "Haneul Nuclear Reactor",
+     "objectives": [
+      "Complete the Operation Fallen Ember Story Mission"
+     ]
+    },
+    {
      "title": "DRC",
      "group": "DMZ Orders: Page 22",
      "check": "op-drc",
+     "pageReward": "$20,000, 2 High-Tenacity Fibers and an Explosives Equipment Kit",
      "objectives": [
       "Loot a DRC Weapon Locker (Chang-san Air Base Armory, Haneul Nuclear Reactor or NuriGO Mall labs)"
      ]
@@ -7960,6 +8136,7 @@
      "title": "Unstoppable",
      "group": "DMZ Orders: Page 22",
      "check": "op-unstoppable",
+     "pageReward": "$20,000, 2 High-Tenacity Fibers and an Explosives Equipment Kit",
      "objectives": [
       "Kill 10 Commanders",
       "Kill 15 Lieutenants",
@@ -7973,6 +8150,7 @@
      "tips": [
       "Stay until the final exfil once the timer runs out"
      ],
+     "pageReward": "$20,000, 2 High-Tenacity Fibers and an Explosives Equipment Kit",
      "place": "Haneul Nuclear Reactor",
      "objectives": [
       "Loot containers at the reactor with at least a purple Gas Mask",
@@ -8243,6 +8421,32 @@
      ]
     },
     {
+     "title": "Domino Protocol",
+     "group": "Dynamic Ops",
+     "objectives": [
+      "Kill the two marked HVTs and collect their intel",
+      "Follow the Lieutenant marker it gives",
+      "Kill the Lieutenant"
+     ],
+     "rewards": [
+      "$10,000 to $20,000",
+      "Supply Drop"
+     ]
+    },
+    {
+     "title": "Toxic Intercept",
+     "group": "Dynamic Ops",
+     "objectives": [
+      "Recover the drive and decrypt it, defending the transfer",
+      "Request fuel at the marked UAV Tower",
+      "Take the marked fuel tanker and deliver it"
+     ],
+     "rewards": [
+      "$10,000 to $20,000",
+      "Supply Drop"
+     ]
+    },
+    {
      "title": "Chemical Denial",
      "group": "Dynamic Ops",
      "place": "Tank Depot, Chang-san Air Base bunker",
@@ -8281,6 +8485,74 @@
      "group": "Dynamic Ops",
      "objectives": [
       "Head to the target area"
+     ],
+     "rewards": [
+      "$10,000 to $20,000",
+      "Supply Drop"
+     ]
+    },
+    {
+     "title": "Ghost Shipment",
+     "group": "Dynamic Ops",
+     "place": "14th Political Prison and the Citadel",
+     "objectives": [
+      "Kill the marked HVT and take the Classified Orders",
+      "Capture the SAM site and hold it until it shoots the helicopter down",
+      "Loot the Lieutenant's cargo container"
+     ],
+     "rewards": [
+      "$10,000 to $20,000",
+      "Supply Drop"
+     ]
+    },
+    {
+     "title": "Ignition Point",
+     "group": "Dynamic Ops",
+     "objectives": [
+      "Reach the target area",
+      "Some routes add: take the bomb from the dead drop (a white dumpster in the industrial yard by the gas station) and plant it"
+     ],
+     "rewards": [
+      "$10,000 to $20,000",
+      "Supply Drop"
+     ]
+    },
+    {
+     "title": "Sky Heist",
+     "group": "Dynamic Ops",
+     "place": "Songdo Wharf phone (reported)",
+     "objectives": [
+      "Find the intel",
+      "Kill the helicopter pilot and take his keys",
+      "Unlock the heavy chopper and fly it to exfil before the timer (about 3:45) runs out"
+     ],
+     "rewards": [
+      "$10,000 to $20,000",
+      "Supply Drop"
+     ]
+    },
+    {
+     "title": "Special Delivery",
+     "group": "Dynamic Ops",
+     "objectives": [
+      "Collect 3 bomb parts (Songdo Wharf, a dead drop and a hidden cache in the Construction Zone reported)",
+      "Build the bomb at the marked workbench",
+      "Capture a UAV Tower",
+      "Plant the bomb on the mobile launcher (Shoreline Station reported) and hold out for about a minute"
+     ],
+     "rewards": [
+      "$10,000 to $20,000",
+      "Supply Drop"
+     ]
+    },
+    {
+     "title": "Viral Reckoning",
+     "group": "Dynamic Ops",
+     "objectives": [
+      "Kill the HVT and take the enemy radio",
+      "Use it to find the scientist, open the keypad door (the code is in your objective) and rescue them",
+      "Defend the landing zone until the chopper arrives",
+      "Plant an explosive on the biological weapon, or leave on the chopper for partial credit"
      ],
      "rewards": [
       "$10,000 to $20,000",
@@ -8348,9 +8620,149 @@
      "rewards": [
       "A working truck"
      ]
+    },
+    {
+     "title": "Loot Radio Tower",
+     "group": "Side Ops",
+     "place": "Any marked radio tower",
+     "objectives": [
+      "Climb the tower",
+      "Use the panel at the top"
+     ],
+     "rewards": [
+      "Guides say $2,000 since the 30 October update"
+     ]
+    },
+    {
+     "title": "Crack Safe",
+     "group": "Side Ops",
+     "objectives": [
+      "Find the marked safe",
+      "Open it"
+     ],
+     "rewards": [
+      "Guides say $2,000 since the 30 October update"
+     ]
+    },
+    {
+     "title": "Clear the Military Compound",
+     "group": "Side Ops",
+     "place": "Any marked Compound",
+     "objectives": [
+      "Clear the Compound of enemies"
+     ],
+     "rewards": [
+      "Guides say $2,000 since the 30 October update"
+     ]
+    },
+    {
+     "title": "Threat Briefing: Battle Tank",
+     "group": "Threat Briefings",
+     "place": "Hajin roads and highways",
+     "objectives": [
+      "Destroy a Battle Tank",
+      "Loot the Reactive Armor Fragment from the wreck's hatch, one per deployment",
+      "Extract with it"
+     ],
+     "links": [
+      "3-plate-armor-vest",
+      "self-revive-kit",
+      "parachute",
+      "large-secure-backpack"
+     ],
+     "rewards": [
+      "Ran 6 to 12 November; guides say it comes back and keeps your progress",
+      "Reported rewards: 1 fragment 2 3-Plate Armor Vests, 3 fragments 2 Self-Revive Kits, 5 fragments 2 Parachutes, 7 fragments 2 Large Secure Backpacks, 10 fragments the Advanced SERE Kit"
+     ]
+    },
+    {
+     "title": "Threat Briefing: The Captain",
+     "group": "Threat Briefings",
+     "place": "X01",
+     "objectives": [
+      "Kill The Captain",
+      "Loot the Prototype Helmet sections he drops",
+      "Extract with them; they pay out for the whole squad"
+     ],
+     "links": [
+      "large-backpack",
+      "self-revive-kit",
+      "tempered-armor-vest",
+      "argonaut-armor"
+     ],
+     "rewards": [
+      "Started 24 November; one wiki says it runs to 2 December",
+      "Reported rewards: 1 helmet 2 Large Backpacks, 3 helmets 2 Self-Revive Kits, 5 helmets 2 Tempered Armor Vests, 7 helmets Argonaut Armor, 10 helmets the Advanced SERE Kit"
+     ]
+    },
+    {
+     "title": "Threat Briefing: Deathstalker",
+     "group": "Threat Briefings",
+     "place": "Hajin",
+     "objectives": [
+      "Shoot down the Deathstalker Commander; launchers or heavy weapons work best",
+      "Search the wreck for the Agentic Targeting Core",
+      "Extract with it, over as many deployments as it takes"
+     ],
+     "links": [
+      "fulton-drop-marker",
+      "medkit",
+      "3-plate-ballistic-gel-vest",
+      "medium-secure-backpack"
+     ],
+     "rewards": [
+      "Runs 3 to 15 December",
+      "Rewards: 1 core 2 Fulton Drop Markers, 3 cores 2 Medkits, 5 cores 2 3-Plate Ballistic Gel Vests, 7 cores 2 Medium Secure Backpacks, 10 cores the Advanced SERE Kit"
+     ]
+    },
+    {
+     "title": "Resupply Run: X01",
+     "group": "Seasonal events",
+     "place": "X01",
+     "objectives": [
+      "Collect the resources each supply request asks for in X01",
+      "Hand them in"
+     ],
+     "links": [
+      "survivor-box",
+      "35-plate-armor-vest"
+     ],
+     "rewards": [
+      "Runs 15 December to 5 January",
+      "Hand-ins trade for high-value items: Call of Duty names Gilded Guardians of Allegiance, Survivor Boxes, Deep Vault 406 Keycards, Large Weapon Backpacks, Door Breacher Charges and 3.5-Plate Armor Vests. Finishing every request earns the Advanced SERE Kit"
+     ]
+    },
+    {
+     "title": "Christmas Truce",
+     "group": "Seasonal events",
+     "place": "Any helicopter exfil",
+     "objectives": [
+      "Two squads leave on the same helicopter",
+      "At least one operator in each squad carries a Lieutenant Dog Tag"
+     ],
+     "links": [
+      "lieutenant-dog-tag-case"
+     ],
+     "rewards": [
+      "From 7 December",
+      "A special gift; what it is isn't known yet"
+     ]
+    },
+    {
+     "title": "Seasonal Contraband",
+     "group": "Seasonal events",
+     "place": "Hajin",
+     "objectives": [
+      "Find Seasonal Contraband and extract with it",
+      "Use it at the 3D Printer for high-value gear"
+     ],
+     "rewards": [
+      "From 11 December",
+      "What it prints isn't known yet"
+     ]
     }
    ],
-   "intro": "Finish a random Story Mission three times a week for the weekly rewards. Dynamic Ops pay $10,000 to $20,000 into your Bank, plus a Supply Drop that gets better with each one you finish in the same deployment. A Bounty Station clears your bounty for $5,000; four kills make you Wanted."
+   "intro": "Finish a random Story Mission three times a week for the weekly rewards. Dynamic Ops pay $10,000 to $20,000 into your Bank, plus a Supply Drop that gets better with each one you finish in the same deployment. A Bounty Station clears your bounty for $5,000; four kills make you Wanted. Threat Briefings are limited-time events: extract the items they ask for and the rewards step up with the count."
   },
   {
    "id": "rules",
@@ -8456,7 +8868,7 @@
     },
     {
      "title": "Possum",
-     "subtitle": "Once per match, self-revive from death into Last Stand with full health",
+     "subtitle": "Once per match, self-revive from death into Last Stand with full health. It only fires once the squad that killed you is far enough away; Season 1 widened that radius 2.5 times and raised its failsafe timer from 4 to 5 minutes",
      "group": "Warfighter: fixed",
      "value": "Row 9",
      "image": "https://camo-track.app/Images/DMZ/traits/possum.png?v=2"
@@ -8556,6 +8968,11 @@
      "image": "https://camo-track.app/Images/DMZ/traits/resupply.png?v=2"
     },
     {
+     "title": "Supplied Drops",
+     "subtitle": "A supply drop or Dynamic Op crate may hold an extra container, for the whole squad; the chance went from 25% to 50% in Season 1 (Warfighter)",
+     "group": "Warfighter: random"
+    },
+    {
      "title": "Hostile Looter",
      "subtitle": "Enemies sometimes drop an Uncommon printer ingredient, and very rarely a Rare one",
      "group": "Scout: fixed",
@@ -8592,7 +9009,7 @@
     },
     {
      "title": "Thermal Padding",
-     "subtitle": "Hides you from UAVs and drops Advanced UAVs to normal UAV detection",
+     "subtitle": "Hides you from UAVs and drops Advanced UAVs to normal UAV detection. Since the 7 November fix it hides you from UAV Towers too",
      "group": "Scout: fixed",
      "value": "Row 9",
      "image": "https://camo-track.app/Images/DMZ/traits/thermal-padding.png?v=2"
@@ -8894,7 +9311,7 @@
     },
     {
      "title": "UAV Upgrade Pro",
-     "subtitle": "Longer-lasting, longer-range Advanced UAVs, and a bigger minimap",
+     "subtitle": "Longer-lasting, longer-range Advanced UAVs, and a bigger minimap: zoomed out 1.5 times since the 16 November update, down from 3",
      "group": "Prestige traits",
      "value": "Scout"
     },
@@ -9141,7 +9558,7 @@
      "qty": 5
     }
    ],
-   "effect": "An orbital UAV that can't be shot down; shows which way enemies face",
+   "effect": "An orbital UAV that can't be shot down; shows which way enemies face. Disabled inside X01 since the 10 November update",
    "image": "https://camo-track.app/Images/DMZ/advanced-uav.png?v=1"
   },
   {
@@ -9220,6 +9637,15 @@
    "found": "Modern computers, server racks and safes",
    "note": "Sells for $3,000",
    "image": "https://camo-track.app/Images/DMZ/animal-trial-records-r-4.png?v=1"
+  },
+  {
+   "id": "archive-closet",
+   "name": "Archive Closet",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "note": "Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Players report it as Epic with H5 on the card. Where to find the card isn't known yet",
+   "grid": "X01",
+   "value": 100
   },
   {
    "id": "argonaut-armor",
@@ -9639,7 +10065,8 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "Comes in DMZ level reward kits. Where its door is isn't known yet",
+   "note": "A locker in the Black Market stockroom of the Hanrim Village shop, through the green double doors behind the counter; a second Black Market is in the basement in southern Deadtown, B7. Each room has two lockers and a key opens one. Comes in the Recon Equipment Kit (DMZ level 46)",
+   "grid": "C2",
    "marker": "k-blackmarket-weapons-locker-2",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
@@ -9737,7 +10164,8 @@
    "kind": "Gear",
    "rarity": "Uncommon",
    "value": 200,
-   "note": "A repair item for vehicles. Where to find it isn't known yet",
+   "found": "Gas stations and their back rooms, garages and UAV trucks (reported)",
+   "note": "A repair item for vehicles: one of the four radar truck parts, with the Alternator, Spark Plug and Vehicle Water Pump. A part fitted to another disabled truck can be moved over",
    "image": "https://camo-track.app/Images/DMZ/car-battery.png?v=1"
   },
   {
@@ -9764,6 +10192,15 @@
    "image": "https://camo-track.app/Images/DMZ/care-package.png?v=1"
   },
   {
+   "id": "cash-bag",
+   "name": "Cash Bag",
+   "kind": "Valuable",
+   "value": 1500,
+   "rarity": "Rare",
+   "note": "Carry it to extraction in Operation Silent Ledger to bank its money. The casino vault is reported to hold twelve optional bags",
+   "symbol": "diamond.fill"
+  },
+  {
    "id": "ceramic-pup-of-loyalty",
    "name": "Ceramic Pup of Loyalty",
    "kind": "Valuable",
@@ -9778,6 +10215,17 @@
    "name": "Chemicals",
    "kind": "Resource",
    "image": "https://camo-track.app/Images/DMZ/chemicals.png?v=1"
+  },
+  {
+   "id": "chol-mins-stash-room",
+   "name": "Chol-Min's Stash Room",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Legendary",
+   "note": "Season 1, in X01: the stash room on the Motor Pool's upper level (floor 2), west of the tanks The Wrench hides in. Players report a Legendary Swaegolja LMG inside. The Wrench drops the key, though some say Knuckle does",
+   "grid": "X01 E7",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1"
   },
   {
    "id": "cipher-code-ledger",
@@ -9908,7 +10356,7 @@
    "rarity": "Epic",
    "value": 1000,
    "found": "A rare find in weapons lockers and Lieutenant crates",
-   "note": "What it holds isn't known yet.",
+   "note": "Its card says it deploys enhancement items for the squad. The exact contents aren't listed yet",
    "image": "https://camo-track.app/Images/DMZ/consumable-box.png?v=1"
   },
   {
@@ -10021,6 +10469,39 @@
    ],
    "effect": "Fakes gunfire, movement and radar signatures",
    "image": "https://camo-track.app/Images/DMZ/decoy-grenade.png?v=1"
+  },
+  {
+   "id": "deep-vault-106-keycard",
+   "name": "Deep Vault 106 Keycard",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Legendary",
+   "note": "Season 1, in X01. Opens the Deep Vault gate and Room 106. Some guides say the Data Center's Lieutenant, Knuckle, drops it; where it first turns up isn't confirmed",
+   "grid": "X01 D2",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1"
+  },
+  {
+   "id": "deep-vault-301-keycard",
+   "name": "Deep Vault 301 Keycard",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Legendary",
+   "note": "Season 1, in X01: the way into the Deep Vault, and Room 301 inside. The Captain usually drops it. Opening the gate doesn't use it up, so keep it in a Secure Slot; opening Room 301 is reported to",
+   "grid": "X01 C2",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1"
+  },
+  {
+   "id": "deep-vault-406-keycard",
+   "name": "Deep Vault 406 Keycard",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Legendary",
+   "note": "Season 1, in X01. Opens the Deep Vault gate and Room 406 (up the stairs marked 4); opening the room uses it up. Reported on the desk in the Executive Room, which needs an Executive Access keycard, though not every match",
+   "grid": "X01",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1"
   },
   {
    "id": "defibrillator",
@@ -10203,7 +10684,7 @@
      "qty": 3
     }
    ],
-   "effect": "Single-use charge that breaches a locked door"
+   "effect": "Single-use charge that breaches a locked key door. Players report it won't open keycard doors"
   },
   {
    "id": "downtown-branch-lobby-main",
@@ -10211,7 +10692,9 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "Found on bodies and in jackets and military duffles. Where its door is isn't known yet",
+   "note": "Found on bodies and in jackets and military duffles. Players report it opens the glass doors up the front steps of the Hanex Bank branch in The Grid, across the street from NuriGO West",
+   "grid": "G6",
+   "marker": "k-downtown-branch-lobby",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1"
   },
@@ -10316,6 +10799,29 @@
    ],
    "effect": "Night vision you can toggle on and off",
    "image": "https://camo-track.app/Images/DMZ/elite-night-vision-goggles.png?v=1"
+  },
+  {
+   "id": "encodable-blank-keycard",
+   "name": "Encodable Blank Keycard",
+   "kind": "Key",
+   "unlock": "X01 printer",
+   "cost": [
+    {
+     "item": "control-unit",
+     "qty": 8
+    },
+    {
+     "item": "printed-circuit-board",
+     "qty": 6
+    }
+   ],
+   "effect": "Season 1. Printed only at the X01 3D Printer in Production Assembly, or looted in X01, then encoded at a Keycard Encoder Station in the Supply Depot or the Data Center. Cost from guides, not confirmed in game yet",
+   "symbol": "key.fill",
+   "rarity": "Epic",
+   "note": "Season 1, in X01. Loot one in X01 or print it at the X01 3D Printer in Production Assembly, then encode it at a Keycard Encoder Station: the Supply Depot station (F2) makes Maintenance Access or Executive Access, the Data Center station (I5) makes Engineering Access or Audit Officer Access. Engineering Access makes the Small Test Chamber Keycard",
+   "grid": "X01",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/vault-armory.png?v=1"
   },
   {
    "id": "encrypted-archive",
@@ -10499,7 +11005,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "Opens Gangbyeon Apartment B in the Hajin River Heights compound",
+   "note": "Opens Gangbyeon Apartment B in the Hajin River Heights compound. One guide reports the key turning up in Gangbyeon Apartment A next door",
    "grid": "G7",
    "marker": "k-gangbyeon-apartment-b",
    "value": 100,
@@ -10625,7 +11131,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "Opens the three locked cabinets in a gun store basement. Comes in the Explosives and Trap Equipment Kits (DMZ levels 16 and 42)",
+   "note": "Opens one of the three green lockers in a gun store basement, and is used up. The gun stores are in western Cheongun Village (E4, west of the Police Station toward the casino) and northern Songdo Wharf (I6); look for the winking cartoon mascot holding a gun on the sign. Comes in the Explosives and Trap Equipment Kits (DMZ levels 16 and 42)",
    "marker": "k-gun-store-weapons-locker-2",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
@@ -10724,6 +11230,7 @@
    "symbol": "key.fill",
    "rarity": "Rare",
    "note": "The ground-floor records room of the Hanwoori Design Complex, The Grid",
+   "grid": "G7",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1",
    "found": "Loot containers around Hajin"
@@ -10750,7 +11257,7 @@
    "rarity": "Legendary",
    "value": 2500,
    "found": "A rare find in weapons lockers and Lieutenant crates",
-   "note": "What it holds isn't known yet.",
+   "note": "Its card says it deploys radiation protection items for the squad. The exact contents aren't listed yet",
    "image": "https://camo-track.app/Images/DMZ/hazmat-box.png?v=1"
   },
   {
@@ -10782,6 +11289,13 @@
    "effect": "A tablet showing roughly where enemies are"
   },
   {
+   "id": "helicopter-key",
+   "name": "Helicopter Key",
+   "kind": "Other",
+   "note": "A mission item in one version of the Sky Heist op: kill the marked pilot, take his key and use it to start the op's heavy helicopter. Whether it works on any other helicopter isn't known",
+   "symbol": "cube.fill"
+  },
+  {
    "id": "high-tenacity-fibers",
    "name": "High-Tenacity Fibers",
    "rarity": "Rare",
@@ -10799,11 +11313,23 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Epic",
-   "note": "Reported to open a key-marked building around the rice mill, Imjin Farmland. The exact door isn't known yet",
+   "note": "The locked room upstairs in the southernmost two-storey office building at the Rice Mill, Imjin Farmland, not the main mill building: a brown single door beside a pale-blue wall; guides don't agree which floor. Random loot, and used up when you open the door",
+   "grid": "D8",
    "marker": "k-hoesik-supply-room",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/vault-armory.png?v=1",
    "found": "Loot containers around Hajin"
+  },
+  {
+   "id": "hospital-chemical-lab-key",
+   "name": "Hospital Chemical Lab Key",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Rare",
+   "note": "The chemical lab in the basement morgue of Mirae General Hospital. The chemical lockers inside need their own keys",
+   "grid": "F5",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
   },
   {
    "id": "human-trial-records-r-18",
@@ -10885,7 +11411,8 @@
    "name": "Irradiated Container",
    "kind": "Ingredient",
    "rarity": "Ultra",
-   "note": "An Ultra item listed on dmzhub.gg. What it does isn't known yet",
+   "found": "Chemical Storage lockers",
+   "note": "A sealed loot box you can't open in the field. Carry it to the decontamination machine at Reactor 02, Haneul Nuclear Reactor, run the cycle and loot it like any loot box; players report Legendary gear inside, but nothing is guaranteed. Bank Upgrade XII wants 3",
    "image": "https://camo-track.app/Images/DMZ/irradiated-container.png?v=1"
   },
   {
@@ -10949,6 +11476,17 @@
    "kind": "Other",
    "note": "A mission item from Operation Shopping Hacks in NuriGO Mall: collect four working ones",
    "image": "https://camo-track.app/Images/DMZ/k9-battery-core.png?v=1"
+  },
+  {
+   "id": "kangs-arms-incinerator",
+   "name": "Kang's Arms Incinerator",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Legendary",
+   "note": "Reported to open the fortified incinerator room in the Citadel's northwestern wing, 14th Political Prison. B3 is a search square, not an exact door. Where to get the key isn't known yet",
+   "grid": "B3",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1"
   },
   {
    "id": "large-backpack",
@@ -11177,7 +11715,7 @@
    "rarity": "Legendary",
    "value": 2500,
    "found": "A rare find in weapons lockers and Lieutenant crates",
-   "note": "What it holds isn't known yet.",
+   "note": "Its card says it deploys medical supplies for you and your teammates. The exact contents aren't listed yet",
    "image": "https://camo-track.app/Images/DMZ/medical-box.png?v=1"
   },
   {
@@ -11331,7 +11869,8 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "The Explosives Lab in the Rice Mill, Imjin Farmland. Its grid square isn't on the key yet",
+   "note": "The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six). The exact doorway isn't known yet",
+   "grid": "D8",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1",
    "found": "Rice Mill control-room desk",
@@ -11430,6 +11969,14 @@
    ],
    "image": "https://camo-track.app/Images/DMZ/nitro-compounds.png?v=1",
    "value": 500
+  },
+  {
+   "id": "north-korean-bayonet",
+   "name": "North Korean Bayonet",
+   "kind": "Valuable",
+   "value": 1000,
+   "rarity": "Uncommon",
+   "symbol": "diamond.fill"
   },
   {
    "id": "nuclear-program-files",
@@ -11568,7 +12115,7 @@
    "name": "Police Station Key",
    "kind": "Key",
    "symbol": "key.fill",
-   "note": "Where its door is isn't known yet",
+   "note": "Reported to open the Police Station Armory in the basement of the Pyonghwa Village station, and some say the Revolution Dam one too",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/police-station-key.png?v=1"
   },
@@ -11653,6 +12200,14 @@
    "found": "Loot containers around Hajin"
   },
   {
+   "id": "prototype-k9-core-v2",
+   "name": "Prototype K9-Core V2",
+   "kind": "Other",
+   "rarity": "Epic",
+   "note": "Players report it in a NuriGO Mall stash. What it's for isn't known yet, and reports put its sell value anywhere from $5,000 to $10,000. Not the same as the K9 Battery Core",
+   "symbol": "cube.fill"
+  },
+  {
    "id": "prototype-rf-module",
    "name": "Prototype RF Module",
    "rarity": "Legendary",
@@ -11724,7 +12279,8 @@
    "id": "radiation-gear",
    "name": "Radiation Gear",
    "kind": "Gear",
-   "note": "Protects you in radiation; the Haneul Nuclear Reactor needs it and a Gas Mask. Search Fire Stations for it",
+   "rarity": "Legendary",
+   "note": "Also called the Hazmat Suit. Protects you in radiation; the Haneul Nuclear Reactor needs it and a Gas Mask. Search Fire Stations for it. Discarded on exfil, so it never reaches your Stash",
    "image": "https://camo-track.app/Images/DMZ/radiation-gear.png?v=1"
   },
   {
@@ -11997,7 +12553,7 @@
    "name": "SR-16 Bio Agent Sample",
    "rarity": "Legendary",
    "kind": "Ingredient",
-   "note": "Survivor Box (X01). Where it's found isn't known yet",
+   "note": "Survivor Box (X01). Reported loose on the lab table in Deep Vault Room 406 in X01, though not every match. Some guides also list it as an X01 orders page reward; others say it isn't",
    "image": "https://camo-track.app/Images/DMZ/sr-16-bio-agent-sample.png?v=1"
   },
   {
@@ -12241,6 +12797,17 @@
    "effect": "Three Secure Slots"
   },
   {
+   "id": "small-test-chamber-keycard",
+   "name": "Small Test Chamber Keycard",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Epic",
+   "note": "Made by encoding an Encodable Blank Keycard as Engineering Access at the Data Center's Keycard Encoder Station (X01 I5); the Supply Depot station doesn't offer it. Opens a room in the Tech Lab, in front of the security checkpoints: a safe and two weapon lockers reported. Used up when the door opens. One player saw Engineering Access show X0 afterwards, so it may be one per deployment",
+   "grid": "X01 F4",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/vault-armory.png?v=1"
+  },
+  {
    "id": "smelling-salts",
    "name": "Smelling Salts",
    "image": "https://camo-track.app/Images/DMZ/smelling-salts.png?v=1",
@@ -12325,6 +12892,7 @@
    "symbol": "key.fill",
    "rarity": "Legendary",
    "note": "An armory in the Citadel. Players have found the key on the main control room's counter",
+   "grid": "B3",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1",
    "found": "Citadel main control-room counter"
@@ -12335,7 +12903,8 @@
    "kind": "Gear",
    "rarity": "Uncommon",
    "value": 100,
-   "note": "A repair item for vehicles. Where to find it isn't known yet",
+   "found": "Garages and gas stations (reported, not a sure spawn)",
+   "note": "A repair item for vehicles: one of the four radar truck parts. Players say it is the hardest of the four to find",
    "image": "https://camo-track.app/Images/DMZ/spark-plug.png?v=1"
   },
   {
@@ -12612,6 +13181,17 @@
    "value": 500
   },
   {
+   "id": "superintendents-office",
+   "name": "Superintendent's Office",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Epic",
+   "note": "Season 1, in X01. Opens the office across the raised platform in the Main Warehouse: climb the crate and low wall, follow the railing past the blue barrels and look for the green card reader. One opening gave Human Trial Records: R-18 from a shelf. Where to find the card isn't known yet",
+   "grid": "X01 F4",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/vault-armory.png?v=1"
+  },
+  {
    "id": "supreme-leaders-bunker-access-card",
    "name": "Supreme Leader's Bunker Access Card",
    "kind": "Key",
@@ -12628,9 +13208,25 @@
    "name": "Survivor Box",
    "kind": "Gear",
    "rarity": "Ultra",
+   "unlock": "X01 printer",
+   "cost": [
+    {
+     "item": "sr-16-bio-agent-sample",
+     "qty": 1
+    },
+    {
+     "item": "ballistic-fabric",
+     "qty": 2
+    },
+    {
+     "item": "high-tenacity-fibers",
+     "qty": 3
+    }
+   ],
+   "effect": "Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; one guide says the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead",
    "value": 3000,
    "found": "A rare find in weapons lockers and Lieutenant crates",
-   "note": "What it holds isn't known yet. A recipe for it can be found too",
+   "note": "Its card says it deploys survival items for you and your teammates; the exact contents aren't listed yet. A recipe for it can be found too",
    "image": "https://camo-track.app/Images/DMZ/survivor-box.png?v=1"
   },
   {
@@ -12645,15 +13241,26 @@
    "kind": "Gear",
    "rarity": "Legendary",
    "value": 100,
-   "note": "Used to repair heavy military tanks",
+   "note": "One of the four parts that repair the tank in the Chang-san Air Base Tank Depot; fit them at the back of the tank",
+   "found": "Guides disagree: the Air Base Armory inside the bunker (open during Operation Iron Citadel) or the bunkers across the north of Chang-san Air Base. The spot changes between deployments",
    "image": "https://camo-track.app/Images/DMZ/tank-alternator.png?v=1"
+  },
+  {
+   "id": "tank-battery",
+   "name": "Tank Battery",
+   "kind": "Gear",
+   "rarity": "Legendary",
+   "value": 100,
+   "note": "Used to repair heavy military tanks. Found at Chang-san Air Base; the exact spot isn't known yet",
+   "symbol": "bag.fill"
   },
   {
    "id": "tank-water-pump",
    "name": "Tank Water Pump",
    "kind": "Gear",
    "rarity": "Legendary",
-   "note": "Used to repair heavy military tanks",
+   "note": "One of the four parts that repair the tank in the Chang-san Air Base Tank Depot; fit them at the back of the tank",
+   "found": "Guides place it on the north side of Chang-san Air Base, near the fuel tanks and the hangar entrance, on rooftops, shelves and in building corners. The spot changes between deployments",
    "image": "https://camo-track.app/Images/DMZ/tank-water-pump.png?v=1"
   },
   {
@@ -12681,6 +13288,14 @@
    "effect": "Heavy carrier that takes enhanced plates"
   },
   {
+   "id": "the-chemists-dog-tag",
+   "name": "The Chemist's Dog Tag",
+   "kind": "Valuable",
+   "rarity": "Legendary",
+   "note": "Dropped by The Chemist (reported). Extract his Lieutenant case for Boss Board progress. Carrying the case shows your position to other squads",
+   "symbol": "diamond.fill"
+  },
+  {
    "id": "the-chemists-secure-armory",
    "name": "The Chemist's Secure Armory",
    "kind": "Key",
@@ -12702,6 +13317,7 @@
    "symbol": "key.fill",
    "rarity": "Uncommon",
    "note": "The Citadel's main control room. Players find it after the East Wing's four-core K9 terminal sequence",
+   "grid": "B3",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1",
    "found": "Citadel East Wing K9 terminal"
@@ -12725,7 +13341,8 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "Found on bodies and in jackets and military duffles. Where its door is isn't known yet",
+   "note": "Found on bodies and in jackets and military duffles. Reported to open the Citadel's side and roof doors, security grilles with Korean text above them, 14th Political Prison. One guide still lists the door as unconfirmed",
+   "grid": "B3",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1"
   },
@@ -12735,7 +13352,8 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "The Citadel's South Wing, 14th Political Prison",
+   "note": "The outside door into the Citadel's South Wing, the Y-shaped building in the 14th Political Prison. Random loot. The keypad to the inner cells is separate and needs its code, not another key. A player found the key on a prison guard",
+   "grid": "B3",
    "marker": "k-citadel-south",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1",
@@ -12772,7 +13390,8 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "Found on bodies and in jackets and military duffles. Where its door is isn't known yet",
+   "note": "Players report it opens the door on the west side of The Grid, past the security blockade, straight into the Netshin Tech Complex. Found on bodies and in jackets and military duffles",
+   "grid": "G6",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1"
   },
@@ -12911,7 +13530,7 @@
      "qty": 5
     }
    ],
-   "effect": "Shows enemies on the minimap",
+   "effect": "Shows enemies on the minimap. Disabled inside X01 since the 10 November update",
    "image": "https://camo-track.app/Images/DMZ/uav.png?v=1"
   },
   {
@@ -12944,7 +13563,8 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "Where its door is isn't known yet",
+   "note": "A blue door among the cells in the Re-Education Center's basement, Deadtown: two doors on separate levers, so pick one. The key turns up as random loot, often in the Re-Education Center's crates",
+   "grid": "B7",
    "marker": "k-underground-propaganda-store-room",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1",
@@ -12957,7 +13577,7 @@
    "rarity": "Ultra",
    "value": 3000,
    "found": "A rare find in weapons lockers and Lieutenant crates",
-   "note": "What it holds isn't known yet. A recipe for it can be found too",
+   "note": "Its card says it deploys ammo, equipment and armor plates for you and your teammates; the exact contents aren't listed yet. A recipe for it can be found too",
    "image": "https://camo-track.app/Images/DMZ/utility-box.png?v=1"
   },
   {
@@ -13132,6 +13752,50 @@
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1",
    "found": "Loot containers around Hajin"
+  },
+  {
+   "id": "x01-audit-room-keycard",
+   "name": "X01 Audit Room Keycard",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Epic",
+   "note": "Season 1, in X01. Encoded as Audit Officer Access at the Data Center station. Opens the Audit Room up the stairwell on the east side of the Main Warehouse hall",
+   "grid": "X01 G5",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/vault-armory.png?v=1"
+  },
+  {
+   "id": "x01-executive-room-keycard",
+   "name": "X01 Executive Room Keycard",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Legendary",
+   "note": "Season 1, in X01. Encoded as Executive Access at the Supply Depot station. Opens the Executive Room on the second floor of the Admin Offices; players report the Deep Vault 406 Keycard on its desk, though not every match",
+   "grid": "X01 C5",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1"
+  },
+  {
+   "id": "x01-maintenance-room-keycard",
+   "name": "X01 Maintenance Room Keycard",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Rare",
+   "note": "Season 1, in X01. Encoded as Maintenance Access at the Supply Depot station. Opens the Maintenance Room on the third floor of Production Assembly, next to fenced pipework. A few guides list the card as Epic",
+   "grid": "X01 E5",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
+  },
+  {
+   "id": "x01-vault-drc-locker",
+   "name": "X01 Vault DRC Locker",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Ultra",
+   "note": "New in Season 1. The DRC Weapons Locker in the Deep Vault's Core Room, X01. The Hajin DRC keys and the numbered Deep Vault keycards don't open it. Where it drops isn't confirmed: one player reports it from Blix and another from a jacket",
+   "grid": "X01 C2",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/air-base-drc-weapons-locker.png?v=1"
   },
   {
    "id": "zip-gun",
@@ -13466,7 +14130,7 @@
    "id": "possum",
    "tree": "Warfighter",
    "name": "Possum",
-   "effect": "Once per match, self-revive from death into Last Stand with full health",
+   "effect": "Once per match, self-revive from death into Last Stand with full health. It only fires once the squad that killed you is far enough away; Season 1 widened that radius 2.5 times and raised its failsafe timer from 4 to 5 minutes",
    "icon": "https://camo-track.app/Images/DMZ/traits/possum.png?v=2"
   },
   {
@@ -13570,7 +14234,7 @@
    "id": "thermal-padding",
    "name": "Thermal Padding",
    "tree": "Scout",
-   "effect": "Hides you from UAVs and drops Advanced UAVs to normal UAV detection",
+   "effect": "Hides you from UAVs and drops Advanced UAVs to normal UAV detection. Since the 7 November fix it hides you from UAV Towers too",
    "icon": "https://camo-track.app/Images/DMZ/traits/thermal-padding.png?v=2"
   },
   {
