@@ -1,5 +1,5 @@
 {
- "version": "0.8.43",
+ "version": "0.8.44",
  "mode": "multiplayer",
  "weaponCamos": [
   {
@@ -9417,7 +9417,7 @@
      "tier": 3,
      "unlockLevel": null,
      "requirement": null,
-     "starts": "2026-12-08",
+     "starts": "2026-11-16",
      "ordered": false,
      "children": [
       {
@@ -9982,7 +9982,8 @@
        "children": [],
        "afterSiblings": true
       }
-     ]
+     ],
+     "ends": "2026-11-23"
     },
     {
      "itemId": 104,
@@ -10158,7 +10159,7 @@
    ]
   }
  ],
- "_note": "Every weapon's Military levels, Special names, levels and challenges, and the Completionist challenges, are from the in-game Multiplayer camo screens (screen recording, 16 Oct 2026). The game shows no level for the Mosin-Nagant's Brown and Gunmetal, so they have none here; FINN LMG's Thunderhead reads 'Get 0 Player Kills without Dying 30 times' in game and is copied as shown. The Warlord's Platinum is its own (byWeapon \"24\": 50 hipfire kills, not the Shotguns' 125). Mastery: tier 1 opens after Divergence ('Complete &&1 Harmonic Break Challenges'), tier 2 (Polyatomic Reforged) 10 kills in a match 250 times and tier 3 (Orion Reforged) 5 kills without dying 250 times (user, correcting @cs_buh's '3 kills without taking damage'), tier 2 from @cs_buh on 17 Oct 2026 (that post names them a tier early; the recording shows Mercurial Drift needs Divergence). Tier 1's Harmonic Break count is still the game's placeholder &&1, so it's a tick box. Mastery is mode-wide (unlock \"mode\"): Harmonic Break on every weapon is the weapon side; after that the three Mastery challenges count with any weapon. Divergence's final.harmonicBreaksNeeded (33, every weapon) is confirmed by @cs_buh. UPDATE 19 Oct 2026: Mastery from the official launch blog (callofduty.com, 'Ready for Launch: Progression and Prestige'): tier 1 Mercurial Drift opens with Divergence and is 10 kills in a match 250 times, tier 2 Polyatomic Reforged 3 kills without taking damage 300 times, tier 3 Orion Reforged 5 kills without dying 500 times. The same blog says a camo completed in any mode unlocks in all modes; each mode keeps its own counts (an app change, not data). JAK 12 and ZLR Talonhawk (2 Dec 2026) from the user's in-game recordings of this mode: the Talonhawk's levels and challenges are the Carbon Edge's with its own Special names (Chemical Remix, Peat, Reef Wash); the JAK 12 wasn't owned, so the game showed 'Earn N more weapon unlocks' and those counts (7 to 29, Specials 12, 21, 30) stand in as its levels; its LowTac is copied as shown (sliding in Multiplayer, jumping in DMZ and Warzone). Gold, Platinum and Harmonic Break read the same as their classes'. War on Christmas (Events, 2 Dec 2026 to 5 Jan 2027, 6pm: the in-game Events screen read 'Ends in 33d 23h' at 18:56 on 2 Dec): its two Event Pass weapons as tick boxes, ids 40 and 41, so the next event starts at 50. Natural Concealment returns 8 Dec 2026, 6pm (the same screen: 'Starts in 5d 23h', a recurring event that carries progress forward; its first run was 16 to 23 Nov): starts moved to 2026-12-08 and ends removed until the game shows one.",
+ "_note": "Every weapon's Military levels, Special names, levels and challenges, and the Completionist challenges, are from the in-game Multiplayer camo screens (screen recording, 16 Oct 2026). The game shows no level for the Mosin-Nagant's Brown and Gunmetal, so they have none here; FINN LMG's Thunderhead reads 'Get 0 Player Kills without Dying 30 times' in game and is copied as shown. The Warlord's Platinum is its own (byWeapon \"24\": 50 hipfire kills, not the Shotguns' 125). Mastery: tier 1 opens after Divergence ('Complete &&1 Harmonic Break Challenges'), tier 2 (Polyatomic Reforged) 10 kills in a match 250 times and tier 3 (Orion Reforged) 5 kills without dying 250 times (user, correcting @cs_buh's '3 kills without taking damage'), tier 2 from @cs_buh on 17 Oct 2026 (that post names them a tier early; the recording shows Mercurial Drift needs Divergence). Tier 1's Harmonic Break count is still the game's placeholder &&1, so it's a tick box. Mastery is mode-wide (unlock \"mode\"): Harmonic Break on every weapon is the weapon side; after that the three Mastery challenges count with any weapon. Divergence's final.harmonicBreaksNeeded (33, every weapon) is confirmed by @cs_buh. UPDATE 19 Oct 2026: Mastery from the official launch blog (callofduty.com, 'Ready for Launch: Progression and Prestige'): tier 1 Mercurial Drift opens with Divergence and is 10 kills in a match 250 times, tier 2 Polyatomic Reforged 3 kills without taking damage 300 times, tier 3 Orion Reforged 5 kills without dying 500 times. The same blog says a camo completed in any mode unlocks in all modes; each mode keeps its own counts (an app change, not data). JAK 12 and ZLR Talonhawk (2 Dec 2026) from the user's in-game recordings of this mode: the Talonhawk's levels and challenges are the Carbon Edge's with its own Special names (Chemical Remix, Peat, Reef Wash); the JAK 12 wasn't owned, so the game showed 'Earn N more weapon unlocks' and those counts (7 to 29, Specials 12, 21, 30) stand in as its levels; its LowTac is copied as shown (sliding in Multiplayer, jumping in DMZ and Warzone). Gold, Platinum and Harmonic Break read the same as their classes'. War on Christmas (Events, 2 Dec 2026 to 5 Jan 2027, 6pm: the in-game Events screen read 'Ends in 33d 23h' at 18:56 on 2 Dec): its two Event Pass weapons as tick boxes, ids 40 and 41, so the next event starts at 50. The same screen lists Natural Concealment as upcoming ('Starts in 5d 23h'); the user reads that as a game bug, so its dates stay 16 to 23 Nov.",
  "completionist": {
   "steps": [
    {

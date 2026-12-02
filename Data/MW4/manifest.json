@@ -5,15 +5,15 @@
   },
   "modes": {
     "multiplayer": {
-      "version": "0.8.43",
+      "version": "0.8.44",
       "path": "multiplayer.json"
     },
     "warzone": {
-      "version": "0.8.96",
+      "version": "0.8.97",
       "path": "warzone.json"
     },
     "dmz": {
-      "version": "0.8.46",
+      "version": "0.8.47",
       "path": "dmz.json"
     }
   },
@@ -40,6 +40,6 @@
       "nl": "Twee nieuwe wapens om te ontgrendelen in het War on Christmas-evenement: de JAK 12 en de ZLR Talonhawk.",
       "it": "Due nuove armi da sbloccare nell’evento War on Christmas: il JAK 12 e lo ZLR Talonhawk."
     },
-    "id": "mw4-20261202T185831Z"
+    "id": "mw4-20261202T190003Z"
   }
 }
