@@ -6871,6 +6871,12 @@
      "item": "medkit"
     },
     {
+     "title": "Cash Bag",
+     "value": "$1,500",
+     "subtitle": "Rare. Carried out of the casino vault during Silent Ledger",
+     "item": "cash-bag"
+    },
+    {
      "title": "Keys",
      "value": "$100",
      "subtitle": "Every key sells for $100"
@@ -9791,8 +9797,8 @@
    "id": "cash-bag",
    "name": "Cash Bag",
    "kind": "Valuable",
-   "rarity": "Rare",
    "value": 1500,
+   "rarity": "Rare",
    "note": "Carry it to extraction in Operation Silent Ledger to bank its money. The casino vault is reported to hold twelve optional bags",
    "symbol": "diamond.fill"
   },

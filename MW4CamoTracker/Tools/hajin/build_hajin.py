@@ -470,7 +470,8 @@ guide = [
    ("R-4 Bio-Compound", "$3,000", "Rare. Modern computers, server racks and crashed UAV hatches"),
    ("Medal of Unquestioning Service", "$2,500", "Rare. Safes, supply crates and weapons lockers"),
    ("Revive Pistol", "$2,500", "Legendary"), ("Fulton Drop Marker", "$2,500", "Ultra"),
-   ("Encrypted Archive", "$2,000", "Rare. Found in the Heavenly Luck Casino storage and counting rooms, and the Mirae Electrical Room"), ("Medkit", "$2,000", "Epic"), ("Keys", "$100", "Every key sells for $100"),
+   ("Encrypted Archive", "$2,000", "Rare. Found in the Heavenly Luck Casino storage and counting rooms, and the Mirae Electrical Room"), ("Medkit", "$2,000", "Epic"),
+   ("Cash Bag", "$1,500", "Rare. Carried out of the casino vault during Silent Ledger"), ("Keys", "$100", "Every key sells for $100"),
   ])},
  {"id": "threat", "title": "Threat levels", "symbol": "exclamationmark.triangle.fill",
   "rows": rows([
