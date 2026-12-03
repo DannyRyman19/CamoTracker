@@ -35,5 +35,10 @@
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.widgetkit-extension</string>
 	</dict>
+	<key>UIAppFonts</key>
+	<array>
+		<string>HitmarkerText-VF.ttf</string>
+		<string>Teko-VF.ttf</string>
+	</array>
 </dict>
 </plist>

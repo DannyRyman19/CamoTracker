@@ -1,9 +1,11 @@
 import ActivityKit
+import Combine
 import SwiftUI
 
 /// Challenges on the Lock Screen: a Live Activity for the pinned weapon (or
-/// the last one opened) with the challenge it's on and the next ones. Off
-/// until switched on in Customise. Everything happens on the phone: the app
+/// the last one opened) with the challenge it's on and the next ones. A
+/// Premium feature, off until switched on in Customise (and taken down if
+/// Premium lapses). Everything happens on the phone: the app
 /// starts it, updates it a moment after each change to progress (the same
 /// moment the widgets refresh), and starts a fresh one when the app comes
 /// back after iOS has ended the old one (it allows 8 hours).
@@ -30,6 +32,7 @@ final class LockScreenChallenges: ObservableObject {
 
     private let defaults: UserDefaults
     private var pending: Task<Void, Never>?
+    private var premiumWatch: AnyCancellable?
 
     private enum Keys {
         static let on = "ct_live_on", source = "ct_live_source"
@@ -41,6 +44,10 @@ final class LockScreenChallenges: ObservableObject {
         self.defaults = defaults
         isOn = defaults.bool(forKey: Keys.on)
         source = defaults.string(forKey: Keys.source).flatMap(Source.init) ?? .pinned
+        // Premium bought, restored or lapsed: put it up or take it down
+        premiumWatch = Premium.shared.$isPremium.dropFirst().removeDuplicates().sink { [weak self] _ in
+            self?.refresh(immediately: true)
+        }
     }
 
     /// Whether the phone allows Live Activities for the app (Settings > Camo Track).
@@ -78,11 +85,17 @@ final class LockScreenChallenges: ObservableObject {
 
     private func sync() async {
         guard #available(iOS 16.2, *), isOn, allowed else { return }
-        guard let (attributes, state) = makeState?() else {
+        guard Premium.shared.isPremium else {
+            await Self.endEverything()
+            return
+        }
+        guard let (attributes, built) = makeState?() else {
             // Nothing to follow (no pin, nothing opened yet): nothing on the Lock Screen
             await Self.endEverything()
             return
         }
+        let state = await LiveImages.saved(built)
+        guard !Task.isCancelled else { return }
         // iOS only lets the app start one while it's open
         await Self.show(attributes, state, canStart: UIApplication.shared.applicationState == .active)
     }
@@ -118,6 +131,59 @@ final class LockScreenChallenges: ObservableObject {
     }
 }
 
+/// The pictures the Lock Screen shows, saved small into the App Group (the
+/// widget extension can't download). Each address is saved once, under a
+/// name made from it; files no state has used for a week are cleared out.
+enum LiveImages {
+    /// `state` with its picture addresses swapped for saved files' names
+    /// (nil where a picture couldn't be fetched).
+    static func saved(_ state: ChallengeActivity.ContentState) async -> ChallengeActivity.ContentState {
+        var state = state
+        state.weaponImage = await file(for: state.weaponImage, maxSide: 360)
+        for index in state.challenges.indices {
+            state.challenges[index].image = await file(for: state.challenges[index].image, maxSide: 96)
+        }
+        tidy()
+        return state
+    }
+
+    private static func file(for address: String?, maxSide: CGFloat) async -> String? {
+        guard let address, let url = URL(string: address), let folder = ChallengeActivity.imagesFolder else { return nil }
+        let name = String(format: "%08x", UInt32(truncatingIfNeeded: stableHash(address))) + "-\(Int(maxSide)).png"
+        let path = folder.appendingPathComponent(name)
+        if FileManager.default.fileExists(atPath: path.path) {
+            try? FileManager.default.setAttributes([.modificationDate: Date()], ofItemAtPath: path.path)
+            return name
+        }
+        guard let (data, response) = try? await URLSession.shared.data(from: url),
+              (response as? HTTPURLResponse)?.statusCode == 200,
+              let image = UIImage(data: data) else { return nil }
+        let scale = min(1, maxSide / max(image.size.width, image.size.height))
+        let size = CGSize(width: (image.size.width * scale).rounded(), height: (image.size.height * scale).rounded())
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let small = UIGraphicsImageRenderer(size: size, format: format).pngData { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        guard (try? small.write(to: path, options: .atomic)) != nil else { return nil }
+        return name
+    }
+
+    /// FNV-1a: the same name for the same address on every launch (Swift's hashValue isn't).
+    private static func stableHash(_ text: String) -> UInt64 {
+        text.utf8.reduce(14_695_981_039_346_656_037) { ($0 ^ UInt64($1)) &* 1_099_511_628_211 }
+    }
+
+    private static func tidy() {
+        guard let folder = ChallengeActivity.imagesFolder,
+              let files = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.contentModificationDateKey]) else { return }
+        let weekAgo = Date().addingTimeInterval(-7 * 24 * 3600)
+        for file in files {
+            let date = (try? file.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast
+            if date < weekAgo { try? FileManager.default.removeItem(at: file) }
+        }
+    }
+}
+
 extension TrackerViewModel {
     /// What the Lock Screen shows for `source`: that weapon, else the other
     /// one (no pin yet: the last opened; nothing opened: the pin). Nil when
@@ -142,12 +208,12 @@ extension TrackerViewModel {
                 let wording = requirement.byMode?.first { $0.mode == raw }?.description.resolved()
                 challenges.append(.init(name: camo.name.resolved(), detail: wording ?? requirement.description.resolved(),
                                         done: min(camoAmount(mode: raw, weaponId: weaponId, camo: camo), requirement.amount),
-                                        total: max(requirement.amount, 1)))
+                                        total: max(requirement.amount, 1), image: camo.imageURL))
             } else if let level = militaryLevel(mode: raw, weaponId: weaponId, camo: camo) {
                 challenges.append(.init(name: camo.name.resolved(), detail: levelGateText(level, weaponId: weaponId, kind: "reach"),
-                                        done: min(self.level(for: weaponId), level), total: max(level, 1)))
+                                        done: min(self.level(for: weaponId), level), total: max(level, 1), image: camo.imageURL))
             } else {
-                challenges.append(.init(name: camo.name.resolved(), detail: "", done: 0, total: 1))
+                challenges.append(.init(name: camo.name.resolved(), detail: "", done: 0, total: 1, image: camo.imageURL))
             }
             if challenges.count == 3 { break }
         }
@@ -155,12 +221,13 @@ extension TrackerViewModel {
         if challenges.count < 3 {
             for step in 0..<mode.completionistCamos.count where !overlayCompletionistDone(raw, weaponId: weaponId, step: step) {
                 let name = mode.completionistCamos[step].name
+                let image = mode.completionistCamos[step].imageURL
                 if let requirement = completionistRequirement(mode: raw, weaponId: weaponId, step: step) {
                     challenges.append(.init(name: name, detail: requirement.description.resolved(),
                                             done: min(completionistAmount(mode: raw, weaponId: weaponId, step: step), requirement.amount),
-                                            total: max(requirement.amount, 1)))
+                                            total: max(requirement.amount, 1), image: image))
                 } else {
-                    challenges.append(.init(name: name, detail: "", done: 0, total: 1))
+                    challenges.append(.init(name: name, detail: "", done: 0, total: 1, image: image))
                 }
                 if challenges.count == 3 { break }
             }
@@ -170,9 +237,12 @@ extension TrackerViewModel {
             weaponId: weaponId, weaponName: weapon.name.resolved(),
             category: category(containingWeaponId: weaponId)?.name.resolved() ?? "",
             modeName: mode.displayName, accentHex: mode.accent.hexString,
-            camosDone: counts.done, camosTotal: counts.total, challenges: challenges,
+            camosDone: counts.done, camosTotal: counts.total, weaponImage: weapon.imageURL, challenges: challenges,
             link: WidgetSnapshot.link(mode: raw, weaponId: weaponId, game: game.id).absoluteString)
-        return (ChallengeActivity(game: game.id, gameName: game.shortName), state)
+        let attributes = ChallengeActivity(game: game.id, gameName: game.shortName, font: Palette.font,
+                                           fontScale: Double(Palette.fontScale), fontRegular: Palette.fontIsRegular,
+                                           backgroundHex: Palette.background.hexString)
+        return (attributes, state)
     }
 }
 
@@ -180,14 +250,24 @@ extension TrackerViewModel {
 struct LockScreenChallengesRows: View {
     let accent: Color
     @ObservedObject private var live = LockScreenChallenges.shared
+    @ObservedObject private var premium = Premium.shared
+    @State private var showsPremium = false
 
     var body: some View {
-        Toggle(isOn: $live.isOn) {
-            Label("ct.live.title".localized(), systemImage: "lock.rectangle.stack.fill")
+        // Premium: without it the switch opens the Premium screen instead
+        Toggle(isOn: Binding(get: { live.isOn && premium.isPremium },
+                             set: { on in if premium.isPremium { live.isOn = on } else if on { showsPremium = true } })) {
+            HStack(spacing: 6) {
+                Label("ct.live.title".localized(), systemImage: "lock.rectangle.stack.fill")
+                if !premium.isPremium {
+                    Image(systemName: "crown.fill").font(.caption).foregroundStyle(accent)
+                }
+            }
         }
         .tint(accent)
+        .sheet(isPresented: $showsPremium) { PremiumView() }
         .accessibilityIdentifier("customise.liveActivity")
-        if live.isOn {
+        if live.isOn && premium.isPremium {
             Picker("ct.live.follows".localized(), selection: $live.source) {
                 Text("ct.live.pinned".localized()).tag(LockScreenChallenges.Source.pinned)
                 Text("ct.live.last".localized()).tag(LockScreenChallenges.Source.lastViewed)

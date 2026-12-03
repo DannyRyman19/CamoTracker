@@ -29,6 +29,7 @@
 		28F8B9497E3DECA6D7C54426 /* WhatsNew.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F5EEA5B22B2B592511694B1 /* WhatsNew.swift */; };
 		2988474E82544904AE8410B8 /* Suggestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 782CE3E33B1F795FA8614EBD /* Suggestions.swift */; };
 		2B8D4FA03C5E607182930415 /* pt.lproj in Resources */ = {isa = PBXBuildFile; fileRef = 2B8D4FA03C5E607182930416 /* pt.lproj */; };
+		2C5E5BA016FFB3894621D3E5 /* Teko-VF.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4C7797B8D4AD5F09E48930DB /* Teko-VF.ttf */; };
 		2CEBC0178E845046CFBE45C7 /* bo7_campaign.json in Resources */ = {isa = PBXBuildFile; fileRef = 7E01F60459091B7BE88FFC10 /* bo7_campaign.json */; };
 		2EB98D97AE2E08C7219CFA9D /* ItemListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D712A377EABACE253BE27F61 /* ItemListView.swift */; };
 		2F0E2AF31AD0F79164137AE9 /* mw3_multiplayer.json in Resources */ = {isa = PBXBuildFile; fileRef = 2D418B834E2CC3091715972B /* mw3_multiplayer.json */; };
@@ -84,6 +85,7 @@
 		99B580FC66079179AA15A449 /* de.lproj in Resources */ = {isa = PBXBuildFile; fileRef = AE483D41E3B50947797343F0 /* de.lproj */; };
 		99F100D571C1D4F0BAA6CAF7 /* HajinBlueprints.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFE07F41351D87A8F3E1EB42 /* HajinBlueprints.swift */; };
 		9C0082EB41327DC865D7BFF8 /* StreamOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE5B37F6864F51DC74463B53 /* StreamOverlay.swift */; };
+		9D5B114442FF2E3AC9B67C02 /* HitmarkerText-VF.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E975DF91221439A0FB9F43A5 /* HitmarkerText-VF.ttf */; };
 		9E55D2C15DCE00B769E7A3C7 /* BackgroundRefreshCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2F78A30DF2A4DDBB022744E /* BackgroundRefreshCoordinator.swift */; };
 		A11CB27D14FE54C464BD050A /* mw2_multiplayer.json in Resources */ = {isa = PBXBuildFile; fileRef = 34F2E4F168630AE5BBFCF0E5 /* mw2_multiplayer.json */; };
 		A1B2C3D4E5F6A7B8C9D0E1F2 /* HajinScanReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6A7B8C9D0E1F2A3 /* HajinScanReport.swift */; };
@@ -701,6 +703,8 @@
 				3C9E5FB14D6F718293A41526 /* pt.lproj in Resources */,
 				598BA5E333739FF354F97685 /* nl.lproj in Resources */,
 				BAC8184808A9C7CEC66D0AD6 /* PrivacyInfo.xcprivacy in Resources */,
+				9D5B114442FF2E3AC9B67C02 /* HitmarkerText-VF.ttf in Resources */,
+				2C5E5BA016FFB3894621D3E5 /* Teko-VF.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

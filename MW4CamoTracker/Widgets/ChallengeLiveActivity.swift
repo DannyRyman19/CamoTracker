@@ -3,42 +3,55 @@ import SwiftUI
 import WidgetKit
 
 /// Challenges on the Lock Screen and in the Dynamic Island (the app's
-/// LockScreenChallenges starts and updates it): the weapon, the challenge
-/// it's on with its count, and the next two.
+/// LockScreenChallenges starts and updates it), in the app's look: the
+/// game's title face, the mode's colour, the gun's picture and each camo's
+/// swatch. The weapon, the challenge it's on with its count, and the next two.
 struct ChallengeLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: ChallengeActivity.self) { context in
-            ChallengeLockScreen(game: context.attributes.gameName, state: context.state)
-                .activityBackgroundTint(Color.widgetBackground)
+            ChallengeLockScreen(attributes: context.attributes, state: context.state)
+                .activityBackgroundTint(Color(widgetHex: context.attributes.backgroundHex) ?? .widgetBackground)
                 .activitySystemActionForegroundColor(.white)
                 .widgetURL(URL(string: context.state.link))
         } dynamicIsland: { context in
             let s = context.state
+            let a = context.attributes
             let accent = Color(widgetHex: s.accentHex) ?? .widgetGold
             let current = s.challenges.first
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(s.weaponName).font(.headline).lineLimit(1)
-                        Text(s.modeName).font(.caption2).foregroundStyle(accent)
-                    }
-                    .padding(.leading, 4)
+                    GunPicture(file: s.weaponImage)
+                        .frame(width: 92, height: 46)
+                        .padding(.leading, 4)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Text("\(s.camosDone)/\(s.camosTotal)")
-                        .font(.system(.title3, design: .rounded).weight(.bold))
-                        .foregroundStyle(accent)
+                    CamoCount(done: s.camosDone, total: s.camosTotal, accent: accent, size: 44)
                         .padding(.trailing, 4)
                 }
+                DynamicIslandExpandedRegion(.center) {
+                    VStack(spacing: 0) {
+                        Text("\(a.gameName) \(s.modeName)".uppercased())
+                            .font(.system(size: 10, weight: .heavy)).foregroundStyle(accent).lineLimit(1)
+                        Text(s.weaponName).font(a.title(22)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.6)
+                    }
+                }
                 DynamicIslandExpandedRegion(.bottom) {
-                    if let current { ChallengeRow(challenge: current, accent: accent, large: true).padding(.horizontal, 4) }
+                    if let current {
+                        CurrentChallenge(challenge: current, accent: accent, titleFont: a.title(17))
+                            .padding(.horizontal, 4)
+                    }
                 }
             } compactLeading: {
-                Image(systemName: "scope").foregroundStyle(accent)
+                if let file = current?.image, let image = ChallengeActivity.uiImage(file) {
+                    Image(uiImage: image).resizable().scaledToFill()
+                        .frame(width: 22, height: 22).clipShape(RoundedRectangle(cornerRadius: 5))
+                } else {
+                    Image(systemName: "scope").foregroundStyle(accent)
+                }
             } compactTrailing: {
                 if let current {
                     Text(current.total > 1 ? "\(current.done)/\(current.total)" : current.name)
-                        .font(.caption.weight(.semibold)).foregroundStyle(accent).lineLimit(1)
+                        .font(.system(size: 13, weight: .bold, design: .monospaced)).foregroundStyle(accent).lineLimit(1)
                 } else {
                     Image(systemName: "checkmark").foregroundStyle(accent)
                 }
@@ -55,61 +68,150 @@ struct ChallengeLiveActivity: Widget {
     }
 }
 
-/// One challenge: the camo, the count, what to do and a bar.
-private struct ChallengeRow: View {
-    let challenge: ChallengeActivity.ContentState.Challenge
-    let accent: Color
-    var large = false
+extension ChallengeActivity {
+    /// The game's title face at `size`, as the app draws its titles.
+    func title(_ size: CGFloat) -> Font {
+        let face = Font.custom(font, fixedSize: size * fontScale)
+        return fontRegular ? face : face.weight(.bold)
+    }
 
+    static func uiImage(_ file: String?) -> UIImage? {
+        imageURL(file).flatMap { UIImage(contentsOfFile: $0.path) }
+    }
+}
+
+/// The gun's picture, or nothing if it couldn't be saved.
+private struct GunPicture: View {
+    let file: String?
     var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(challenge.name).font(large ? .subheadline.weight(.semibold) : .caption.weight(.semibold)).lineLimit(1)
-                Spacer(minLength: 6)
-                if challenge.total > 1 {
-                    Text("\(challenge.done)/\(challenge.total)")
-                        .font(.system(large ? .subheadline : .caption, design: .rounded).weight(.semibold))
-                        .foregroundStyle(large ? accent : .white.opacity(0.7))
-                        .monospacedDigit()
-                }
-            }
-            if !challenge.detail.isEmpty {
-                Text(challenge.detail).font(large ? .caption : .caption2).foregroundStyle(.white.opacity(0.65)).lineLimit(large ? 2 : 1)
-            }
-            if large && challenge.total > 1 { WidgetBar(fraction: challenge.fraction, color: accent) }
+        if let image = ChallengeActivity.uiImage(file) {
+            Image(uiImage: image).resizable().scaledToFit()
+                .shadow(color: .black.opacity(0.5), radius: 4, y: 2)
         }
     }
 }
 
+/// A camo's swatch, like the app's camo tiles; a plain tile if it has no picture.
+private struct Swatch: View {
+    let file: String?
+    let accent: Color
+    var size: CGFloat = 30
+    var body: some View {
+        Group {
+            if let image = ChallengeActivity.uiImage(file) {
+                Image(uiImage: image).resizable().scaledToFill()
+            } else {
+                accent.opacity(0.35)
+            }
+        }
+        .frame(width: size, height: size)
+        .clipShape(RoundedRectangle(cornerRadius: size * 0.22, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: size * 0.22, style: .continuous).stroke(.white.opacity(0.18), lineWidth: 1))
+    }
+}
+
+/// Camos earned on the weapon, as a ring with the count inside.
+private struct CamoCount: View {
+    let done: Int
+    let total: Int
+    let accent: Color
+    var size: CGFloat = 50
+    var body: some View {
+        ZStack {
+            Circle().stroke(.white.opacity(0.12), lineWidth: size * 0.1)
+            Circle().trim(from: 0, to: total > 0 ? Double(done) / Double(total) : 0)
+                .stroke(accent, style: StrokeStyle(lineWidth: size * 0.1, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            VStack(spacing: -2) {
+                Text("\(done)").font(.system(size: size * 0.32, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+                Text("/\(total)").font(.system(size: size * 0.18, weight: .bold, design: .rounded)).foregroundStyle(.white.opacity(0.55))
+            }
+        }
+        .frame(width: size, height: size)
+    }
+}
+
+/// The challenge it's on: swatch, camo name, count, what to do and a bar.
+private struct CurrentChallenge: View {
+    let challenge: ChallengeActivity.ContentState.Challenge
+    let accent: Color
+    let titleFont: Font
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 10) {
+            Swatch(file: challenge.image, accent: accent, size: 36)
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(challenge.name).font(titleFont).foregroundStyle(.white).lineLimit(1)
+                    Spacer(minLength: 6)
+                    if challenge.total > 1 {
+                        Text("\(challenge.done)/\(challenge.total)")
+                            .font(.system(size: 13, weight: .bold, design: .monospaced)).foregroundStyle(accent)
+                    }
+                }
+                if !challenge.detail.isEmpty {
+                    Text(challenge.detail).font(.system(size: 12)).foregroundStyle(.white.opacity(0.65)).lineLimit(1)
+                }
+                if challenge.total > 1 { WidgetBar(fraction: challenge.fraction, color: accent) }
+            }
+        }
+    }
+}
+
+/// One of the next ones: a small swatch, its name and count.
+private struct UpNext: View {
+    let challenge: ChallengeActivity.ContentState.Challenge
+    let accent: Color
+    var body: some View {
+        HStack(spacing: 6) {
+            Swatch(file: challenge.image, accent: accent, size: 18)
+            Text(challenge.name).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.8)).lineLimit(1)
+            if challenge.total > 1 {
+                Text("\(challenge.done)/\(challenge.total)")
+                    .font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundStyle(.white.opacity(0.5))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 private struct ChallengeLockScreen: View {
-    let game: String
+    let attributes: ChallengeActivity
     let state: ChallengeActivity.ContentState
 
     var body: some View {
         let accent = Color(widgetHex: state.accentHex) ?? .widgetGold
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("\(game) · \(state.modeName)").font(.caption2.weight(.semibold)).foregroundStyle(accent)
-                    Text(state.weaponName).font(.headline).foregroundStyle(.white).lineLimit(1)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("\(attributes.gameName) \(state.modeName)".uppercased())
+                        .font(.system(size: 10, weight: .heavy)).tracking(0.5).foregroundStyle(accent).lineLimit(1)
+                    Text(state.weaponName).font(attributes.title(26)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.6)
+                    if !state.category.isEmpty {
+                        Text(state.category).font(.system(size: 11)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+                    }
                 }
-                Spacer()
-                Text("\(state.camosDone)/\(state.camosTotal)")
-                    .font(.system(.title3, design: .rounded).weight(.bold)).foregroundStyle(.white)
-                    .monospacedDigit()
+                Spacer(minLength: 4)
+                GunPicture(file: state.weaponImage).frame(width: 112, height: 50)
+                CamoCount(done: state.camosDone, total: state.camosTotal, accent: accent, size: 48)
             }
             if let current = state.challenges.first {
-                ChallengeRow(challenge: current, accent: accent, large: true)
-                ForEach(Array(state.challenges.dropFirst().enumerated()), id: \.offset) { _, next in
-                    ChallengeRow(challenge: next, accent: accent)
-                        .opacity(0.8)
+                CurrentChallenge(challenge: current, accent: accent, titleFont: attributes.title(18))
+                if state.challenges.count > 1 {
+                    HStack(spacing: 10) {
+                        Text("widget.live.next").font(.system(size: 9, weight: .heavy)).foregroundStyle(.white.opacity(0.45))
+                        ForEach(Array(state.challenges.dropFirst().enumerated()), id: \.offset) { _, next in
+                            UpNext(challenge: next, accent: accent)
+                        }
+                    }
                 }
             } else {
                 Label("widget.live.done", systemImage: "checkmark.seal.fill")
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(accent)
+                    .font(attributes.title(18)).foregroundStyle(accent)
             }
         }
-        .padding(14)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
     }
 }
 
@@ -117,8 +219,8 @@ private struct ChallengeLockScreen: View {
     ChallengeLiveActivity()
 } contentStates: {
     ChallengeActivity.ContentState(
-        weaponId: 35, weaponName: "JAK 12", category: "Shotguns", modeName: "Multiplayer", accentHex: "#E05A2B",
-        camosDone: 9, camosTotal: 15,
+        weaponId: 35, weaponName: "JAK 12", category: "Shotguns", modeName: "Multiplayer", accentHex: "#E0457B",
+        camosDone: 9, camosTotal: 15, weaponImage: nil,
         challenges: [.init(name: "LowTac", detail: "Get 40 Player Kills while Sliding", done: 12, total: 40),
                      .init(name: "Gold", detail: "Get 15 Player Kills in a single match", done: 0, total: 1),
                      .init(name: "Platinum", detail: "Get 25 Player Kills from Behind", done: 0, total: 25)],
