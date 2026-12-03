@@ -101,6 +101,8 @@ RECIPES = [
  ("Gear", "Encodable Blank Keycard", "X01 printer", None, "8 Control Unit, 6 Printed Circuit Board", "Season 1. Printed only at the X01 3D Printer in Production Assembly, or looted in X01, then encoded at a Keycard Encoder Station in the Supply Depot or the Data Center. Cost from guides, not confirmed in game yet"),
  # the X01 printer's Survivor Box, cost from the dmzcodex, missionkey, u4gm and mmoexp guides (2026-11-25), not read in game yet
  ("Gear", "Survivor Box", "X01 printer", "Ultra", "1 SR-16 Bio Agent Sample, 2 Ballistic Fabric, 3 High-Tenacity Fibers", "Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; one guide says the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead"),
+ # the X01 printer's Staff Emergency Exfil Keycard, cost from dmzcodex.com (2026-12-03), not read in game yet
+ ("Gear", "Staff Emergency Exfil Keycard", "X01 printer", "Epic", "2 CPU, 4 Printed Circuit Board, 8 Control Unit", "Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. Cost from dmzcodex, not confirmed in game yet"),
  ("Ingredients", "Biomaterials", "Upgrade", "Uncommon", "20 Synthetics, 20 Chemicals", "Needs Uncommon Ingredient Printing"),
  ("Ingredients", "Detonators", "Upgrade", "Uncommon", "20 Chemicals, 20 Electronics", "Needs Uncommon Ingredient Printing"),
  ("Ingredients", "Electronic Sensors", "Upgrade", "Uncommon", "20 Synthetics, 20 Electronics", "Needs Uncommon Ingredient Printing"),
@@ -393,7 +395,8 @@ def build_items(guide, markers):
         it = get(r["title"]); it["kind"] = "Key"; it["symbol"] = "key.fill"
         rar = r.get("subtitle", "").split(".")[0]
         if rar in RARITIES: it["rarity"] = rar
-        it["note"] = r["subtitle"].split(". ", 1)[1] if ". " in r["subtitle"] else r["subtitle"]
+        # drop the leading rarity word only; a row without one keeps its first sentence
+        it["note"] = r["subtitle"].split(". ", 1)[1] if rar in RARITIES and ". " in r["subtitle"] else r["subtitle"]
         if r.get("value"): it["grid"] = r["value"]
         mk = key_markers.get(r["title"].lower())
         if mk: it["marker"] = mk
@@ -452,6 +455,11 @@ EXTRA_ITEMS = [
  # dmzcodex.com/items (2026-12-02)
  {"id": "prototype-k9-core-v2", "name": "Prototype K9-Core V2", "kind": "Other", "rarity": "Epic", "note": "Players report it in a NuriGO Mall stash. What it's for isn't known yet, and reports put its sell value anywhere from $5,000 to $10,000. Not the same as the K9 Battery Core"},
  {"id": "helicopter-key", "name": "Helicopter Key", "kind": "Other", "note": "A mission item in one version of the Sky Heist op: kill the marked pilot, take his key and use it to start the op's heavy helicopter. Whether it works on any other helicopter isn't known"},
+ # dmzcodex.com/items (2026-12-03)
+ {"id": "alternator", "name": "Alternator", "kind": "Gear", "rarity": "Uncommon", "value": 100, "found": "Gas stations and garages (reported, not a sure spawn)", "note": "A repair item for vehicles: one of the four radar truck parts, fitted at the front of the truck. Not the same as the Legendary Tank Alternator, which repairs the tank"},
+ {"id": "reactive-armor-fragment", "name": "Reactive Armor Fragment", "kind": "Other", "rarity": "Ultra", "note": "The event item for Threat Briefing: Battle Tank. Destroy a Battle Tank, loot it from the wreck's hatch (one per deployment) and extract with it. Its sell value isn't known yet"},
+ {"id": "remote-module", "name": "Remote Module", "kind": "Other", "note": "A mission item from Wheelson in the X01 Logistics Tunnel. Use it on the local console to shut down the Power Generators, then crank open the emergency gate; let go of the wheel and the gate closes"},
+ {"id": "super-user-data-access-keycard", "name": "Super User Data Access Keycard", "kind": "Other", "note": "A mission item for X01 Orders page 5, Water Wading: pick it up in the flooded barracks under the Supply Depot and extract with it. Not the same as the Staff Emergency Exfil Keycard"},
  # dmzcodex.com/items (2026-10-27)
  {"id": "radiation-gear", "name": "Radiation Gear", "kind": "Gear", "rarity": "Legendary", "note": "Also called the Hazmat Suit. Protects you in radiation; the Haneul Nuclear Reactor needs it and a Gas Mask. Search Fire Stations for it. Discarded on exfil, so it never reaches your Stash"},
  {"id": "lieutenant-dog-tag-case", "name": "Lieutenant Dog Tag Case", "kind": "Valuable", "rarity": "Legendary", "note": "Dropped when you kill a Lieutenant. Extract it for Boss Board progress"},
