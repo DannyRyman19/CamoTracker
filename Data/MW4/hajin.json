@@ -1,6 +1,6 @@
 {
- "version": "0.9.63",
- "updated": "2026-12-02",
+ "version": "0.9.64",
+ "updated": "2026-12-03",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -5312,6 +5312,13 @@
      "item": "survivor-box"
     },
     {
+     "title": "Staff Emergency Exfil Keycard",
+     "subtitle": "Epic. 2 CPU, 4 Printed Circuit Board, 8 Control Unit. Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. Cost from dmzcodex, not confirmed in game yet",
+     "group": "Gear",
+     "value": "X01 printer",
+     "item": "staff-emergency-exfil-keycard"
+    },
+    {
      "title": "Biomaterials",
      "subtitle": "Uncommon. 20 Synthetics, 20 Chemicals. Needs Uncommon Ingredient Printing",
      "group": "Ingredients",
@@ -6351,7 +6358,8 @@
      "title": "Wheelson",
      "subtitle": "New in Season 1. An autonomous robot vehicle in the X01 Logistics Tunnel; destroying it is part of the X01 Door Opener order. Drops a Remote Module, not a keycard: it shuts down the Power Generators console so the emergency gate can be cranked open. One player reported an Epic Power Regulator from the wreck. Since 16 November it no longer targets operators running Viper Sense",
      "links": [
-      "power-regulator"
+      "power-regulator",
+      "remote-module"
      ],
      "group": "Commanders",
      "check": "boss-wheelson"
@@ -6851,6 +6859,41 @@
      "value": "X01",
      "subtitle": "Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Players report it as Epic with H5 on the card. Where to find the card isn't known yet",
      "item": "archive-closet"
+    },
+    {
+     "title": "Netshin Security Office",
+     "value": "G6",
+     "subtitle": "Rare. A security office in the Netshin Tech Complex, The Grid; not the same room as the Netshin IT Room. G6 is a search square: the exact door and where the key turns up aren't known yet",
+     "item": "netshin-security-office"
+    },
+    {
+     "title": "The Citadel East Wing",
+     "value": "B3",
+     "subtitle": "Uncommon. Opens the East Wing of the Citadel, 14th Political Prison. B3 is a search square, not an exact door. Where to get the key isn't known yet",
+     "item": "the-citadel-east-wing"
+    },
+    {
+     "title": "The Citadel East Wing Office Key",
+     "value": "B3",
+     "subtitle": "Uncommon. Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. Where its door is and where to get the key aren't known yet",
+     "item": "the-citadel-east-wing-office-key"
+    },
+    {
+     "title": "Air Base Armory Card - Single Use",
+     "value": "B5",
+     "subtitle": "Legendary. Opens the Chang-san Air Base armory once. In Operation Iron Citadel, take the Air Base Access Card - Multi Use to the Server Room terminal in Admin Complex No. 2 to turn it into this card. Whether it turns up anywhere else isn't known yet",
+     "item": "air-base-armory-card-single-use"
+    },
+    {
+     "title": "Staff Emergency Exfil Keycard",
+     "value": "X01",
+     "subtitle": "Epic. Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its X01 printer recipe is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab",
+     "item": "staff-emergency-exfil-keycard"
+    },
+    {
+     "title": "Boathouse Key",
+     "subtitle": "A mission key in Operation Fallen Ember: Colossus drops it in the warhead fight, and it opens the boathouse garage door for the boat escape. Its rarity and sell value aren't known yet",
+     "item": "boathouse-key"
     }
    ]
   },
@@ -9574,6 +9617,17 @@
    "found": "Found during Operation Iron Citadel"
   },
   {
+   "id": "air-base-armory-card-single-use",
+   "name": "Air Base Armory Card - Single Use",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Legendary",
+   "note": "Opens the Chang-san Air Base armory once. In Operation Iron Citadel, take the Air Base Access Card - Multi Use to the Server Room terminal in Admin Complex No. 2 to turn it into this card. Whether it turns up anywhere else isn't known yet",
+   "grid": "B5",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1"
+  },
+  {
    "id": "air-base-drc-weapons-locker",
    "name": "Air Base DRC Weapons Locker",
    "kind": "Key",
@@ -9610,6 +9664,16 @@
    "value": 1500
   },
   {
+   "id": "alternator",
+   "name": "Alternator",
+   "kind": "Gear",
+   "rarity": "Uncommon",
+   "value": 100,
+   "found": "Gas stations and garages (reported, not a sure spawn)",
+   "note": "A repair item for vehicles: one of the four radar truck parts, fitted at the front of the truck. Not the same as the Legendary Tank Alternator, which repairs the tank",
+   "symbol": "bag.fill"
+  },
+  {
    "id": "ammo-box",
    "name": "Ammo Box",
    "kind": "Field Upgrades",
@@ -9643,7 +9707,7 @@
    "name": "Archive Closet",
    "kind": "Key",
    "symbol": "key.fill",
-   "note": "Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Players report it as Epic with H5 on the card. Where to find the card isn't known yet",
+   "note": "Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Players report it as Epic with H5 on the card. Where to find the card isn't known yet",
    "grid": "X01",
    "value": 100
   },
@@ -10070,6 +10134,14 @@
    "marker": "k-blackmarket-weapons-locker-2",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
+  },
+  {
+   "id": "boathouse-key",
+   "name": "Boathouse Key",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "note": "A mission key in Operation Fallen Ember: Colossus drops it in the warhead fight, and it opens the boathouse garage door for the boat escape. Its rarity and sell value aren't known yet",
+   "value": 100
   },
   {
    "id": "bomb-glider",
@@ -11118,7 +11190,7 @@
    "name": "Gorani's Scout Overlook",
    "kind": "Key",
    "symbol": "key.fill",
-   "note": "Gorani sometimes drops it",
+   "note": "The Scout Overlook, reached from the Rice Mill roof, Imjin Farmland. Gorani sometimes drops it",
    "grid": "D8",
    "marker": "k-goranis-scout-overlook",
    "value": 100,
@@ -11463,7 +11535,7 @@
    "name": "Jin-Tae's Private Lounge",
    "kind": "Key",
    "symbol": "key.fill",
-   "note": "Reported as a drop from Jin-Tae",
+   "note": "The upper-floor lounge of the Heavenly Luck Casino: take the lobby elevator to the penthouse. Reported as a drop from Jin-Tae",
    "grid": "F4",
    "marker": "k-jin-taes-private-lounge",
    "value": 100,
@@ -11932,6 +12004,17 @@
    "found": "Residential lockers (reported)"
   },
   {
+   "id": "netshin-security-office",
+   "name": "Netshin Security Office",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Rare",
+   "note": "A security office in the Netshin Tech Complex, The Grid; not the same room as the Netshin IT Room. G6 is a search square: the exact door and where the key turns up aren't known yet",
+   "grid": "G6",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
+  },
+  {
    "id": "night-vision-goggles",
    "name": "Night Vision Goggles",
    "kind": "Gear",
@@ -12115,7 +12198,7 @@
    "name": "Police Station Key",
    "kind": "Key",
    "symbol": "key.fill",
-   "note": "Reported to open the Police Station Armory in the basement of the Pyonghwa Village station, and some say the Revolution Dam one too",
+   "note": "Comes in the Recon Equipment Kit (DMZ level 19). Reported to open the Police Station Armory in the basement of the Pyonghwa Village station, and some say the Revolution Dam one too",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/police-station-key.png?v=1"
   },
@@ -12341,6 +12424,14 @@
    "found": "Loot containers around Hajin"
   },
   {
+   "id": "reactive-armor-fragment",
+   "name": "Reactive Armor Fragment",
+   "kind": "Other",
+   "rarity": "Ultra",
+   "note": "The event item for Threat Briefing: Battle Tank. Destroy a Battle Tank, loot it from the wreck's hatch (one per deployment) and extract with it. Its sell value isn't known yet",
+   "symbol": "cube.fill"
+  },
+  {
    "id": "reactive-metals",
    "name": "Reactive Metals",
    "image": "https://camo-track.app/Images/DMZ/reactive-metals.png?v=1",
@@ -12441,6 +12532,13 @@
    "found": "Civilian and military areas",
    "image": "https://camo-track.app/Images/DMZ/regional-combat-notes.png?v=1",
    "value": 1000
+  },
+  {
+   "id": "remote-module",
+   "name": "Remote Module",
+   "kind": "Other",
+   "note": "A mission item from Wheelson in the X01 Logistics Tunnel. Use it on the local console to shut down the Power Generators, then crank open the emergency gate; let go of the wheel and the gate closes",
+   "symbol": "cube.fill"
   },
   {
    "id": "revive-pistol",
@@ -12958,6 +13056,33 @@
    "value": 1500
   },
   {
+   "id": "staff-emergency-exfil-keycard",
+   "name": "Staff Emergency Exfil Keycard",
+   "kind": "Key",
+   "rarity": "Epic",
+   "unlock": "X01 printer",
+   "cost": [
+    {
+     "item": "cpu",
+     "qty": 2
+    },
+    {
+     "item": "printed-circuit-board",
+     "qty": 4
+    },
+    {
+     "item": "control-unit",
+     "qty": 8
+    }
+   ],
+   "effect": "Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. Cost from dmzcodex, not confirmed in game yet",
+   "symbol": "key.fill",
+   "note": "Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its X01 printer recipe is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab",
+   "grid": "X01",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/vault-armory.png?v=1"
+  },
+  {
    "id": "stash-item-upgrade-i",
    "name": "Stash Item Upgrade I",
    "kind": "FOB Upgrade",
@@ -13181,6 +13306,13 @@
    "value": 500
   },
   {
+   "id": "super-user-data-access-keycard",
+   "name": "Super User Data Access Keycard",
+   "kind": "Other",
+   "note": "A mission item for X01 Orders page 5, Water Wading: pick it up in the flooded barracks under the Supply Depot and extract with it. Not the same as the Staff Emergency Exfil Keycard",
+   "symbol": "cube.fill"
+  },
+  {
    "id": "superintendents-office",
    "name": "Superintendent's Office",
    "kind": "Key",
@@ -13309,6 +13441,28 @@
    "foundPlaces": [
     "m6012"
    ]
+  },
+  {
+   "id": "the-citadel-east-wing",
+   "name": "The Citadel East Wing",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Uncommon",
+   "note": "Opens the East Wing of the Citadel, 14th Political Prison. B3 is a search square, not an exact door. Where to get the key isn't known yet",
+   "grid": "B3",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1"
+  },
+  {
+   "id": "the-citadel-east-wing-office-key",
+   "name": "The Citadel East Wing Office Key",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Uncommon",
+   "note": "Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. Where its door is and where to get the key aren't known yet",
+   "grid": "B3",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1"
   },
   {
    "id": "the-citadel-main-control-room",
