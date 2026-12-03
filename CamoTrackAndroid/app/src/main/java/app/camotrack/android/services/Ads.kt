@@ -126,6 +126,9 @@ object Ads {
  */
 object Interstitials : LevelPlayInterstitialAdListener {
     private const val LAST_SHOWN = "ct_ads_interstitial_last"
+    /** When no ad is there to show, Premium is offered in its place, at most once a day (iOS offerPremium). */
+    private const val HOUSE_SHOWN = "ct_ads_house_last"
+    private const val HOUSE_GAP = 24 * 60 * 60 * 1000L
     private const val FIRST_SEEN = "ct_ads_first_seen"
     private const val GAP = 10 * 60 * 1000L
     private const val GRACE = 2 * 24 * 60 * 60 * 1000L
@@ -158,7 +161,8 @@ object Interstitials : LevelPlayInterstitialAdListener {
         if (first != null && now - first < GRACE) return
         val last = store.getString(LAST_SHOWN)?.toLongOrNull()
         if (last != null && now - last < GAP) return
-        val ad = ad?.takeIf { it.isAdReady() } ?: return
+        val ad = ad?.takeIf { it.isAdReady() } ?: run { offerPremium(store); return }
+        lastStore = store
         scope.launch {
             delay(450) // after the list has slid back in
             store.putString(LAST_SHOWN, now.toString())
@@ -174,7 +178,26 @@ object Interstitials : LevelPlayInterstitialAdListener {
     }
     override fun onAdDisplayed(adInfo: LevelPlayAdInfo) {}
     override fun onAdClosed(adInfo: LevelPlayAdInfo) { ad?.loadAd() }
-    override fun onAdDisplayFailed(error: LevelPlayAdError, adInfo: LevelPlayAdInfo) { ad?.loadAd() }
+    override fun onAdDisplayFailed(error: LevelPlayAdError, adInfo: LevelPlayAdInfo) {
+        ad?.loadAd()
+        lastStore?.let { offerPremium(it) }
+    }
+
+    private var lastStore: KeyValueStore? = null
+
+    /** The ad's slot without an ad: the Premium screen instead, at most once a day. */
+    private fun offerPremium(store: KeyValueStore) {
+        if (Premium.isPremium) return
+        val now = System.currentTimeMillis()
+        val last = store.getString(HOUSE_SHOWN)?.toLongOrNull()
+        if (last != null && now - last < HOUSE_GAP) return
+        scope.launch {
+            delay(450)
+            store.putString(HOUSE_SHOWN, now.toString())
+            store.putString(LAST_SHOWN, now.toString()) // counts as the ad for the ten-minute gap too
+            app.camotrack.android.AppState.push(app.camotrack.android.Route.Premium)
+        }
+    }
 }
 
 /**

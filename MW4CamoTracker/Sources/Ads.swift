@@ -477,12 +477,16 @@ private final class BannerController: UIViewController, @preconcurrency LPMBanne
 
 /// A full-screen ad now and then, on the way back from a weapon to the
 /// list: never while ticking, at most one every ten minutes, and none in a
-/// player's first two days. Only for games with an interstitial unit.
+/// player's first two days. Only for games with an interstitial unit. When
+/// one is due but no ad loaded (or it won't show), Premium is offered in its
+/// place instead, at most once a day.
 @MainActor
 final class Interstitials: NSObject, @preconcurrency LPMInterstitialAdDelegate {
     static let shared = Interstitials()
 
     private static let lastShownKey = "ct_ads_interstitial_last"
+    private static let houseShownKey = "ct_ads_house_last"
+    private static let houseGap: TimeInterval = 24 * 60 * 60
     private static let firstSeenKey = "ct_ads_first_seen"
     private static let gap: TimeInterval = 10 * 60
     private static let grace: TimeInterval = 2 * 24 * 60 * 60
@@ -518,7 +522,10 @@ final class Interstitials: NSObject, @preconcurrency LPMInterstitialAdDelegate {
         let now = Date()
         if let first = defaults.object(forKey: Self.firstSeenKey) as? Date, now.timeIntervalSince(first) < Self.grace { return }
         if let last = defaults.object(forKey: Self.lastShownKey) as? Date, now.timeIntervalSince(last) < Self.gap { return }
-        guard let ad, ad.isAdReady() else { return }
+        guard let ad, ad.isAdReady() else {
+            offerPremium()
+            return
+        }
         Task { @MainActor in
             // After the list has finished sliding back in
             try? await Task.sleep(for: .milliseconds(450))
@@ -541,5 +548,28 @@ final class Interstitials: NSObject, @preconcurrency LPMInterstitialAdDelegate {
 
     func didDisplayAd(with adInfo: LPMAdInfo) {}
     func didCloseAd(with adInfo: LPMAdInfo) { ad?.loadAd() }
-    func didFailToDisplayAd(with adInfo: LPMAdInfo, error: Error) { ad?.loadAd() }
+    func didFailToDisplayAd(with adInfo: LPMAdInfo, error: Error) {
+        ad?.loadAd()
+        offerPremium()
+    }
+
+    /// The ad's slot without an ad: the Premium screen instead, at most once a
+    /// day, so a player who never gets ads (no fill) still hears about it
+    /// without it turning into a nag.
+    private func offerPremium() {
+        let defaults = UserDefaults.standard
+        let now = Date()
+        guard !Premium.shared.isPremium else { return }
+        if let last = defaults.object(forKey: Self.houseShownKey) as? Date, now.timeIntervalSince(last) < Self.houseGap { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(450))
+            guard let root = Ads.topController(), root.presentedViewController == nil else { return }
+            defaults.set(now, forKey: Self.houseShownKey)
+            // Counts as the ad for the ten-minute gap too
+            defaults.set(now, forKey: Self.lastShownKey)
+            let sheet = UIHostingController(rootView: PremiumView())
+            sheet.modalPresentationStyle = .pageSheet
+            root.present(sheet, animated: true)
+        }
+    }
 }
