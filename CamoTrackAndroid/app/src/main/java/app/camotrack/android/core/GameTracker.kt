@@ -47,7 +47,16 @@ enum class MasteryKind { COUNT, CHALLENGE, MODE;
 
 enum class WeaponStage { MILITARY, SPECIAL, COMPLETIONIST, FINISHED }
 
-enum class WeaponFilter { ALL, INCOMPLETE, COMPLETE, READY, ON_MILITARY, ON_SPECIAL, IN_COMPLETIONIST, HAS_FINAL }
+/** ON_STEP_n: working towards that Completionist camo (the one before earned, this one not) — iOS onStepN. */
+enum class WeaponFilter(val step: Int? = null) {
+    ALL, INCOMPLETE, COMPLETE, READY, ON_MILITARY, ON_SPECIAL, IN_COMPLETIONIST,
+    ON_STEP_0(0), ON_STEP_1(1), ON_STEP_2(2), HAS_FINAL;
+
+    companion object {
+        /** The filters for a mode with `steps` Completionist camos before the final one. */
+        fun options(steps: Int): List<WeaponFilter> = entries.filter { f -> f.step?.let { it < steps } ?: true }
+    }
+}
 
 /** A done/total pair (Swift's `(done: Int, total: Int)` tuples). */
 data class Progress(val done: Int, val total: Int)
@@ -1140,6 +1149,11 @@ class GameTracker(
         WeaponFilter.ON_MILITARY -> stage(mode, weaponId) == WeaponStage.MILITARY
         WeaponFilter.ON_SPECIAL -> stage(mode, weaponId) == WeaponStage.SPECIAL
         WeaponFilter.IN_COMPLETIONIST -> stage(mode, weaponId) == WeaponStage.COMPLETIONIST
+        WeaponFilter.ON_STEP_0, WeaponFilter.ON_STEP_1, WeaponFilter.ON_STEP_2 -> {
+            val step = filter.step ?: 0
+            step < stepCount(mode) && !isCompletionistComplete(mode, weaponId, step) &&
+                (if (step == 0) allCamosComplete(weaponId, mode) else isCompletionistComplete(mode, weaponId, step - 1))
+        }
         WeaponFilter.HAS_FINAL -> stage(mode, weaponId) == WeaponStage.FINISHED
     }
 

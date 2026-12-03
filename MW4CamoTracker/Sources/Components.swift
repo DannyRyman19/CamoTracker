@@ -1333,7 +1333,27 @@ enum WeaponFilter: String, CaseIterable, Hashable {
     /// challenge unlocked but not done. Military camos don't count, since
     /// those are just playing the weapon.
     case ready
-    case onMilitary, onSpecial, inCompletionist, hasFinal
+    case onMilitary, onSpecial, inCompletionist
+    /// Working towards that Completionist camo: the one before it earned
+    /// (its camo list, for the first), this one not yet. "On Harmonic
+    /// Break" is every weapon with Platinum still to get Harmonic Break.
+    case onStep0, onStep1, onStep2
+    case hasFinal
+
+    /// The step an `onStep` filter is for.
+    var step: Int? {
+        switch self {
+        case .onStep0: return 0
+        case .onStep1: return 1
+        case .onStep2: return 2
+        default: return nil
+        }
+    }
+
+    /// The filters for a mode with `steps` Completionist camos before the final one.
+    static func options(steps: Int) -> [WeaponFilter] {
+        allCases.filter { $0.step.map { $0 < steps } ?? true }
+    }
 
     func label(mode: AppMode) -> String {
         switch self {
@@ -1344,6 +1364,10 @@ enum WeaponFilter: String, CaseIterable, Hashable {
         case .onMilitary: return "mw4.ui.filter.on_military".localized()
         case .onSpecial: return "mw4.ui.filter.on_special".localized()
         case .inCompletionist: return "mw4.ui.filter.in_completionist".localized()
+        case .onStep0, .onStep1, .onStep2:
+            let steps = mode.completionist.steps
+            let step = self.step ?? 0
+            return String(format: "mw4.ui.filter.on_step".localized(), step < steps.count ? steps[step].name : "")
         case .hasFinal: return String(format: "mw4.ui.filter.has_final".localized(), mode.lastCompletionist.name)
         }
     }

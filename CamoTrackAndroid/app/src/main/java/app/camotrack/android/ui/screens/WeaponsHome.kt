@@ -247,7 +247,7 @@ fun WeaponsHome(mode: String) {
                             }
                             item(key = "filters") {
                                 Row(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 6.dp, top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    FilterSortMenu(L("mw4.ui.filter"), WeaponFilter.entries, { it.label(mode) }, filter, textAccent, { filterRaw = it.raw }, Modifier.weight(1f))
+                                    FilterSortMenu(L("mw4.ui.filter"), WeaponFilter.options(AppState.tracker.stepCount(mode)), { it.label(mode) }, filter, textAccent, { filterRaw = it.raw }, Modifier.weight(1f))
                                     FilterSortMenu(L("mw4.ui.sort"), sortOptions, { it.label }, sort, textAccent, { sortRaw = it.raw }, Modifier.weight(1f))
                                 }
                             }

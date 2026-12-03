@@ -74,7 +74,7 @@ struct WeaponListView: View {
                 .listRowBackground(Color.clear)
 
                 HStack(spacing: 8) {
-                    FilterSortMenu(title: "mw4.ui.filter".localized(), options: WeaponFilter.allCases, label: { $0.label(mode: mode) }, accent: mode.textAccent, selection: filterBinding)
+                    FilterSortMenu(title: "mw4.ui.filter".localized(), options: WeaponFilter.options(steps: viewModel.stepCount(mode: mode.rawValue)), label: { $0.label(mode: mode) }, accent: mode.textAccent, selection: filterBinding)
                     FilterSortMenu(title: "mw4.ui.sort".localized(), options: sortOptions, label: { $0.label }, accent: mode.textAccent, selection: sortBinding)
                 }
                 .listRowInsets(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))

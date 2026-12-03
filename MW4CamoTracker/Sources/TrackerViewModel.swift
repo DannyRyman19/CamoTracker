@@ -1391,6 +1391,11 @@ final class TrackerViewModel: ObservableObject {
         case .onMilitary: return stage(mode: mode, weaponId: weaponId) == .military
         case .onSpecial: return stage(mode: mode, weaponId: weaponId) == .special
         case .inCompletionist: return stage(mode: mode, weaponId: weaponId) == .completionist
+        case .onStep0, .onStep1, .onStep2:
+            let step = filter.step ?? 0
+            guard step < stepCount(mode: mode), !isCompletionistComplete(mode: mode, weaponId: weaponId, step: step) else { return false }
+            return step == 0 ? allCamosComplete(weaponId: weaponId, mode: mode)
+                             : isCompletionistComplete(mode: mode, weaponId: weaponId, step: step - 1)
         case .hasFinal: return stage(mode: mode, weaponId: weaponId) == .finished
         }
     }

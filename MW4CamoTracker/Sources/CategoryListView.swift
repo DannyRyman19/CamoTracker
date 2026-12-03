@@ -275,7 +275,7 @@ struct CategoryListView: View {
                     // Lined up with the cards below (whose chevron sits
                     // outside the card), no rules either side
                     HStack(spacing: 8) {
-                        FilterSortMenu(title: "mw4.ui.filter".localized(), options: WeaponFilter.allCases, label: { $0.label(mode: mode) }, accent: mode.textAccent, selection: weaponFilterBinding)
+                        FilterSortMenu(title: "mw4.ui.filter".localized(), options: WeaponFilter.options(steps: viewModel.stepCount(mode: mode.rawValue)), label: { $0.label(mode: mode) }, accent: mode.textAccent, selection: weaponFilterBinding)
                         FilterSortMenu(title: "mw4.ui.sort".localized(), options: weaponSortOptions, label: { $0.label }, accent: mode.textAccent, selection: weaponSortBinding)
                     }
                     .padding(.trailing, 22)

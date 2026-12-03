@@ -1,5 +1,6 @@
 package app.camotrack.android.ui
 
+import app.camotrack.android.services.displayName
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -760,6 +761,9 @@ val WeaponFilter.raw: String
         WeaponFilter.ON_MILITARY -> "onMilitary"
         WeaponFilter.ON_SPECIAL -> "onSpecial"
         WeaponFilter.IN_COMPLETIONIST -> "inCompletionist"
+        WeaponFilter.ON_STEP_0 -> "onStep0"
+        WeaponFilter.ON_STEP_1 -> "onStep1"
+        WeaponFilter.ON_STEP_2 -> "onStep2"
         WeaponFilter.HAS_FINAL -> "hasFinal"
     }
 
@@ -773,6 +777,8 @@ fun WeaponFilter.label(mode: String): String = when (this) {
     WeaponFilter.ON_MILITARY -> L("mw4.ui.filter.on_military")
     WeaponFilter.ON_SPECIAL -> L("mw4.ui.filter.on_special")
     WeaponFilter.IN_COMPLETIONIST -> L("mw4.ui.filter.in_completionist")
+    WeaponFilter.ON_STEP_0, WeaponFilter.ON_STEP_1, WeaponFilter.ON_STEP_2 ->
+        L("mw4.ui.filter.on_step", AppState.tracker.completionistCamos(mode).getOrNull(step ?: 0)?.displayName() ?: "")
     WeaponFilter.HAS_FINAL -> L("mw4.ui.filter.has_final", AppState.tracker.lastCompletionist(mode).name)
 }
 

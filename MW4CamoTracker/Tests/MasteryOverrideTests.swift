@@ -475,6 +475,26 @@ struct TrackerViewModelTests {
         #expect(model.matches(.onMilitary, mode: mp, weaponId: id) == false)
     }
 
+    /// "On Gold / Platinum / Harmonic Break": the weapon has the camo before
+    /// and not that one, so "On Harmonic Break" is every weapon with Platinum.
+    @Test func stepFiltersFollowTheLadder() throws {
+        let model = try model(["completionist": #"{"final": {"harmonicBreaksNeeded": 0}, "steps": [{"unlock": "weapon"}, {"unlock": "weapon"}, {"unlock": "weapon"}]}"#])
+        let weapon = try anyWeapon(model)
+        let id = weapon.weaponId
+        let on = { (f: WeaponFilter) in model.matches(f, mode: mp, weaponId: id) }
+        #expect(!on(.onStep0) && !on(.onStep1) && !on(.onStep2))
+        model.setLevel(model.maxLevel(for: weapon), for: weapon)
+        finishCamos(model, id)
+        #expect(on(.onStep0) && !on(.onStep1))
+        model.toggleCompletionist(mode: mp, weaponId: id, step: 0)
+        #expect(!on(.onStep0) && on(.onStep1) && !on(.onStep2))
+        model.toggleCompletionist(mode: mp, weaponId: id, step: 1)
+        #expect(!on(.onStep1) && on(.onStep2))
+        model.toggleCompletionist(mode: mp, weaponId: id, step: 2)
+        #expect(!on(.onStep2))
+        #expect(WeaponFilter.options(steps: 2).contains(.onStep2) == false)
+    }
+
     /// "Ready to grind" means an open Special or Completionist challenge,
     /// not just levelling: a fresh weapon isn't ready, a maxed one is.
     @Test func readyToGrindNeedsAnOpenChallenge() throws {
