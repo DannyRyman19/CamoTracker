@@ -464,6 +464,10 @@ struct ContentView: View {
                 _ = IconUnlocks.newlyEarned(viewModel)
             }
             #if DEBUG
+            // Screenshots: Premium in an ad's place, as when no ad loaded
+            if done, ProcessInfo.processInfo.environment["SS_HOUSE_AD"] == "1" {
+                Task { try? await Task.sleep(for: .seconds(1)); Interstitials.shared.debugOfferPremium() }
+            }
             // Screenshots: the unlock notice for an icon, e.g. SS_ICON_UNLOCK=platinum
             if done, let raw = ProcessInfo.processInfo.environment["SS_ICON_UNLOCK"] {
                 iconUnlock = AppIconChoice(rawValue: raw)

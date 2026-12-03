@@ -243,8 +243,12 @@ extension TrackerViewModel {
                                         done: min(camoAmount(mode: raw, weaponId: weaponId, camo: camo), requirement.amount),
                                         total: max(requirement.amount, 1), image: camo.imageURL, key: "camo:\(camo.itemId)"))
             } else if let level = militaryLevel(mode: raw, weaponId: weaponId, camo: camo) {
+                // Counted the way its wording reads: weapon unlocks, or the level
+                let unlocks = countsUnlocks(weaponId: weaponId)
+                let total = unlocks ? Self.unlocks(forLevel: level) : level
+                let now = unlocks ? Self.unlocks(forLevel: self.level(for: weaponId)) : self.level(for: weaponId)
                 challenges.append(.init(name: camo.name.resolved(), detail: levelGateText(level, weaponId: weaponId, kind: "reach"),
-                                        done: min(self.level(for: weaponId), level), total: max(level, 1), image: camo.imageURL,
+                                        done: min(now, total), total: max(total, 1), image: camo.imageURL,
                                         key: "camo:\(camo.itemId)"))
             } else {
                 challenges.append(.init(name: camo.name.resolved(), detail: "", done: 0, total: 1, image: camo.imageURL, key: "camo:\(camo.itemId)"))
@@ -256,6 +260,16 @@ extension TrackerViewModel {
             for step in 0..<mode.completionistCamos.count where !overlayCompletionistDone(raw, weaponId: weaponId, step: step) {
                 let name = mode.completionistCamos[step].name
                 let image = mode.completionistCamos[step].imageURL
+                // The final camo (Divergence) comes by itself once the mode
+                // has enough Harmonic Breaks: shown with that count, no Done
+                if step >= Self.completionistStepCount {
+                    let needed = harmonicBreaksNeeded(mode: raw)
+                    let lastStep = mode.completionistCamos[Self.completionistStepCount - 1].name
+                    challenges.append(.init(name: name, detail: String(format: "ct.lock.needs".localized(), needed, lastStep),
+                                            done: min(harmonicBreakCount(mode: raw), needed), total: max(needed, 1), image: image))
+                    if challenges.count == 3 { break }
+                    continue
+                }
                 if let requirement = completionistRequirement(mode: raw, weaponId: weaponId, step: step) {
                     challenges.append(.init(name: name, detail: requirement.description.resolved(),
                                             done: min(completionistAmount(mode: raw, weaponId: weaponId, step: step), requirement.amount),

@@ -47,6 +47,7 @@
 		449A3593E77258B1468B3A65 /* UnityMediationSDK in Frameworks */ = {isa = PBXBuildFile; productRef = B04E485BBEEE41EDFCF8C90F /* UnityMediationSDK */; };
 		46EABE35F1C3F922FB373CD0 /* mw3_weapons.json in Resources */ = {isa = PBXBuildFile; fileRef = D6E7536352C6CFE7747A9B9F /* mw3_weapons.json */; };
 		478FA5F145C9BB0BBA6D92EE /* es.lproj in Resources */ = {isa = PBXBuildFile; fileRef = 168914AE193FC3A43CA6E617 /* es.lproj */; };
+		493FF74AFCE3979467F65C8D /* ChallengeActivityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDE28F966F7BF0B48FDD6EAD /* ChallengeActivityViews.swift */; };
 		4A966CC7FAD515F78E58DF2A /* bocw_weapons.json in Resources */ = {isa = PBXBuildFile; fileRef = 720B910C97D171B41F9FC261 /* bocw_weapons.json */; };
 		4D1F6A0C25E8B37F9A0C1D2E /* CachedImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2A7B1D36F9C4809B1D2E3F /* CachedImage.swift */; };
 		50ABA7D24D1C051E2996042A /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E7E53AF5B26DF707884D61 /* Components.swift */; };
@@ -142,6 +143,7 @@
 		E5D372300D33ED536E72212F /* HitmarkerText-VF.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E975DF91221439A0FB9F43A5 /* HitmarkerText-VF.ttf */; };
 		E5D477BF08C34A7DEE0B4C11 /* stash_tile_r2c0.png in Resources */ = {isa = PBXBuildFile; fileRef = A2113858AE231E57620D9C91 /* stash_tile_r2c0.png */; };
 		EA76D1EE791EC486AE90AD08 /* fr.lproj in Resources */ = {isa = PBXBuildFile; fileRef = A2E8CFFC9E147140CB22B860 /* fr.lproj */; };
+		EC29B5F9DA1BE7DC28872A37 /* ChallengeActivityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDE28F966F7BF0B48FDD6EAD /* ChallengeActivityViews.swift */; };
 		F007641376295D2DE45C6967 /* HajinTraitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD87D3E1EB0474E855A5E907 /* HajinTraitsView.swift */; };
 		F0FB59FF43BBA24C81F03496 /* bocw_zombies.json in Resources */ = {isa = PBXBuildFile; fileRef = 4FADAF2EA0D2330FD399B364 /* bocw_zombies.json */; };
 		F1550EE1FB888BA5AC98EA81 /* vanguard_zombies.json in Resources */ = {isa = PBXBuildFile; fileRef = 4558437E3322FB724AE36FF3 /* vanguard_zombies.json */; };
@@ -297,6 +299,7 @@
 		B9D0A1C3E5F7092B4D6E8F31 /* NotificationTextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationTextTests.swift; sourceTree = "<group>"; };
 		BB2F5D24163231262425B4C4 /* ItemDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemDetailView.swift; sourceTree = "<group>"; };
 		BD87D3E1EB0474E855A5E907 /* HajinTraitsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HajinTraitsView.swift; sourceTree = "<group>"; };
+		BDE28F966F7BF0B48FDD6EAD /* ChallengeActivityViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ChallengeActivityViews.swift; sourceTree = "<group>"; };
 		BDEFE45DE67F856FB435336B /* stash_tile_r0c1.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = stash_tile_r0c1.png; sourceTree = "<group>"; };
 		BE4427FBEDC7A7333BC088B7 /* WidgetSync.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetSync.swift; sourceTree = "<group>"; };
 		BE5B37F6864F51DC74463B53 /* StreamOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamOverlay.swift; sourceTree = "<group>"; };
@@ -496,6 +499,7 @@
 				CE4BE3652110866D27D44F53 /* WidgetSnapshot.swift */,
 				1F0444E41EF781730B5B9B23 /* WidgetViews.swift */,
 				D310B21C66B1AF17382EDBDC /* ChallengeActivity.swift */,
+				BDE28F966F7BF0B48FDD6EAD /* ChallengeActivityViews.swift */,
 			);
 			name = Shared;
 			path = Shared;
@@ -838,6 +842,7 @@
 				99F100D571C1D4F0BAA6CAF7 /* HajinBlueprints.swift in Sources */,
 				E041B76B185C5A1BE6F5D88F /* ChallengeActivity.swift in Sources */,
 				901FDE8727A210BF462D8198 /* LockScreenChallenges.swift in Sources */,
+				493FF74AFCE3979467F65C8D /* ChallengeActivityViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -879,6 +884,7 @@
 				6E8364C1C424CB6D064C1A42 /* WidgetViews.swift in Sources */,
 				A36C7E2E325C0CA7733D467A /* ChallengeActivity.swift in Sources */,
 				103879EEFBA21BB61C26318D /* ChallengeLiveActivity.swift in Sources */,
+				EC29B5F9DA1BE7DC28872A37 /* ChallengeActivityViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

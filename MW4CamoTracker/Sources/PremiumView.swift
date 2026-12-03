@@ -81,6 +81,8 @@ struct PremiumView: View {
 
     private var perks: some View {
         VStack(alignment: .leading, spacing: 12) {
+            LockScreenPromo()
+                .padding(.bottom, 4)
             perk("nosign", "mw4.ui.premium.perk_ads")
             perk("camera.viewfinder", "mw4.ui.premium.perk_scans")
             perk("app.badge.fill", "mw4.ui.premium.perk_icons")
@@ -298,4 +300,64 @@ extension View {
             self
         }
     }
+}
+
+/// The Premium screen's showcase: what "Challenges on your Lock Screen"
+/// looks like, drawn with the player's own weapon (the pinned one, or the
+/// last opened) as the real thing would show it, on a stand-in Lock Screen.
+/// A made-up weapon until they have one.
+struct LockScreenPromo: View {
+    @State private var shown: (ChallengeActivity, ChallengeActivity.ContentState)?
+
+    var body: some View {
+        let (attributes, state) = shown ?? Self.sample
+        let accent = Color(widgetHex: state.accentHex) ?? .camoGold
+        VStack(alignment: .leading, spacing: 10) {
+            Label {
+                Text("ct.premium.live.title".localized()).hitmarkerFont(20).foregroundStyle(Color.appInk)
+            } icon: {
+                Image(systemName: "lock.rectangle.stack.fill").foregroundStyle(accent)
+            }
+            Text("ct.premium.live.body".localized())
+                .font(.subheadline)
+                .foregroundStyle(Color.appInkMuted)
+                .fixedSize(horizontal: false, vertical: true)
+            // A slice of a Lock Screen: the clock, then the activity
+            VStack(spacing: 10) {
+                Text(Date.now, format: .dateTime.hour().minute())
+                    .font(.system(size: 54, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.92))
+                    .padding(.top, 14)
+                ChallengeLockScreen(attributes: attributes, state: state, doneButton: AnyView(DoneTick(accent: accent)))
+                    .environment(\.colorScheme, .dark)
+                    .background(Color(widgetHex: attributes.backgroundHex) ?? .widgetBackground,
+                                in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .padding(.horizontal, 10)
+                    .padding(.bottom, 12)
+            }
+            .frame(maxWidth: .infinity)
+            .background(
+                LinearGradient(colors: [accent.opacity(0.55), Color(red: 0.08, green: 0.07, blue: 0.12), .black],
+                               startPoint: .top, endPoint: .bottom),
+                in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+            .accessibilityHidden(true)
+        }
+        .padding(14)
+        .borderedCard(cornerRadius: 16, accent: accent)
+        .task {
+            guard let made = LockScreenChallenges.shared.makeState?() else { return }
+            shown = (made.0, await LiveImages.saved(made.1))
+        }
+    }
+
+    static let sample: (ChallengeActivity, ChallengeActivity.ContentState) = (
+        ChallengeActivity(game: "mw4", gameName: "MW4", font: Palette.font, fontScale: Double(Palette.fontScale),
+                          fontRegular: Palette.fontIsRegular, backgroundHex: Palette.background.hexString),
+        ChallengeActivity.ContentState(
+            weaponId: 0, weaponName: "JAK 12", category: "Shotguns", modeName: "Multiplayer", mode: "multiplayer",
+            accentHex: "#E0457B", camosDone: 9, camosTotal: 15, weaponImage: nil,
+            challenges: [.init(name: "LowTac", detail: "Get 40 Player Kills while Sliding", done: 26, total: 40),
+                         .init(name: "Gold", detail: "", done: 0, total: 1),
+                         .init(name: "Platinum", detail: "", done: 0, total: 25)],
+            link: ""))
 }

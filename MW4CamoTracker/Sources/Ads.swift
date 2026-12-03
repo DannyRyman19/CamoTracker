@@ -553,6 +553,14 @@ final class Interstitials: NSObject, @preconcurrency LPMInterstitialAdDelegate {
         offerPremium()
     }
 
+    #if DEBUG
+    /// Screenshots: what a player sees when an ad is due but none loaded (SS_HOUSE_AD=1).
+    func debugOfferPremium() {
+        UserDefaults.standard.removeObject(forKey: Self.houseShownKey)
+        offerPremium()
+    }
+    #endif
+
     /// The ad's slot without an ad: the Premium screen instead, at most once a
     /// day, so a player who never gets ads (no fill) still hears about it
     /// without it turning into a nag.
