@@ -16,6 +16,7 @@ struct PremiumView: View {
 
     var body: some View {
         NavigationStack {
+            ScrollViewReader { scroller in
             ScrollView {
                 Group {
                     // iPad: what you get on the left, the options on the right
@@ -25,11 +26,16 @@ struct PremiumView: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             VStack(alignment: .leading, spacing: 20) { purchase }
                                 .frame(maxWidth: .infinity, alignment: .leading)
+                                .id(Self.purchaseAnchor)
                         }
                         .frame(maxWidth: 820)
                         .padding(.vertical, 12)
                     } else {
-                        VStack(alignment: .leading, spacing: 20) { header; perks; purchase }
+                        VStack(alignment: .leading, spacing: 20) {
+                            header
+                            perks
+                            VStack(alignment: .leading, spacing: 20) { purchase }.id(Self.purchaseAnchor)
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -37,10 +43,43 @@ struct PremiumView: View {
             }
             .readingWidth($width)
             .background(Color.appBackground.ignoresSafeArea())
+            // Not yet Premium: the way to buy stays in view, down to the options
+            .safeAreaInset(edge: .bottom) {
+                if !premium.isPremium {
+                    Button {
+                        withAnimation { scroller.scrollTo(Self.purchaseAnchor, anchor: .top) }
+                    } label: {
+                        VStack(spacing: 2) {
+                            Text("ct.premium.get".localized()).font(.headline)
+                            if let price = yearlyPrice {
+                                Text(String(format: "ct.premium.from".localized(), price)).font(.caption).opacity(0.85)
+                            }
+                        }
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .background(RoundedRectangle(cornerRadius: 14).fill(Color.accentDMZ))
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+                    .padding(.bottom, 6)
+                    .frame(maxWidth: .infinity)
+                    .background(alignment: .top) {
+                        Color.appBackground.ignoresSafeArea(edges: .bottom)
+                            .shadow(color: .black.opacity(0.35), radius: 8, y: -4)
+                    }
+                    .accessibilityIdentifier("premium.get")
+                }
+            }
+            }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("mw4.ui.done".localized()) { dismiss() }
+                // Premium: a plain Done. Not yet: "Not now" sits under the options
+                if premium.isPremium {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("mw4.ui.done".localized()) { dismiss() }
+                    }
                 }
             }
             .task { await premium.loadProducts() }
@@ -153,6 +192,14 @@ struct PremiumView: View {
             }
         }
 
+        if !premium.isPremium {
+            Button("ct.premium.not_now".localized()) { dismiss() }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.appInkMuted)
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("premium.notNow")
+        }
+
         Button {
             restoring = true
             Task { notice = await premium.restore(); restoring = false }
@@ -170,6 +217,19 @@ struct PremiumView: View {
         if !premium.isPremium {
             legal
         }
+    }
+
+    private static let purchaseAnchor = "purchase"
+
+    /// "£1.99/year", for the bar at the bottom.
+    private var yearlyPrice: String? {
+        if let yearly = premium.products.first(where: { $0.id == Premium.yearlyID }) {
+            return yearly.displayPrice + "mw4.ui.premium.per_year".localized()
+        }
+        #if DEBUG
+        if Self.reviewShot || premium.loadProblem != nil { return "£1.99" + "mw4.ui.premium.per_year".localized() }
+        #endif
+        return nil
     }
 
     /// The renewal terms and links the App Store asks for beside a
