@@ -151,13 +151,13 @@ struct PremiumView: View {
             AppIconsPromo().id("icons")
             PinsPromo().id("pins")
                 .padding(.bottom, 4)
-            perk("lock.rectangle.stack.fill", "mw4.ui.premium.perk_live")
             perk("nosign", "mw4.ui.premium.perk_ads")
             perk("camera.viewfinder", "mw4.ui.premium.perk_scans")
-            perk("app.badge.fill", "mw4.ui.premium.perk_icons")
             perk("slider.horizontal.3", "mw4.ui.premium.perk_customise")
             perk("icloud.fill", "mw4.ui.premium.perk_sync")
-            perk("pin.fill", "mw4.ui.premium.perk_pins")
+            // Lock Screen challenges, icons and pins are pictured above; their
+            // perk lines would only repeat them
+            perk("lightbulb.fill", "ct.premium.perk_suggestions")
             perk("heart.fill", "mw4.ui.premium.perk_support")
         }
     }
