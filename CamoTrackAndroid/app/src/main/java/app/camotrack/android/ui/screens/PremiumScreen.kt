@@ -21,6 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -47,7 +49,9 @@ fun Context.findActivity(): Activity? = when (this) {
 /**
  * Premium (iOS PremiumView): what it gets you, yearly and lifetime, restore
  * and the links Play asks for beside a subscription. A Premium player gets
- * their plan, thanks and Manage subscription instead.
+ * their plan, thanks and Manage subscription instead. Not yet Premium: a
+ * Get Premium bar stays at the bottom (it scrolls to the options), and the
+ * way out is "Not now" under the options rather than the back arrow.
  */
 @Composable
 fun PremiumScreen() {
@@ -58,12 +62,18 @@ fun PremiumScreen() {
     var restoring by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { Premium.loadProducts() }
     val red = ModeColors.dmz
+    val scroll = rememberScrollState()
+    var optionsAt by remember { mutableStateOf(0) }
 
     Column(Modifier.fillMaxSize().background(palette.background).statusBarsPadding()) {
-        Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { AppState.pop() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, L("mw4.ui.done"), tint = Ink.text) }
+        if (Premium.isPremium) {
+            Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { AppState.pop() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, L("mw4.ui.done"), tint = Ink.text) }
+            }
+        } else {
+            Spacer(Modifier.height(16.dp))
         }
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = readableInset()).padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        Column(Modifier.weight(1f).verticalScroll(scroll).padding(horizontal = readableInset()).padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
             if (Premium.isPremium) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(L("ct.premium.you_have"), style = displayStyle(26.sp), color = Ink.text)
@@ -82,6 +92,7 @@ fun PremiumScreen() {
             }
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Perk(Icons.Filled.Block, "mw4.ui.premium.perk_ads", red)
+                Perk(Icons.Filled.CameraAlt, "mw4.ui.premium.perk_scans", red)
                 Perk(Icons.Filled.AppShortcut, "mw4.ui.premium.perk_icons", red)
                 Perk(Icons.Filled.Tune, "mw4.ui.premium.perk_customise", red)
                 Perk(Icons.Filled.PushPin, "mw4.ui.premium.perk_pins", red)
@@ -96,6 +107,7 @@ fun PremiumScreen() {
                     }, Modifier.fillMaxWidth()) { Text(L("ct.premium.manage"), color = ModeColors.dmzText) }
                 }
             } else if (Premium.offersFake) {
+                Spacer(Modifier.height(0.dp).onGloballyPositioned { optionsAt = it.positionInParent().y.toInt() })
                 Option(yearly = true, price = "£1.99" + L("mw4.ui.premium.per_year") + " (test)", red) { Premium.fakeBuy(); AppState.pop() }
                 Option(yearly = false, price = "£7.99 (test)", red) { Premium.fakeBuy(); AppState.pop() }
                 Text("Debug build: test purchases, nothing is charged.", color = Ink.muted, fontSize = 11.sp,
@@ -108,6 +120,7 @@ fun PremiumScreen() {
             } else if (Premium.products.isEmpty()) {
                 Box(Modifier.fillMaxWidth().padding(20.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = red) }
             } else {
+                Spacer(Modifier.height(0.dp).onGloballyPositioned { optionsAt = it.positionInParent().y.toInt() })
                 Premium.products.sortedBy { it.productId != Premium.YEARLY }.forEach { product ->
                     val yearly = product.productId == Premium.YEARLY
                     val price = Premium.price(product.productId).orEmpty() + if (yearly) L("mw4.ui.premium.per_year") else ""
@@ -118,6 +131,11 @@ fun PremiumScreen() {
                 }
             }
 
+            if (!Premium.isPremium) {
+                TextButton(onClick = { AppState.pop() }, modifier = Modifier.fillMaxWidth()) {
+                    Text(L("ct.premium.not_now"), color = Ink.muted, fontWeight = FontWeight.SemiBold)
+                }
+            }
             TextButton(onClick = {
                 restoring = true
                 scope.launch { notice = Premium.restore(); restoring = false }
@@ -140,6 +158,18 @@ fun PremiumScreen() {
                 }
             }
             Spacer(Modifier.height(24.dp))
+        }
+        if (!Premium.isPremium) {
+            val yearly = Premium.price(Premium.YEARLY) ?: if (Premium.offersFake) "£1.99" else null
+            Box(Modifier.fillMaxWidth().background(palette.background).navigationBarsPadding()
+                .padding(horizontal = readableInset()).padding(horizontal = 20.dp, vertical = 8.dp)) {
+                Column(Modifier.fillMaxWidth().heightIn(min = 52.dp).background(red, RoundedCornerShape(14.dp))
+                    .clickable { scope.launch { scroll.animateScrollTo(optionsAt) } }.padding(vertical = 10.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(L("ct.premium.get"), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    if (yearly != null) Text(L("ct.premium.from", yearly + L("mw4.ui.premium.per_year")), color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp)
+                }
+            }
         }
     }
 

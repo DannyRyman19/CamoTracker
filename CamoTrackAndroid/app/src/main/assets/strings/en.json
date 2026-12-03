@@ -74,6 +74,11 @@
 "ct.import.failed": "That file isn't a %s export.",
 "ct.import.footer": "In the %s app, export your data, then pick the file here. Counts only go up, so nothing you've tracked here is lost.",
 "ct.import.other_game": "That's a %s export. Switch to %s to import it.",
+"ct.live.follows": "Follows",
+"ct.live.last": "Last weapon opened",
+"ct.live.not_allowed": "Live Activities are off for Camo Track. Turn them on in Settings > Camo Track.",
+"ct.live.pinned": "Pinned weapon",
+"ct.live.title": "Challenges on Lock Screen",
 "ct.lock.needs": "Needs %1$d %2$s",
 "ct.lock.needs_camo": "Needs %s",
 "ct.mastery.capstone": "Needs %1$s (%2$d/%3$d).",
@@ -137,7 +142,12 @@
 "ct.peek.camos": "%d of %d camos",
 "ct.peek.mark_done": "Mark %s done",
 "ct.peek.overlay": "Show on stream overlay",
+"ct.premium.from": "From %s",
+"ct.premium.get": "Get Premium",
+"ct.premium.live.body": "The weapon you're grinding, the camo it's on and its count, right on your Lock Screen and in the Dynamic Island. Earned it? Tap the tick and it moves on to the next.",
+"ct.premium.live.title": "Challenges on your Lock Screen",
 "ct.premium.manage": "Manage Subscription",
+"ct.premium.not_now": "Not now",
 "ct.premium.notice.nothing": "No purchases found",
 "ct.premium.notice.nothing_message": "There's no Camo Track Premium on this Apple Account to restore.",
 "ct.premium.notice.pending": "Waiting for approval",
@@ -634,6 +644,7 @@
 "mw4.ui.premium.perk_ads": "No ads anywhere",
 "mw4.ui.premium.perk_customise": "Your layouts, card outlines and locked-camo challenges",
 "mw4.ui.premium.perk_icons": "Camo app icons, as you earn the camos",
+"mw4.ui.premium.perk_live": "Challenges on your Lock Screen, with a tick to move on",
 "mw4.ui.premium.perk_pins": "Pin up to 5 guns and see every suggestion",
 "mw4.ui.premium.perk_scans": "Stash scans with no ad first",
 "mw4.ui.premium.perk_support": "Keeps the tracker going, new games included",
@@ -746,6 +757,9 @@
 "mw4.widget.guide.title": "Widgets",
 "mw4.widget.pin_prompt": "Pin a weapon in the app to follow it here.",
 "mw4.widget.tip.body": "Keep your pinned gun and your mode progress on your Home Screen.",
-"mw4.widget.tip.title": "Add a widget"
+"mw4.widget.tip.title": "Add a widget",
+"widget.live.done": "Every camo earned",
+"widget.live.done_button": "Done",
+"widget.live.next": "NEXT"
 }
 }

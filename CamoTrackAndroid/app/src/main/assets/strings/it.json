@@ -74,6 +74,11 @@
 "ct.import.failed": "Quel file non è un'esportazione di %s.",
 "ct.import.footer": "Nell'app %s esporta i tuoi dati, poi scegli il file qui. I conteggi possono solo salire, quindi non perdi nulla di ciò che hai tracciato qui.",
 "ct.import.other_game": "È un'esportazione di %s. Passa a %s per importarla.",
+"ct.live.follows": "Segue",
+"ct.live.last": "Ultima arma aperta",
+"ct.live.not_allowed": "Le attività in tempo reale sono disattivate per Camo Track. Attivale in Impostazioni > Camo Track.",
+"ct.live.pinned": "Arma fissata",
+"ct.live.title": "Sfide nella schermata di blocco",
 "ct.lock.needs": "Servono %1$d %2$s",
 "ct.lock.needs_camo": "Serve %s",
 "ct.mastery.capstone": "Richiede %1$s (%2$d/%3$d).",
@@ -137,7 +142,12 @@
 "ct.peek.camos": "%d mimetiche su %d",
 "ct.peek.mark_done": "Segna %s come fatto",
 "ct.peek.overlay": "Mostra nell’overlay",
+"ct.premium.from": "Da %s",
+"ct.premium.get": "Passa a Premium",
+"ct.premium.live.body": "L'arma che stai livellando, la mimetica in corso e il suo conteggio, direttamente sulla schermata di blocco e nella Dynamic Island. Ottenuta? Tocca la spunta e si passa alla successiva.",
+"ct.premium.live.title": "Le sfide sulla schermata di blocco",
 "ct.premium.manage": "Gestisci abbonamento",
+"ct.premium.not_now": "Non ora",
 "ct.premium.notice.nothing": "Nessun acquisto trovato",
 "ct.premium.notice.nothing_message": "Non c'è nessun Camo Track Premium da ripristinare su questo Account Apple.",
 "ct.premium.notice.pending": "In attesa di approvazione",
@@ -634,6 +644,7 @@
 "mw4.ui.premium.perk_ads": "Nessuna pubblicità",
 "mw4.ui.premium.perk_customise": "I tuoi layout, bordi delle schede e sfide sulle mimetiche bloccate",
 "mw4.ui.premium.perk_icons": "Icone dell'app a tema mimetica, man mano che le ottieni",
+"mw4.ui.premium.perk_live": "Le sfide sulla schermata di blocco, con una spunta per andare avanti",
 "mw4.ui.premium.perk_pins": "Fissa fino a 5 armi e vedi tutti i suggerimenti",
 "mw4.ui.premium.perk_scans": "Scansioni della scorta senza pubblicità prima",
 "mw4.ui.premium.perk_support": "Tiene vivo il tracker, nuovi giochi compresi",
@@ -746,6 +757,9 @@
 "mw4.widget.guide.title": "Widget",
 "mw4.widget.pin_prompt": "Fissa un'arma nell'app per seguirla qui.",
 "mw4.widget.tip.body": "Tieni l'arma fissata e i progressi delle modalità nella schermata Home.",
-"mw4.widget.tip.title": "Aggiungi un widget"
+"mw4.widget.tip.title": "Aggiungi un widget",
+"widget.live.done": "Tutte le mimetiche ottenute",
+"widget.live.done_button": "Fatto",
+"widget.live.next": "POI"
 }
 }

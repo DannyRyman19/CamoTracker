@@ -74,6 +74,11 @@
 "ct.import.failed": "Ese archivo no es una exportación de %s.",
 "ct.import.footer": "En la app %s, exporta tus datos y elige el archivo aquí. Los contadores solo suben, así que no pierdes nada de lo registrado aquí.",
 "ct.import.other_game": "Es una exportación de %s. Cambia a %s para importarla.",
+"ct.live.follows": "Sigue",
+"ct.live.last": "Última arma abierta",
+"ct.live.not_allowed": "Las actividades en directo están desactivadas para Camo Track. Actívalas en Ajustes > Camo Track.",
+"ct.live.pinned": "Arma fijada",
+"ct.live.title": "Desafíos en la pantalla bloqueada",
 "ct.lock.needs": "Necesita %1$d %2$s",
 "ct.lock.needs_camo": "Necesita %s",
 "ct.mastery.capstone": "Necesita %1$s (%2$d/%3$d).",
@@ -137,7 +142,12 @@
 "ct.peek.camos": "%d de %d camuflajes",
 "ct.peek.mark_done": "Marcar %s como hecho",
 "ct.peek.overlay": "Mostrar en el overlay",
+"ct.premium.from": "Desde %s",
+"ct.premium.get": "Hazte Premium",
+"ct.premium.live.body": "El arma que estás subiendo, el camuflaje en curso y su contador, en la pantalla bloqueada y en la Dynamic Island. ¿Conseguido? Toca el tick y pasa al siguiente.",
+"ct.premium.live.title": "Desafíos en tu pantalla bloqueada",
 "ct.premium.manage": "Gestionar suscripción",
+"ct.premium.not_now": "Ahora no",
 "ct.premium.notice.nothing": "No se encontraron compras",
 "ct.premium.notice.nothing_message": "No hay Camo Track Premium que restaurar en esta cuenta de Apple.",
 "ct.premium.notice.pending": "Esperando aprobación",
@@ -634,6 +644,7 @@
 "mw4.ui.premium.perk_ads": "Sin anuncios en ningún sitio",
 "mw4.ui.premium.perk_customise": "Tus diseños, bordes de tarjeta y desafíos en camuflajes bloqueados",
 "mw4.ui.premium.perk_icons": "Iconos de camuflaje para la app, al conseguir cada camuflaje",
+"mw4.ui.premium.perk_live": "Desafíos en la pantalla bloqueada, con un tick para avanzar",
 "mw4.ui.premium.perk_pins": "Fija hasta 5 armas y ve todas las sugerencias",
 "mw4.ui.premium.perk_scans": "Escaneos del alijo sin anuncio antes",
 "mw4.ui.premium.perk_support": "Mantiene vivo el tracker, juegos nuevos incluidos",
@@ -746,6 +757,9 @@
 "mw4.widget.guide.title": "Widgets",
 "mw4.widget.pin_prompt": "Fija un arma en la app para seguirla aquí.",
 "mw4.widget.tip.body": "Ten tu arma fijada y el progreso de tus modos en la pantalla de inicio.",
-"mw4.widget.tip.title": "Añade un widget"
+"mw4.widget.tip.title": "Añade un widget",
+"widget.live.done": "Todos los camuflajes conseguidos",
+"widget.live.done_button": "Hecho",
+"widget.live.next": "LUEGO"
 }
 }

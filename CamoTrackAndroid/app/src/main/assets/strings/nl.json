@@ -74,6 +74,11 @@
 "ct.import.failed": "Dat bestand is geen export van %s.",
 "ct.import.footer": "Exporteer je gegevens in de %s-app en kies het bestand hier. Tellingen gaan alleen omhoog, dus niets wat je hier bijhoudt gaat verloren.",
 "ct.import.other_game": "Dat is een export van %s. Schakel over naar %s om hem te importeren.",
+"ct.live.follows": "Volgt",
+"ct.live.last": "Laatst geopende wapen",
+"ct.live.not_allowed": "Live Activities staan uit voor Camo Track. Zet ze aan via Instellingen > Camo Track.",
+"ct.live.pinned": "Vastgezet wapen",
+"ct.live.title": "Uitdagingen op toegangsscherm",
 "ct.lock.needs": "Vereist %1$d %2$s",
 "ct.lock.needs_camo": "Vereist %s",
 "ct.mastery.capstone": "Vereist %1$s (%2$d/%3$d).",
@@ -137,7 +142,12 @@
 "ct.peek.camos": "%d van %d camo's",
 "ct.peek.mark_done": "%s markeren als gedaan",
 "ct.peek.overlay": "Tonen in stream-overlay",
+"ct.premium.from": "Vanaf %s",
+"ct.premium.get": "Neem Premium",
+"ct.premium.live.body": "Het wapen waar je aan werkt, de camo waar het mee bezig is en de teller, direct op je toegangsscherm en in het Dynamic Island. Gehaald? Tik op het vinkje en je gaat door naar de volgende.",
+"ct.premium.live.title": "Uitdagingen op je toegangsscherm",
 "ct.premium.manage": "Abonnement beheren",
+"ct.premium.not_now": "Niet nu",
 "ct.premium.notice.nothing": "Geen aankopen gevonden",
 "ct.premium.notice.nothing_message": "Er is geen Camo Track Premium om te herstellen op dit Apple-account.",
 "ct.premium.notice.pending": "Wacht op goedkeuring",
@@ -634,6 +644,7 @@
 "mw4.ui.premium.perk_ads": "Nergens advertenties",
 "mw4.ui.premium.perk_customise": "Je eigen indeling, kaartranden en uitdagingen op vergrendelde camo's",
 "mw4.ui.premium.perk_icons": "Camo-app-iconen, zodra je de camo's verdient",
+"mw4.ui.premium.perk_live": "Uitdagingen op het toegangsscherm, met een vinkje om door te gaan",
 "mw4.ui.premium.perk_pins": "Pin tot 5 wapens en zie elke suggestie",
 "mw4.ui.premium.perk_scans": "Voorraadscans zonder advertentie vooraf",
 "mw4.ui.premium.perk_support": "Houdt de tracker draaiende, nieuwe games inbegrepen",
@@ -746,6 +757,9 @@
 "mw4.widget.guide.title": "Widgets",
 "mw4.widget.pin_prompt": "Zet een wapen vast in de app om het hier te volgen.",
 "mw4.widget.tip.body": "Houd je vastgezette wapen en je voortgang per modus op je beginscherm.",
-"mw4.widget.tip.title": "Voeg een widget toe"
+"mw4.widget.tip.title": "Voeg een widget toe",
+"widget.live.done": "Alle camo's verdiend",
+"widget.live.done_button": "Klaar",
+"widget.live.next": "DAARNA"
 }
 }

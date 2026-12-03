@@ -74,6 +74,11 @@
 "ct.import.failed": "Ce fichier n'est pas un export de %s.",
 "ct.import.footer": "Dans l'app %s, exporte tes données, puis choisis le fichier ici. Les compteurs ne font que monter : rien de ce que tu as suivi ici n'est perdu.",
 "ct.import.other_game": "C'est un export de %s. Passez à %s pour l'importer.",
+"ct.live.follows": "Suit",
+"ct.live.last": "Dernière arme ouverte",
+"ct.live.not_allowed": "Les activités en direct sont désactivées pour Camo Track. Activez-les dans Réglages > Camo Track.",
+"ct.live.pinned": "Arme épinglée",
+"ct.live.title": "Défis sur l'écran verrouillé",
 "ct.lock.needs": "Il faut %1$d %2$s",
 "ct.lock.needs_camo": "Il faut %s",
 "ct.mastery.capstone": "Nécessite %1$s (%2$d/%3$d).",
@@ -137,7 +142,12 @@
 "ct.peek.camos": "%d camouflages sur %d",
 "ct.peek.mark_done": "Marquer %s comme obtenu",
 "ct.peek.overlay": "Afficher sur l’overlay de stream",
+"ct.premium.from": "Dès %s",
+"ct.premium.get": "Passer à Premium",
+"ct.premium.live.body": "L'arme que vous montez, le camo en cours et son compteur, directement sur l'écran verrouillé et dans la Dynamic Island. Obtenu ? Touchez la coche et on passe au suivant.",
+"ct.premium.live.title": "Les défis sur votre écran verrouillé",
 "ct.premium.manage": "Gérer l'abonnement",
+"ct.premium.not_now": "Plus tard",
 "ct.premium.notice.nothing": "Aucun achat trouvé",
 "ct.premium.notice.nothing_message": "Il n'y a aucun Camo Track Premium à restaurer sur ce compte Apple.",
 "ct.premium.notice.pending": "En attente d'approbation",
@@ -634,6 +644,7 @@
 "mw4.ui.premium.perk_ads": "Aucune publicité",
 "mw4.ui.premium.perk_customise": "Vos dispositions, contours de carte et défis des camos verrouillés",
 "mw4.ui.premium.perk_icons": "Icônes d'app camo, au fil des camos obtenus",
+"mw4.ui.premium.perk_live": "Les défis sur l'écran verrouillé, avec une coche pour avancer",
 "mw4.ui.premium.perk_pins": "Épinglez jusqu'à 5 armes et voyez toutes les suggestions",
 "mw4.ui.premium.perk_scans": "Scans du stock sans pub avant",
 "mw4.ui.premium.perk_support": "Fait vivre le tracker, nouveaux jeux compris",
@@ -746,6 +757,9 @@
 "mw4.widget.guide.title": "Widgets",
 "mw4.widget.pin_prompt": "Épinglez une arme dans l'app pour la suivre ici.",
 "mw4.widget.tip.body": "Gardez votre arme épinglée et la progression de vos modes sur l'écran d'accueil.",
-"mw4.widget.tip.title": "Ajoutez un widget"
+"mw4.widget.tip.title": "Ajoutez un widget",
+"widget.live.done": "Tous les camos obtenus",
+"widget.live.done_button": "Terminé",
+"widget.live.next": "ENSUITE"
 }
 }

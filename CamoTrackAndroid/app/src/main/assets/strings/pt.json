@@ -74,6 +74,11 @@
 "ct.import.failed": "Esse arquivo não é uma exportação do %s.",
 "ct.import.footer": "No app %s, exporte seus dados e escolha o arquivo aqui. As contagens só sobem, então nada do que você registrou aqui se perde.",
 "ct.import.other_game": "Essa é uma exportação de %s. Mude para %s para importá-la.",
+"ct.live.follows": "Segue",
+"ct.live.last": "Última arma aberta",
+"ct.live.not_allowed": "As Atividades ao Vivo estão desativadas para o Camo Track. Ative em Ajustes > Camo Track.",
+"ct.live.pinned": "Arma fixada",
+"ct.live.title": "Desafios na tela bloqueada",
 "ct.lock.needs": "Precisa de %1$d %2$s",
 "ct.lock.needs_camo": "Precisa de %s",
 "ct.mastery.capstone": "Precisa de %1$s (%2$d/%3$d).",
@@ -137,7 +142,12 @@
 "ct.peek.camos": "%d de %d camuflagens",
 "ct.peek.mark_done": "Marcar %s como feito",
 "ct.peek.overlay": "Mostrar no overlay",
+"ct.premium.from": "A partir de %s",
+"ct.premium.get": "Assine o Premium",
+"ct.premium.live.body": "A arma que você está upando, a camuflagem atual e a contagem, direto na tela bloqueada e na Dynamic Island. Conseguiu? Toque no tique e passa para a próxima.",
+"ct.premium.live.title": "Desafios na sua tela bloqueada",
 "ct.premium.manage": "Gerenciar assinatura",
+"ct.premium.not_now": "Agora não",
 "ct.premium.notice.nothing": "Nenhuma compra encontrada",
 "ct.premium.notice.nothing_message": "Não há Camo Track Premium para restaurar nesta Conta Apple.",
 "ct.premium.notice.pending": "Aguardando aprovação",
@@ -634,6 +644,7 @@
 "mw4.ui.premium.perk_ads": "Nenhum anúncio",
 "mw4.ui.premium.perk_customise": "Seus layouts, bordas dos cartões e desafios em camuflagens bloqueadas",
 "mw4.ui.premium.perk_icons": "Ícones de camuflagem para o app, ao conquistar cada uma",
+"mw4.ui.premium.perk_live": "Desafios na tela bloqueada, com um tique para avançar",
 "mw4.ui.premium.perk_pins": "Fixe até 5 armas e veja todas as sugestões",
 "mw4.ui.premium.perk_scans": "Leituras do estoque sem anúncio antes",
 "mw4.ui.premium.perk_support": "Mantém o tracker vivo, novos jogos incluídos",
@@ -746,6 +757,9 @@
 "mw4.widget.guide.title": "Widgets",
 "mw4.widget.pin_prompt": "Fixe uma arma no app para acompanhá-la aqui.",
 "mw4.widget.tip.body": "Tenha sua arma fixada e o progresso do modo na Tela de Início.",
-"mw4.widget.tip.title": "Adicione um widget"
+"mw4.widget.tip.title": "Adicione um widget",
+"widget.live.done": "Todas as camuflagens conquistadas",
+"widget.live.done_button": "Concluído",
+"widget.live.next": "DEPOIS"
 }
 }
