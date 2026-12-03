@@ -991,6 +991,7 @@ struct CustomiseHomeSheet: View {
                     }
                     .foregroundStyle(accent)
                     .accessibilityIdentifier("customise.overlay")
+                    LockScreenChallengesRows(accent: accent)
                     // The home tab's widget card goes once it's opened or
                     // closed; the guide stays here
                     if #available(iOS 17, *) {

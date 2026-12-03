@@ -39,6 +39,11 @@ struct MW4CamoTrackerApp: App {
                                                             weaponId: overlay.weaponId(game: tracker.game.id))
                     }
                     StreamOverlay.shared.refresh(immediately: true)
+                    // The Lock Screen's challenges, from the same game
+                    LockScreenChallenges.shared.makeState = {
+                        store.viewModel.lockScreenChallenges(source: LockScreenChallenges.shared.source)
+                    }
+                    LockScreenChallenges.shared.refresh(immediately: true)
                     Premium.shared.start()
                     #if DEBUG
                     Premium.shared.debugOverride()
@@ -71,6 +76,8 @@ struct MW4CamoTrackerApp: App {
             if newPhase == .active { Task { await Premium.shared.refresh() } }
             // Back in the app: send the overlay's figures (retries one that failed)
             if newPhase == .active { StreamOverlay.shared.refresh(immediately: true) }
+            // And the Lock Screen's challenges: a fresh one if iOS ended the last (8 hours)
+            if newPhase == .active { LockScreenChallenges.shared.refresh(immediately: true) }
             // A notice switched on or off in the repo (Data/CT/notices.json)
             if newPhase == .active { Task { await NoticeStore.shared.refresh() } }
             if newPhase == .active, !viewModel.isRefreshing {

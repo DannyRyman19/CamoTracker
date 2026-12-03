@@ -9,6 +9,8 @@ extension TrackerViewModel {
     func refreshWidgets() {
         // The stream overlay shows the same figures: it sends once they settle
         StreamOverlay.shared.refresh()
+        // So do the Lock Screen's challenges
+        LockScreenChallenges.shared.refresh()
         widgetTask?.cancel()
         widgetTask = Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: 600_000_000)

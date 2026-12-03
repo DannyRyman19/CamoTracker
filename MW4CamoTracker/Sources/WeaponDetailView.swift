@@ -571,7 +571,13 @@ struct WeaponDetailView: View {
         }
         .readingWidth($width)
         .navigationTitle(weapon.name.resolved())
-        .onAppear { Interstitials.shared.leftWeapon = true }
+        .onAppear {
+            Interstitials.shared.leftWeapon = true
+            LockScreenChallenges.shared.viewed(weaponId: weapon.weaponId, mode: mode.rawValue, game: viewModel.game.id)
+        }
+        .onChange(of: mode) { newMode in
+            LockScreenChallenges.shared.viewed(weaponId: weapon.weaponId, mode: newMode.rawValue, game: viewModel.game.id)
+        }
         // Finishing the last camo moves on to what it opens, even after
         // the Camos tab was picked by hand
         .onChange(of: viewModel.allCamosComplete(weaponId: weapon.weaponId, mode: mode.rawValue)) { done in

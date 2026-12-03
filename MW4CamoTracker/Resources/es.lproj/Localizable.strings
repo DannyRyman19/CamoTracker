@@ -718,3 +718,8 @@
 "ct.overlay.part.gun" = "Imagen del arma";
 "ct.overlay.part.camos" = "Fila de camuflajes";
 "ct.overlay.part.next" = "Desafío actual";
+"ct.live.title" = "Desafíos en la pantalla bloqueada";
+"ct.live.follows" = "Sigue";
+"ct.live.pinned" = "Arma fijada";
+"ct.live.last" = "Última arma abierta";
+"ct.live.not_allowed" = "Las actividades en directo están desactivadas para Camo Track. Actívalas en Ajustes > Camo Track.";

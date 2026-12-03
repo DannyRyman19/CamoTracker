@@ -58,6 +58,8 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Take a photo of your DMZ stash so the app can read your ingredient counts. The photo stays on your device.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Used to show you ads that are more relevant to you.</string>
 	<key>SKAdNetworkItems</key>

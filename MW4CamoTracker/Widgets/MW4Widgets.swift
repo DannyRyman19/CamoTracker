@@ -12,6 +12,7 @@ struct MW4Widgets: WidgetBundle {
         PinnedWeaponWidget()
         ModeProgressWidget()
         CompletionWidget()
+        ChallengeLiveActivity()
     }
 }
 
