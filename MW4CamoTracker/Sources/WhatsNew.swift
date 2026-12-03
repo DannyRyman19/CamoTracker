@@ -29,6 +29,10 @@ enum WhatsNew {
             Item(id: "icons", symbol: "app.badge.fill", action: .appIcons),
             Item(id: "peek", symbol: "hand.tap.fill"),
         ],
+        "1.0.9": [
+            Item(id: "lockscreen", symbol: "lock.rectangle.stack.fill"),
+            Item(id: "overlayparts", symbol: "dot.radiowaves.left.and.right", action: .streamOverlay),
+        ],
         "1.0.8": [
             Item(id: "games", symbol: "gamecontroller.fill"),
             Item(id: "deepfield", symbol: "crown.fill"),
