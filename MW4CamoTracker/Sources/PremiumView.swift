@@ -122,6 +122,7 @@ struct PremiumView: View {
         VStack(alignment: .leading, spacing: 12) {
             LockScreenPromo()
                 .padding(.bottom, 4)
+            perk("lock.rectangle.stack.fill", "mw4.ui.premium.perk_live")
             perk("nosign", "mw4.ui.premium.perk_ads")
             perk("camera.viewfinder", "mw4.ui.premium.perk_scans")
             perk("app.badge.fill", "mw4.ui.premium.perk_icons")
