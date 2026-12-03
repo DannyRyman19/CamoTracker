@@ -7,6 +7,9 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.ui.draw.clip
+import app.camotrack.android.ui.borderedCard
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -90,6 +93,8 @@ fun PremiumScreen() {
                     Text(L("mw4.ui.premium.subtitle"), color = Ink.muted, fontSize = 14.sp)
                 }
             }
+            IconsShowcase()
+            PinsShowcase()
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Perk(Icons.Filled.Block, "mw4.ui.premium.perk_ads", red)
                 Perk(Icons.Filled.CameraAlt, "mw4.ui.premium.perk_scans", red)
@@ -220,6 +225,74 @@ private fun Option(yearly: Boolean, price: String, red: Color, enabled: Boolean 
             Column(Modifier.weight(1f)) { title() }
             Spacer(Modifier.width(10.dp))
             priceText()
+        }
+    }
+}
+
+/** A showcase card (iOS PromoCard): title with its symbol, a line on what it is, then the picture. */
+@Composable
+private fun PromoCard(title: String, body: String, icon: ImageVector, accent: Color, picture: @Composable () -> Unit) {
+    Column(Modifier.fillMaxWidth().borderedCard(cornerRadius = 16.dp, accent = accent).padding(14.dp),
+           verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, null, tint = accent, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(title, style = displayStyle(20.sp), color = Ink.text)
+        }
+        Text(body, color = Ink.muted, fontSize = 14.sp)
+        picture()
+    }
+}
+
+/** "Camo app icons": every unlockable launcher icon in a row (iOS AppIconsPromo). */
+@Composable
+private fun IconsShowcase() {
+    val t = app.camotrack.android.AppState.tracker
+    PromoCard(L("ct.premium.icons.title"), L("ct.premium.icons.body"), Icons.Filled.AppShortcut, app.camotrack.android.ui.ModeColors.gold) {
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            app.camotrack.android.services.AppIconChoice.entries.filter { it != app.camotrack.android.services.AppIconChoice.STANDARD }.forEach { choice ->
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(64.dp)) {
+                    androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(choice.preview), null,
+                        Modifier.size(56.dp).clip(RoundedCornerShape(13.dp)))
+                    Spacer(Modifier.height(5.dp))
+                    Text(choice.title(t), color = Ink.muted, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                }
+            }
+        }
+    }
+}
+
+/** "Pin up to 5 guns": the pinned guns (padded to five) with camos and next camo (iOS PinsPromo). */
+@Composable
+private fun PinsShowcase() {
+    val t = app.camotrack.android.AppState.tracker
+    val mode = app.camotrack.android.AppState.mode
+    val accent = Color(t.modeAccent(mode))
+    val ids = remember(t.pinnedWeaponIds) {
+        val list = t.pinnedWeaponIds.take(5).toMutableList()
+        for (w in t.allWeapons) { if (list.size >= 5) break; if (w.weaponId !in list) list += w.weaponId }
+        list
+    }
+    PromoCard(L("ct.premium.pins.title"), L("ct.premium.pins.body"), Icons.Filled.PushPin, accent) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ids.mapNotNull { t.weapon(it) }.forEach { weapon ->
+                val counts = t.camoCounts(weapon.weaponId, mode)
+                val next = t.camos(weapon.weaponId, mode).flatMap(t::leafItems).firstOrNull { !t.isCamoComplete(mode, weapon.weaponId, it) }
+                Row(Modifier.fillMaxWidth().background(LocalPalette.current.surface, RoundedCornerShape(10.dp)).padding(horizontal = 10.dp, vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.PushPin, null, tint = accent, modifier = Modifier.size(12.dp))
+                    Spacer(Modifier.width(8.dp))
+                    coil.compose.AsyncImage(model = weapon.imageURL, contentDescription = null,
+                        contentScale = androidx.compose.ui.layout.ContentScale.Fit, modifier = Modifier.width(64.dp).height(30.dp))
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(weapon.name.resolved(), style = displayStyle(14.sp), color = Ink.text, maxLines = 1)
+                        next?.let { Text(it.name.resolved(), color = Ink.muted, fontSize = 11.sp, maxLines = 1) }
+                    }
+                    Text("${counts.done}/${counts.total}", color = accent, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, fontSize = 12.sp)
+                }
+            }
         }
     }
 }
