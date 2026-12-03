@@ -5,15 +5,15 @@
   },
   "modes": {
     "multiplayer": {
-      "version": "0.8.44",
+      "version": "0.8.45",
       "path": "multiplayer.json"
     },
     "warzone": {
-      "version": "0.8.97",
+      "version": "0.8.98",
       "path": "warzone.json"
     },
     "dmz": {
-      "version": "0.8.47",
+      "version": "0.8.48",
       "path": "dmz.json"
     }
   },

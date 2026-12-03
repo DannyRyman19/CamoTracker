@@ -1,5 +1,5 @@
 {
- "version": "0.8.47",
+ "version": "0.8.48",
  "mode": "dmz",
  "weaponCamos": [
   {
@@ -8382,7 +8382,7 @@
       "pt": "Militar 1"
      },
      "tier": 1,
-     "unlockLevel": 7,
+     "unlockLevel": 10,
      "requirement": null,
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/military_1.png?v=wiki",
@@ -8400,7 +8400,7 @@
       "pt": "Militar 2"
      },
      "tier": 2,
-     "unlockLevel": 11,
+     "unlockLevel": 17,
      "requirement": null,
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/military_2.png?v=wiki",
@@ -8418,7 +8418,7 @@
       "pt": "Militar 3"
      },
      "tier": 3,
-     "unlockLevel": 14,
+     "unlockLevel": 24,
      "requirement": null,
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/military_3.png?v=wiki",
@@ -8436,7 +8436,7 @@
       "pt": "Militar 4"
      },
      "tier": 4,
-     "unlockLevel": 17,
+     "unlockLevel": 31,
      "requirement": null,
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/military_4.png?v=wiki",
@@ -8454,7 +8454,7 @@
       "pt": "Militar 5"
      },
      "tier": 5,
-     "unlockLevel": 20,
+     "unlockLevel": 38,
      "requirement": null,
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/military_5.png?v=wiki",
@@ -8472,7 +8472,7 @@
       "pt": "Militar 6"
      },
      "tier": 6,
-     "unlockLevel": 23,
+     "unlockLevel": 44,
      "requirement": null,
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/military_6.png?v=wiki",
@@ -8490,7 +8490,7 @@
       "pt": "Militar 7"
      },
      "tier": 7,
-     "unlockLevel": 26,
+     "unlockLevel": 51,
      "requirement": null,
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/military_7.png?v=wiki",
@@ -8508,7 +8508,7 @@
       "pt": "Militar 8"
      },
      "tier": 8,
-     "unlockLevel": 29,
+     "unlockLevel": 57,
      "requirement": null,
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/military_8.png?v=wiki",
@@ -8526,7 +8526,7 @@
       "pt": "Landfall"
      },
      "tier": 9,
-     "unlockLevel": 12,
+     "unlockLevel": 20,
      "requirement": {
       "amount": 75,
       "unit": "kills",
@@ -8556,7 +8556,7 @@
       "pt": "High Woods"
      },
      "tier": 10,
-     "unlockLevel": 21,
+     "unlockLevel": 40,
      "requirement": {
       "amount": 150,
       "unit": "kills",
@@ -8586,7 +8586,7 @@
       "pt": "LowTac"
      },
      "tier": 11,
-     "unlockLevel": 30,
+     "unlockLevel": 60,
      "requirement": {
       "amount": 100,
       "unit": "kills",
