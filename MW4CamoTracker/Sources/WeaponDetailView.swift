@@ -392,11 +392,7 @@ struct WeaponDetailView: View {
             amount: viewModel.camoAmount(mode: mode.rawValue, weaponId: weapon.weaponId, camo: camo),
             isDone: viewModel.isCamoComplete(mode: mode.rawValue, weaponId: weapon.weaponId, camo: camo),
             isAvailable: viewModel.isCamoAvailable(mode: mode.rawValue, weaponId: weapon.weaponId, camo: camo),
-            lockedReason: camo.group == "special"
-                && viewModel.specialsWaitForMilitary(mode: mode.rawValue)
-                && !viewModel.allMilitaryComplete(mode: mode.rawValue, weaponId: weapon.weaponId)
-                ? "mw4.ui.special_locked".localized()
-                : camo.unlockLevel.map { viewModel.levelGateText($0, weaponId: weapon.weaponId, kind: "locked") },
+            lockedReason: viewModel.camoLockedReason(mode: mode.rawValue, weaponId: weapon.weaponId, camo: camo),
             detail: militaryDetail(camo),
             earnedOn: viewModel.camoUnlockedDate(mode: mode.rawValue, weaponId: weapon.weaponId, camo: camo),
             onToggle: { viewModel.toggleCamo(mode: mode.rawValue, weaponId: weapon.weaponId, camo: camo) },
@@ -678,30 +674,9 @@ private struct CompletionistStepRow: View {
         )
     }
 
-    /// What still stands in the way: this weapon's own step before first,
-    /// then the class- or mode-wide gate.
+    /// What still stands in the way (see `completionistLockedReason`).
     private var lockedReason: String {
-        let before = step == 0 ? nil : mode.completionist.steps[step - 1].name
-        let ownDone = step == 0
-            ? viewModel.allCamosComplete(weaponId: weapon.weaponId, mode: mode.rawValue)
-            : viewModel.isCompletionistComplete(mode: mode.rawValue, weaponId: weapon.weaponId, step: step - 1)
-        guard ownDone else {
-            return before.map { String(format: "mw4.ui.completionist.locked_previous".localized(), $0) }
-                ?? "mw4.ui.completionist.locked_camos".localized()
-        }
-        switch viewModel.completionistGate(mode: mode.rawValue, step: step) {
-        case .weapon:
-            return "mw4.ui.locked".localized()
-        case .category:
-            guard let category = viewModel.category(containingWeaponId: weapon.weaponId) else { return "mw4.ui.locked".localized() }
-            let progress = viewModel.completionistCategoryGateProgress(category, mode: mode.rawValue, step: step)
-            let className = category.name.resolved()
-            return before.map { String(format: "mw4.ui.completionist.locked_class".localized(), $0, progress.total, className, progress.done) }
-                ?? String(format: "mw4.ui.completionist.locked_class_camos".localized(), className)
-        case .mode:
-            let progress = viewModel.completionistModeGateProgress(mode: mode.rawValue, step: step)
-            return String(format: "mw4.ui.completionist.locked_mode".localized(), before ?? "", progress.total, progress.done)
-        }
+        viewModel.completionistLockedReason(mode: mode, weaponId: weapon.weaponId, step: step)
     }
 
     var body: some View {

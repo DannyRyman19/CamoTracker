@@ -73,7 +73,7 @@ struct ChallengeLiveActivity: Widget {
 extension ChallengeActivity.ContentState {
     /// The Done button for the challenge it's on.
     func doneButton(game: String, accent: Color) -> AnyView? {
-        guard let first = challenges.first, !first.key.isEmpty, !mode.isEmpty else { return nil }
+        guard let first = challenges.first, !first.key.isEmpty, !first.locked, !mode.isEmpty else { return nil }
         return AnyView(Button(intent: CompleteChallenge(game: game, weaponId: weaponId, mode: mode, key: first.key)) {
             DoneTick(accent: accent)
         }

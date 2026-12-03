@@ -32,6 +32,7 @@ struct Swatch: View {
     let file: String?
     let accent: Color
     var size: CGFloat = 30
+    var locked = false
     var body: some View {
         Group {
             if let image = ChallengeActivity.uiImage(file) {
@@ -41,8 +42,17 @@ struct Swatch: View {
             }
         }
         .frame(width: size, height: size)
+        .saturation(locked ? 0 : 1)
+        .opacity(locked ? 0.45 : 1)
         .clipShape(RoundedRectangle(cornerRadius: size * 0.22, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: size * 0.22, style: .continuous).stroke(.white.opacity(0.18), lineWidth: 1))
+        .overlay {
+            if locked {
+                Image(systemName: "lock.fill")
+                    .font(.system(size: size * 0.42, weight: .bold))
+                    .foregroundStyle(.white.opacity(0.9))
+            }
+        }
     }
 }
 
@@ -78,12 +88,14 @@ struct CurrentChallenge: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
-            Swatch(file: challenge.image, accent: accent, size: 36)
+            Swatch(file: challenge.image, accent: accent, size: 36, locked: challenge.locked)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(challenge.name).font(titleFont).foregroundStyle(.white).lineLimit(1)
+                    Text(challenge.name).font(titleFont).foregroundStyle(.white.opacity(challenge.locked ? 0.7 : 1)).lineLimit(1)
                     Spacer(minLength: 6)
-                    if challenge.total > 1 {
+                    if challenge.locked && challenge.total <= 1 {
+                        Image(systemName: "lock.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(.white.opacity(0.55))
+                    } else if challenge.total > 1 {
                         Text("\(challenge.done)/\(challenge.total)")
                             .font(.system(size: 13, weight: .bold, design: .monospaced)).foregroundStyle(accent)
                     }
@@ -105,9 +117,11 @@ struct UpNext: View {
     let accent: Color
     var body: some View {
         HStack(spacing: 6) {
-            Swatch(file: challenge.image, accent: accent, size: 18)
+            Swatch(file: challenge.image, accent: accent, size: 18, locked: challenge.locked)
             Text(challenge.name).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.8)).lineLimit(1)
-            if challenge.total > 1 {
+            if challenge.locked && challenge.total <= 1 {
+                Image(systemName: "lock.fill").font(.system(size: 9, weight: .bold)).foregroundStyle(.white.opacity(0.45))
+            } else if challenge.total > 1 {
                 Text("\(challenge.done)/\(challenge.total)")
                     .font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundStyle(.white.opacity(0.5))
             }

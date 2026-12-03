@@ -185,6 +185,41 @@ enum LiveImages {
 }
 
 extension TrackerViewModel {
+    /// Why a Completionist camo is still locked on this weapon, as the
+    /// weapon screen and the Lock Screen say it: this weapon's own step
+    /// before first, then the class- or mode-wide gate.
+    func completionistLockedReason(mode: AppMode, weaponId: Int, step: Int) -> String {
+        let before = step == 0 ? nil : mode.completionist.steps[step - 1].name
+        let ownDone = step == 0
+            ? allCamosComplete(weaponId: weaponId, mode: mode.rawValue)
+            : isCompletionistComplete(mode: mode.rawValue, weaponId: weaponId, step: step - 1)
+        guard ownDone else {
+            return before.map { String(format: "mw4.ui.completionist.locked_previous".localized(), $0) }
+                ?? "mw4.ui.completionist.locked_camos".localized()
+        }
+        switch completionistGate(mode: mode.rawValue, step: step) {
+        case .weapon:
+            return "mw4.ui.locked".localized()
+        case .category:
+            guard let category = category(containingWeaponId: weaponId) else { return "mw4.ui.locked".localized() }
+            let progress = completionistCategoryGateProgress(category, mode: mode.rawValue, step: step)
+            let className = category.name.resolved()
+            return before.map { String(format: "mw4.ui.completionist.locked_class".localized(), $0, progress.total, className, progress.done) }
+                ?? String(format: "mw4.ui.completionist.locked_class_camos".localized(), className)
+        case .mode:
+            let progress = completionistModeGateProgress(mode: mode.rawValue, step: step)
+            return String(format: "mw4.ui.completionist.locked_mode".localized(), before ?? "", progress.total, progress.done)
+        }
+    }
+
+    /// Why a camo is still locked, if the app says why (Specials waiting for
+    /// the Military camos, or a level gate).
+    func camoLockedReason(mode: String, weaponId: Int, camo: ChallengeItem) -> String? {
+        camo.group == "special" && specialsWaitForMilitary(mode: mode) && !allMilitaryComplete(mode: mode, weaponId: weaponId)
+            ? "mw4.ui.special_locked".localized()
+            : camo.unlockLevel.map { levelGateText($0, weaponId: weaponId, kind: "locked") }
+    }
+
     /// The Lock Screen's Done button: marks that challenge done here, as a
     /// tap in the app would (milestones and all). False when it's for another
     /// game, so it waits for that one.
@@ -237,7 +272,12 @@ extension TrackerViewModel {
         var challenges: [ChallengeActivity.ContentState.Challenge] = []
         for camo in camos(weaponId: weaponId, mode: raw).flatMap(leafItems)
         where !isCamoComplete(mode: raw, weaponId: weaponId, camo: camo) {
-            if let requirement = camo.requirement {
+            // Locked: shown with why, and no Done
+            if !isCamoAvailable(mode: raw, weaponId: weaponId, camo: camo) {
+                challenges.append(.init(name: camo.name.resolved(),
+                                        detail: camoLockedReason(mode: raw, weaponId: weaponId, camo: camo) ?? "mw4.ui.locked".localized(),
+                                        done: 0, total: 1, image: camo.imageURL, locked: true))
+            } else if let requirement = camo.requirement {
                 let wording = requirement.byMode?.first { $0.mode == raw }?.description.resolved()
                 challenges.append(.init(name: camo.name.resolved(), detail: wording ?? requirement.description.resolved(),
                                         done: min(camoAmount(mode: raw, weaponId: weaponId, camo: camo), requirement.amount),
@@ -266,11 +306,14 @@ extension TrackerViewModel {
                     let needed = harmonicBreaksNeeded(mode: raw)
                     let lastStep = mode.completionistCamos[Self.completionistStepCount - 1].name
                     challenges.append(.init(name: name, detail: String(format: "ct.lock.needs".localized(), needed, lastStep),
-                                            done: min(harmonicBreakCount(mode: raw), needed), total: max(needed, 1), image: image))
+                                            done: min(harmonicBreakCount(mode: raw), needed), total: max(needed, 1), image: image, locked: true))
                     if challenges.count == 3 { break }
                     continue
                 }
-                if let requirement = completionistRequirement(mode: raw, weaponId: weaponId, step: step) {
+                if !isCompletionistAvailable(mode: raw, weaponId: weaponId, step: step) {
+                    challenges.append(.init(name: name, detail: completionistLockedReason(mode: mode, weaponId: weaponId, step: step),
+                                            done: 0, total: 1, image: image, locked: true))
+                } else if let requirement = completionistRequirement(mode: raw, weaponId: weaponId, step: step) {
                     challenges.append(.init(name: name, detail: requirement.description.resolved(),
                                             done: min(completionistAmount(mode: raw, weaponId: weaponId, step: step), requirement.amount),
                                             total: max(requirement.amount, 1), image: image, key: "comp:\(step)"))

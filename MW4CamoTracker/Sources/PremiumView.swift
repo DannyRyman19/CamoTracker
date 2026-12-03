@@ -418,7 +418,8 @@ struct LockScreenPromo: View {
                     .font(.system(size: 54, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white.opacity(0.92))
                     .padding(.top, 14)
-                ChallengeLockScreen(attributes: attributes, state: state, doneButton: AnyView(DoneTick(accent: accent)))
+                ChallengeLockScreen(attributes: attributes, state: state,
+                                    doneButton: state.challenges.first?.locked == true ? nil : AnyView(DoneTick(accent: accent)))
                     .environment(\.colorScheme, .dark)
                     .background(Color(widgetHex: attributes.backgroundHex) ?? .widgetBackground,
                                 in: RoundedRectangle(cornerRadius: 22, style: .continuous))

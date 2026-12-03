@@ -24,6 +24,9 @@ struct ChallengeActivity: ActivityAttributes {
             var image: String?
             /// What the Done button marks: "camo:<itemId>" or "comp:<step>".
             var key: String = ""
+            /// Not open yet (Platinum before the class has its Golds): drawn
+            /// with a lock, `detail` says why, and no Done.
+            var locked: Bool = false
             var fraction: Double { total > 0 ? min(Double(done) / Double(total), 1) : 0 }
         }
 
