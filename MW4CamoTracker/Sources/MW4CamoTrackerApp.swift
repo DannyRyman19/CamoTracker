@@ -43,6 +43,10 @@ struct MW4CamoTrackerApp: App {
                     LockScreenChallenges.shared.makeState = {
                         store.viewModel.lockScreenChallenges(source: LockScreenChallenges.shared.source)
                     }
+                    // Its Done button ticks the challenge here, and any taps
+                    // made while the app was closed are applied now
+                    ChallengeActions.handler = { store.viewModel.completeFromLockScreen($0) }
+                    store.viewModel.applyPendingLockScreenTaps()
                     LockScreenChallenges.shared.refresh(immediately: true)
                     Premium.shared.start()
                     #if DEBUG
@@ -77,7 +81,10 @@ struct MW4CamoTrackerApp: App {
             // Back in the app: send the overlay's figures (retries one that failed)
             if newPhase == .active { StreamOverlay.shared.refresh(immediately: true) }
             // And the Lock Screen's challenges: a fresh one if iOS ended the last (8 hours)
-            if newPhase == .active { LockScreenChallenges.shared.refresh(immediately: true) }
+            if newPhase == .active {
+                viewModel.applyPendingLockScreenTaps()
+                LockScreenChallenges.shared.refresh(immediately: true)
+            }
             // A notice switched on or off in the repo (Data/CT/notices.json)
             if newPhase == .active { Task { await NoticeStore.shared.refresh() } }
             if newPhase == .active, !viewModel.isRefreshing {

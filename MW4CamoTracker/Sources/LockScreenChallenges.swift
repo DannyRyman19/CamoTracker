@@ -185,6 +185,39 @@ enum LiveImages {
 }
 
 extension TrackerViewModel {
+    /// The Lock Screen's Done button: marks that challenge done here, as a
+    /// tap in the app would (milestones and all). False when it's for another
+    /// game, so it waits for that one.
+    func completeFromLockScreen(_ request: ChallengeActions.Request) -> Bool {
+        guard catalog != nil, request.game == game.id else { return false }
+        let id = request.weaponId, mode = request.mode
+        if request.key.hasPrefix("camo:"), let itemId = Int(request.key.dropFirst(5)),
+           let camo = camos(weaponId: id, mode: mode).flatMap(leafItems).first(where: { $0.itemId == itemId }) {
+            guard !isCamoComplete(mode: mode, weaponId: id, camo: camo) else { return true }
+            if let requirement = camo.requirement {
+                setCamoAmount(mode: mode, weaponId: id, camo: camo, amount: requirement.amount)
+            } else {
+                toggleCamo(mode: mode, weaponId: id, camo: camo)
+            }
+        } else if request.key.hasPrefix("comp:"), let step = Int(request.key.dropFirst(5)) {
+            guard !isCompletionistComplete(mode: mode, weaponId: id, step: step) else { return true }
+            if let requirement = completionistRequirement(mode: mode, weaponId: id, step: step) {
+                setCompletionistAmount(mode: mode, weaponId: id, step: step, amount: requirement.amount)
+            } else {
+                toggleCompletionist(mode: mode, weaponId: id, step: step)
+            }
+        }
+        refreshWidgets()
+        LockScreenChallenges.shared.refresh(immediately: true)
+        return true
+    }
+
+    /// Done taps saved while the app was closed, applied now.
+    func applyPendingLockScreenTaps() {
+        let done = ChallengeActions.pending.filter(completeFromLockScreen)
+        if !done.isEmpty { ChallengeActions.clear(done) }
+    }
+
     /// What the Lock Screen shows for `source`: that weapon, else the other
     /// one (no pin yet: the last opened; nothing opened: the pin). Nil when
     /// there's neither, or before the catalog has loaded.
@@ -208,12 +241,13 @@ extension TrackerViewModel {
                 let wording = requirement.byMode?.first { $0.mode == raw }?.description.resolved()
                 challenges.append(.init(name: camo.name.resolved(), detail: wording ?? requirement.description.resolved(),
                                         done: min(camoAmount(mode: raw, weaponId: weaponId, camo: camo), requirement.amount),
-                                        total: max(requirement.amount, 1), image: camo.imageURL))
+                                        total: max(requirement.amount, 1), image: camo.imageURL, key: "camo:\(camo.itemId)"))
             } else if let level = militaryLevel(mode: raw, weaponId: weaponId, camo: camo) {
                 challenges.append(.init(name: camo.name.resolved(), detail: levelGateText(level, weaponId: weaponId, kind: "reach"),
-                                        done: min(self.level(for: weaponId), level), total: max(level, 1), image: camo.imageURL))
+                                        done: min(self.level(for: weaponId), level), total: max(level, 1), image: camo.imageURL,
+                                        key: "camo:\(camo.itemId)"))
             } else {
-                challenges.append(.init(name: camo.name.resolved(), detail: "", done: 0, total: 1, image: camo.imageURL))
+                challenges.append(.init(name: camo.name.resolved(), detail: "", done: 0, total: 1, image: camo.imageURL, key: "camo:\(camo.itemId)"))
             }
             if challenges.count == 3 { break }
         }
@@ -225,9 +259,9 @@ extension TrackerViewModel {
                 if let requirement = completionistRequirement(mode: raw, weaponId: weaponId, step: step) {
                     challenges.append(.init(name: name, detail: requirement.description.resolved(),
                                             done: min(completionistAmount(mode: raw, weaponId: weaponId, step: step), requirement.amount),
-                                            total: max(requirement.amount, 1), image: image))
+                                            total: max(requirement.amount, 1), image: image, key: "comp:\(step)"))
                 } else {
-                    challenges.append(.init(name: name, detail: "", done: 0, total: 1, image: image))
+                    challenges.append(.init(name: name, detail: "", done: 0, total: 1, image: image, key: "comp:\(step)"))
                 }
                 if challenges.count == 3 { break }
             }
@@ -236,7 +270,7 @@ extension TrackerViewModel {
         let state = ChallengeActivity.ContentState(
             weaponId: weaponId, weaponName: weapon.name.resolved(),
             category: category(containingWeaponId: weaponId)?.name.resolved() ?? "",
-            modeName: mode.displayName, accentHex: mode.accent.hexString,
+            modeName: mode.displayName, mode: raw, accentHex: mode.accent.hexString,
             camosDone: counts.done, camosTotal: counts.total, weaponImage: weapon.imageURL, challenges: challenges,
             link: WidgetSnapshot.link(mode: raw, weaponId: weaponId, game: game.id).absoluteString)
         let attributes = ChallengeActivity(game: game.id, gameName: game.shortName, font: Palette.font,

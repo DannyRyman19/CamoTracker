@@ -1,4 +1,5 @@
 import ActivityKit
+import AppIntents
 import Foundation
 
 /// The Lock Screen Live Activity (Premium): one weapon (the pinned one, or
@@ -21,14 +22,17 @@ struct ChallengeActivity: ActivityAttributes {
             /// The camo's swatch: its picture's address while the app builds
             /// the state, then the saved file's name.
             var image: String?
+            /// What the Done button marks: "camo:<itemId>" or "comp:<step>".
+            var key: String = ""
             var fraction: Double { total > 0 ? min(Double(done) / Double(total), 1) : 0 }
         }
 
         var weaponId: Int
         var weaponName: String
         var category: String
-        /// "Multiplayer", the mode the counts are for.
+        /// "Multiplayer", the mode the counts are for, and its id.
         var modeName: String
+        var mode: String = ""
         var accentHex: String
         var camosDone: Int
         var camosTotal: Int
@@ -60,5 +64,77 @@ struct ChallengeActivity: ActivityAttributes {
     static func imageURL(_ file: String?) -> URL? {
         guard let file, !file.isEmpty, !file.contains("/") else { return nil }
         return imagesFolder?.appendingPathComponent(file)
+    }
+}
+
+/// The Done button on the Lock Screen: marks the challenge it's on as done.
+/// iOS runs it in the app. With the app's tracker up, it's ticked there at
+/// once (`handler`), as if tapped in the app; otherwise it's saved
+/// (`pending`) for the app to apply when it next opens, and the activity
+/// moves on to the next challenge straight away.
+@available(iOS 17.0, *)
+struct CompleteChallenge: LiveActivityIntent {
+    static let title: LocalizedStringResource = "widget.live.done_button"
+    static let isDiscoverable = false
+
+    @Parameter(title: "Game") var game: String
+    @Parameter(title: "Weapon") var weaponId: Int
+    @Parameter(title: "Mode") var mode: String
+    @Parameter(title: "Challenge") var key: String
+
+    init() {}
+    init(game: String, weaponId: Int, mode: String, key: String) {
+        self.game = game
+        self.weaponId = weaponId
+        self.mode = mode
+        self.key = key
+    }
+
+    func perform() async throws -> some IntentResult {
+        let request = ChallengeActions.Request(game: game, weaponId: weaponId, mode: mode, key: key)
+        if await ChallengeActions.apply(request) { return .result() }
+        ChallengeActions.save(request)
+        // Move on now; the app puts the real figures up when it opens
+        for activity in Activity<ChallengeActivity>.activities where activity.attributes.game == game {
+            var state = activity.content.state
+            guard state.weaponId == weaponId, state.challenges.first?.key == key else { continue }
+            state.challenges.removeFirst()
+            if key.hasPrefix("camo:") { state.camosDone = min(state.camosDone + 1, state.camosTotal) }
+            await activity.update(ActivityContent(state: state, staleDate: nil))
+        }
+        return .result()
+    }
+}
+
+enum ChallengeActions {
+    struct Request: Codable, Equatable {
+        var game: String
+        var weaponId: Int
+        var mode: String
+        var key: String
+    }
+
+    /// Set by the app once its tracker is up: ticks it, true when done.
+    @MainActor static var handler: ((Request) -> Bool)?
+
+    @MainActor static func apply(_ request: Request) -> Bool { handler?(request) ?? false }
+
+    private static let key = "ct_live_pending"
+
+    /// Taps waiting for the app (the last 20).
+    static var pending: [Request] {
+        guard let data = UserDefaults.standard.data(forKey: key) else { return [] }
+        return (try? JSONDecoder().decode([Request].self, from: data)) ?? []
+    }
+
+    static func save(_ request: Request) {
+        var list = pending
+        if !list.contains(request) { list.append(request) }
+        UserDefaults.standard.set(try? JSONEncoder().encode(Array(list.suffix(20))), forKey: key)
+    }
+
+    static func clear(_ done: [Request]) {
+        let left = pending.filter { !done.contains($0) }
+        UserDefaults.standard.set(try? JSONEncoder().encode(left), forKey: key)
     }
 }

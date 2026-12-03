@@ -37,7 +37,7 @@ struct ChallengeLiveActivity: Widget {
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     if let current {
-                        CurrentChallenge(challenge: current, accent: accent, titleFont: a.title(17))
+                        CurrentChallenge(challenge: current, accent: accent, titleFont: a.title(17), done: s.doneIntent(game: a.game))
                             .padding(.horizontal, 4)
                     }
                 }
@@ -131,11 +131,13 @@ private struct CamoCount: View {
     }
 }
 
-/// The challenge it's on: swatch, camo name, count, what to do and a bar.
+/// The challenge it's on: swatch, camo name, count, what to do and a bar,
+/// with a Done button that marks it earned and moves on to the next.
 private struct CurrentChallenge: View {
     let challenge: ChallengeActivity.ContentState.Challenge
     let accent: Color
     let titleFont: Font
+    var done: CompleteChallenge?
 
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
@@ -154,7 +156,26 @@ private struct CurrentChallenge: View {
                 }
                 if challenge.total > 1 { WidgetBar(fraction: challenge.fraction, color: accent) }
             }
+            if let done {
+                Button(intent: done) {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 15, weight: .heavy))
+                        .foregroundStyle(.black)
+                        .frame(width: 34, height: 34)
+                        .background(accent, in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("widget.live.done_button"))
+            }
         }
+    }
+}
+
+extension ChallengeActivity.ContentState {
+    /// The Done button for the challenge it's on.
+    func doneIntent(game: String) -> CompleteChallenge? {
+        guard let first = challenges.first, !first.key.isEmpty, !mode.isEmpty else { return nil }
+        return CompleteChallenge(game: game, weaponId: weaponId, mode: mode, key: first.key)
     }
 }
 
@@ -196,7 +217,7 @@ private struct ChallengeLockScreen: View {
                 CamoCount(done: state.camosDone, total: state.camosTotal, accent: accent, size: 48)
             }
             if let current = state.challenges.first {
-                CurrentChallenge(challenge: current, accent: accent, titleFont: attributes.title(18))
+                CurrentChallenge(challenge: current, accent: accent, titleFont: attributes.title(18), done: state.doneIntent(game: attributes.game))
                 if state.challenges.count > 1 {
                     HStack(spacing: 10) {
                         Text("widget.live.next").font(.system(size: 9, weight: .heavy)).foregroundStyle(.white.opacity(0.45))
