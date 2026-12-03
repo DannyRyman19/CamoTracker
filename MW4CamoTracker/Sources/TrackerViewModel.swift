@@ -893,8 +893,8 @@ final class TrackerViewModel: ObservableObject {
     /// How long a Completionist camo took on this weapon, from its first
     /// camo with a date (a Military camo earned by level before tracking
     /// has none, so it's skipped). Nil when the end or any other camo is
-    /// unknown or only "by" a date, or under an hour, which is filling in
-    /// old progress, not playing. An estimate when either end is one.
+    /// unknown or only "by" a date, or under ten minutes, which is ticks
+    /// made in a burst to catch up, not playing. An estimate when either end is one.
     func completionistDuration(mode: String, weaponId: Int, step: Int) -> UnlockDuration? {
         guard let end = unlock(firstEarnedStepKey(mode, weaponId, step)), end.kind != .onOrBefore else { return nil }
         var start = end.date
@@ -911,7 +911,8 @@ final class TrackerViewModel: ObservableObject {
             start = min(start, at.date)
         }
         let took = end.date.timeIntervalSince(start)
-        return took >= 3600 ? UnlockDuration(seconds: took, estimate: estimate) : nil
+        // Under ten minutes is ticks made in a burst (catching up), not playing
+        return took >= 600 ? UnlockDuration(seconds: took, estimate: estimate) : nil
     }
 
     /// When a mode's Mastery tier was first achieved, for Stats.

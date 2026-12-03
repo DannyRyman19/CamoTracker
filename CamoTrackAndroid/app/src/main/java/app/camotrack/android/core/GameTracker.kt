@@ -828,7 +828,8 @@ class GameTracker(
             start = minOf(start, at.epochSeconds)
         }
         val took = end.epochSeconds - start
-        return if (took >= 3600) UnlockDuration(took, estimate) else null
+        // Under ten minutes is ticks made in a burst (catching up), not playing
+        return if (took >= 600) UnlockDuration(took, estimate) else null
     }
 
     fun masteryUnlockedDate(mode: String, tier: Int): UnlockDate? = unlock("m|$mode|$tier")

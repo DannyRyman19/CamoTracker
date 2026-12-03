@@ -136,11 +136,14 @@ fun UnlockDate.text(): String {
     }
 }
 
-/** "6 days" or "5 hours", or "~6 days" from an estimate. */
+/** "6 days", "5 hours" or "45 minutes", or "~6 days" from an estimate. */
 fun UnlockDuration.text(): String {
     val format = MeasureFormat.getInstance(appLocale, MeasureFormat.FormatWidth.WIDE)
-    val measure = if (seconds >= 86_400) Measure((seconds / 86_400).toInt(), MeasureUnit.DAY)
-    else Measure((seconds / 3_600).toInt(), MeasureUnit.HOUR)
+    val measure = when {
+        seconds >= 86_400 -> Measure((seconds / 86_400).toInt(), MeasureUnit.DAY)
+        seconds >= 3_600 -> Measure((seconds / 3_600).toInt(), MeasureUnit.HOUR)
+        else -> Measure((seconds / 60).toInt(), MeasureUnit.MINUTE)
+    }
     val text = format.format(measure)
     return if (estimate) "~$text" else text
 }

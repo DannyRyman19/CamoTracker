@@ -1189,7 +1189,7 @@ extension TimeInterval {
         let formatter = DateComponentsFormatter()
         formatter.unitsStyle = .full
         formatter.maximumUnitCount = 1
-        formatter.allowedUnits = self >= 86_400 ? [.day] : [.hour]
+        formatter.allowedUnits = self >= 86_400 ? [.day] : self >= 3_600 ? [.hour] : [.minute]
         return formatter.string(from: self)
     }
 }
