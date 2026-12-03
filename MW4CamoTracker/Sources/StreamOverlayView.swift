@@ -52,6 +52,18 @@ struct StreamOverlayView: View {
                 }
             }
 
+            Section {
+                let parts = overlay.content.parts.filter { $0 != .gameCamos || !viewModel.gameCamoProgress.isEmpty }
+                ForEach(parts) { part in
+                    Toggle(part.title, isOn: Binding(get: { overlay.shows(part) }, set: { overlay.setShows(part, $0, among: parts) }))
+                        .tint(accent)
+                }
+            } header: {
+                Text("ct.overlay.parts".localized())
+            } footer: {
+                Text("ct.overlay.parts_footer".localized())
+            }
+
             Section("ct.overlay.look".localized()) {
                 Picker("ct.overlay.layout".localized(), selection: $overlay.layout) {
                     Text("ct.overlay.layout.card".localized()).tag(StreamOverlay.Layout.card)

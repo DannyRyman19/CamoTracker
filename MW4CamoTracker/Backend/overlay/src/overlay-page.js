@@ -18,7 +18,9 @@
 //   ?celebrate=0      no banner and burst when a camo is earned
 //
 // /overlay/demo serves the same page with made-up figures that tick up, for
-// trying a layout in OBS (?view=weapon for the weapon view).
+// trying a layout in OBS (?view=weapon for the weapon view, ?hide=ring,ladder
+// to leave parts out as the app's "Show" choices do; a real overlay takes
+// those from its figures).
 
 export const DEMO = "demo";
 
@@ -210,11 +212,13 @@ body.align-right{display:flex;justify-content:flex-end}
     var badge = d.view === "weapon" && d.weapon && d.weapon.badge ? "  ·  " + d.weapon.badge : "";
     $(".head").appendChild(document.createTextNode((d.mode ? "  " + d.mode : "") + badge));
     var isWeapon = d.view === "weapon" && d.weapon;
-    $(".ring").classList.toggle("hidden", isWeapon);
+    var hide = Array.isArray(d.hide) ? d.hide : [];
+    var shows = function (part) { return hide.indexOf(part) < 0; };
+    $(".ring").classList.toggle("hidden", isWeapon || !shows("ring"));
     $(".ladder").classList.toggle("hidden", isWeapon);
-    $(".gun").classList.toggle("hidden", !isWeapon || !d.weapon.image);
-    $(".camos").classList.toggle("hidden", !isWeapon);
-    $(".next").classList.toggle("hidden", !isWeapon || !d.weapon.next);
+    $(".gun").classList.toggle("hidden", !isWeapon || !d.weapon.image || !shows("gun"));
+    $(".camos").classList.toggle("hidden", !isWeapon || !shows("camos"));
+    $(".next").classList.toggle("hidden", !isWeapon || !d.weapon.next || !shows("next"));
 
     if (isWeapon) {
       var w = d.weapon;
@@ -239,11 +243,20 @@ body.align-right{display:flex;justify-content:flex-end}
     } else {
       var o = d.overview;
       ring(o.fraction, d.accent);
-      $(".title").textContent = Math.floor(o.fraction * 100 + 1e-9) + "% complete";
+      // The chips shown: the camo ladder, the Masteries, the game's own camos
+      var steps = shows("ladder") ? o.steps : [];
+      var extra = (shows("mastery") ? o.mastery || [] : []).concat(shows("gameCamos") ? o.gameCamos || [] : []);
+      // Just the Masteries (or game camos): name them rather than the mode's %
+      var only = !shows("ring") && !shows("ladder");
+      $(".title").textContent = only
+        ? (shows("mastery") && (o.mastery || []).length ? "Mastery" : "Game camos")
+        : Math.floor(o.fraction * 100 + 1e-9) + "% complete";
       var ladder = $(".ladder");
       ladder.textContent = "";
-      var current = o.steps.findIndex(function (s) { return s.done < s.total; });
-      o.steps.concat(o.mastery || []).forEach(function (s, i) {
+      ladder.classList.toggle("hidden", !steps.length && !extra.length);
+      var current = steps.findIndex(function (s) { return s.done < s.total; });
+      if (current < 0) current = steps.length + extra.findIndex(function (s) { return s.done < s.total; });
+      steps.concat(extra).forEach(function (s, i) {
         var chip = el("div", "chip" + (s.done >= s.total ? " done" : "") + (i === current ? " current" : ""));
         var dot = el("i"); dot.style.background = s.color; chip.appendChild(dot);
         chip.appendChild(document.createTextNode(s.name + " "));
@@ -252,8 +265,8 @@ body.align-right{display:flex;justify-content:flex-end}
       });
       // A step that went up: one more weapon at that camo
       if (last && last.view !== "weapon" && last.overview && last.mode === d.mode) {
-        o.steps.concat(o.mastery || []).forEach(function (s) {
-          var before = last.overview.steps.concat(last.overview.mastery || []).filter(function (b) { return b.name === s.name; })[0];
+        steps.concat(extra).forEach(function (s) {
+          var before = last.overview.steps.concat(last.overview.mastery || [], last.overview.gameCamos || []).filter(function (b) { return b.name === s.name; })[0];
           if (before && s.done > before.done) announce(s.name + "  " + s.done + "/" + s.total, "");
         });
       }
@@ -286,7 +299,8 @@ body.align-right{display:flex;justify-content:flex-end}
     var files = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return "Camos/MW4/military_" + n + ".png"; })
       .concat(["Camos/MW4/gold.png", "Camos/MW4/platinum.png", "Camos/MW4/harmonic_break.png", "Camos/MW4/divergence.png"]);
     var earned = 7 + (demo.n % 5);
-    if (view === "weapon") return {
+    var hide = (q.get("hide") || "").split(",").filter(Boolean);
+    if (view === "weapon") return { hide: hide,
       view: view, game: "MW4", mode: "Warzone", accent: "#26A0B5",
       weapon: { name: "Kastov 762", category: "Assault Rifles", badge: "Prestige 1 · Level 34", image: IMG + "Guns/MW4/KASTOV_762.png",
         camos: names.map(function (nm, i) { return { name: nm, image: IMG + files[i], done: i < earned }; }),
@@ -294,12 +308,13 @@ body.align-right{display:flex;justify-content:flex-end}
         next: { name: names[earned] || "Done", detail: "Get 20 headshot kills", done: (demo.n * 3) % 20, total: 20 } },
     };
     var gold = 20 + (demo.n % 13);
-    return {
+    return { hide: hide,
       view: view, game: "MW4", mode: "Warzone", accent: "#26A0B5",
       overview: { fraction: 0.31 + demo.n * 0.004, weaponCount: 33,
         steps: [{ name: "Gold", done: gold, total: 33, color: "#E8B83A" }, { name: "Platinum", done: 9, total: 33, color: "#D9DEE6" },
                 { name: "Harmonic Break", done: 2, total: 33, color: "#E0457B" }, { name: "Divergence", done: 0, total: 33, color: "#5AA9FF" }],
-        mastery: [{ name: "Parallax", done: 0, total: 1, color: "#26A0B5" }] },
+        mastery: [{ name: "Parallax", done: 0, total: 1, color: "#26A0B5" }],
+        gameCamos: [{ name: "Deepfield", done: 3 + (demo.n % 4), total: 33, color: "#D9531E" }] },
     };
   }
 

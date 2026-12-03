@@ -33,9 +33,15 @@ data class OverlayPayload(
     val overview: Overview? = null,
     val weapon: Weapon? = null,
     val channel: String = "",
+    /** The parts of this view the streamer turned off (StreamOverlay.Part). */
+    val hide: List<String> = emptyList(),
 ) {
     @Serializable data class Step(val name: String, val done: Int, val total: Int, val color: String)
-    @Serializable data class Overview(val fraction: Double, val weaponCount: Int, val steps: List<Step>, val mastery: List<Step>)
+    @Serializable data class Overview(
+        val fraction: Double, val weaponCount: Int, val steps: List<Step>, val mastery: List<Step>,
+        /** The game's own camos counted across weapons (MW4's Deepfield). */
+        val gameCamos: List<Step> = emptyList(),
+    )
     @Serializable data class Camo(val name: String, val image: String, val done: Boolean)
     @Serializable data class Next(val name: String, val detail: String, val done: Int, val total: Int)
     @Serializable data class Weapon(
@@ -54,7 +60,13 @@ data class OverlayPayload(
 object StreamOverlay {
     const val SERVER = "https://camo-track.app"
 
-    enum class Content { overview, weapon }
+    enum class Content {
+        overview, weapon;
+        /** The parts of this view that can be turned off, in the order shown. */
+        val parts: List<Part> get() = if (this == overview) listOf(Part.ring, Part.ladder, Part.mastery, Part.gameCamos) else listOf(Part.gun, Part.camos, Part.next)
+    }
+    /** A part of a view the streamer can hide; sent with the figures, so the OBS link never changes. */
+    enum class Part { ring, ladder, mastery, gameCamos, gun, camos, next; val title: String get() = L("ct.overlay.part.$name") }
     enum class Layout(val width: Int, val height: Int) { card(760, 340), vertical(320, 700), minimal(560, 250) }
     enum class Style { camo, glass, clean }
     sealed interface Status {
@@ -68,7 +80,7 @@ object StreamOverlay {
         const val on = "ct_overlay_on"; const val id = "ct_overlay_id"; const val key = "ct_overlay_key"
         const val content = "ct_overlay_content"; const val mode = "ct_overlay_mode"; const val layout = "ct_overlay_layout"
         const val style = "ct_overlay_style"; const val qr = "ct_overlay_qr"; const val right = "ct_overlay_right"
-        const val celebrate = "ct_overlay_celebrate"; const val channel = "ct_overlay_channel"
+        const val celebrate = "ct_overlay_celebrate"; const val channel = "ct_overlay_channel"; const val hidden = "ct_overlay_hide"
         fun weapon(game: String) = "ct_overlay_weapon_$game"
     }
 
@@ -92,6 +104,8 @@ object StreamOverlay {
     var alignsRight by mutableStateOf(false); private set
     var celebrates by mutableStateOf(true); private set
     var channel by mutableStateOf(""); private set
+    /** The parts turned off, across both views (each view sends its own). */
+    var hidden by mutableStateOf(emptySet<Part>()); private set
     /** Bumped when a weapon pick changes, so screens reading [weaponId] recompose. */
     var weaponRevision by mutableStateOf(0); private set
 
@@ -109,7 +123,21 @@ object StreamOverlay {
         alignsRight = store.getBoolean(Keys.right)
         celebrates = if (store.contains(Keys.celebrate)) store.getBoolean(Keys.celebrate) else true
         channel = store.getString(Keys.channel) ?: ""
+        hidden = (store.getString(Keys.hidden) ?: "").split(",").mapNotNull { n -> Part.entries.firstOrNull { it.name == n } }.toSet()
     }
+
+    fun shows(part: Part) = part !in hidden
+
+    /** Turns a part on or off; the last one shown of [among] (the view's parts this game has) stays on. */
+    fun setShows(part: Part, on: Boolean, among: List<Part>) {
+        val next = if (on) hidden - part else if (among.any { it != part && shows(it) }) hidden + part else return
+        hidden = next
+        store.putString(Keys.hidden, next.map { it.name }.sorted().joinToString(","))
+        refresh()
+    }
+
+    /** This view's hidden parts, as sent. */
+    val hiddenParts: List<String> get() = content.parts.filter { it in hidden }.map { it.name }
 
     fun changeContent(v: Content) { content = v; store.putString(Keys.content, v.name); refresh() }
     fun changeMode(v: String) { mode = v; store.putString(Keys.mode, v); refresh() }
@@ -142,7 +170,10 @@ object StreamOverlay {
     val previewUrl: String
         get() = if (isOn && id.isNotEmpty()) pageUrl else {
             val demo = withOptions("$SERVER/overlay/demo")
-            if (content == Content.weapon) Uri.parse(demo).buildUpon().appendQueryParameter("view", "weapon").build().toString() else demo
+            val b = Uri.parse(demo).buildUpon()
+            if (content == Content.weapon) b.appendQueryParameter("view", "weapon")
+            if (hiddenParts.isNotEmpty()) b.appendQueryParameter("hide", hiddenParts.joinToString(","))
+            b.build().toString()
         }
 
     private val feedUrl get() = "$SERVER/api/overlay/$id"
@@ -201,7 +232,7 @@ object StreamOverlay {
     }
 
     private suspend fun sendNow() {
-        val payload = makePayload?.invoke()?.copy(channel = cleanChannel(channel)) ?: return
+        val payload = makePayload?.invoke()?.copy(channel = cleanChannel(channel), hide = hiddenParts) ?: return
         if (!isOn || payload == lastSent) return
         val sentTo = id
         val ok = send("PUT", feedUrl, json.encodeToString(payload))
@@ -265,7 +296,8 @@ fun GameTracker.overlayPayload(content: StreamOverlay.Content, modeRaw: String, 
         val total = maxOf(p.total, 1)
         OverlayPayload.Step(camo.displayName(), if (isMasteryAchieved(mode, tier)) total else minOf(p.done, p.total), total, hex(camo.color))
     }
-    return base.copy(overview = OverlayPayload.Overview(trueCompletionFraction(mode), weaponCount(mode), steps, mastery))
+    val gameCamos = gameCamoProgress.map { OverlayPayload.Step(it.name.resolved(), it.done, it.total, hex(it.gradient.firstOrNull() ?: 0xFFFFC81E.toInt())) }
+    return base.copy(overview = OverlayPayload.Overview(trueCompletionFraction(mode), weaponCount(mode), steps, mastery, gameCamos))
 }
 
 /** A Completionist camo on this weapon; the final one counts the way the card's diamonds do. */

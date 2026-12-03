@@ -101,6 +101,14 @@ fun StreamOverlayScreen() {
                 }
             }
             item {
+                SettingsHeader(L("ct.overlay.parts"))
+                SettingsCard {
+                    val parts = o.content.parts.filter { it != StreamOverlay.Part.gameCamos || t.gameCamoProgress.isNotEmpty() }
+                    parts.forEach { part -> SettingsSwitch(part.title, o.shows(part), accent) { o.setShows(part, it, parts) } }
+                }
+                SettingsFooter(L("ct.overlay.parts_footer"))
+            }
+            item {
                 SettingsHeader(L("ct.overlay.look"))
                 SettingsCard {
                     SettingsSegmented(listOf(L("ct.overlay.layout.card"), L("ct.overlay.layout.vertical"), L("ct.overlay.layout.minimal")),

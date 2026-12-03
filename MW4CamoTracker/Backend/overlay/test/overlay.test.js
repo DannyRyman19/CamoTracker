@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import qrcode from "qrcode-generator";
-import { cleanOverlay, cleanChannel, isToken, bearer, scanCode, isScanCode, qrSvg, OVERLAY } from "../src/overlay.js";
+import { cleanOverlay, cleanHide, cleanChannel, isToken, bearer, scanCode, isScanCode, qrSvg, OVERLAY } from "../src/overlay.js";
 import { overlayPage } from "../src/overlay-page.js";
 
 const overview = {
@@ -68,4 +68,16 @@ test("the page: QR, credit, layouts, styles and options", () => {
   }
   // Feed text goes in with textContent, never innerHTML
   assert.ok(!page.includes("innerHTML"));
+});
+
+test("game camos ride along with the overview; hidden parts are this view's only, never all", () => {
+  const r = cleanOverlay({ ...overview, hide: ["ring", "ladder", "gun", "nonsense", "ring"],
+    overview: { ...overview.overview, gameCamos: [{ name: "Deepfield", done: 3, total: 33, color: "#D9531E" }] } });
+  assert.deepEqual(r.overlay.overview.gameCamos, [{ name: "Deepfield", done: 3, total: 33, color: "#D9531E" }]);
+  assert.deepEqual(r.overlay.hide, ["ring", "ladder"]);
+  assert.deepEqual(cleanOverlay(overview).overlay.overview.gameCamos, []);
+  assert.deepEqual(cleanOverlay(overview).overlay.hide, []);
+  assert.deepEqual(cleanHide(["gun", "camos", "next"], "weapon"), []);
+  assert.deepEqual(cleanHide(["camos"], "weapon"), ["camos"]);
+  assert.deepEqual(cleanHide("ring", "overview"), []);
 });

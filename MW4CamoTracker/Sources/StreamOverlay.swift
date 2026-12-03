@@ -17,6 +17,8 @@ struct CamoOverlayPayload: Codable, Equatable {
         var weaponCount: Int
         var steps: [Step]
         var mastery: [Step]
+        /// The game's own camos counted across weapons (MW4's Deepfield).
+        var gameCamos: [Step] = []
     }
     struct Camo: Codable, Equatable {
         var name: String
@@ -50,6 +52,8 @@ struct CamoOverlayPayload: Codable, Equatable {
     /// The streamer's channel, if they typed one: only labels their QR scan
     /// counts, never shown on the overlay.
     var channel: String = ""
+    /// The parts of this view the streamer turned off (StreamOverlay.Part).
+    var hide: [String] = []
 }
 
 /// Camo Track's stream overlay, like Leonida Log's: free for everyone, since
@@ -70,6 +74,17 @@ final class StreamOverlay: ObservableObject {
     enum Content: String, CaseIterable, Identifiable {
         case overview, weapon
         var id: String { rawValue }
+        /// The parts of this view that can be turned off, in the order shown.
+        var parts: [Part] { self == .overview ? [.ring, .ladder, .mastery, .gameCamos] : [.gun, .camos, .next] }
+    }
+
+    /// A part of a view the streamer can hide ("just the Masteries", "just
+    /// the gun and its challenge"). Sent with the figures, so the OBS link
+    /// never changes.
+    enum Part: String, CaseIterable, Identifiable {
+        case ring, ladder, mastery, gameCamos, gun, camos, next
+        var id: String { rawValue }
+        var title: String { "ct.overlay.part.\(rawValue)".localized() }
     }
 
     /// The shapes the page can take (`?layout=`), with the Browser source size each needs.
@@ -113,6 +128,8 @@ final class StreamOverlay: ObservableObject {
     @Published var alignsRight: Bool { didSet { defaults.set(alignsRight, forKey: Keys.alignsRight) } }
     @Published var celebrates: Bool { didSet { defaults.set(celebrates, forKey: Keys.celebrates) } }
     @Published var channel: String { didSet { save(channel, Keys.channel); refresh() } }
+    /// The parts turned off, across both views (each view sends its own).
+    @Published var hidden: Set<Part> { didSet { defaults.set(hidden.map(\.rawValue).sorted(), forKey: Keys.hidden); refresh() } }
 
     /// Builds what to send. Set by the app once the tracker exists.
     var makePayload: (() -> CamoOverlayPayload?)?
@@ -130,7 +147,7 @@ final class StreamOverlay: ObservableObject {
         static let on = "ct_overlay_on", id = "ct_overlay_id", key = "ct_overlay_key"
         static let content = "ct_overlay_content", mode = "ct_overlay_mode", layout = "ct_overlay_layout"
         static let style = "ct_overlay_style", showsQR = "ct_overlay_qr", alignsRight = "ct_overlay_right"
-        static let celebrates = "ct_overlay_celebrate", channel = "ct_overlay_channel"
+        static let celebrates = "ct_overlay_celebrate", channel = "ct_overlay_channel", hidden = "ct_overlay_hide"
         static func weapon(_ game: String) -> String { "ct_overlay_weapon_\(game)" }
     }
 
@@ -151,7 +168,22 @@ final class StreamOverlay: ObservableObject {
         alignsRight = defaults.bool(forKey: Keys.alignsRight)
         celebrates = defaults.object(forKey: Keys.celebrates) as? Bool ?? true
         channel = defaults.string(forKey: Keys.channel) ?? ""
+        hidden = Set((defaults.stringArray(forKey: Keys.hidden) ?? []).compactMap(Part.init))
     }
+
+    /// Whether `part` shows in the current view.
+    func shows(_ part: Part) -> Bool { !hidden.contains(part) }
+
+    /// Turns a part on or off; the last one shown of `among` (the view's
+    /// parts this game has) stays on.
+    func setShows(_ part: Part, _ on: Bool, among: [Part]) {
+        if on { hidden.remove(part); return }
+        let others = among.filter { $0 != part && shows($0) }
+        if !others.isEmpty { hidden.insert(part) }
+    }
+
+    /// This view's hidden parts, as sent.
+    var hiddenParts: [String] { content.parts.filter { hidden.contains($0) }.map(\.rawValue) }
 
     private func save(_ value: String, _ key: String) { defaults.set(value, forKey: key) }
 
@@ -178,6 +210,7 @@ final class StreamOverlay: ObservableObject {
         guard isOn, !id.isEmpty else {
             var url = withOptions(Self.server.appending(path: "overlay/demo"))
             if content == .weapon { url = url.appending(queryItems: [URLQueryItem(name: "view", value: "weapon")]) }
+            if !hiddenParts.isEmpty { url = url.appending(queryItems: [URLQueryItem(name: "hide", value: hiddenParts.joined(separator: ","))]) }
             return url
         }
         return pageURL
@@ -284,6 +317,7 @@ final class StreamOverlay: ObservableObject {
     private func sendNow() async {
         guard isOn, var payload = makePayload?() else { return }
         payload.channel = Self.cleanChannel(channel)
+        payload.hide = hiddenParts
         guard payload != lastSent, let body = try? JSONEncoder().encode(payload) else { return }
         var request = self.request("PUT", url: feedURL)
         request.httpBody = body
@@ -363,7 +397,10 @@ extension TrackerViewModel {
         payload.overview = CamoOverlayPayload.Overview(
             fraction: figures.fraction, weaponCount: figures.weaponCount,
             steps: figures.steps.map { .init(name: $0.name, done: $0.done, total: $0.total, color: $0.colorHex) },
-            mastery: figures.mastery.map { .init(name: $0.name, done: $0.done, total: $0.total, color: $0.colorHex) })
+            mastery: figures.mastery.map { .init(name: $0.name, done: $0.done, total: $0.total, color: $0.colorHex) },
+            gameCamos: gameCamoProgress.map {
+                .init(name: $0.name, done: $0.done, total: $0.total, color: ($0.gradient.first ?? .camoGold).hexString)
+            })
         return payload
     }
 

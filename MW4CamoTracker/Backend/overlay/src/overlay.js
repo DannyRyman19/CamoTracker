@@ -13,6 +13,10 @@
 //             Mastery camos
 //   weapon    one gun: its picture, its camos as a row of swatches (lit
 //             once earned) and the challenge it's on now, with the count
+// The overview also carries the game's own camos counted across weapons
+// (MW4's Deepfield, "33 weapons at Prestige Master 250"). `hide` lists the
+// parts the streamer turned off (PARTS), so "just the Masteries" or "just
+// the gun and its challenge" need no new OBS link.
 
 export const OVERLAY = {
   // Largest body accepted, in bytes. A real one is about 3 KB.
@@ -21,6 +25,12 @@ export const OVERLAY = {
   maxCreatedPerIpPerDay: 20,
   maxSteps: 8,
   maxCamos: 48,
+};
+
+// The parts of each view that can be hidden.
+export const PARTS = {
+  overview: ["ring", "ladder", "mastery", "gameCamos"],
+  weapon: ["gun", "camos", "next"],
 };
 
 const ID = /^[A-Za-z0-9_-]{20,64}$/;
@@ -58,6 +68,7 @@ function cleanOverview(o) {
     weaponCount: count(o.weaponCount),
     steps: (Array.isArray(o.steps) ? o.steps : []).slice(0, OVERLAY.maxSteps).map(step).filter((s) => s.name),
     mastery: (Array.isArray(o.mastery) ? o.mastery : []).slice(0, OVERLAY.maxSteps).map(step).filter((s) => s.name),
+    gameCamos: (Array.isArray(o.gameCamos) ? o.gameCamos : []).slice(0, OVERLAY.maxSteps).map(step).filter((s) => s.name),
   };
 }
 
@@ -105,8 +116,17 @@ export function cleanOverlay(body) {
       accent: color(body.accent, "#FFC81E"),
       overview: view === "overview" ? overview : null,
       weapon: view === "weapon" ? weapon : null,
+      // Only this view's parts; never all of them (an empty panel helps no one).
+      hide: cleanHide(body.hide, view),
     },
   };
+}
+
+/** The parts of `view` to hide: known names only, and never every one. */
+export function cleanHide(value, view) {
+  const parts = PARTS[view] ?? [];
+  const hide = [...new Set(Array.isArray(value) ? value : [])].filter((p) => parts.includes(p));
+  return hide.length === parts.length ? [] : hide;
 }
 
 /**

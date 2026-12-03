@@ -708,3 +708,13 @@
 "ct.whatsnew.games.body" = "Vanguard, Black Ops Cold War, Modern Warfare (2019) and Black Ops II join the app, each with its weapons and camos to track.";
 "ct.whatsnew.deepfield.title" = "Deepfield";
 "ct.whatsnew.deepfield.body" = "The camo for Prestige Master 250 on 33 weapons now has its place on the Mastery tab, in Stats and on your share card, and ticks itself when you get there.";
+
+"ct.overlay.parts" = "Show";
+"ct.overlay.parts_footer" = "Turn parts off to keep it small: just the Masteries, say, or just the gun and its challenge. Your OBS link stays the same.";
+"ct.overlay.part.ring" = "Completion ring";
+"ct.overlay.part.ladder" = "Gold to the final camo";
+"ct.overlay.part.mastery" = "Masteries";
+"ct.overlay.part.gameCamos" = "Game camos (e.g. Deepfield)";
+"ct.overlay.part.gun" = "Weapon picture";
+"ct.overlay.part.camos" = "Camo row";
+"ct.overlay.part.next" = "Current challenge";
