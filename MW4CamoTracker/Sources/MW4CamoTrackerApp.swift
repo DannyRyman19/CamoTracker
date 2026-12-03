@@ -46,6 +46,8 @@ struct MW4CamoTrackerApp: App {
                     // Its Done button ticks the challenge here, and any taps
                     // made while the app was closed are applied now
                     ChallengeActions.handler = { store.viewModel.completeFromLockScreen($0) }
+                    // The Premium screen's pinned guns, from the player's own
+                    PremiumShowcase.pins = { store.viewModel.premiumShowcasePins() }
                     store.viewModel.applyPendingLockScreenTaps()
                     LockScreenChallenges.shared.refresh(immediately: true)
                     Premium.shared.start()

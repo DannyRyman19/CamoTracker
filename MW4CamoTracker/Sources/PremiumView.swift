@@ -43,6 +43,14 @@ struct PremiumView: View {
             }
             .readingWidth($width)
             .background(Color.appBackground.ignoresSafeArea())
+            #if DEBUG
+            // Screenshots: SS_PREMIUM_AT=icons|pins|purchase scrolls there
+            .task {
+                guard let at = ProcessInfo.processInfo.environment["SS_PREMIUM_AT"] else { return }
+                try? await Task.sleep(for: .seconds(1.5))
+                scroller.scrollTo(at, anchor: .top)
+            }
+            #endif
             // Not yet Premium: the way to buy stays in view, down to the options
             .safeAreaInset(edge: .bottom) {
                 if !premium.isPremium {
@@ -121,6 +129,8 @@ struct PremiumView: View {
     private var perks: some View {
         VStack(alignment: .leading, spacing: 12) {
             LockScreenPromo()
+            AppIconsPromo().id("icons")
+            PinsPromo().id("pins")
                 .padding(.bottom, 4)
             perk("lock.rectangle.stack.fill", "mw4.ui.premium.perk_live")
             perk("nosign", "mw4.ui.premium.perk_ads")

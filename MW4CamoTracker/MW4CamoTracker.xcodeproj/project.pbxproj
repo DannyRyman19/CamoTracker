@@ -77,6 +77,7 @@
 		83906DC00248DAED05AA3B39 /* FontLicences.txt in Resources */ = {isa = PBXBuildFile; fileRef = F73CE58EC80C0607A48BE095 /* FontLicences.txt */; };
 		8BBCDAC269D29D4792A3AF9F /* WidgetSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE4427FBEDC7A7333BC088B7 /* WidgetSync.swift */; };
 		8BCCEBEA150DD9C2F3578DD1 /* HajinKeepSell.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCBB9591FAB4D463BFB6C38B /* HajinKeepSell.swift */; };
+		8D12F45D7BC27C1E9F3E1453 /* PremiumShowcase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B8D0F1E5FD04AD60667504C /* PremiumShowcase.swift */; };
 		8D7BE2A36F683B63203F1B3C /* hajin.json in Resources */ = {isa = PBXBuildFile; fileRef = 63D676EEC8CACBE3AB71F0CF /* hajin.json */; };
 		8E3889C1FF4BBE1D5A77B29C /* HajinStashGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = D100DFDB389467E961D75B94 /* HajinStashGrid.swift */; };
 		901FDE8727A210BF462D8198 /* LockScreenChallenges.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D9CC6EB2E09C0080AC2A591 /* LockScreenChallenges.swift */; };
@@ -257,6 +258,7 @@
 		721F171FEBB0173685265D18 /* es.lproj */ = {isa = PBXFileReference; lastKnownFileType = folder; path = es.lproj; sourceTree = "<group>"; };
 		782CE3E33B1F795FA8614EBD /* Suggestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Suggestions.swift; sourceTree = "<group>"; };
 		784D26C28EC4DBBAB2D06F9D /* bo7_zombies.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = bo7_zombies.json; sourceTree = "<group>"; };
+		7B8D0F1E5FD04AD60667504C /* PremiumShowcase.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PremiumShowcase.swift; sourceTree = "<group>"; };
 		7E01F60459091B7BE88FFC10 /* bo7_campaign.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = bo7_campaign.json; sourceTree = "<group>"; };
 		7F10A398AB5B57AA3DEB76EB /* bo7_warzone.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = bo7_warzone.json; sourceTree = "<group>"; };
 		82971534ADD2CA7EFF592137 /* weapons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = weapons.json; sourceTree = "<group>"; };
@@ -489,6 +491,7 @@
 				B2C3D4E5F6A7B8C9D0E1F2A3 /* HajinScanReport.swift */,
 				BFE07F41351D87A8F3E1EB42 /* HajinBlueprints.swift */,
 				9D9CC6EB2E09C0080AC2A591 /* LockScreenChallenges.swift */,
+				7B8D0F1E5FD04AD60667504C /* PremiumShowcase.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -843,6 +846,7 @@
 				E041B76B185C5A1BE6F5D88F /* ChallengeActivity.swift in Sources */,
 				901FDE8727A210BF462D8198 /* LockScreenChallenges.swift in Sources */,
 				493FF74AFCE3979467F65C8D /* ChallengeActivityViews.swift in Sources */,
+				8D12F45D7BC27C1E9F3E1453 /* PremiumShowcase.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
