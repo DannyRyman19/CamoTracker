@@ -266,8 +266,8 @@ private fun RowScope.TabItem(tab: Tab, icon: Int, label: String) {
 }
 
 /**
- * A camo icon just earned: said once, after its celebration has gone (iOS
- * IconUnlocks). The first look at launch only notes what's already earned.
+ * A camo icon just earned: said once, after its celebration has gone and
+ * nothing else is showing (iOS IconUnlocks). The first look at launch only notes what's already earned.
  */
 @Composable
 private fun IconUnlockNotice() {
@@ -277,9 +277,21 @@ private fun IconUnlockNotice() {
             app.camotrack.android.services.AppIcons.newlyEarned(AppState.tracker, AppState.store)
         }
     }
-    val clear = AppState.milestone == null
-    LaunchedEffect(clear) {
-        if (!clear) return@LaunchedEffect
+    // Looks again whenever what was in the way closes (the celebration, the
+    // share sheet, What's New) and when the app comes back, so an icon earned
+    // while something else was showing is still announced.
+    var resumes by remember { mutableStateOf(0) }
+    val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(owner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) resumes += 1
+        }
+        owner.lifecycle.addObserver(observer)
+        onDispose { owner.lifecycle.removeObserver(observer) }
+    }
+    val clear = AppState.milestone == null && !AppState.showsWhatsNew && Sharing.request == null
+    LaunchedEffect(clear, resumes) {
+        if (!clear || unlocked != null) return@LaunchedEffect
         kotlinx.coroutines.delay(700)
         if (AppState.milestone == null && !AppState.showsOnboarding && !AppState.showsWhatsNew && Sharing.request == null) {
             unlocked = app.camotrack.android.services.AppIcons.newlyEarned(AppState.tracker, AppState.store)

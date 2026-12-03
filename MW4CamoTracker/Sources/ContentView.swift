@@ -19,6 +19,7 @@ struct ContentView: View {
     @State private var splashDone = false
     /// What's new in this version, once after an update (see WhatsNew).
     @State private var showWhatsNew = false
+    @Environment(\.scenePhase) private var scenePhase
     /// A camo icon just earned, to say it can be switched to
     @State private var iconUnlock: AppIconChoice?
     @State private var showIconPicker = false
@@ -421,14 +422,21 @@ struct ContentView: View {
                 requestReview()
             }
         }
-        // A camo icon earned: say so once the celebration has finished
+        // A camo icon earned: say so once the celebration has finished. It
+        // also looks again whenever whatever was in the way closes (the share
+        // sheet, What's New) and when the app comes back, so an icon earned
+        // while something else was showing is still announced.
         .onChange(of: viewModel.milestoneBanner == nil) { cleared in
-            guard cleared, Self.screenshotScreen == nil, Self.demoTake == nil else { return }
-            Task {
-                try? await Task.sleep(nanoseconds: 700_000_000)
-                guard viewModel.milestoneBanner == nil, sharingBanner == nil, !showOnboarding, !showWhatsNew, splashDone else { return }
-                iconUnlock = IconUnlocks.newlyEarned(viewModel)
-            }
+            if cleared { announceNewIcon() }
+        }
+        .onChange(of: sharingBanner == nil) { closed in
+            if closed { announceNewIcon() }
+        }
+        .onChange(of: showWhatsNew) { open in
+            if !open { announceNewIcon() }
+        }
+        .onChange(of: scenePhase) { phase in
+            if phase == .active { announceNewIcon() }
         }
         .alert("ct.icon_unlock.title".localized(), isPresented: Binding(get: { iconUnlock != nil }, set: { if !$0 { iconUnlock = nil } }),
                presenting: iconUnlock) { _ in
@@ -518,5 +526,20 @@ struct ContentView: View {
 
     private var currentAccent: Color {
         primaryMode.accent
+    }
+}
+
+extension ContentView {
+    /// Shows the unlock notice for an icon earned since last time, once
+    /// nothing else is on screen; an icon is only marked as announced when
+    /// its notice is shown.
+    func announceNewIcon() {
+        guard Self.screenshotScreen == nil, Self.demoTake == nil else { return }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 700_000_000)
+            guard iconUnlock == nil, viewModel.milestoneBanner == nil, sharingBanner == nil,
+                  !showOnboarding, !showWhatsNew, !showIconPicker, splashDone else { return }
+            iconUnlock = IconUnlocks.newlyEarned(viewModel)
+        }
     }
 }
