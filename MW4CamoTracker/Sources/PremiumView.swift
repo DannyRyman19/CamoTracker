@@ -4,8 +4,11 @@ import SwiftUI
 /// The Premium sheet: what it gets you, the yearly and lifetime options,
 /// restore, and the links the App Store asks for beside a subscription.
 /// A Premium player gets their plan, the thanks and Manage Subscription
-/// instead of the pitch.
+/// instead of the pitch. `embedded` is the same screen as a page of the
+/// first-run walkthrough: no sheet parts (the walkthrough's Next and Skip
+/// move on), so no bottom bar or "Not now".
 struct PremiumView: View {
+    var embedded = false
     @ObservedObject private var premium = Premium.shared
     @Environment(\.dismiss) private var dismiss
     @State private var restoring = false
@@ -15,6 +18,22 @@ struct PremiumView: View {
     @State private var showsManage = false
 
     var body: some View {
+        if embedded {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) { header; perks; purchase }
+                    .frame(maxWidth: 600)
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 12)
+            }
+            .task { await premium.loadProducts() }
+            .premiumNotice($notice) {}
+        } else {
+            sheet
+        }
+    }
+
+    private var sheet: some View {
         NavigationStack {
             ScrollViewReader { scroller in
             ScrollView {
@@ -203,7 +222,7 @@ struct PremiumView: View {
             }
         }
 
-        if !premium.isPremium {
+        if !premium.isPremium && !embedded {
             Button("ct.premium.not_now".localized()) { dismiss() }
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Color.appInkMuted)
@@ -287,7 +306,7 @@ struct PremiumView: View {
     /// A stand-in for a product the App Store didn't return, in the same look.
     private func fakeButton(yearly: Bool) -> some View {
         Button {
-            Task { await premium.fakeBuy(); dismiss() }
+            Task { await premium.fakeBuy(); if !embedded { dismiss() } }
         } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {

@@ -91,10 +91,8 @@ struct CompleteChallenge: LiveActivityIntent {
     }
 
     func perform() async throws -> some IntentResult {
-        let request = ChallengeActions.Request(game: game, weaponId: weaponId, mode: mode, key: key)
-        if await ChallengeActions.apply(request) { return .result() }
-        ChallengeActions.save(request)
-        // Move on now; the app puts the real figures up when it opens
+        // Move on at once, so one tap visibly does it; the app then puts the
+        // real figures up (straight away if it's running, else when it opens)
         for activity in Activity<ChallengeActivity>.activities where activity.attributes.game == game {
             var state = activity.content.state
             guard state.weaponId == weaponId, state.challenges.first?.key == key else { continue }
@@ -102,6 +100,8 @@ struct CompleteChallenge: LiveActivityIntent {
             if key.hasPrefix("camo:") { state.camosDone = min(state.camosDone + 1, state.camosTotal) }
             await activity.update(ActivityContent(state: state, staleDate: nil))
         }
+        let request = ChallengeActions.Request(game: game, weaponId: weaponId, mode: mode, key: key)
+        if await !ChallengeActions.apply(request) { ChallengeActions.save(request) }
         return .result()
     }
 }

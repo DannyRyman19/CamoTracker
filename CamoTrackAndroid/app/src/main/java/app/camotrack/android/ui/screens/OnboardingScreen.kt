@@ -137,7 +137,7 @@ fun OnboardingScreen() {
                 3 -> MarkProgressPage()
                 4 -> SuggestedPage()
                 5 -> MakeItYoursPage(Color(BuiltInColors.mercurialDrift))
-                6 -> FreeAndPremiumPage(ModeColors.dmz)
+                6 -> PremiumScreen(embedded = true)
                 else -> NotificationsPage()
             }
         }
@@ -399,18 +399,6 @@ private fun MakeItYoursPage(accent: Color) {
 }
 
 /** What's free and what Premium adds, said once, plainly, before anything asks for money. */
-@Composable
-private fun FreeAndPremiumPage(accent: Color) {
-    Scaffold(L("mw4.onboarding.premium.title")) {
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            PerkGroup(L("mw4.onboarding.premium.free"), Icons.Filled.CheckCircle, accent, listOf("mw4.onboarding.premium.free_track"))
-            PerkGroup(L("mw4.onboarding.premium.premium"), Icons.Filled.AutoAwesome, accent,
-                listOf("mw4.ui.premium.perk_ads", "mw4.ui.premium.perk_icons", "mw4.ui.premium.perk_customise", "mw4.ui.premium.perk_pins"))
-            Text(L("mw4.onboarding.premium.footer"), style = sys(13f), color = Ink.muted)
-        }
-    }
-}
-
 @Composable
 private fun PerkGroup(title: String, icon: ImageVector, accent: Color, rows: List<String>) {
     Column(Modifier.fillMaxWidth().borderedCard().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

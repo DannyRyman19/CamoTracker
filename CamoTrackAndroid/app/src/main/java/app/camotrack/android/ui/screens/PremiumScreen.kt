@@ -57,7 +57,7 @@ fun Context.findActivity(): Activity? = when (this) {
  * way out is "Not now" under the options rather than the back arrow.
  */
 @Composable
-fun PremiumScreen() {
+fun PremiumScreen(embedded: Boolean = false) {
     val palette = LocalPalette.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -68,8 +68,11 @@ fun PremiumScreen() {
     val scroll = rememberScrollState()
     var optionsAt by remember { mutableStateOf(0) }
 
-    Column(Modifier.fillMaxSize().background(palette.background).statusBarsPadding()) {
-        if (Premium.isPremium) {
+    // `embedded`: a page of the first-run walkthrough, whose Next and Skip move on
+    Column(if (embedded) Modifier.fillMaxSize() else Modifier.fillMaxSize().background(palette.background).statusBarsPadding()) {
+        if (embedded) {
+            // no bar: the walkthrough has its own
+        } else if (Premium.isPremium) {
             Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { AppState.pop() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, L("mw4.ui.done"), tint = Ink.text) }
             }
@@ -113,8 +116,8 @@ fun PremiumScreen() {
                 }
             } else if (Premium.offersFake) {
                 Spacer(Modifier.height(0.dp).onGloballyPositioned { optionsAt = it.positionInParent().y.toInt() })
-                Option(yearly = true, price = "£1.99" + L("mw4.ui.premium.per_year") + " (test)", red) { Premium.fakeBuy(); AppState.pop() }
-                Option(yearly = false, price = "£7.99 (test)", red) { Premium.fakeBuy(); AppState.pop() }
+                Option(yearly = true, price = "£1.99" + L("mw4.ui.premium.per_year") + " (test)", red) { Premium.fakeBuy(); if (!embedded) AppState.pop() }
+                Option(yearly = false, price = "£7.99 (test)", red) { Premium.fakeBuy(); if (!embedded) AppState.pop() }
                 Text("Debug build: test purchases, nothing is charged.", color = Ink.muted, fontSize = 11.sp,
                      modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
             } else if (Premium.products.isEmpty() && Premium.loadFailed) {
@@ -136,7 +139,7 @@ fun PremiumScreen() {
                 }
             }
 
-            if (!Premium.isPremium) {
+            if (!Premium.isPremium && !embedded) {
                 TextButton(onClick = { AppState.pop() }, modifier = Modifier.fillMaxWidth()) {
                     Text(L("ct.premium.not_now"), color = Ink.muted, fontWeight = FontWeight.SemiBold)
                 }
@@ -164,7 +167,7 @@ fun PremiumScreen() {
             }
             Spacer(Modifier.height(24.dp))
         }
-        if (!Premium.isPremium) {
+        if (!Premium.isPremium && !embedded) {
             val yearly = Premium.price(Premium.YEARLY) ?: if (Premium.offersFake) "£1.99" else null
             Box(Modifier.fillMaxWidth().background(palette.background).navigationBarsPadding()
                 .padding(horizontal = readableInset()).padding(horizontal = 20.dp, vertical = 8.dp)) {
@@ -184,7 +187,7 @@ fun PremiumScreen() {
             confirmButton = {
                 TextButton(onClick = {
                     notice = null
-                    if (n == Premium.Notice.Purchased || n == Premium.Notice.Restored) AppState.pop()
+                    if (!embedded && (n == Premium.Notice.Purchased || n == Premium.Notice.Restored)) AppState.pop()
                 }) { Text(L("mw4.ui.done")) }
             },
             title = { Text(n.title) }, text = { Text(n.message) },

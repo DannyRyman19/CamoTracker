@@ -64,7 +64,8 @@ struct OnboardingView: View {
                 MarkProgressPage().tag(3)
                 SuggestedPage().tag(4)
                 MakeItYoursPage(accent: accent).tag(5)
-                FreeAndPremiumPage(accent: accent).tag(6)
+                // The Premium screen itself, as a page
+                PremiumView(embedded: true).tag(6)
                 if asksForNotifications {
                     NotificationsPage().tag(7)
                 }
@@ -567,50 +568,6 @@ private struct MakeItYoursPage: View {
 
 /// What's free and what Premium adds, said once, plainly, before anything
 /// asks for money.
-private struct FreeAndPremiumPage: View {
-    let accent: Color
-
-    var body: some View {
-        OnboardingScaffold("mw4.onboarding.premium.title".localized(), accent: accent) {
-            VStack(alignment: .leading, spacing: 12) {
-                group("mw4.onboarding.premium.free".localized(), symbol: "checkmark.circle.fill", rows: [
-                    "mw4.onboarding.premium.free_track", "mw4.onboarding.premium.free_dmz", "mw4.onboarding.premium.free_scan"
-                ])
-                // Premium's headline: what it looks like on the Lock Screen
-                LockScreenPromo()
-                group("mw4.onboarding.premium.premium".localized(), symbol: "sparkles", rows: [
-                    "mw4.ui.premium.perk_live", "mw4.ui.premium.perk_ads", "mw4.ui.premium.perk_scans", "mw4.ui.premium.perk_icons", "mw4.ui.premium.perk_customise",
-                    "mw4.ui.premium.perk_sync", "mw4.ui.premium.perk_pins"
-                ])
-                Text("mw4.onboarding.premium.footer".localized())
-                    .font(.footnote)
-                    .foregroundStyle(Color.appInkMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-    }
-
-    private func group(_ title: String, symbol: String, rows: [String]) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label(title, systemImage: symbol)
-                .hitmarkerFont(16)
-                .foregroundStyle(accent)
-            ForEach(rows, id: \.self) { key in
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(verbatim: "•").foregroundStyle(Color.appInkMuted)
-                    Text(key.localized())
-                        .scaledFont(14.5)
-                        .foregroundStyle(Color.appInk)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .borderedCard()
-    }
-}
-
 private struct SuggestedPage: View {
     var body: some View {
         let platinum = AppMode.multiplayer.completionist.steps[1]
