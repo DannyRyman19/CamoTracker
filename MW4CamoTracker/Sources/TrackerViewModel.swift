@@ -1418,6 +1418,21 @@ final class TrackerViewModel: ObservableObject {
         }.map(\.element)
     }
 
+    /// One camo to go in the stage it's on: the last Military camo, or the
+    /// last camo of all. Counts for players who tick rather than count.
+    func oneCamoLeftInStage(mode: String, weaponId: Int) -> Bool {
+        switch stage(mode: mode, weaponId: weaponId) {
+        case .military:
+            return camos(weaponId: weaponId, mode: mode).flatMap(leafItems)
+                .filter { $0.group == "military" && !isCamoComplete(mode: mode, weaponId: weaponId, camo: $0) }.count == 1
+        case .special:
+            let counts = camoCounts(weaponId: weaponId, mode: mode)
+            return counts.total - counts.done == 1
+        case .completionist, .finished:
+            return false
+        }
+    }
+
     /// "Almost there": the closest open challenge is at least this far along.
     static let almostThere = 0.75
 
@@ -1429,7 +1444,9 @@ final class TrackerViewModel: ObservableObject {
         case .notStarted:
             return camoCounts(weaponId: weaponId, mode: mode).done == 0 && highestCompletionist(mode: mode, weaponId: weaponId) == nil
         case .ready: return hasOpenChallenge(mode: mode, weaponId: weaponId)
-        case .almostThere: return (nextCamoFraction(mode: mode, weaponId: weaponId) ?? 0) >= Self.almostThere
+        case .almostThere:
+            return (nextCamoFraction(mode: mode, weaponId: weaponId) ?? 0) >= Self.almostThere
+                || oneCamoLeftInStage(mode: mode, weaponId: weaponId)
         case .onMilitary: return stage(mode: mode, weaponId: weaponId) == .military
         case .onSpecial: return stage(mode: mode, weaponId: weaponId) == .special
         case .inCompletionist: return stage(mode: mode, weaponId: weaponId) == .completionist

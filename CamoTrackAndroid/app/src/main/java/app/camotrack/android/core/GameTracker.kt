@@ -1168,6 +1168,14 @@ class GameTracker(
         return best
     }
 
+    /** One camo to go in the stage it's on: the last Military camo, or the last camo of all. */
+    fun oneCamoLeftInStage(mode: String, weaponId: Int): Boolean = when (stage(mode, weaponId)) {
+        WeaponStage.MILITARY -> camos(weaponId, mode).flatMap(::leafItems)
+            .count { it.group == "military" && !isCamoComplete(mode, weaponId, it) } == 1
+        WeaponStage.SPECIAL -> camoCounts(weaponId, mode).let { it.total - it.done == 1 }
+        else -> false
+    }
+
     /** Weapons by their closest open challenge, nearest done first; those with nothing counted go last, in order. */
     fun closestFirst(weapons: List<WeaponEntry>, mode: String): List<WeaponEntry> {
         val fractions = weapons.associate { it.weaponId to (nextCamoFraction(mode, it.weaponId) ?: -1.0) }
@@ -1180,7 +1188,7 @@ class GameTracker(
         WeaponFilter.COMPLETE -> allCamosComplete(weaponId, mode)
         WeaponFilter.NOT_STARTED -> camoCounts(weaponId, mode).done == 0 && highestCompletionist(mode, weaponId) == null
         WeaponFilter.READY -> hasOpenChallenge(mode, weaponId)
-        WeaponFilter.ALMOST_THERE -> (nextCamoFraction(mode, weaponId) ?: 0.0) >= ALMOST_THERE
+        WeaponFilter.ALMOST_THERE -> (nextCamoFraction(mode, weaponId) ?: 0.0) >= ALMOST_THERE || oneCamoLeftInStage(mode, weaponId)
         WeaponFilter.ON_MILITARY -> stage(mode, weaponId) == WeaponStage.MILITARY
         WeaponFilter.ON_SPECIAL -> stage(mode, weaponId) == WeaponStage.SPECIAL
         WeaponFilter.IN_COMPLETIONIST -> stage(mode, weaponId) == WeaponStage.COMPLETIONIST
