@@ -33,6 +33,9 @@ enum WhatsNew {
             Item(id: "lockscreen", symbol: "lock.rectangle.stack.fill"),
             Item(id: "overlayparts", symbol: "dot.radiowaves.left.and.right", action: .streamOverlay),
         ],
+        "1.0.10": [
+            Item(id: "filters", symbol: "line.3.horizontal.decrease.circle.fill"),
+        ],
         "1.0.8": [
             Item(id: "games", symbol: "gamecontroller.fill"),
             Item(id: "deepfield", symbol: "crown.fill"),
