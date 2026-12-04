@@ -751,8 +751,8 @@
 "ct.filter.section.next" = "Wat te spelen";
 "ct.filter.section.stage" = "Camofase";
 "ct.filter.section.completionist" = "Completionist";
-"ct.filter.hint.incomplete" = "Nog camo's te halen";
-"ct.filter.hint.complete" = "Alle camo's behaald";
+"ct.filter.hint.incomplete" = "Nog militaire of speciale camo's te halen";
+"ct.filter.hint.complete" = "Alle militaire en speciale camo's, met of zonder meesterschap";
 "ct.filter.hint.not_started" = "Nog geen camo's";
 "ct.filter.hint.ready" = "Een ontgrendelde uitdaging te doen";
 "ct.filter.hint.almost_there" = "Een uitdaging voor 75% klaar, of nog één camo in de fase";
@@ -762,3 +762,5 @@
 "ct.filter.hint.on_first_step" = "Heeft alle camo's";
 "ct.filter.hint.on_step" = "Heeft %@";
 "ct.filter.hint.has_final" = "Niets meer te doen";
+"ct.filter.all_camos" = "Alle camo's";
+"ct.filter.camos_to_earn" = "Camo's te halen";

@@ -751,8 +751,8 @@
 "ct.filter.section.next" = "Qué jugar";
 "ct.filter.section.stage" = "Fase de camuflajes";
 "ct.filter.section.completionist" = "Completionist";
-"ct.filter.hint.incomplete" = "Quedan camuflajes";
-"ct.filter.hint.complete" = "Todos los camuflajes conseguidos";
+"ct.filter.hint.incomplete" = "Aún faltan militares o especiales";
+"ct.filter.hint.complete" = "Todos los militares y especiales, tenga o no maestría";
 "ct.filter.hint.not_started" = "Aún sin camuflajes";
 "ct.filter.hint.ready" = "Un desafío desbloqueado para hacer";
 "ct.filter.hint.almost_there" = "Un desafío al 75 % o un solo camuflaje restante en su fase";
@@ -762,3 +762,5 @@
 "ct.filter.hint.on_first_step" = "Tiene todos los camuflajes";
 "ct.filter.hint.on_step" = "Tiene %@";
 "ct.filter.hint.has_final" = "No le queda nada";
+"ct.filter.all_camos" = "Todos los camuflajes";
+"ct.filter.camos_to_earn" = "Camuflajes por conseguir";

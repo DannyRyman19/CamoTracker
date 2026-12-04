@@ -751,8 +751,8 @@
 "ct.filter.section.next" = "Was spielen";
 "ct.filter.section.stage" = "Tarnungsstufe";
 "ct.filter.section.completionist" = "Completionist";
-"ct.filter.hint.incomplete" = "Noch Tarnungen offen";
-"ct.filter.hint.complete" = "Alle Tarnungen freigeschaltet";
+"ct.filter.hint.incomplete" = "Noch Militär- oder Spezial-Tarnungen offen";
+"ct.filter.hint.complete" = "Alle Militär- und Spezial-Tarnungen, egal welche Meisterschaft";
 "ct.filter.hint.not_started" = "Noch keine Tarnung";
 "ct.filter.hint.ready" = "Eine freigeschaltete Herausforderung offen";
 "ct.filter.hint.almost_there" = "Eine Herausforderung zu 75 % erledigt oder nur noch eine Tarnung in der Stufe";
@@ -762,3 +762,5 @@
 "ct.filter.hint.on_first_step" = "Hat alle Tarnungen";
 "ct.filter.hint.on_step" = "Hat %@";
 "ct.filter.hint.has_final" = "Nichts mehr offen";
+"ct.filter.all_camos" = "Alle Tarnungen";
+"ct.filter.camos_to_earn" = "Tarnungen offen";

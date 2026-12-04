@@ -1365,8 +1365,8 @@ enum WeaponFilter: String, CaseIterable, Hashable {
     func label(mode: AppMode) -> String {
         switch self {
         case .all: return "mw4.ui.filter.all".localized()
-        case .incomplete: return "mw4.ui.filter.incomplete".localized()
-        case .complete: return "mw4.ui.filter.complete".localized()
+        case .incomplete: return "ct.filter.camos_to_earn".localized()
+        case .complete: return "ct.filter.all_camos".localized()
         case .notStarted: return "ct.filter.not_started".localized()
         case .ready: return "mw4.ui.filter.ready".localized()
         case .almostThere: return "ct.filter.almost_there".localized()

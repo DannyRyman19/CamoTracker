@@ -751,8 +751,8 @@
 "ct.filter.section.next" = "What to play";
 "ct.filter.section.stage" = "Camo stage";
 "ct.filter.section.completionist" = "Completionist";
-"ct.filter.hint.incomplete" = "Camos still to earn";
-"ct.filter.hint.complete" = "Every camo earned";
+"ct.filter.hint.incomplete" = "Military or Special camos still to earn";
+"ct.filter.hint.complete" = "Every Military and Special camo, whatever its mastery camos";
 "ct.filter.hint.not_started" = "No camos yet";
 "ct.filter.hint.ready" = "A challenge unlocked to work on";
 "ct.filter.hint.almost_there" = "A challenge 75% done, or one camo left in its stage";
@@ -762,3 +762,5 @@
 "ct.filter.hint.on_first_step" = "Has every camo";
 "ct.filter.hint.on_step" = "Has %@";
 "ct.filter.hint.has_final" = "Nothing left on it";
+"ct.filter.all_camos" = "All camos";
+"ct.filter.camos_to_earn" = "Camos to earn";

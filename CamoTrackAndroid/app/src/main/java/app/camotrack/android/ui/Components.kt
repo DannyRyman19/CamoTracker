@@ -775,8 +775,8 @@ fun weaponFilterFrom(raw: String): WeaponFilter = WeaponFilter.entries.firstOrNu
 
 fun WeaponFilter.label(mode: String): String = when (this) {
     WeaponFilter.ALL -> L("mw4.ui.filter.all")
-    WeaponFilter.INCOMPLETE -> L("mw4.ui.filter.incomplete")
-    WeaponFilter.COMPLETE -> L("mw4.ui.filter.complete")
+    WeaponFilter.INCOMPLETE -> L("ct.filter.camos_to_earn")
+    WeaponFilter.COMPLETE -> L("ct.filter.all_camos")
     WeaponFilter.NOT_STARTED -> L("ct.filter.not_started")
     WeaponFilter.READY -> L("mw4.ui.filter.ready")
     WeaponFilter.ALMOST_THERE -> L("ct.filter.almost_there")

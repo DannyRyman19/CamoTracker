@@ -751,8 +751,8 @@
 "ct.filter.section.next" = "Quoi jouer";
 "ct.filter.section.stage" = "Étape des camos";
 "ct.filter.section.completionist" = "Completionist";
-"ct.filter.hint.incomplete" = "Des camos à obtenir";
-"ct.filter.hint.complete" = "Tous les camos obtenus";
+"ct.filter.hint.incomplete" = "Encore des camos militaires ou spéciaux";
+"ct.filter.hint.complete" = "Tous les camos militaires et spéciaux, maîtrise ou non";
 "ct.filter.hint.not_started" = "Aucun camo pour l'instant";
 "ct.filter.hint.ready" = "Un défi débloqué à faire";
 "ct.filter.hint.almost_there" = "Un défi fait aux trois quarts, ou un seul camo restant dans l'étape";
@@ -762,3 +762,5 @@
 "ct.filter.hint.on_first_step" = "A tous les camos";
 "ct.filter.hint.on_step" = "A %@";
 "ct.filter.hint.has_final" = "Plus rien à faire";
+"ct.filter.all_camos" = "Tous les camos";
+"ct.filter.camos_to_earn" = "Camos à obtenir";
