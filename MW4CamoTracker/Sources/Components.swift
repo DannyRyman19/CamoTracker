@@ -1445,20 +1445,22 @@ struct FilterSortMenu<T: Hashable>: View {
         // What it is and what it's set to in the one pill ("Sort  Default"),
         // not a capitals label over it
         Menu {
-            Picker(title, selection: Binding(get: { selection }, set: { if $0 != selection { Haptics.step() }; selection = $0 })) {
-                ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
-                    Section {
-                        ForEach(group.options, id: \.self) { option in
-                            // A second Text is the menu item's subtitle
-                            if let line = hint?(option) {
-                                VStack { Text(label(option)); Text(line) }.tag(option)
-                            } else {
-                                Text(label(option)).tag(option)
-                            }
+            // Toggles rather than a Picker: a menu's Picker drops section
+            // headings and subtitles; a Toggle keeps both, ticked on the left
+            ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
+                Section {
+                    ForEach(group.options, id: \.self) { option in
+                        Toggle(isOn: Binding(get: { selection == option }, set: { on in
+                            guard on, option != selection else { return }
+                            Haptics.step()
+                            selection = option
+                        })) {
+                            Text(label(option))
+                            if let line = hint?(option) { Text(line) }
                         }
-                    } header: {
-                        if !group.title.isEmpty { Text(group.title) }
                     }
+                } header: {
+                    if !group.title.isEmpty { Text(group.title) }
                 }
             }
         } label: {
