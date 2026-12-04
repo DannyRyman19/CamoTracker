@@ -1296,6 +1296,8 @@ struct AcquiredByLabel: View {
 /// `FilterSortMenu.options`.
 enum ProgressSort: String, CaseIterable, Hashable {
     case natural, alphabetical, progressDesc, progressAsc, level
+    /// Weapons only: the closest open challenge first (see `nextCamoFraction`).
+    case closest
 
     var label: String {
         switch self {
@@ -1304,6 +1306,7 @@ enum ProgressSort: String, CaseIterable, Hashable {
         case .progressDesc: return "mw4.ui.sort.progress_desc".localized()
         case .progressAsc: return "mw4.ui.sort.progress_asc".localized()
         case .level: return "mw4.ui.sort.level".localized()
+        case .closest: return "ct.sort.closest".localized()
         }
     }
 }
@@ -1329,10 +1332,14 @@ enum CompletionFilter: String, CaseIterable, Hashable {
 /// with the camo track's stages and "ready to grind" on top.
 enum WeaponFilter: String, CaseIterable, Hashable {
     case all, incomplete, complete
+    /// No camos and no Completionist camo yet.
+    case notStarted
     /// Something open to work on now: a Special camo or Completionist
     /// challenge unlocked but not done. Military camos don't count, since
     /// those are just playing the weapon.
     case ready
+    /// The closest open challenge is three-quarters done or more.
+    case almostThere
     case onMilitary, onSpecial, inCompletionist
     /// Working towards that Completionist camo: the one before it earned
     /// (its camo list, for the first), this one not yet. "On Harmonic
@@ -1360,7 +1367,9 @@ enum WeaponFilter: String, CaseIterable, Hashable {
         case .all: return "mw4.ui.filter.all".localized()
         case .incomplete: return "mw4.ui.filter.incomplete".localized()
         case .complete: return "mw4.ui.filter.complete".localized()
+        case .notStarted: return "ct.filter.not_started".localized()
         case .ready: return "mw4.ui.filter.ready".localized()
+        case .almostThere: return "ct.filter.almost_there".localized()
         case .onMilitary: return "mw4.ui.filter.on_military".localized()
         case .onSpecial: return "mw4.ui.filter.on_special".localized()
         case .inCompletionist: return "mw4.ui.filter.in_completionist".localized()
@@ -1369,6 +1378,38 @@ enum WeaponFilter: String, CaseIterable, Hashable {
             let step = self.step ?? 0
             return String(format: "mw4.ui.filter.on_step".localized(), step < steps.count ? steps[step].name : "")
         case .hasFinal: return String(format: "mw4.ui.filter.has_final".localized(), mode.lastCompletionist.name)
+        }
+    }
+
+    /// The menu's heading this filter sits under.
+    var section: String {
+        switch self {
+        case .all, .incomplete, .complete, .notStarted: return "ct.filter.section.show".localized()
+        case .ready, .almostThere: return "ct.filter.section.next".localized()
+        case .onMilitary, .onSpecial, .inCompletionist: return "ct.filter.section.stage".localized()
+        case .onStep0, .onStep1, .onStep2, .hasFinal: return "ct.filter.section.completionist".localized()
+        }
+    }
+
+    /// A line under it in the menu saying what it keeps.
+    func hint(mode: AppMode) -> String? {
+        switch self {
+        case .all: return nil
+        case .incomplete: return "ct.filter.hint.incomplete".localized()
+        case .complete: return "ct.filter.hint.complete".localized()
+        case .notStarted: return "ct.filter.hint.not_started".localized()
+        case .ready: return "ct.filter.hint.ready".localized()
+        case .almostThere: return "ct.filter.hint.almost_there".localized()
+        case .onMilitary: return "ct.filter.hint.on_military".localized()
+        case .onSpecial: return "ct.filter.hint.on_special".localized()
+        case .inCompletionist: return "ct.filter.hint.in_completionist".localized()
+        case .onStep0, .onStep1, .onStep2:
+            let steps = mode.completionist.steps
+            let step = self.step ?? 0
+            guard step < steps.count else { return nil }
+            return step == 0 ? "ct.filter.hint.on_first_step".localized()
+                             : String(format: "ct.filter.hint.on_step".localized(), steps[step - 1].name)
+        case .hasFinal: return "ct.filter.hint.has_final".localized()
         }
     }
 }
@@ -1385,14 +1426,39 @@ struct FilterSortMenu<T: Hashable>: View {
     let label: (T) -> String
     var accent: Color = .appInk
     @Binding var selection: T
+    /// Headings: options in a row with the same one are grouped under it.
+    var section: ((T) -> String)? = nil
+    /// A line under an option saying what it does.
+    var hint: ((T) -> String?)? = nil
+
+    private var groups: [(title: String, options: [T])] {
+        guard let section else { return [("", options)] }
+        var out: [(title: String, options: [T])] = []
+        for option in options {
+            let title = section(option)
+            if out.last?.title == title { out[out.count - 1].options.append(option) } else { out.append((title, [option])) }
+        }
+        return out
+    }
 
     var body: some View {
         // What it is and what it's set to in the one pill ("Sort  Default"),
         // not a capitals label over it
         Menu {
             Picker(title, selection: Binding(get: { selection }, set: { if $0 != selection { Haptics.step() }; selection = $0 })) {
-                ForEach(options, id: \.self) { option in
-                    Text(label(option)).tag(option)
+                ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
+                    Section {
+                        ForEach(group.options, id: \.self) { option in
+                            // A second Text is the menu item's subtitle
+                            if let line = hint?(option) {
+                                VStack { Text(label(option)); Text(line) }.tag(option)
+                            } else {
+                                Text(label(option)).tag(option)
+                            }
+                        }
+                    } header: {
+                        if !group.title.isEmpty { Text(group.title) }
+                    }
                 }
             }
         } label: {

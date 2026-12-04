@@ -742,3 +742,23 @@
 "ct.whatsnew.overlayparts.title" = "Wähle, was dein Overlay zeigt";
 "ct.whatsnew.overlayparts.body" = "Nur die Meisterschaften, nur die Waffe und ihre Herausforderung oder alles dazwischen, und Deepfield hat jetzt auch seinen Platz im Overlay.";
 "mw4.ui.filter.on_step" = "Bei %@";
+
+/* Weapon filters: Not started, Almost there, sections and hints; closest sort */
+"ct.sort.closest" = "Nächste Tarnung zuerst";
+"ct.filter.not_started" = "Nicht begonnen";
+"ct.filter.almost_there" = "Fast geschafft";
+"ct.filter.section.show" = "Fortschritt";
+"ct.filter.section.next" = "Was spielen";
+"ct.filter.section.stage" = "Tarnungsstufe";
+"ct.filter.section.completionist" = "Completionist";
+"ct.filter.hint.incomplete" = "Noch Tarnungen offen";
+"ct.filter.hint.complete" = "Alle Tarnungen freigeschaltet";
+"ct.filter.hint.not_started" = "Noch keine Tarnung";
+"ct.filter.hint.ready" = "Eine freigeschaltete Herausforderung offen";
+"ct.filter.hint.almost_there" = "Eine Herausforderung zu mindestens 75 % erledigt";
+"ct.filter.hint.on_military" = "Noch bei den Militär-Tarnungen";
+"ct.filter.hint.on_special" = "Militär fertig, Spezial-Tarnungen offen";
+"ct.filter.hint.in_completionist" = "Alle Tarnungen, jetzt die Meisterschaft";
+"ct.filter.hint.on_first_step" = "Hat alle Tarnungen";
+"ct.filter.hint.on_step" = "Hat %@";
+"ct.filter.hint.has_final" = "Nichts mehr offen";

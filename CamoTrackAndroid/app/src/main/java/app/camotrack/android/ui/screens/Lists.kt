@@ -48,7 +48,7 @@ fun WeaponListScreen(mode: String, category: WeaponCategory, title: String) {
                 }
                 item(key = "filters") {
                     Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterSortMenu(L("mw4.ui.filter"), WeaponFilter.options(AppState.tracker.stepCount(mode)), { it.label(mode) }, filter, textAccent, { filterRaw = it.raw }, Modifier.weight(1f))
+                        FilterSortMenu(L("mw4.ui.filter"), WeaponFilter.options(AppState.tracker.stepCount(mode)), { it.label(mode) }, filter, textAccent, { filterRaw = it.raw }, Modifier.weight(1f), section = { it.section }, hint = { it.hint(mode) })
                         FilterSortMenu(L("mw4.ui.sort"), sortOptions, { it.label }, sort, textAccent, { sortRaw = it.raw }, Modifier.weight(1f))
                     }
                 }

@@ -732,7 +732,9 @@ enum class ProgressSort(val raw: String, private val key: String) {
     ALPHABETICAL("alphabetical", "mw4.ui.sort.alphabetical"),
     PROGRESS_DESC("progressDesc", "mw4.ui.sort.progress_desc"),
     PROGRESS_ASC("progressAsc", "mw4.ui.sort.progress_asc"),
-    LEVEL("level", "mw4.ui.sort.level");
+    LEVEL("level", "mw4.ui.sort.level"),
+    /** Weapons only: the closest open challenge first. */
+    CLOSEST("closest", "ct.sort.closest");
 
     val label: String get() = L(key)
 
@@ -757,7 +759,9 @@ val WeaponFilter.raw: String
         WeaponFilter.ALL -> "all"
         WeaponFilter.INCOMPLETE -> "incomplete"
         WeaponFilter.COMPLETE -> "complete"
+        WeaponFilter.NOT_STARTED -> "notStarted"
         WeaponFilter.READY -> "ready"
+        WeaponFilter.ALMOST_THERE -> "almostThere"
         WeaponFilter.ON_MILITARY -> "onMilitary"
         WeaponFilter.ON_SPECIAL -> "onSpecial"
         WeaponFilter.IN_COMPLETIONIST -> "inCompletionist"
@@ -773,7 +777,9 @@ fun WeaponFilter.label(mode: String): String = when (this) {
     WeaponFilter.ALL -> L("mw4.ui.filter.all")
     WeaponFilter.INCOMPLETE -> L("mw4.ui.filter.incomplete")
     WeaponFilter.COMPLETE -> L("mw4.ui.filter.complete")
+    WeaponFilter.NOT_STARTED -> L("ct.filter.not_started")
     WeaponFilter.READY -> L("mw4.ui.filter.ready")
+    WeaponFilter.ALMOST_THERE -> L("ct.filter.almost_there")
     WeaponFilter.ON_MILITARY -> L("mw4.ui.filter.on_military")
     WeaponFilter.ON_SPECIAL -> L("mw4.ui.filter.on_special")
     WeaponFilter.IN_COMPLETIONIST -> L("mw4.ui.filter.in_completionist")
@@ -782,9 +788,43 @@ fun WeaponFilter.label(mode: String): String = when (this) {
     WeaponFilter.HAS_FINAL -> L("mw4.ui.filter.has_final", AppState.tracker.lastCompletionist(mode).name)
 }
 
+/** The menu's heading this filter sits under. */
+val WeaponFilter.section: String
+    get() = when (this) {
+        WeaponFilter.ALL, WeaponFilter.INCOMPLETE, WeaponFilter.COMPLETE, WeaponFilter.NOT_STARTED -> L("ct.filter.section.show")
+        WeaponFilter.READY, WeaponFilter.ALMOST_THERE -> L("ct.filter.section.next")
+        WeaponFilter.ON_MILITARY, WeaponFilter.ON_SPECIAL, WeaponFilter.IN_COMPLETIONIST -> L("ct.filter.section.stage")
+        WeaponFilter.ON_STEP_0, WeaponFilter.ON_STEP_1, WeaponFilter.ON_STEP_2, WeaponFilter.HAS_FINAL -> L("ct.filter.section.completionist")
+    }
+
+/** A line under it in the menu saying what it keeps. */
+fun WeaponFilter.hint(mode: String): String? = when (this) {
+    WeaponFilter.ALL -> null
+    WeaponFilter.INCOMPLETE -> L("ct.filter.hint.incomplete")
+    WeaponFilter.COMPLETE -> L("ct.filter.hint.complete")
+    WeaponFilter.NOT_STARTED -> L("ct.filter.hint.not_started")
+    WeaponFilter.READY -> L("ct.filter.hint.ready")
+    WeaponFilter.ALMOST_THERE -> L("ct.filter.hint.almost_there")
+    WeaponFilter.ON_MILITARY -> L("ct.filter.hint.on_military")
+    WeaponFilter.ON_SPECIAL -> L("ct.filter.hint.on_special")
+    WeaponFilter.IN_COMPLETIONIST -> L("ct.filter.hint.in_completionist")
+    WeaponFilter.ON_STEP_0, WeaponFilter.ON_STEP_1, WeaponFilter.ON_STEP_2 -> {
+        val s = step ?: 0
+        if (s == 0) L("ct.filter.hint.on_first_step")
+        else AppState.tracker.completionistCamos(mode).getOrNull(s - 1)?.let { L("ct.filter.hint.on_step", it.displayName()) }
+    }
+    WeaponFilter.HAS_FINAL -> L("ct.filter.hint.has_final")
+}
+
 /** "Sort  Default ⇕" in a capsule, opening a menu of the choices with the current one ticked. */
 @Composable
-fun <T> FilterSortMenu(title: String, options: List<T>, label: (T) -> String, selection: T, accent: Color, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
+fun <T> FilterSortMenu(
+    title: String, options: List<T>, label: (T) -> String, selection: T, accent: Color, onSelect: (T) -> Unit, modifier: Modifier = Modifier,
+    /** Headings: options in a row with the same one are grouped under it. */
+    section: ((T) -> String)? = null,
+    /** A line under an option saying what it does. */
+    hint: ((T) -> String?)? = null,
+) {
     var open by remember { mutableStateOf(false) }
     val palette = LocalPalette.current
     Box(modifier) {
@@ -799,9 +839,23 @@ fun <T> FilterSortMenu(title: String, options: List<T>, label: (T) -> String, se
             Icon(Icons.Filled.UnfoldMore, null, tint = accent, modifier = Modifier.size(13.dp))
         }
         DropdownMenu(open, onDismissRequest = { open = false }, containerColor = palette.surface2) {
+            var lastSection: String? = null
             for (option in options) {
+                val heading = section?.invoke(option)
+                if (heading != null && heading != lastSection) {
+                    if (lastSection != null) HorizontalDivider(color = Ink.muted.copy(alpha = 0.25f), modifier = Modifier.padding(vertical = 4.dp))
+                    Text(heading, style = sys(12f, FontWeight.SemiBold), color = Ink.muted,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 2.dp))
+                    lastSection = heading
+                }
+                val line = hint?.invoke(option)
                 DropdownMenuItem(
-                    text = { Text(label(option), color = Ink.text) },
+                    text = {
+                        Column {
+                            Text(label(option), color = Ink.text)
+                            if (line != null) Text(line, style = sys(12f), color = Ink.muted)
+                        }
+                    },
                     leadingIcon = {
                         if (option == selection) Icon(Icons.Filled.Check, null, tint = Ink.text) else Spacer(Modifier.size(24.dp))
                     },

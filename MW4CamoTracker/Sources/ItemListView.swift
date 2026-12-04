@@ -43,7 +43,7 @@ struct ItemListView: View {
             items = items.filter { isComplete($0) }
         }
         switch sort {
-        case .natural, .level:
+        case .natural, .level, .closest:
             break
         case .alphabetical:
             items.sort { $0.name.resolved().localizedCaseInsensitiveCompare($1.name.resolved()) == .orderedAscending }

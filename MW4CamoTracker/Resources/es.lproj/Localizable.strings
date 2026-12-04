@@ -742,3 +742,23 @@
 "ct.whatsnew.overlayparts.title" = "Elige qué muestra tu overlay";
 "ct.whatsnew.overlayparts.body" = "Solo las Maestrías, solo el arma y su desafío, o algo intermedio, y Deepfield también tiene su sitio en el overlay.";
 "mw4.ui.filter.on_step" = "En %@";
+
+/* Weapon filters: Not started, Almost there, sections and hints; closest sort */
+"ct.sort.closest" = "Más cerca del siguiente camuflaje";
+"ct.filter.not_started" = "Sin empezar";
+"ct.filter.almost_there" = "Casi listas";
+"ct.filter.section.show" = "Progreso";
+"ct.filter.section.next" = "Qué jugar";
+"ct.filter.section.stage" = "Fase de camuflajes";
+"ct.filter.section.completionist" = "Completionist";
+"ct.filter.hint.incomplete" = "Quedan camuflajes";
+"ct.filter.hint.complete" = "Todos los camuflajes conseguidos";
+"ct.filter.hint.not_started" = "Aún sin camuflajes";
+"ct.filter.hint.ready" = "Un desafío desbloqueado para hacer";
+"ct.filter.hint.almost_there" = "Un desafío al 75 % o más";
+"ct.filter.hint.on_military" = "Aún con camuflajes militares";
+"ct.filter.hint.on_special" = "Militares hechos, faltan los especiales";
+"ct.filter.hint.in_completionist" = "Todos los camuflajes, a por la maestría";
+"ct.filter.hint.on_first_step" = "Tiene todos los camuflajes";
+"ct.filter.hint.on_step" = "Tiene %@";
+"ct.filter.hint.has_final" = "No le queda nada";

@@ -495,6 +495,25 @@ struct TrackerViewModelTests {
         #expect(WeaponFilter.options(steps: 2).contains(.onStep2) == false)
     }
 
+    /// "Not started" is nothing earned; "Almost there" and the closest-first
+    /// sort go by the open challenge nearest done (a Military camo by level).
+    @Test func almostThereAndClosestFirst() throws {
+        let model = try model()
+        let weapons = Array(model.allWeapons.prefix(2))
+        try #require(weapons.count == 2)
+        let (near, fresh) = (weapons[1], weapons[0])
+        let on = { (f: WeaponFilter, w: WeaponEntry) in model.matches(f, mode: mp, weaponId: w.weaponId) }
+        #expect(on(.notStarted, near) && !on(.almostThere, near))
+        let first = try #require(split(model, near.weaponId).military.first)
+        let level = try #require(model.militaryLevel(mode: mp, weaponId: near.weaponId, camo: first))
+        try #require(level >= 4)
+        model.setLevel(level - 1, for: near)
+        #expect(on(.almostThere, near) && on(.notStarted, near))
+        #expect(model.closestFirst([fresh, near], mode: mp).map(\.weaponId) == [near.weaponId, fresh.weaponId])
+        finishCamos(model, near.weaponId)
+        #expect(!on(.notStarted, near) && on(.notStarted, fresh))
+    }
+
     /// "Ready to grind" means an open Special or Completionist challenge,
     /// not just levelling: a fresh weapon isn't ready, a maxed one is.
     @Test func readyToGrindNeedsAnOpenChallenge() throws {

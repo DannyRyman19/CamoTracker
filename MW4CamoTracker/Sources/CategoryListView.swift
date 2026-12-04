@@ -50,7 +50,7 @@ struct CategoryListView: View {
     @AppStorage("mw4_weapon_sort") private var weaponSortRaw = ProgressSort.natural.rawValue
     @AppStorage("mw4_weapon_filter") private var weaponFilterRaw = WeaponFilter.all.rawValue
     private var weaponSortOptions: [ProgressSort] {
-        let all: [ProgressSort] = [.natural, .alphabetical, .progressDesc, .progressAsc, .level]
+        let all: [ProgressSort] = [.natural, .alphabetical, .progressDesc, .progressAsc, .closest, .level]
         return viewModel.quickTick ? all.filter { $0 != .level } : all
     }
     private var weaponSort: ProgressSort {
@@ -79,6 +79,7 @@ struct CategoryListView: View {
         case .progressDesc: weapons.sort { progress($0) > progress($1) }
         case .progressAsc: weapons.sort { progress($0) < progress($1) }
         case .level: weapons.sort { level($0) > level($1) }
+        case .closest: weapons = viewModel.closestFirst(weapons, mode: mode.rawValue)
         }
         return weapons
     }
@@ -127,7 +128,7 @@ struct CategoryListView: View {
             }
         }
         switch sort {
-        case .natural, .level:
+        case .natural, .level, .closest:
             break
         case .alphabetical:
             categories.sort { $0.name.resolved().localizedCaseInsensitiveCompare($1.name.resolved()) == .orderedAscending }
@@ -275,7 +276,7 @@ struct CategoryListView: View {
                     // Lined up with the cards below (whose chevron sits
                     // outside the card), no rules either side
                     HStack(spacing: 8) {
-                        FilterSortMenu(title: "mw4.ui.filter".localized(), options: WeaponFilter.options(steps: viewModel.stepCount(mode: mode.rawValue)), label: { $0.label(mode: mode) }, accent: mode.textAccent, selection: weaponFilterBinding)
+                        FilterSortMenu(title: "mw4.ui.filter".localized(), options: WeaponFilter.options(steps: viewModel.stepCount(mode: mode.rawValue)), label: { $0.label(mode: mode) }, accent: mode.textAccent, selection: weaponFilterBinding, section: { $0.section }, hint: { $0.hint(mode: mode) })
                         FilterSortMenu(title: "mw4.ui.sort".localized(), options: weaponSortOptions, label: { $0.label }, accent: mode.textAccent, selection: weaponSortBinding)
                     }
                     .padding(.trailing, 22)

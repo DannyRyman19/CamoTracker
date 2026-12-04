@@ -742,3 +742,23 @@
 "ct.whatsnew.overlayparts.title" = "Choisissez ce qu'affiche votre overlay";
 "ct.whatsnew.overlayparts.body" = "Seulement les Maîtrises, seulement l'arme et son défi, ou entre les deux, et Deepfield a aussi sa place sur l'overlay.";
 "mw4.ui.filter.on_step" = "En %@";
+
+/* Weapon filters: Not started, Almost there, sections and hints; closest sort */
+"ct.sort.closest" = "Plus proche du prochain camo";
+"ct.filter.not_started" = "Pas commencées";
+"ct.filter.almost_there" = "Presque";
+"ct.filter.section.show" = "Progression";
+"ct.filter.section.next" = "Quoi jouer";
+"ct.filter.section.stage" = "Étape des camos";
+"ct.filter.section.completionist" = "Completionist";
+"ct.filter.hint.incomplete" = "Des camos à obtenir";
+"ct.filter.hint.complete" = "Tous les camos obtenus";
+"ct.filter.hint.not_started" = "Aucun camo pour l'instant";
+"ct.filter.hint.ready" = "Un défi débloqué à faire";
+"ct.filter.hint.almost_there" = "Un défi fait aux trois quarts ou plus";
+"ct.filter.hint.on_military" = "Encore sur les camos militaires";
+"ct.filter.hint.on_special" = "Militaires faits, camos spéciaux à faire";
+"ct.filter.hint.in_completionist" = "Tous les camos, place à la maîtrise";
+"ct.filter.hint.on_first_step" = "A tous les camos";
+"ct.filter.hint.on_step" = "A %@";
+"ct.filter.hint.has_final" = "Plus rien à faire";

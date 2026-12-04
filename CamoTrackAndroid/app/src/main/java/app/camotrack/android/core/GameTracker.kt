@@ -49,7 +49,7 @@ enum class WeaponStage { MILITARY, SPECIAL, COMPLETIONIST, FINISHED }
 
 /** ON_STEP_n: working towards that Completionist camo (the one before earned, this one not) — iOS onStepN. */
 enum class WeaponFilter(val step: Int? = null) {
-    ALL, INCOMPLETE, COMPLETE, READY, ON_MILITARY, ON_SPECIAL, IN_COMPLETIONIST,
+    ALL, INCOMPLETE, COMPLETE, NOT_STARTED, READY, ALMOST_THERE, ON_MILITARY, ON_SPECIAL, IN_COMPLETIONIST,
     ON_STEP_0(0), ON_STEP_1(1), ON_STEP_2(2), HAS_FINAL;
 
     companion object {
@@ -57,6 +57,9 @@ enum class WeaponFilter(val step: Int? = null) {
         fun options(steps: Int): List<WeaponFilter> = entries.filter { f -> f.step?.let { it < steps } ?: true }
     }
 }
+
+/** "Almost there": the closest open challenge is at least this far along. */
+const val ALMOST_THERE = 0.75
 
 /** A done/total pair (Swift's `(done: Int, total: Int)` tuples). */
 data class Progress(val done: Int, val total: Int)
@@ -1141,11 +1144,43 @@ class GameTracker(
         return (1..3).any { !isWeaponMasteryComplete(mode, weaponId, it) && isWeaponMasteryAvailable(mode, weaponId, it) }
     }
 
+    /**
+     * How far along the closest open challenge on this weapon is (0–1): the
+     * counted camos and Completionist camos it can work on now, and the
+     * Military camos by level. Null when it has none (all ticks, or done).
+     */
+    fun nextCamoFraction(mode: String, weaponId: Int): Double? {
+        var best: Double? = null
+        fun offer(done: Int, total: Int) {
+            if (total <= 1 || done >= total) return
+            best = maxOf(best ?: 0.0, maxOf(done, 0).toDouble() / total)
+        }
+        for (camo in camos(weaponId, mode).flatMap(::leafItems)) {
+            if (isCamoComplete(mode, weaponId, camo) || !isCamoAvailable(mode, weaponId, camo)) continue
+            val requirement = camo.requirement
+            if (requirement != null) offer(camoAmount(mode, weaponId, camo), requirement.amount)
+            else militaryLevel(mode, weaponId, camo)?.let { offer(level(weaponId), it) }
+        }
+        for (step in 0 until stepCount(mode)) {
+            if (isCompletionistComplete(mode, weaponId, step) || !isCompletionistAvailable(mode, weaponId, step)) continue
+            completionistRequirement(mode, weaponId, step)?.let { offer(completionistAmount(mode, weaponId, step), it.amount) }
+        }
+        return best
+    }
+
+    /** Weapons by their closest open challenge, nearest done first; those with nothing counted go last, in order. */
+    fun closestFirst(weapons: List<WeaponEntry>, mode: String): List<WeaponEntry> {
+        val fractions = weapons.associate { it.weaponId to (nextCamoFraction(mode, it.weaponId) ?: -1.0) }
+        return weapons.sortedByDescending { fractions[it.weaponId] ?: -1.0 }
+    }
+
     fun matches(filter: WeaponFilter, mode: String, weaponId: Int): Boolean = when (filter) {
         WeaponFilter.ALL -> true
         WeaponFilter.INCOMPLETE -> !allCamosComplete(weaponId, mode)
         WeaponFilter.COMPLETE -> allCamosComplete(weaponId, mode)
+        WeaponFilter.NOT_STARTED -> camoCounts(weaponId, mode).done == 0 && highestCompletionist(mode, weaponId) == null
         WeaponFilter.READY -> hasOpenChallenge(mode, weaponId)
+        WeaponFilter.ALMOST_THERE -> (nextCamoFraction(mode, weaponId) ?: 0.0) >= ALMOST_THERE
         WeaponFilter.ON_MILITARY -> stage(mode, weaponId) == WeaponStage.MILITARY
         WeaponFilter.ON_SPECIAL -> stage(mode, weaponId) == WeaponStage.SPECIAL
         WeaponFilter.IN_COMPLETIONIST -> stage(mode, weaponId) == WeaponStage.COMPLETIONIST

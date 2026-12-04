@@ -1382,12 +1382,54 @@ final class TrackerViewModel: ObservableObject {
         }
     }
 
+    /// How far along the closest open challenge on this weapon is (0–1):
+    /// the counted camos and Completionist camos it can work on now, and
+    /// the Military camos by level. Nil when it has none (all ticks, or done).
+    func nextCamoFraction(mode: String, weaponId: Int) -> Double? {
+        var best: Double?
+        func offer(_ done: Int, _ total: Int) {
+            guard total > 1, done < total else { return }
+            best = max(best ?? 0, Double(max(done, 0)) / Double(total))
+        }
+        for camo in camos(weaponId: weaponId, mode: mode).flatMap(leafItems)
+        where !isCamoComplete(mode: mode, weaponId: weaponId, camo: camo) && isCamoAvailable(mode: mode, weaponId: weaponId, camo: camo) {
+            if let requirement = camo.requirement {
+                offer(camoAmount(mode: mode, weaponId: weaponId, camo: camo), requirement.amount)
+            } else if let level = militaryLevel(mode: mode, weaponId: weaponId, camo: camo) {
+                offer(self.level(for: weaponId), level)
+            }
+        }
+        for step in 0..<stepCount(mode: mode)
+        where !isCompletionistComplete(mode: mode, weaponId: weaponId, step: step) && isCompletionistAvailable(mode: mode, weaponId: weaponId, step: step) {
+            if let requirement = completionistRequirement(mode: mode, weaponId: weaponId, step: step) {
+                offer(completionistAmount(mode: mode, weaponId: weaponId, step: step), requirement.amount)
+            }
+        }
+        return best
+    }
+
+    /// Weapons by their closest open challenge, nearest done first; those
+    /// with nothing counted to work on go last, in their order.
+    func closestFirst(_ weapons: [WeaponEntry], mode: String) -> [WeaponEntry] {
+        let fractions = Dictionary(weapons.map { ($0.weaponId, nextCamoFraction(mode: mode, weaponId: $0.weaponId) ?? -1) }, uniquingKeysWith: { a, _ in a })
+        return weapons.enumerated().sorted { a, b in
+            let x = fractions[a.element.weaponId] ?? -1, y = fractions[b.element.weaponId] ?? -1
+            return x != y ? x > y : a.offset < b.offset
+        }.map(\.element)
+    }
+
+    /// "Almost there": the closest open challenge is at least this far along.
+    static let almostThere = 0.75
+
     func matches(_ filter: WeaponFilter, mode: String, weaponId: Int) -> Bool {
         switch filter {
         case .all: return true
         case .incomplete: return !allCamosComplete(weaponId: weaponId, mode: mode)
         case .complete: return allCamosComplete(weaponId: weaponId, mode: mode)
+        case .notStarted:
+            return camoCounts(weaponId: weaponId, mode: mode).done == 0 && highestCompletionist(mode: mode, weaponId: weaponId) == nil
         case .ready: return hasOpenChallenge(mode: mode, weaponId: weaponId)
+        case .almostThere: return (nextCamoFraction(mode: mode, weaponId: weaponId) ?? 0) >= Self.almostThere
         case .onMilitary: return stage(mode: mode, weaponId: weaponId) == .military
         case .onSpecial: return stage(mode: mode, weaponId: weaponId) == .special
         case .inCompletionist: return stage(mode: mode, weaponId: weaponId) == .completionist

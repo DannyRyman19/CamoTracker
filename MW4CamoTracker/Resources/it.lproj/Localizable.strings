@@ -742,3 +742,23 @@
 "ct.whatsnew.overlayparts.title" = "Scegli cosa mostra il tuo overlay";
 "ct.whatsnew.overlayparts.body" = "Solo le Maestrie, solo l'arma e la sua sfida, o una via di mezzo, e anche Deepfield ha il suo posto nell'overlay.";
 "mw4.ui.filter.on_step" = "Verso %@";
+
+/* Weapon filters: Not started, Almost there, sections and hints; closest sort */
+"ct.sort.closest" = "Più vicine al prossimo camo";
+"ct.filter.not_started" = "Non iniziate";
+"ct.filter.almost_there" = "Quasi fatto";
+"ct.filter.section.show" = "Progressi";
+"ct.filter.section.next" = "Cosa giocare";
+"ct.filter.section.stage" = "Fase dei camo";
+"ct.filter.section.completionist" = "Completionist";
+"ct.filter.hint.incomplete" = "Camo ancora da ottenere";
+"ct.filter.hint.complete" = "Tutti i camo ottenuti";
+"ct.filter.hint.not_started" = "Ancora nessun camo";
+"ct.filter.hint.ready" = "Una sfida sbloccata da fare";
+"ct.filter.hint.almost_there" = "Una sfida al 75% o più";
+"ct.filter.hint.on_military" = "Ancora sui camo militari";
+"ct.filter.hint.on_special" = "Militari fatti, mancano gli speciali";
+"ct.filter.hint.in_completionist" = "Tutti i camo, ora la maestria";
+"ct.filter.hint.on_first_step" = "Ha tutti i camo";
+"ct.filter.hint.on_step" = "Ha %@";
+"ct.filter.hint.has_final" = "Non manca nulla";

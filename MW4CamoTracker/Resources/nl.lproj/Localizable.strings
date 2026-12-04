@@ -742,3 +742,23 @@
 "ct.whatsnew.overlayparts.title" = "Kies wat je overlay toont";
 "ct.whatsnew.overlayparts.body" = "Alleen de Masteries, alleen het wapen en zijn uitdaging, of iets daartussen, en Deepfield staat nu ook op de overlay.";
 "mw4.ui.filter.on_step" = "Bij %@";
+
+/* Weapon filters: Not started, Almost there, sections and hints; closest sort */
+"ct.sort.closest" = "Dichtst bij volgende camo";
+"ct.filter.not_started" = "Niet begonnen";
+"ct.filter.almost_there" = "Bijna klaar";
+"ct.filter.section.show" = "Voortgang";
+"ct.filter.section.next" = "Wat te spelen";
+"ct.filter.section.stage" = "Camofase";
+"ct.filter.section.completionist" = "Completionist";
+"ct.filter.hint.incomplete" = "Nog camo's te halen";
+"ct.filter.hint.complete" = "Alle camo's behaald";
+"ct.filter.hint.not_started" = "Nog geen camo's";
+"ct.filter.hint.ready" = "Een ontgrendelde uitdaging te doen";
+"ct.filter.hint.almost_there" = "Een uitdaging voor 75% of meer klaar";
+"ct.filter.hint.on_military" = "Nog bij de militaire camo's";
+"ct.filter.hint.on_special" = "Militair klaar, speciale camo's te gaan";
+"ct.filter.hint.in_completionist" = "Alle camo's, nu de meesterschap";
+"ct.filter.hint.on_first_step" = "Heeft alle camo's";
+"ct.filter.hint.on_step" = "Heeft %@";
+"ct.filter.hint.has_final" = "Niets meer te doen";

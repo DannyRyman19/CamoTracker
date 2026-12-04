@@ -743,3 +743,23 @@
 "ct.whatsnew.overlayparts.title" = "Escolha o que seu overlay mostra";
 "ct.whatsnew.overlayparts.body" = "Só as Maestrias, só a arma e o desafio, ou algo no meio, e a Deepfield agora também aparece no overlay.";
 "mw4.ui.filter.on_step" = "Em %@";
+
+/* Weapon filters: Not started, Almost there, sections and hints; closest sort */
+"ct.sort.closest" = "Mais perto da próxima camuflagem";
+"ct.filter.not_started" = "Não iniciadas";
+"ct.filter.almost_there" = "Quase lá";
+"ct.filter.section.show" = "Progresso";
+"ct.filter.section.next" = "O que jogar";
+"ct.filter.section.stage" = "Fase das camuflagens";
+"ct.filter.section.completionist" = "Completionist";
+"ct.filter.hint.incomplete" = "Ainda faltam camuflagens";
+"ct.filter.hint.complete" = "Todas as camuflagens obtidas";
+"ct.filter.hint.not_started" = "Nenhuma camuflagem ainda";
+"ct.filter.hint.ready" = "Um desafio desbloqueado para fazer";
+"ct.filter.hint.almost_there" = "Um desafio com 75% ou mais";
+"ct.filter.hint.on_military" = "Ainda nas camuflagens militares";
+"ct.filter.hint.on_special" = "Militares feitas, faltam as especiais";
+"ct.filter.hint.in_completionist" = "Todas as camuflagens, agora a maestria";
+"ct.filter.hint.on_first_step" = "Tem todas as camuflagens";
+"ct.filter.hint.on_step" = "Tem %@";
+"ct.filter.hint.has_final" = "Nada mais a fazer";

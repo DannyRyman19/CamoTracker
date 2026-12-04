@@ -742,3 +742,23 @@
 "ct.whatsnew.overlayparts.title" = "Choose what your overlay shows";
 "ct.whatsnew.overlayparts.body" = "Show just the Masteries, just the gun and its challenge, or anything in between, and Deepfield now has its place on the overlay too.";
 "mw4.ui.filter.on_step" = "On %@";
+
+/* Weapon filters: Not started, Almost there, sections and hints; closest sort */
+"ct.sort.closest" = "Closest to next camo";
+"ct.filter.not_started" = "Not started";
+"ct.filter.almost_there" = "Almost there";
+"ct.filter.section.show" = "Progress";
+"ct.filter.section.next" = "What to play";
+"ct.filter.section.stage" = "Camo stage";
+"ct.filter.section.completionist" = "Completionist";
+"ct.filter.hint.incomplete" = "Camos still to earn";
+"ct.filter.hint.complete" = "Every camo earned";
+"ct.filter.hint.not_started" = "No camos yet";
+"ct.filter.hint.ready" = "A challenge unlocked to work on";
+"ct.filter.hint.almost_there" = "A challenge three-quarters done or more";
+"ct.filter.hint.on_military" = "Still on Military camos";
+"ct.filter.hint.on_special" = "Military done, Special camos to go";
+"ct.filter.hint.in_completionist" = "Every camo, on to the mastery camos";
+"ct.filter.hint.on_first_step" = "Has every camo";
+"ct.filter.hint.on_step" = "Has %@";
+"ct.filter.hint.has_final" = "Nothing left on it";

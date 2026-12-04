@@ -14,7 +14,7 @@ struct WeaponListView: View {
     /// idea as the sibling BO7 Camo Tracker app's `FilterContext`.
     @AppStorage("mw4_weapon_sort") private var sortRaw = ProgressSort.natural.rawValue
     @AppStorage("mw4_weapon_filter") private var filterRaw = WeaponFilter.all.rawValue
-    private static let sortOptions: [ProgressSort] = [.natural, .alphabetical, .progressDesc, .progressAsc, .level]
+    private static let sortOptions: [ProgressSort] = [.natural, .alphabetical, .progressDesc, .progressAsc, .closest, .level]
     /// No level sort in quick tick, where there are no levels.
     private var sortOptions: [ProgressSort] { viewModel.quickTick ? Self.sortOptions.filter { $0 != .level } : Self.sortOptions }
 
@@ -45,6 +45,8 @@ struct WeaponListView: View {
             weapons.sort { viewModel.camoProgressFraction(weaponId: $0.weaponId, mode: mode.rawValue) < viewModel.camoProgressFraction(weaponId: $1.weaponId, mode: mode.rawValue) }
         case .level:
             weapons.sort { levelFraction($0) > levelFraction($1) }
+        case .closest:
+            weapons = viewModel.closestFirst(weapons, mode: mode.rawValue)
         }
         return weapons
     }
@@ -74,7 +76,7 @@ struct WeaponListView: View {
                 .listRowBackground(Color.clear)
 
                 HStack(spacing: 8) {
-                    FilterSortMenu(title: "mw4.ui.filter".localized(), options: WeaponFilter.options(steps: viewModel.stepCount(mode: mode.rawValue)), label: { $0.label(mode: mode) }, accent: mode.textAccent, selection: filterBinding)
+                    FilterSortMenu(title: "mw4.ui.filter".localized(), options: WeaponFilter.options(steps: viewModel.stepCount(mode: mode.rawValue)), label: { $0.label(mode: mode) }, accent: mode.textAccent, selection: filterBinding, section: { $0.section }, hint: { $0.hint(mode: mode) })
                     FilterSortMenu(title: "mw4.ui.sort".localized(), options: sortOptions, label: { $0.label }, accent: mode.textAccent, selection: sortBinding)
                 }
                 .listRowInsets(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
