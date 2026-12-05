@@ -21,7 +21,9 @@ struct ContentView: View {
     @State private var showWhatsNew = false
     @Environment(\.scenePhase) private var scenePhase
     /// A camo icon just earned, to say it can be switched to
-    @State private var iconUnlock: AppIconChoice?
+    /// A camo icon the banner showing now earned.
+    @State private var bannerIcon: AppIconChoice?
+    @State private var bannerIconUsed = false
     @State private var showIconPicker = false
     @ObservedObject private var premium = Premium.shared
     /// The milestone whose share card is open.
@@ -252,10 +254,10 @@ struct ContentView: View {
                 ConfettiBurst(colors: banner.titleGradient)
                     .frame(height: 260)
                     .allowsHitTesting(false)
-                MilestoneBannerView(banner: banner) {
+                MilestoneBannerView(banner: banner, onShare: {
                     sharingBanner = banner
                     viewModel.milestoneBanner = nil
-                }
+                }, icon: bannerIcon, iconInUse: bannerIconUsed, onIcon: { useBannerIcon() })
                     .padding(.top, 8)
                     .transition(.move(edge: .top).combined(with: .opacity))
                     .animation(.spring(response: 0.4, dampingFraction: 0.8), value: viewModel.milestoneBanner)
@@ -425,30 +427,12 @@ struct ContentView: View {
                 requestReview()
             }
         }
-        // A camo icon earned: say so once the celebration has finished. It
-        // also looks again whenever whatever was in the way closes (the share
-        // sheet, What's New) and when the app comes back, so an icon earned
-        // while something else was showing is still announced.
-        .onChange(of: viewModel.milestoneBanner == nil) { cleared in
-            if cleared { announceNewIcon() }
-        }
-        .onChange(of: sharingBanner == nil) { closed in
-            if closed { announceNewIcon() }
-        }
-        .onChange(of: showWhatsNew) { open in
-            if !open { announceNewIcon() }
-        }
-        .onChange(of: scenePhase) { phase in
-            if phase == .active { announceNewIcon() }
-        }
-        .alert("ct.icon_unlock.title".localized(), isPresented: Binding(get: { iconUnlock != nil }, set: { if !$0 { iconUnlock = nil } }),
-               presenting: iconUnlock) { _ in
-            Button("ct.icon_unlock.choose".localized()) { showIconPicker = true }
-            Button("ct.icon_unlock.later".localized(), role: .cancel) {}
-        } message: { choice in
-            Text(choice.needsPremium && !premium.isPremium
-                 ? String(format: "ct.icon_unlock.premium".localized(), choice.title)
-                 : String(format: "ct.icon_unlock.body".localized(), choice.title))
+        // A camo icon earned goes on the celebration banner that earned it,
+        // beside Share. Several banners in one tap keep the icon on the last.
+        .onChange(of: viewModel.milestoneBanner?.id) { id in
+            guard id != nil else { bannerIcon = nil; bannerIconUsed = false; return }
+            guard Self.screenshotScreen == nil, Self.demoTake == nil else { return }
+            if let fresh = IconUnlocks.newlyEarned(viewModel) { bannerIcon = fresh }
         }
         .sheet(isPresented: $showIconPicker) {
             NavigationStack { AppIconPicker(accent: currentAccent) }
@@ -470,10 +454,6 @@ struct ContentView: View {
             // Screenshots: Premium in an ad's place, as when no ad loaded
             if done, ProcessInfo.processInfo.environment["SS_HOUSE_AD"] == "1" {
                 Task { try? await Task.sleep(for: .seconds(1)); Interstitials.shared.debugOfferPremium() }
-            }
-            // Screenshots: the unlock notice for an icon, e.g. SS_ICON_UNLOCK=platinum
-            if done, let raw = ProcessInfo.processInfo.environment["SS_ICON_UNLOCK"] {
-                iconUnlock = AppIconChoice(rawValue: raw)
             }
             #endif
         }
@@ -537,16 +517,18 @@ struct ContentView: View {
 }
 
 extension ContentView {
-    /// Shows the unlock notice for an icon earned since last time, once
-    /// nothing else is on screen; an icon is only marked as announced when
-    /// its notice is shown.
-    func announceNewIcon() {
-        guard Self.screenshotScreen == nil, Self.demoTake == nil else { return }
-        Task { @MainActor in
-            try? await Task.sleep(nanoseconds: 700_000_000)
-            guard iconUnlock == nil, viewModel.milestoneBanner == nil, sharingBanner == nil,
-                  !showOnboarding, !showWhatsNew, !showIconPicker, splashDone else { return }
-            iconUnlock = IconUnlocks.newlyEarned(viewModel)
+    /// The banner's icon button: on the Home Screen now when it's theirs to
+    /// use, else the icon picker (which offers Premium for the camo icons).
+    func useBannerIcon() {
+        guard let icon = bannerIcon else { return }
+        guard !(icon.needsPremium && !premium.isPremium), UIApplication.shared.supportsAlternateIcons else {
+            viewModel.milestoneBanner = nil
+            showIconPicker = true
+            return
+        }
+        Haptics.step()
+        UIApplication.shared.setAlternateIconName(icon.iconName) { error in
+            if error == nil { Task { @MainActor in bannerIconUsed = true } }
         }
     }
 }

@@ -1502,6 +1502,11 @@ struct MilestoneBannerView: View {
     let banner: MilestoneBanner
     /// Shows a Share button, which opens the milestone's share card.
     var onShare: (() -> Void)? = nil
+    /// A camo app icon this milestone earned, with a button to use it.
+    var icon: AppIconChoice? = nil
+    /// "In use" once picked from here.
+    var iconInUse = false
+    var onIcon: (() -> Void)? = nil
 
     var body: some View {
         VStack(spacing: 4) {
@@ -1513,16 +1518,30 @@ struct MilestoneBannerView: View {
             Text(banner.subtitle)
                 .scaledFont(12.5)
                 .foregroundStyle(Color.appInkMuted)
-            if let onShare {
-                Button(action: onShare) {
-                    Label("mw4.ui.share.button".localized(), systemImage: "square.and.arrow.up")
-                        .scaledFont(12.5, weight: .semibold)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 6)
-                        .background(Capsule().fill((banner.titleGradient.first ?? .camoGold).opacity(0.22)))
-                        .overlay(Capsule().strokeBorder((banner.titleGradient.first ?? .camoGold).opacity(0.6), lineWidth: 1))
+            if onShare != nil || icon != nil {
+                HStack(spacing: 8) {
+                    if let onShare {
+                        Button(action: onShare) {
+                            pill(Label("mw4.ui.share.button".localized(), systemImage: "square.and.arrow.up"))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    // The camo's app icon, earned with it: one tap to use it
+                    if let icon, let onIcon {
+                        Button(action: onIcon) {
+                            pill(HStack(spacing: 6) {
+                                Image(icon.previewName)
+                                    .resizable()
+                                    .frame(width: 18, height: 18)
+                                    .clipShape(RoundedRectangle(cornerRadius: 4.5, style: .continuous))
+                                Text((iconInUse ? "mw4.ui.app_icon.in_use" : "ct.icon_unlock.use").localized())
+                            })
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(iconInUse)
+                        .accessibilityLabel(String(format: "ct.icon_unlock.use_named".localized(), icon.title))
+                    }
                 }
-                .buttonStyle(.plain)
                 .padding(.top, 6)
             }
         }
@@ -1544,6 +1563,15 @@ struct MilestoneBannerView: View {
         .onAppear {
             UIAccessibility.post(notification: .announcement, argument: "\(banner.title). \(banner.subtitle)")
         }
+    }
+
+    private func pill(_ content: some View) -> some View {
+        content
+            .scaledFont(12.5, weight: .semibold)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .background(Capsule().fill((banner.titleGradient.first ?? .camoGold).opacity(0.22)))
+            .overlay(Capsule().strokeBorder((banner.titleGradient.first ?? .camoGold).opacity(0.6), lineWidth: 1))
     }
 }
 
