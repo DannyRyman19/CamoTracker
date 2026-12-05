@@ -391,16 +391,19 @@ struct ContentView: View {
             }
             guard take == "grind" else { return }
             let mode = AppMode.warzone.rawValue
+            // Its Special camos: the Military ones come with its level
             let camos = viewModel.camos(weaponId: Self.demoWeaponId, mode: mode)
-            guard camos.count >= 3 else { return }
+                .filter { viewModel.militaryLevel(mode: mode, weaponId: Self.demoWeaponId, camo: $0) == nil }
+            guard camos.count >= 2 else { return }
+            let filling = camos[camos.count - 2], last = camos[camos.count - 1]
             // The times here and the segment times in
             // Tools/preview/assemble.py describe the same clock: recording
             // time = this time + 1.0s. Change one, change the other.
             try? await Task.sleep(for: .seconds(2.5))
-            viewModel.setCamoAmount(mode: mode, weaponId: Self.demoWeaponId, camo: camos[1],
-                                    amount: camos[1].requirement?.amount ?? 1)
+            viewModel.setCamoAmount(mode: mode, weaponId: Self.demoWeaponId, camo: filling,
+                                    amount: filling.requirement?.amount ?? 1)
             try? await Task.sleep(for: .seconds(3))
-            viewModel.toggleCamo(mode: mode, weaponId: Self.demoWeaponId, camo: camos[2])
+            viewModel.toggleCamo(mode: mode, weaponId: Self.demoWeaponId, camo: last)
         }
         #endif
         .onChange(of: viewModel.reviewRequestToken) { token in

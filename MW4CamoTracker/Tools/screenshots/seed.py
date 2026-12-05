@@ -134,23 +134,34 @@ def build(preview=False):
         completionist("warzone", weapon_id, 0)
 
     if preview:
-        # Undo the random Warzone plan for this one weapon: all camos but the
-        # last complete, the second part-filled, so the take has both a bar to
-        # fill and a last camo to tick.
+        # Undo the random plan for this one weapon: every Special camo but
+        # the last done, the one before it part-filled, so the take has both
+        # a bar to fill and a last camo to tick. (Military camos come from
+        # its level, which is maxed.) A camo done in any mode counts in all
+        # (TrackerViewModel.isCamoComplete), so the last two are cleared in
+        # every mode, and so are its Completionist camos: it finishes on camera.
         data = load(f"{PREVIEW_MODE}.json")
         entry = next(e for e in data["weaponCamos"] if e["weaponId"] == PREVIEW_WEAPON)
-        camos = entry["camos"]
-        for index, camo in enumerate(camos):
+        specials = [c for c in entry["camos"] if c.get("group") != "military"]
+        last_two = {c["itemId"] for c in specials[-2:]}
+        for mode in plans:
+            for camo_id in last_two:
+                key = camo_key(mode, PREVIEW_WEAPON, camo_id)
+                completed[:] = [k for k in completed if k != key]
+                amounts.pop(key, None)
+            for step in range(4):
+                key = completionist_key(mode, PREVIEW_WEAPON, step)
+                completed[:] = [k for k in completed if k != key]
+                amounts.pop(key, None)
+        for index, camo in enumerate(specials):
             required = (camo.get("requirement") or {}).get("amount", 1)
             key = camo_key(PREVIEW_MODE, PREVIEW_WEAPON, camo["itemId"])
-            completed[:] = [k for k in completed if k != key]
-            if index < len(camos) - 2:
+            if index < len(specials) - 2:
                 amounts[key] = required
-                completed.append(key)
-            elif index == len(camos) - 2:
+                if key not in completed:
+                    completed.append(key)
+            elif index == len(specials) - 2:
                 amounts[key] = max(1, required - 3)
-            else:
-                amounts.pop(key, None)
 
     # Highest camo unlockLevel per weapon, across every mode.
     gates = {}
@@ -185,6 +196,12 @@ def main():
     defaults[PINNED_KEY] = PINNED_WEAPON
     defaults["mw4_has_onboarded"] = True
     defaults["mw4_image_cache_token"] = 1
+    # The preview's weapon page: Special camos above Military, so the two
+    # it works on are on screen without scrolling
+    if preview:
+        defaults["mw4_specials_first"] = True
+    else:
+        defaults.pop("mw4_specials_first", None)
 
     with open(path, "wb") as fh:
         plistlib.dump(defaults, fh, fmt=plistlib.FMT_BINARY)

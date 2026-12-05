@@ -62,7 +62,7 @@ DEMO_WEAPON=3
 echo "==> build"
 xcodebuild -project MW4CamoTracker.xcodeproj -scheme MW4CamoTracker \
   -sdk iphonesimulator -configuration Debug \
-  -destination "platform=iOS Simulator,name=iPhone 17 Pro Max" \
+  -destination "generic/platform=iOS Simulator" \
   -derivedDataPath "$DD" build >/dev/null
 APP="$DD/Build/Products/Debug-iphonesimulator/MW4CamoTracker.app"
 
@@ -138,6 +138,8 @@ for LANG_CODE in "${LANGS[@]}"; do
   seed
   echo "==> record [$LANG_CODE]"
   take grind   11.5 SIMCTL_CHILD_SS_SCREEN=warzone SIMCTL_CHILD_SS_WEAPON=$DEMO_WEAPON
+  take games   4.5  SIMCTL_CHILD_SS_SCREEN=games
+  take icons   4.5  SIMCTL_CHILD_SS_SCREEN=multiplayer SIMCTL_CHILD_SS_CUSTOMISE=1 SIMCTL_CHILD_SS_APP_ICONS=1
   take suggest 4.5  SIMCTL_CHILD_SS_SCREEN=warzone
   take stats   4.5  SIMCTL_CHILD_SS_SCREEN=stats
   xcrun simctl terminate "$UDID" "$BID" 2>/dev/null || true

@@ -56,7 +56,7 @@ func makeFont(_ size: CGFloat) -> CTFont {
 // assemble.py names these ids in its segment list, so a caption renamed here
 // has to be renamed there too. The lines reuse the screenshot headlines
 // (frame.swift) where the two say the same thing.
-let captionIDs = ["challenges", "tick", "gold", "next", "stats"]
+let captionIDs = ["challenges", "tick", "gold", "games", "icons", "next", "stats"]
 // The app's milestone banner drops in at the top of the screen, so the one
 // caption that plays over it sits at the bottom instead of hiding it. The
 // bottom band clears the tab bar; the top band covers the status and
@@ -65,28 +65,38 @@ let captionPositions = ["gold": "bottom"]
 let captionSets: [String: [[String]]] = [
     "en": [["EVERY CHALLENGE", "PER GUN"],
            ["TICK CAMOS OFF", "AS YOU GRIND"],
-           ["FINISH A GUN,", "TAKE THE GOLD"],
-           ["IT POINTS AT", "WHAT IS NEXT"],
+           ["EVERY CAMO DONE,", "ON TO GOLD"],
+           ["NINE GAMES,", "ONE TRACKER"],
+           ["EARN CAMO", "APP ICONS"],
+           ["LIVE EVENTS", "AT A GLANCE"],
            ["WATCH IT", "ALL ADD UP"]],
     "de": [["JEDE AUFGABE", "PRO WAFFE"],
            ["TARNUNGEN", "ABHAKEN"],
-           ["WAFFE FERTIG,", "GOLD GEHOLT"],
-           ["ES ZEIGT,", "WAS ALS NÄCHSTES"],
+           ["ALLE TARNUNGEN,", "WEITER ZU GOLD"],
+           ["NEUN SPIELE,", "EIN TRACKER"],
+           ["TARN-ICONS", "FREISCHALTEN"],
+           ["LIVE-EVENTS", "AUF EINEN BLICK"],
            ["SIEH ZU", "WIE ES AUFGEHT"]],
     "es": [["CADA RETO", "POR ARMA"],
            ["MARCA CAMOS", "MIENTRAS JUEGAS"],
-           ["ACABA UN ARMA", "Y LOGRA EL ORO"],
-           ["TE DICE", "QUE SIGUE"],
+           ["TODOS LOS CAMOS,", "A POR EL ORO"],
+           ["NUEVE JUEGOS,", "UNA APP"],
+           ["GANA ICONOS", "DE CAMUFLAJE"],
+           ["EVENTOS EN VIVO", "DE UN VISTAZO"],
            ["MIRA CÓMO", "TODO SUMA"]],
     "fr": [["CHAQUE DÉFI", "PAR ARME"],
            ["COCHEZ LES CAMOS", "EN JOUANT"],
-           ["FINISSEZ UNE ARME,", "PRENEZ L'OR"],
-           ["IL INDIQUE", "LA SUITE"],
+           ["TOUS LES CAMOS,", "CAP SUR L'OR"],
+           ["NEUF JEUX,", "UNE APP"],
+           ["GAGNEZ DES", "ICÔNES CAMO"],
+           ["LES ÉVÉNEMENTS", "EN UN CLIN D'OEIL"],
            ["REGARDEZ", "TOUT MONTER"]],
     "nl": [["ELKE UITDAGING", "PER WAPEN"],
            ["VINK CAMOS AF", "TIJDENS HET GRINDEN"],
-           ["WAPEN KLAAR,", "GOUD GEPAKT"],
-           ["HET WIJST", "WAT HIERNA KOMT"],
+           ["ALLE CAMOS KLAAR,", "OP NAAR GOUD"],
+           ["NEGEN GAMES,", "ÉÉN APP"],
+           ["VERDIEN", "CAMO-ICONEN"],
+           ["LIVE EVENTS", "IN ÉÉN OOGOPSLAG"],
            ["ZIE HET", "ALLEMAAL OPTELLEN"]],
 ]
 guard let set = captionSets[lang], set.count == captionIDs.count else {
