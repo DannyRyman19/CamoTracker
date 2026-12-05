@@ -113,7 +113,7 @@ struct PremiumView: View {
                             if let price = yearlyPrice {
                                 // Once it buys: which plan, at what price
                                 Text(atOptions
-                                     ? "mw4.ui.premium.yearly".localized() + " · " + price + "mw4.ui.premium.per_year".localized()
+                                     ? "mw4.ui.premium.yearly".localized() + " · " + price
                                      : String(format: "ct.premium.from".localized(), price))
                                     .font(.caption).opacity(0.85)
                             }
