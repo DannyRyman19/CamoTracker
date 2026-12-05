@@ -237,7 +237,10 @@ struct ContentView: View {
             .onChange(of: hasMasteryColumn) { column in
                 if column, selectedTab == 2 { selectedTab = 0 }
             }
-            .onChange(of: startRaw) { _ in viewModel.refreshWidgets() }
+            .onChange(of: startRaw) { raw in
+                viewModel.refreshWidgets()
+                LockScreenChallenges.shared.modeSwitched(to: raw, game: viewModel.game.id)
+            }
             // The title's mode is where the app opens next time, and what
             // the widgets follow
             .onChange(of: primaryModeRaw) { raw in

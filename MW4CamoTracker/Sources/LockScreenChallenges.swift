@@ -138,6 +138,14 @@ final class LockScreenChallenges: ObservableObject {
         }
     }
 
+    /// The app switched modes: the last weapon opened is followed in the
+    /// new one, so it and its Mastery go with the switch.
+    func modeSwitched(to mode: String, game: String) {
+        guard defaults.object(forKey: Keys.lastWeapon(game)) != nil, defaults.string(forKey: Keys.lastMode(game)) != mode else { return }
+        defaults.set(mode, forKey: Keys.lastMode(game))
+        refresh(immediately: true)
+    }
+
     func lastViewed(game: String) -> (weaponId: Int, mode: String)? {
         guard let id = defaults.object(forKey: Keys.lastWeapon(game)) as? Int else { return nil }
         return (id, defaults.string(forKey: Keys.lastMode(game)) ?? "")
@@ -364,7 +372,8 @@ extension TrackerViewModel {
 
         if live.source == .mastery {
             guard game.hasMastery != false else { return nil }
-            return (attributes, lockScreenMasteryState(mode: last?.1 ?? start), nil)
+            // The mode the app is on: switching modes switches the Mastery
+            return (attributes, lockScreenMasteryState(mode: start), nil)
         }
 
         let pins = visiblePinnedWeaponIds.filter { weapon(id: $0) != nil }.map { ($0, start) }
