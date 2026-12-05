@@ -67,6 +67,8 @@ fun PremiumScreen(embedded: Boolean = false) {
     val red = ModeColors.dmz
     val scroll = rememberScrollState()
     var optionsAt by remember { mutableStateOf(0) }
+    // The plan being bought and whether from the sticky button: a spinner shows there until the store answers
+    var buying by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
 
     // `embedded`: a page of the first-run walkthrough, whose Next and Skip move on
     Column(if (embedded) Modifier.fillMaxSize() else Modifier.fillMaxSize().background(palette.background).statusBarsPadding()) {
@@ -131,9 +133,11 @@ fun PremiumScreen(embedded: Boolean = false) {
                 Premium.products.sortedBy { it.productId != Premium.YEARLY }.forEach { product ->
                     val yearly = product.productId == Premium.YEARLY
                     val price = Premium.price(product.productId).orEmpty() + if (yearly) L("mw4.ui.premium.per_year") else ""
-                    Option(yearly, price, red, enabled = !Premium.purchasing) {
+                    Option(yearly, price, red, enabled = !Premium.purchasing && buying == null,
+                           loading = buying == (product.productId to false)) {
                         val activity = context.findActivity() ?: return@Option
-                        scope.launch { notice = Premium.buy(activity, product) }
+                        buying = product.productId to false
+                        scope.launch { try { notice = Premium.buy(activity, product) } finally { buying = null } }
                     }
                 }
             }
@@ -174,13 +178,17 @@ fun PremiumScreen(embedded: Boolean = false) {
                 val yearlyProduct = Premium.products.firstOrNull { it.productId == Premium.YEARLY }
                 val atOptions = yearlyProduct != null && optionsAt > 0 && scroll.value >= minOf(optionsAt, scroll.maxValue) - 40
                 Column(Modifier.fillMaxWidth().heightIn(min = 52.dp).background(red, RoundedCornerShape(14.dp))
-                    .clickable(enabled = !Premium.purchasing) {
+                    .clickable(enabled = !Premium.purchasing && buying == null) {
                         val activity = context.findActivity()
-                        if (atOptions && yearlyProduct != null && activity != null) scope.launch { notice = Premium.buy(activity, yearlyProduct) }
+                        if (atOptions && yearlyProduct != null && activity != null) {
+                            buying = yearlyProduct.productId to true
+                            scope.launch { try { notice = Premium.buy(activity, yearlyProduct) } finally { buying = null } }
+                        }
                         else scope.launch { scroll.animateScrollTo(optionsAt) }
                     }.padding(vertical = 10.dp),
                     horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(L("ct.premium.get"), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    if (buying?.second == true) CircularProgressIndicator(Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
+                    else Text(L("ct.premium.get"), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                     if (yearly != null) Text(
                         if (atOptions) L("mw4.ui.premium.yearly") + " · " + yearly + L("mw4.ui.premium.per_year")
                         else L("ct.premium.from", yearly + L("mw4.ui.premium.per_year")),
@@ -216,7 +224,7 @@ private fun Perk(icon: ImageVector, key: String, color: Color) {
 }
 
 @Composable
-private fun Option(yearly: Boolean, price: String, red: Color, enabled: Boolean = true, onClick: () -> Unit) {
+private fun Option(yearly: Boolean, price: String, red: Color, enabled: Boolean = true, loading: Boolean = false, onClick: () -> Unit) {
     val palette = LocalPalette.current
     val ink = if (yearly) Color.White else Ink.text
     val modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).background(if (yearly) red else palette.surface, RoundedCornerShape(12.dp))
@@ -226,7 +234,8 @@ private fun Option(yearly: Boolean, price: String, red: Color, enabled: Boolean 
         Text(L(if (yearly) "mw4.ui.premium.yearly_hint" else "mw4.ui.premium.lifetime_hint"), color = ink.copy(alpha = 0.8f), fontSize = 12.sp)
     }
     val priceText: @Composable () -> Unit = {
-        Text(price, color = ink, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, fontSize = 16.sp)
+        if (loading) CircularProgressIndicator(Modifier.size(20.dp), color = ink, strokeWidth = 2.dp)
+        else Text(price, color = ink, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, fontSize = 16.sp)
     }
     // The price under the plan at the largest text sizes: beside it, it
     // squeezed "Yearly" to a letter a line

@@ -19,6 +19,18 @@ struct PremiumView: View {
     /// The sticky button has brought the options up: from then on it buys
     /// the yearly plan (the highlighted one) rather than scrolling again.
     @State private var atOptions = false
+    /// The plan being bought, from which button: a spinner shows on it
+    /// until the App Store's sheet is up (and while it's open).
+    @State private var buying: (id: String, sticky: Bool)?
+
+    private func buy(_ product: Product, sticky: Bool) {
+        guard buying == nil else { return }
+        buying = (product.id, sticky)
+        Task {
+            notice = await premium.buy(product)
+            buying = nil
+        }
+    }
 
     var body: some View {
         if embedded {
@@ -86,14 +98,18 @@ struct PremiumView: View {
                 if !premium.isPremium {
                     Button {
                         if atOptions, let yearly = premium.products.first(where: { $0.id == Premium.yearlyID }) {
-                            Task { notice = await premium.buy(yearly) }
+                            buy(yearly, sticky: true)
                         } else {
                             withAnimation { scroller.scrollTo(Self.purchaseAnchor, anchor: .top) }
                             atOptions = true
                         }
                     } label: {
                         VStack(spacing: 2) {
-                            Text("ct.premium.get".localized()).font(.headline)
+                            if buying?.sticky == true {
+                                ProgressView().tint(.white).frame(height: 20)
+                            } else {
+                                Text("ct.premium.get".localized()).font(.headline)
+                            }
                             if let price = yearlyPrice {
                                 // Once it buys: which plan, at what price
                                 Text(atOptions
@@ -108,7 +124,7 @@ struct PremiumView: View {
                         .background(RoundedRectangle(cornerRadius: 14).fill(Color.accentDMZ))
                     }
                     .buttonStyle(.plain)
-                    .disabled(premium.purchasing)
+                    .disabled(premium.purchasing || buying != nil)
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
                     .padding(.bottom, 6)
@@ -364,7 +380,7 @@ struct PremiumView: View {
     private func productButton(_ product: Product) -> some View {
         let yearly = product.id == Premium.yearlyID
         return Button {
-            Task { notice = await premium.buy(product) }
+            buy(product, sticky: false)
         } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
@@ -375,9 +391,13 @@ struct PremiumView: View {
                         .opacity(0.8)
                 }
                 Spacer()
-                // A subscription's price always says what it's per
-                Text(yearly ? product.displayPrice + "mw4.ui.premium.per_year".localized() : product.displayPrice)
-                    .scaledFont(16, weight: .bold, design: .monospaced)
+                if buying.map({ $0.id == product.id && !$0.sticky }) == true {
+                    ProgressView().tint(yearly ? .white : .appInk)
+                } else {
+                    // A subscription's price always says what it's per
+                    Text(yearly ? product.displayPrice + "mw4.ui.premium.per_year".localized() : product.displayPrice)
+                        .scaledFont(16, weight: .bold, design: .monospaced)
+                }
             }
             .foregroundStyle(yearly ? Color.white : Color.appInk)
             .padding(14)
@@ -387,7 +407,7 @@ struct PremiumView: View {
             )
         }
         .buttonStyle(.plain)
-        .disabled(premium.purchasing)
+        .disabled(premium.purchasing || buying != nil)
     }
 }
 
