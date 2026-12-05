@@ -117,7 +117,8 @@ The publish script enforces the first three.
   events in Events that both have a camo `0` share one count (ticking Wager
   Match's once cleared Grinding for Royalty's). A new event's camos take
   fresh numbers: Wager Match uses 10 (11 was a removed placeholder; don't reuse it), Natural Concealment 20, Rally Point
-  30, 31 and 2, so the next event starts at 40.
+  30, 31 and 2, War on Christmas 40 and 41, Event completion (item 105:
+  Dusted Chevron, Bygone) 50 and 51, so the next event starts at 60.
 - **New weapons take the next unused `weaponId`** (one more than the highest
   in `weapons.json`), and need a camo entry in each mode file, or that mode
   shows "no camo data" for them.

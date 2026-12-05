@@ -1,5 +1,5 @@
 {
- "version": "0.8.45",
+ "version": "0.8.46",
  "mode": "multiplayer",
  "weaponCamos": [
   {
@@ -10063,6 +10063,83 @@
       }
      ],
      "ends": "2027-01-05"
+    },
+    {
+     "itemId": 105,
+     "name": {
+      "en": "Event completion",
+      "fr": "Événements terminés",
+      "es": "Eventos completados",
+      "de": "Abgeschlossene Events",
+      "nl": "Voltooide evenementen",
+      "it": "Eventi completati",
+      "pt": "Eventos concluídos"
+     },
+     "imageURL": null,
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": null,
+     "ordered": false,
+     "children": [
+      {
+       "itemId": 50,
+       "name": {
+        "en": "Dusted Chevron",
+        "fr": "Dusted Chevron",
+        "es": "Dusted Chevron",
+        "de": "Dusted Chevron",
+        "nl": "Dusted Chevron",
+        "it": "Dusted Chevron",
+        "pt": "Dusted Chevron"
+       },
+       "imageURL": null,
+       "tier": 1,
+       "unlockLevel": null,
+       "requirement": {
+        "amount": 2,
+        "unit": "times",
+        "description": {
+         "en": "Complete 2 events. Activision hasn’t said which events count; finishing an event’s reward track is the safest bet.",
+         "fr": "Terminez 2 événements. Activision n’a pas précisé quels événements comptent ; le plus sûr est de terminer la piste de récompenses d’un événement.",
+         "es": "Completa 2 eventos. Activision no ha dicho qué eventos cuentan; lo más seguro es completar la ruta de recompensas de cada evento.",
+         "de": "Schließe 2 Events ab. Activision hat nicht gesagt, welche Events zählen; am sichersten ist es, die Belohnungsleiste eines Events abzuschließen.",
+         "nl": "Voltooi 2 evenementen. Activision heeft niet gezegd welke evenementen tellen; het veiligst is om de beloningsreeks van een evenement af te maken.",
+         "it": "Completa 2 eventi. Activision non ha detto quali eventi contano; la cosa più sicura è completare il percorso ricompense di un evento.",
+         "pt": "Conclua 2 eventos. A Activision não disse quais eventos contam; o mais seguro é concluir a trilha de recompensas de um evento."
+        }
+       },
+       "children": []
+      },
+      {
+       "itemId": 51,
+       "name": {
+        "en": "Bygone",
+        "fr": "Bygone",
+        "es": "Bygone",
+        "de": "Bygone",
+        "nl": "Bygone",
+        "it": "Bygone",
+        "pt": "Bygone"
+       },
+       "imageURL": null,
+       "tier": 2,
+       "unlockLevel": null,
+       "requirement": {
+        "amount": 5,
+        "unit": "times",
+        "description": {
+         "en": "Complete 5 events. Activision hasn’t said which events count; finishing an event’s reward track is the safest bet.",
+         "fr": "Terminez 5 événements. Activision n’a pas précisé quels événements comptent ; le plus sûr est de terminer la piste de récompenses d’un événement.",
+         "es": "Completa 5 eventos. Activision no ha dicho qué eventos cuentan; lo más seguro es completar la ruta de recompensas de cada evento.",
+         "de": "Schließe 5 Events ab. Activision hat nicht gesagt, welche Events zählen; am sichersten ist es, die Belohnungsleiste eines Events abzuschließen.",
+         "nl": "Voltooi 5 evenementen. Activision heeft niet gezegd welke evenementen tellen; het veiligst is om de beloningsreeks van een evenement af te maken.",
+         "it": "Completa 5 eventi. Activision non ha detto quali eventi contano; la cosa più sicura è completare il percorso ricompense di un evento.",
+         "pt": "Conclua 5 eventos. A Activision não disse quais eventos contam; o mais seguro é concluir a trilha de recompensas de um evento."
+        }
+       },
+       "children": []
+      }
+     ]
     }
    ]
   },
