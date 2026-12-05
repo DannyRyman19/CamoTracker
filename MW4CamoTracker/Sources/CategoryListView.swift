@@ -182,13 +182,7 @@ struct CategoryListView: View {
                     let harmonicCount = capped(viewModel.harmonicBreakCount(mode: mode.rawValue))
                     let final = mode.completionist.final
                     let finalCount = capped(viewModel.finalCamoCount(mode: mode.rawValue))
-                    // The Mastery tier being worked on: the first not
-                    // yet earned, or the last once all three are.
-                    let tier = (1...3).first { !viewModel.isMasteryAchieved(mode: mode.rawValue, tier: $0) } ?? 3
                     let tiers = mode.masteryCamos
-                    let mastery = [tiers.tier1, tiers.tier2, tiers.tier3][tier - 1]
-                    let masteryProgress = viewModel.masteryProgress(mode: mode.rawValue, tier: tier)
-                    let masteryDone = viewModel.isMasteryAchieved(mode: mode.rawValue, tier: tier)
                     // The camos in order: Gold, Platinum, Harmonic Break,
                     // Divergence; once Divergence is on every weapon, the
                     // Mastery camo being worked on takes its place
@@ -206,7 +200,23 @@ struct CategoryListView: View {
                     }
                     let divergenceDone = !mode.hasFinalCamo || (total > 0 && finalCount >= total)
                     if divergenceDone {
-                        if GameRegistry.hasMastery { stats.append(.init(value: "\(masteryProgress.done)/\(masteryProgress.total)", label: mastery.name, labelGradient: masteryDone ? mastery.gradient : nil, ringFraction: fraction(masteryProgress.done, masteryProgress.total), ringColor: mastery.color, ringGradient: mastery.gradient, lockedHint: masteryProgress.done == 0 ? locks.mastery(tier: tier) : nil)) }
+                        if GameRegistry.hasMastery {
+                            // The whole ladder, scrolled to the Mastery camo
+                            // being worked on (see `summaryFocus`): Divergence
+                            // stays, then each Mastery camo
+                            if mode.hasFinalCamo {
+                                stats.append(.init(value: "\(finalCount)/\(total)", label: final.name, labelGradient: final.gradient, ringFraction: fraction(finalCount, total), ringColor: final.color, ringGradient: final.gradient))
+                            }
+                            for (index, camo) in [tiers.tier1, tiers.tier2, tiers.tier3].enumerated() {
+                                let each = index + 1
+                                let progress = viewModel.masteryProgress(mode: mode.rawValue, tier: each)
+                                let done = viewModel.isMasteryAchieved(mode: mode.rawValue, tier: each)
+                                stats.append(.init(value: "\(done ? max(progress.total, progress.done) : progress.done)/\(progress.total)", label: camo.name,
+                                                   labelGradient: done ? camo.gradient : nil,
+                                                   ringFraction: done ? 1 : fraction(progress.done, progress.total), ringColor: camo.color, ringGradient: camo.gradient,
+                                                   lockedHint: !done && progress.done == 0 ? locks.mastery(tier: each) : nil))
+                            }
+                        }
                     } else {
                         stats.append(.init(value: "\(finalCount)/\(total)", label: final.name, labelGradient: nil, ringFraction: fraction(finalCount, total), ringColor: final.color, ringGradient: final.gradient, lockedHint: finalCount == 0 ? locks.final : nil))
                     }
@@ -220,7 +230,8 @@ struct CategoryListView: View {
                         stats.append(.init(value: "\(fullRoster.done)/\(fullRoster.total)", label: "mw4.ui.stats.100_plus".localized(), labelGradient: viewModel.is100PlusAchieved(mode: mode.rawValue) ? .platinum : nil, ringFraction: fraction(fullRoster.done, fullRoster.total), ringColor: .camoPlatinum, ringGradient: .platinum))
                     }
                     return stats
-                }()
+                }(),
+                focus: summaryFocus
             )
             .listRowInsets(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
             .listRowBackground(Color.clear)
@@ -318,6 +329,18 @@ struct CategoryListView: View {
                 }
             }
         }
+    }
+
+    /// The header's column to open on once it scrolls (past Divergence
+    /// with Mastery): the Mastery camo being worked on, or the last.
+    private var summaryFocus: Int? {
+        guard GameRegistry.hasMastery else { return nil }
+        let total = viewModel.launchRoster(mode: mode.rawValue)
+        guard !mode.hasFinalCamo || (total > 0 && viewModel.launchProgress(viewModel.finalCamoCount(mode: mode.rawValue), mode: mode.rawValue).done >= total) else { return nil }
+        // All three earned: 100%+ comes after them
+        let tier = (1...3).first { !viewModel.isMasteryAchieved(mode: mode.rawValue, tier: $0) } ?? 4
+        // Gold and the steps after it, Divergence, then the tiers
+        return mode.completionist.steps.count + (mode.hasFinalCamo ? 1 : 0) + tier - 1
     }
 
     var body: some View {

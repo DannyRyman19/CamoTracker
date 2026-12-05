@@ -736,6 +736,11 @@ struct StatSummaryCard: View {
     /// double-inset relative to that view's other content.
     var horizontalPadding: CGFloat = 12
     var verticalPadding: CGFloat = 14
+    /// More than four columns: the row scrolls sideways, four to a screen,
+    /// opening with this column in view at the right (the camo being
+    /// worked on, past the ones already earned).
+    var focus: Int? = nil
+    @State private var rowWidth: CGFloat = 0
 
     private func spokenValue(_ stat: Stat) -> String {
         if let hint = stat.lockedHint {
@@ -772,76 +777,28 @@ struct StatSummaryCard: View {
                     .frame(width: 1, height: 34)
             }
 
-            HStack(spacing: 0) {
-                ForEach(stats.indices, id: \.self) { index in
-                    VStack(spacing: 4) {
-                        if let hint = stats[index].lockedHint {
-                            ZStack {
-                                Circle()
-                                    .stroke(Color.appInkMuted.opacity(0.3), lineWidth: 4)
-                                Image(systemName: "lock.fill")
-                                    .font(.system(size: 14, weight: .semibold))
-                                    .foregroundStyle(Color.appInkMuted)
-                            }
-                            .frame(width: 40, height: 40)
-                            // Proportional, not monospaced: "Needs 33 Harmonic
-                            // Break" then fits a column instead of wrapping cramped
-                            Text(hint)
-                                .scaledFont(10, weight: .semibold)
-                                .foregroundStyle(Color.appInkMuted)
-                                .multilineTextAlignment(.center)
-                                .lineLimit(hintLines)
-                                .minimumScaleFactor(0.8)
-                                .frame(height: hintHeight)
-                        } else if let ringFraction = stats[index].ringFraction {
-                            ProgressRing(
-                                fraction: ringFraction,
-                                accent: stats[index].ringColor ?? Color.appInk,
-                                lineWidth: 4,
-                                size: 40,
-                                shimmerColors: stats[index].ringGradient ?? .gold
-                            )
-                            Text(stats[index].value)
-                                .scaledFont(11, weight: .semibold, design: .monospaced)
-                                .foregroundStyle(Color.appInk)
-                                // Same height as a two-line lock hint, so
-                                // every column's label sits on one line
-                                .frame(height: hasLock ? hintHeight : nil)
-                        } else {
-                            Text(stats[index].value)
-                                .scaledFont(17, weight: .bold, design: .monospaced)
-                                .foregroundStyle(Color.appInk)
-                        }
-                        // Fixed height regardless of wrap ("Gold" vs.
-                        // "Polyatomic Reforged") so every column's box stays
-                        // the same size across the row instead of only the
-                        // tallest label's column looking "right."
-                        Group {
-                            if let gradient = stats[index].labelGradient {
-                                AnimatedGradientText(text: stats[index].label, colors: gradient, size: 11, weight: .regular)
-                            } else {
-                                Text(stats[index].label)
-                                    .scaledFont(11)
-                                    .foregroundStyle(Color.appInkMuted)
+            if focus != nil && stats.count > 4 {
+                // Four to a screen, the rest a swipe away
+                let width = rowWidth > 0 ? (rowWidth - 3) / 4 : 80
+                ScrollViewReader { proxy in
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 0) {
+                            ForEach(stats.indices, id: \.self) { index in
+                                column(index).frame(width: width).id(index)
+                                if index < stats.count - 1 { divider }
                             }
                         }
-                        .textCase(.uppercase)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.75)
-                        .frame(height: countHeight, alignment: .top)
                     }
-                    .frame(maxWidth: .infinity)
-                    // One stop per column: "Platinum, Locked, Needs 33 Gold" or
-                    // "Gold, 45%, 15 of 33", not the row's numbers then its names
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(Text(stats[index].label))
-                    .accessibilityValue(Text(spokenValue(stats[index])))
-
-                    if index < stats.count - 1 {
-                        Rectangle()
-                            .fill(Color.appInkMuted.opacity(0.25))
-                            .frame(width: 1, height: 30)
+                    .onAppear { if let focus { proxy.scrollTo(focus, anchor: .trailing) } }
+                    .onChange(of: rowWidth) { _ in if let focus { proxy.scrollTo(focus, anchor: .trailing) } }
+                }
+                .frame(maxWidth: .infinity)
+                .readingWidth($rowWidth)
+            } else {
+                HStack(spacing: 0) {
+                    ForEach(stats.indices, id: \.self) { index in
+                        column(index)
+                        if index < stats.count - 1 { divider }
                     }
                 }
             }
@@ -853,6 +810,79 @@ struct StatSummaryCard: View {
         // mid-word or were cut short. VoiceOver reads each column whole.
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .modifier(OptionalBorderedCard(bordered: bordered))
+    }
+
+    private var divider: some View {
+        Rectangle()
+            .fill(Color.appInkMuted.opacity(0.25))
+            .frame(width: 1, height: 30)
+    }
+
+    private func column(_ index: Int) -> some View {
+        VStack(spacing: 4) {
+            if let hint = stats[index].lockedHint {
+                ZStack {
+                    Circle()
+                        .stroke(Color.appInkMuted.opacity(0.3), lineWidth: 4)
+                    Image(systemName: "lock.fill")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(Color.appInkMuted)
+                }
+                .frame(width: 40, height: 40)
+                // Proportional, not monospaced: "Needs 33 Harmonic
+                // Break" then fits a column instead of wrapping cramped
+                Text(hint)
+                    .scaledFont(10, weight: .semibold)
+                    .foregroundStyle(Color.appInkMuted)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(hintLines)
+                    .minimumScaleFactor(0.8)
+                    .frame(height: hintHeight)
+            } else if let ringFraction = stats[index].ringFraction {
+                ProgressRing(
+                    fraction: ringFraction,
+                    accent: stats[index].ringColor ?? Color.appInk,
+                    lineWidth: 4,
+                    size: 40,
+                    shimmerColors: stats[index].ringGradient ?? .gold
+                )
+                Text(stats[index].value)
+                    .scaledFont(11, weight: .semibold, design: .monospaced)
+                    .foregroundStyle(Color.appInk)
+                    // Same height as a two-line lock hint, so
+                    // every column's label sits on one line
+                    .frame(height: hasLock ? hintHeight : nil)
+            } else {
+                Text(stats[index].value)
+                    .scaledFont(17, weight: .bold, design: .monospaced)
+                    .foregroundStyle(Color.appInk)
+            }
+            // Fixed height regardless of wrap ("Gold" vs.
+            // "Polyatomic Reforged") so every column's box stays
+            // the same size across the row instead of only the
+            // tallest label's column looking "right."
+            Group {
+                if let gradient = stats[index].labelGradient {
+                    AnimatedGradientText(text: stats[index].label, colors: gradient, size: 11, weight: .regular)
+                } else {
+                    Text(stats[index].label)
+                        .scaledFont(11)
+                        .foregroundStyle(Color.appInkMuted)
+                }
+            }
+            .textCase(.uppercase)
+            .multilineTextAlignment(.center)
+            .lineLimit(2)
+            .minimumScaleFactor(0.75)
+            .frame(height: countHeight, alignment: .top)
+        }
+        .frame(maxWidth: .infinity)
+        // One stop per column: "Platinum, Locked, Needs 33 Gold" or
+        // "Gold, 45%, 15 of 33", not the row's numbers then its names
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(stats[index].label))
+        .accessibilityValue(Text(spokenValue(stats[index])))
+
     }
 }
 
