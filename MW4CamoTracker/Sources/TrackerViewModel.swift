@@ -455,13 +455,17 @@ final class TrackerViewModel: ObservableObject {
         let gradient: [Color]
         let done: Int
         let total: Int
+        var imageURL: String? = nil
+        /// What the count is of ("weapons", "modes").
+        var unit: String = ""
     }
 
     var gameCamoProgress: [GameCamoProgress] {
         var rows = prestigeCamos.enumerated().compactMap { index, camo -> GameCamoProgress? in
             guard let needed = camo.weaponsNeeded else { return nil }
             return GameCamoProgress(name: camo.name.resolved(), gradient: [Color].prestige(camo, index: index),
-                                    done: min(prestigeCamoWeaponCount(camo), needed), total: needed)
+                                    done: min(prestigeCamoWeaponCount(camo), needed), total: needed,
+                                    imageURL: camo.imageURL, unit: "ct.ui.stats.unit_weapons".localized())
         }
         // With account Mastery (MW4) the capstone has its own card; the
         // Prestige camos counted across weapons (Deepfield) still show here
@@ -469,7 +473,8 @@ final class TrackerViewModel: ObservableObject {
             let parts = capstoneModes
             let colors = (capstone.colors ?? []).compactMap(Color.init(hex:))
             rows.append(GameCamoProgress(name: capstone.name.resolved(), gradient: colors.isEmpty ? .gold : colors,
-                                         done: parts.filter(\.done).count, total: parts.count))
+                                         done: parts.filter(\.done).count, total: parts.count,
+                                         imageURL: capstone.imageURL, unit: "ct.ui.stats.unit_modes".localized()))
         }
         return rows
     }

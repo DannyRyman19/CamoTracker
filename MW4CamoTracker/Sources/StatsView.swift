@@ -48,9 +48,6 @@ struct StatsView: View {
                             ForEach(modes) { mode in
                                 ModeStatsCard(mode: mode, part: .mastery)
                             }
-                            if GameRegistry.current.capstone != nil {
-                                GlobalMasteryStatsCard()
-                            }
                         }
                         .frame(maxWidth: .infinity, alignment: .top)
                         .accessibilityElement(children: .contain)
@@ -81,15 +78,10 @@ struct StatsView: View {
                             .listRowBackground(Color.clear)
                     }
                 }
-                if !viewModel.gameCamoProgress.isEmpty {
-                    // Black Ops: Cold Snap and Nexus Horizon, earned across the game
+                if !viewModel.gameCamoProgress.isEmpty || (GameRegistry.hasMastery && GameRegistry.current.capstone != nil) {
+                    // The camos earned across the whole game: Deepfield and
+                    // Flashpoint (MW4), Cold Snap and Nexus Horizon (BO7)
                     GameCamosStatsCard()
-                        .listRowInsets(Self.rowInsets)
-                        .listRowBackground(Color.clear)
-                }
-                if width < 800, GameRegistry.hasMastery, GameRegistry.current.capstone != nil {
-                    // On iPad it's under the Mastery cards in the row above
-                    GlobalMasteryStatsCard()
                         .listRowInsets(Self.rowInsets)
                         .listRowBackground(Color.clear)
                 }
@@ -264,93 +256,86 @@ private struct SupportRow: View {
     }
 }
 
-/// A game's camos earned across the whole game (BO7's Cold Snap and Nexus
-/// Horizon), each with its count, as the Mastery tab's Game camos.
+/// The camos earned across the whole game, each with its picture and
+/// count: the Prestige camos counted over weapons (Deepfield, Cold Snap),
+/// then the capstone (Flashpoint: every mode's three Mastery camos, shown
+/// as swatches that fill in as they're earned; BO7's Nexus Horizon by mode).
 private struct GameCamosStatsCard: View {
     @EnvironmentObject private var viewModel: TrackerViewModel
 
     var body: some View {
-        let accent = Palette.accent ?? .camoGold
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 10) {
-                Image(systemName: "crown.fill")
-                    .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(accent)
-                Text("ct.ui.stats.game_camos".localized())
-                    .hitmarkerFont(17)
-                    .foregroundStyle(Color.appInk)
-                Spacer()
-            }
-            .accessibilityAddTraits(.isHeader)
+        VStack(alignment: .leading, spacing: 16) {
+            Text("ct.ui.stats.game_camos".localized())
+                .hitmarkerFont(17)
+                .foregroundStyle(Color.appInk)
+                .accessibilityAddTraits(.isHeader)
             ForEach(viewModel.gameCamoProgress, id: \.name) { camo in
-                let fraction = camo.total > 0 ? Double(camo.done) / Double(camo.total) : 0
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack {
-                        Text(camo.name)
-                            .hitmarkerFont(14)
-                            .foregroundStyle(LinearGradient(colors: camo.gradient, startPoint: .leading, endPoint: .trailing))
-                        Spacer()
-                        Text("\(camo.done)/\(camo.total)")
-                            .scaledFont(12, design: .monospaced)
-                            .foregroundStyle(Color.appInkMuted)
-                    }
-                    ProgressBar(fraction: fraction, accent: camo.gradient.first ?? accent)
+                row(name: camo.name, gradient: camo.gradient, imageURL: camo.imageURL,
+                    done: camo.done, total: camo.total, unit: camo.unit) { EmptyView() }
+            }
+            if GameRegistry.hasMastery, let capstone = GameRegistry.current.capstone {
+                let progress = viewModel.globalMasteryProgress
+                let colors = (capstone.colors ?? []).compactMap(Color.init(hex:))
+                row(name: capstone.name.resolved(), gradient: colors.isEmpty ? .gold : colors, imageURL: capstone.imageURL,
+                    done: progress.done, total: progress.total, unit: "ct.ui.stats.unit_mastery".localized()) {
+                    masterySwatches
                 }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text(camo.name))
-                .accessibilityValue(Text(Spoken.counts("\(camo.done)/\(camo.total)")))
             }
         }
-        .padding(14)
-        .borderedCard(accent: accent)
+        .padding(16)
+        .borderedCard()
         .accessibilityElement(children: .contain)
     }
-}
 
-/// MW4's Flashpoint: each mode's three Mastery camos, then the camo for
-/// having all of them.
-private struct GlobalMasteryStatsCard: View {
-    @EnvironmentObject private var viewModel: TrackerViewModel
-
-    var body: some View {
-        if let capstone = GameRegistry.current.capstone {
-            let progress = viewModel.globalMasteryProgress
-            let fraction = progress.total > 0 ? Double(progress.done) / Double(progress.total) : 0
-            let colors = (capstone.colors ?? []).compactMap(Color.init(hex:))
-            let accent = colors.first ?? .camoGold
-            let modes = AppMode.allCases.filter { viewModel.modes[$0.rawValue] != nil }
-            let nodes: [MasteryTrack.Node] = modes.map { mode in
-                let done = (1...3).filter { viewModel.isMasteryAchieved(mode: mode.rawValue, tier: $0) }.count
-                return .init(name: mode.displayName, color: mode.accent, gradient: mode.masteryCamos.tier3.gradient,
-                             achieved: done == 3, detail: "\(done)/3")
-            } + [.init(name: capstone.name.resolved(), color: accent, gradient: colors.isEmpty ? .gold : colors,
-                       achieved: viewModel.isGlobalMasteryAchieved, detail: "\(progress.done)/\(progress.total)")]
-            VStack(alignment: .leading, spacing: 16) {
-                HStack(spacing: 10) {
-                    Image(systemName: "crown.fill")
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(accent)
-                    Text("ct.mastery.global".localized())
-                        .hitmarkerFont(17)
-                        .foregroundStyle(Color.appInk)
-                    Spacer()
-                    ProgressRing(fraction: fraction, accent: accent, lineWidth: 5, size: 42, showsPercentage: false,
-                                 shimmerColors: colors.isEmpty ? .gold : colors)
-                        .overlay(
-                            Text(fraction.percentText)
-                                .scaledFont(11, weight: .bold, design: .monospaced)
-                                .foregroundStyle(Color.appInk)
-                                .accessibilityHidden(true)
-                        )
+    /// One camo: its picture, its name in its colours, the count and a bar.
+    private func row<Extra: View>(name: String, gradient: [Color], imageURL: String?, done: Int, total: Int, unit: String,
+                                  @ViewBuilder extra: () -> Extra) -> some View {
+        let fraction = total > 0 ? Double(done) / Double(total) : 0
+        return HStack(alignment: .top, spacing: 12) {
+            CamoThumbnail(urlString: imageURL, size: 46, name: name)
+                .opacity(done >= total ? 1 : 0.85)
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(name)
+                        .hitmarkerFont(15)
+                        .foregroundStyle(LinearGradient(colors: gradient, startPoint: .leading, endPoint: .trailing))
+                    Spacer(minLength: 6)
+                    Text("\(done)/\(total)" + (unit.isEmpty ? "" : " " + unit))
+                        .scaledFont(12, design: .monospaced)
+                        .foregroundStyle(Color.appInkMuted)
                 }
-                .accessibilityElement(children: .combine)
-                .accessibilityAddTraits(.isHeader)
-                MasteryTrack(nodes: nodes)
+                ProgressBar(fraction: fraction, accent: gradient.first ?? .camoGold)
+                extra()
             }
-            .padding(14)
-            .borderedCard(accent: accent)
-            .accessibilityElement(children: .contain)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(name))
+        .accessibilityValue(Text(Spoken.counts("\(done)/\(total)")))
+    }
+
+    /// Each mode's three Mastery camos, lit once earned.
+    private var masterySwatches: some View {
+        let modes = AppMode.allCases.filter { viewModel.modes[$0.rawValue] != nil }
+        return HStack(spacing: 14) {
+            ForEach(modes) { mode in
+                let tiers = mode.masteryCamos
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 3) {
+                        ForEach(Array([tiers.tier1, tiers.tier2, tiers.tier3].enumerated()), id: \.offset) { index, camo in
+                            let earned = viewModel.isMasteryAchieved(mode: mode.rawValue, tier: index + 1)
+                            CamoThumbnail(urlString: camo.imageURL, size: 20, name: camo.name)
+                                .saturation(earned ? 1 : 0)
+                                .opacity(earned ? 1 : 0.35)
+                        }
+                    }
+                    Text(mode.displayName)
+                        .scaledFont(10)
+                        .foregroundStyle(Color.appInkMuted)
+                        .lineLimit(1)
+                }
+            }
+        }
+        .padding(.top, 2)
     }
 }
 
