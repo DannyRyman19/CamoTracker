@@ -100,9 +100,9 @@ RECIPES = [
  # the X01 printer's keycard blank, cost from the xboxplay.games and games.gg guides (2026-11-20), not read in game yet
  ("Gear", "Encodable Blank Keycard", "X01 printer", None, "8 Control Unit, 6 Printed Circuit Board", "Season 1. Printed only at the X01 3D Printer in Production Assembly, or looted in X01, then encoded at a Keycard Encoder Station in the Supply Depot or the Data Center. Cost from guides, not confirmed in game yet"),
  # the X01 printer's Survivor Box, cost from the dmzcodex, missionkey, u4gm and mmoexp guides (2026-11-25), not read in game yet
- ("Gear", "Survivor Box", "X01 printer", "Ultra", "1 SR-16 Bio Agent Sample, 2 Ballistic Fabric, 3 High-Tenacity Fibers", "Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; one guide says the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead"),
- # the X01 printer's Staff Emergency Exfil Keycard, cost from dmzcodex.com (2026-12-03), not read in game yet
- ("Gear", "Staff Emergency Exfil Keycard", "X01 printer", "Epic", "2 CPU, 4 Printed Circuit Board, 8 Control Unit", "Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. Cost from dmzcodex, not confirmed in game yet"),
+ ("Gear", "Survivor Box", "X01 printer", "Ultra", "1 SR-16 Bio Agent Sample, 2 Ballistic Fabric, 3 High-Tenacity Fibers", "Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead (dmzcodex lists it too)"),
+ # the X01 printer's Staff Emergency Exfil Keycard, cost from dmzcodex.com (2026-12-03; FOB cost 2026-12-04), not read in game yet
+ ("Gear", "Staff Emergency Exfil Keycard", "X01 printer", "Epic", "2 CPU, 4 Printed Circuit Board, 8 Control Unit", "Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. The same recipe works at the FOB 3D Printer, where it costs 80 Electronics, 6 Printed Circuit Board and 10 Control Unit. Costs from dmzcodex, not confirmed in game yet"),
  ("Ingredients", "Biomaterials", "Upgrade", "Uncommon", "20 Synthetics, 20 Chemicals", "Needs Uncommon Ingredient Printing"),
  ("Ingredients", "Detonators", "Upgrade", "Uncommon", "20 Chemicals, 20 Electronics", "Needs Uncommon Ingredient Printing"),
  ("Ingredients", "Electronic Sensors", "Upgrade", "Uncommon", "20 Synthetics, 20 Electronics", "Needs Uncommon Ingredient Printing"),
@@ -398,7 +398,7 @@ def build_items(guide, markers):
         # drop the leading rarity word only; a row without one keeps its first sentence
         it["note"] = r["subtitle"].split(". ", 1)[1] if rar in RARITIES and ". " in r["subtitle"] else r["subtitle"]
         if r.get("value"): it["grid"] = r["value"]
-        mk = key_markers.get(r["title"].lower())
+        mk = key_markers.get(r["title"].lower()) or key_markers.get(r["title"].lower().removesuffix(" key"))
         if mk: it["marker"] = mk
         it["value"] = 100
         r["item"] = it["id"]
@@ -458,6 +458,7 @@ EXTRA_ITEMS = [
  # dmzcodex.com/items (2026-12-03)
  {"id": "alternator", "name": "Alternator", "kind": "Gear", "rarity": "Uncommon", "value": 100, "found": "Gas stations and garages (reported, not a sure spawn)", "note": "A repair item for vehicles: one of the four radar truck parts, fitted at the front of the truck. Not the same as the Legendary Tank Alternator, which repairs the tank"},
  {"id": "reactive-armor-fragment", "name": "Reactive Armor Fragment", "kind": "Other", "rarity": "Ultra", "note": "The event item for Threat Briefing: Battle Tank. Destroy a Battle Tank, loot it from the wreck's hatch (one per deployment) and extract with it. Its sell value isn't known yet"},
+ {"id": "agentic-targeting-core", "name": "Agentic Targeting Core", "kind": "Other", "note": "The event item for Threat Briefing: Deathstalker. Shoot down the Deathstalker Commander, search the wreck for the core and extract with it. Its rarity and sell value aren't known yet"},
  {"id": "remote-module", "name": "Remote Module", "kind": "Other", "note": "A mission item from Wheelson in the X01 Logistics Tunnel. Use it on the local console to shut down the Power Generators, then crank open the emergency gate; let go of the wheel and the gate closes"},
  {"id": "super-user-data-access-keycard", "name": "Super User Data Access Keycard", "kind": "Other", "note": "A mission item for X01 Orders page 5, Water Wading: pick it up in the flooded barracks under the Supply Depot and extract with it. Not the same as the Staff Emergency Exfil Keycard"},
  # dmzcodex.com/items (2026-10-27)

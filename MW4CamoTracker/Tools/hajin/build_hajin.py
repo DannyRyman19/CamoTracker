@@ -167,7 +167,7 @@ def door_name(label):
     name = re.sub(r"(,| -| ·) [A-I]\d(, [A-I]\d)?$", "", label.replace("’", "'"))
     name = re.sub(r" · .*$| (search )?area$", "", name)
     return DOOR_ALIASES.get(name, name)
-UNKNOWN_ROOMS = {"Locked room", "Fire Station Storage", "Mirae General Hospital Ward", "Silo Control Room",
+UNKNOWN_ROOMS = {"Locked room", "Mirae General Hospital Ward", "Silo Control Room",
                  "Underground Equipment Storage", "Heavenly Luck Casino Ground Floor", "Rice Mill Bunker"}
 by_key_name = {m["name"]: m for m in markers if m["cat"] == "key"}
 for p in CODEX["pins"]:
@@ -478,8 +478,10 @@ guide = [
    ("The Citadel East Wing", "B3", "Uncommon. Opens the East Wing of the Citadel, 14th Political Prison. B3 is a search square, not an exact door. Where to get the key isn't known yet"),
    ("The Citadel East Wing Office Key", "B3", "Uncommon. Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. Where its door is and where to get the key aren't known yet"),
    ("Air Base Armory Card - Single Use", "B5", "Legendary. Opens the Chang-san Air Base armory once. In Operation Iron Citadel, take the Air Base Access Card - Multi Use to the Server Room terminal in Admin Complex No. 2 to turn it into this card. Whether it turns up anywhere else isn't known yet"),
-   ("Staff Emergency Exfil Keycard", "X01", "Epic. Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its X01 printer recipe is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab"),
+   ("Staff Emergency Exfil Keycard", "X01", "Epic. Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its printer recipe, for the X01 and FOB printers, is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab"),
    ("Boathouse Key", None, "A mission key in Operation Fallen Ember: Colossus drops it in the warhead fight, and it opens the boathouse garage door for the boat escape. Its rarity and sell value aren't known yet"),
+   # dmzcodex.com/items (2026-12-04)
+   ("Fire Station Storage Key", None, "Uncommon. Opens the Fire Station Storage room upstairs in a fire station: a brown single door by the stairs with the yellow-and-red striped wall. The key names the Cheongun Village, NuriGO and Imjin fire stations, and players have opened the first two. Look one floor up from the entrance: one was on the meeting-room table in Cheongun, another on a restroom sink in NuriGO. Players found Biomaterials and Synthetics in its yellow chemical cabinets"),
   ])},
  {"id": "valuables", "title": "Valuables", "symbol": "diamond.fill",
   "intro": "Gem-icon loot: sell it for DMZ Cash or put it toward FOB upgrades.",
@@ -575,7 +577,7 @@ _vd.fob_pictures(items)
 _vd.key_sources(items, markers, CODEX["keys"])
 
 cats = [{"id": c[0], "name": c[1], "symbol": c[2], "color": c[3], "visible": c[5], **({"blurb": CAT_BLURB[c[0]]} if c[0] in CAT_BLURB else {})} for c in CATS]
-data = {"version": "0.9.64", "updated": "2026-12-03",
+data = {"version": "0.9.65", "updated": "2026-12-04",
         "map": {"image": "hajin_map", "credit": "Map: Activision Hajin DMZ Tac Map"},
         "threatLevels": ["Low", "Medium", "High", "Critical", "Extreme"],
         "categories": cats, "markers": markers, "guide": guide, "items": items, "traitTrees": trees, "traits": traits}

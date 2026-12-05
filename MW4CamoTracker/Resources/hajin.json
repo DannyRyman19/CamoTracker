@@ -1,6 +1,6 @@
 {
- "version": "0.9.64",
- "updated": "2026-12-03",
+ "version": "0.9.65",
+ "updated": "2026-12-04",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -1564,7 +1564,7 @@
    "name": "Fire Station Storage",
    "x": 0.3196,
    "y": 0.8823,
-   "note": "A locked room players have reported, grid D8. Which key opens it isn't known yet. Roughly here: the exact door isn't pinned yet."
+   "note": "The door its key opens, grid D8. Roughly here: the exact door isn't pinned yet."
   },
   {
    "id": "k-coin-mining-den",
@@ -1724,7 +1724,7 @@
    "name": "Fire Station Storage",
    "x": 0.4827,
    "y": 0.4872,
-   "note": "A locked room players have reported, grid E4. Which key opens it isn't known yet."
+   "note": "The door its key opens, grid E4."
   },
   {
    "id": "k-police-station-armory-2",
@@ -5306,14 +5306,14 @@
     },
     {
      "title": "Survivor Box",
-     "subtitle": "Ultra. 1 SR-16 Bio Agent Sample, 2 Ballistic Fabric, 3 High-Tenacity Fibers. Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; one guide says the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead",
+     "subtitle": "Ultra. 1 SR-16 Bio Agent Sample, 2 Ballistic Fabric, 3 High-Tenacity Fibers. Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead (dmzcodex lists it too)",
      "group": "Gear",
      "value": "X01 printer",
      "item": "survivor-box"
     },
     {
      "title": "Staff Emergency Exfil Keycard",
-     "subtitle": "Epic. 2 CPU, 4 Printed Circuit Board, 8 Control Unit. Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. Cost from dmzcodex, not confirmed in game yet",
+     "subtitle": "Epic. 2 CPU, 4 Printed Circuit Board, 8 Control Unit. Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. The same recipe works at the FOB 3D Printer, where it costs 80 Electronics, 6 Printed Circuit Board and 10 Control Unit. Costs from dmzcodex, not confirmed in game yet",
      "group": "Gear",
      "value": "X01 printer",
      "item": "staff-emergency-exfil-keycard"
@@ -6887,13 +6887,18 @@
     {
      "title": "Staff Emergency Exfil Keycard",
      "value": "X01",
-     "subtitle": "Epic. Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its X01 printer recipe is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab",
+     "subtitle": "Epic. Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its printer recipe, for the X01 and FOB printers, is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab",
      "item": "staff-emergency-exfil-keycard"
     },
     {
      "title": "Boathouse Key",
      "subtitle": "A mission key in Operation Fallen Ember: Colossus drops it in the warhead fight, and it opens the boathouse garage door for the boat escape. Its rarity and sell value aren't known yet",
      "item": "boathouse-key"
+    },
+    {
+     "title": "Fire Station Storage Key",
+     "subtitle": "Uncommon. Opens the Fire Station Storage room upstairs in a fire station: a brown single door by the stairs with the yellow-and-red striped wall. The key names the Cheongun Village, NuriGO and Imjin fire stations, and players have opened the first two. Look one floor up from the entrance: one was on the meeting-room table in Cheongun, another on a restroom sink in NuriGO. Players found Biomaterials and Synthetics in its yellow chemical cabinets",
+     "item": "fire-station-storage-key"
     }
    ]
   },
@@ -9605,6 +9610,13 @@
    "image": "https://camo-track.app/Images/DMZ/advanced-uav.png?v=1"
   },
   {
+   "id": "agentic-targeting-core",
+   "name": "Agentic Targeting Core",
+   "kind": "Other",
+   "note": "The event item for Threat Briefing: Deathstalker. Shoot down the Deathstalker Commander, search the wreck for the core and extract with it. Its rarity and sell value aren't known yet",
+   "symbol": "cube.fill"
+  },
+  {
    "id": "air-base-access-card-multi-use",
    "name": "Air Base Access Card - Multi Use",
    "kind": "Key",
@@ -10999,6 +11011,17 @@
    "marker": "k-field-depot",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
+  },
+  {
+   "id": "fire-station-storage-key",
+   "name": "Fire Station Storage Key",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Uncommon",
+   "note": "Opens the Fire Station Storage room upstairs in a fire station: a brown single door by the stairs with the yellow-and-red striped wall. The key names the Cheongun Village, NuriGO and Imjin fire stations, and players have opened the first two. Look one floor up from the entrance: one was on the meeting-room table in Cheongun, another on a restroom sink in NuriGO. Players found Biomaterials and Synthetics in its yellow chemical cabinets",
+   "marker": "k-fire-station-storage-2",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1"
   },
   {
    "id": "flash",
@@ -13075,9 +13098,9 @@
      "qty": 8
     }
    ],
-   "effect": "Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. Cost from dmzcodex, not confirmed in game yet",
+   "effect": "Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. The same recipe works at the FOB 3D Printer, where it costs 80 Electronics, 6 Printed Circuit Board and 10 Control Unit. Costs from dmzcodex, not confirmed in game yet",
    "symbol": "key.fill",
-   "note": "Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its X01 printer recipe is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab",
+   "note": "Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its printer recipe, for the X01 and FOB printers, is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab",
    "grid": "X01",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/vault-armory.png?v=1"
@@ -13355,7 +13378,7 @@
      "qty": 3
     }
    ],
-   "effect": "Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; one guide says the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead",
+   "effect": "Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead (dmzcodex lists it too)",
    "value": 3000,
    "found": "A rare find in weapons lockers and Lieutenant crates",
    "note": "Its card says it deploys survival items for you and your teammates; the exact contents aren't listed yet. A recipe for it can be found too",
