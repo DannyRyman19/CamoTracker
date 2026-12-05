@@ -16,6 +16,9 @@ struct PremiumView: View {
     /// How a purchase or restore went (see `Premium.Notice`).
     @State private var notice: Premium.Notice?
     @State private var showsManage = false
+    /// The sticky button has brought the options up: from then on it buys
+    /// the yearly plan (the highlighted one) rather than scrolling again.
+    @State private var atOptions = false
 
     var body: some View {
         if embedded {
@@ -54,6 +57,10 @@ struct PremiumView: View {
                             header
                             perks
                             VStack(alignment: .leading, spacing: 20) { purchase }.id(Self.purchaseAnchor)
+                                // Scrolled into view by hand counts as reached too
+                                .background(GeometryReader { g in
+                                    Color.clear.preference(key: OptionsTopKey.self, value: g.frame(in: .global).minY)
+                                })
                         }
                     }
                 }
@@ -61,6 +68,10 @@ struct PremiumView: View {
                 .padding(20)
             }
             .readingWidth($width)
+            .onPreferenceChange(OptionsTopKey.self) { top in
+                // The options' top is on screen above the sticky button
+                if top < UIScreen.main.bounds.height - 140 { atOptions = true }
+            }
             .background(Color.appBackground.ignoresSafeArea())
             #if DEBUG
             // Screenshots: SS_PREMIUM_AT=icons|pins|purchase scrolls there
@@ -74,12 +85,21 @@ struct PremiumView: View {
             .safeAreaInset(edge: .bottom) {
                 if !premium.isPremium {
                     Button {
-                        withAnimation { scroller.scrollTo(Self.purchaseAnchor, anchor: .top) }
+                        if atOptions, let yearly = premium.products.first(where: { $0.id == Premium.yearlyID }) {
+                            Task { notice = await premium.buy(yearly) }
+                        } else {
+                            withAnimation { scroller.scrollTo(Self.purchaseAnchor, anchor: .top) }
+                            atOptions = true
+                        }
                     } label: {
                         VStack(spacing: 2) {
                             Text("ct.premium.get".localized()).font(.headline)
                             if let price = yearlyPrice {
-                                Text(String(format: "ct.premium.from".localized(), price)).font(.caption).opacity(0.85)
+                                // Once it buys: which plan, at what price
+                                Text(atOptions
+                                     ? "mw4.ui.premium.yearly".localized() + " · " + price + "mw4.ui.premium.per_year".localized()
+                                     : String(format: "ct.premium.from".localized(), price))
+                                    .font(.caption).opacity(0.85)
                             }
                         }
                         .foregroundStyle(.white)
@@ -88,6 +108,7 @@ struct PremiumView: View {
                         .background(RoundedRectangle(cornerRadius: 14).fill(Color.accentDMZ))
                     }
                     .buttonStyle(.plain)
+                    .disabled(premium.purchasing)
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
                     .padding(.bottom, 6)
@@ -451,4 +472,10 @@ struct LockScreenPromo: View {
                          .init(name: "Gold", detail: "", done: 0, total: 1),
                          .init(name: "Platinum", detail: "", done: 0, total: 25)],
             link: ""))
+}
+
+/// Where the Premium options start on screen, for the sticky button.
+private struct OptionsTopKey: PreferenceKey {
+    static let defaultValue: CGFloat = .greatestFiniteMagnitude
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = min(value, nextValue()) }
 }

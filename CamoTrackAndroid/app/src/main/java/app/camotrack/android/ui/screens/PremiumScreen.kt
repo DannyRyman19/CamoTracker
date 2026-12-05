@@ -170,11 +170,21 @@ fun PremiumScreen(embedded: Boolean = false) {
             val yearly = Premium.price(Premium.YEARLY) ?: if (Premium.offersFake) "£1.99" else null
             Box(Modifier.fillMaxWidth().background(palette.background).navigationBarsPadding()
                 .padding(horizontal = readableInset()).padding(horizontal = 20.dp, vertical = 8.dp)) {
+                // Scrolled to the options (by the button or by hand): it buys the yearly plan, the highlighted one
+                val yearlyProduct = Premium.products.firstOrNull { it.productId == Premium.YEARLY }
+                val atOptions = yearlyProduct != null && optionsAt > 0 && scroll.value >= minOf(optionsAt, scroll.maxValue) - 40
                 Column(Modifier.fillMaxWidth().heightIn(min = 52.dp).background(red, RoundedCornerShape(14.dp))
-                    .clickable { scope.launch { scroll.animateScrollTo(optionsAt) } }.padding(vertical = 10.dp),
+                    .clickable(enabled = !Premium.purchasing) {
+                        val activity = context.findActivity()
+                        if (atOptions && yearlyProduct != null && activity != null) scope.launch { notice = Premium.buy(activity, yearlyProduct) }
+                        else scope.launch { scroll.animateScrollTo(optionsAt) }
+                    }.padding(vertical = 10.dp),
                     horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(L("ct.premium.get"), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                    if (yearly != null) Text(L("ct.premium.from", yearly + L("mw4.ui.premium.per_year")), color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp)
+                    if (yearly != null) Text(
+                        if (atOptions) L("mw4.ui.premium.yearly") + " · " + yearly + L("mw4.ui.premium.per_year")
+                        else L("ct.premium.from", yearly + L("mw4.ui.premium.per_year")),
+                        color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp)
                 }
             }
         }
