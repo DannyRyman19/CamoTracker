@@ -132,5 +132,6 @@ struct LockScreenSwitchTests {
         #expect(state.challenges.map(\.name) == [mp.masteryCamos.tier1.name, mp.masteryCamos.tier2.name, mp.masteryCamos.tier3.name])
         // Tier 1 waits for Divergence: locked, no Done
         #expect(state.challenges.first?.locked == true && state.challenges.first?.key == "")
+        #expect(state.challenges.first?.detail == String(format: "ct.lock.needs_camo".localized(), mp.lastCompletionist.name))
     }
 }

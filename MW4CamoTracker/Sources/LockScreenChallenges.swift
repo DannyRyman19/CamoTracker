@@ -534,7 +534,11 @@ extension TrackerViewModel {
             case .mode:
                 let open = isModeMasteryAvailable(mode: raw, tier: tier)
                 let counted = !modeMasteryCountsItself(mode: raw, tier: tier)
-                rows.append(.init(name: camo.name, detail: modeMasteryRequirement(mode: raw, tier: tier)?.description.resolved() ?? "",
+                // Locked: what it waits for (Divergence, or the tier before)
+                let waitsFor = tier == 1 ? mode.lastCompletionist.name : [tiers.tier1, tiers.tier2, tiers.tier3][tier - 2].name
+                let detail = open ? modeMasteryRequirement(mode: raw, tier: tier)?.description.resolved() ?? ""
+                    : String(format: "ct.lock.needs_camo".localized(), waitsFor)
+                rows.append(.init(name: camo.name, detail: detail,
                                   done: min(progress.done, progress.total), total: max(progress.total, 1), image: camo.imageURL,
                                   key: open && counted ? "mastery:\(tier)" : "", locked: !open))
             case .count:
