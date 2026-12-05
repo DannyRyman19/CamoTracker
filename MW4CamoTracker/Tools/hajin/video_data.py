@@ -33,11 +33,11 @@ RECIPES = [
  ("Plate Carriers", "3.5-Plate Armor Vest", F, "Ultra", "1 Specter Fabric Sample, 2 Power Regulator, 5 Structural Alloy", "New in Season 1. Four plate slots, and the third plate counts as one and a half"),
  ("Plate Carriers", "Tempered Armor Vest", F, "Ultra", "2 Military Composites, 4 Ballistic Fabric, 10 Rigid Synthetics", "Heavy carrier that takes enhanced plates"),
  ("Backpacks", "Small Backpack", "Lv 2", "Uncommon", "25 Synthetics, 25 Metals", "Small, with limited space"),
- ("Backpacks", "Medium Backpack", "Lv 2", None, "50 Synthetics, 5 Rigid Synthetics", "One Secure Slot"),
+ ("Backpacks", "Medium Backpack", "Lv 2", "Rare", "50 Synthetics, 5 Rigid Synthetics", "One Secure Slot"),
  ("Backpacks", "Small Secure Backpack", F, "Epic", "50 Metals, 3 Structural Alloy, 10 Rigid Synthetics", "Three Secure Slots"),
  ("Backpacks", "Medium Scavenger Backpack", F, "Epic", "50 Metals, 3 Nylon Cloth, 10 Rigid Synthetics", "Two Secure Slots and room for more resources"),
  ("Backpacks", "Medium Weapon Backpack", F, "Epic", "50 Synthetics, 3 High-Tenacity Fibers, 10 Rigid Synthetics", "A weapon slot and one Secure Slot"),
- ("Backpacks", "Large Backpack", F, None, "2 Nylon Laminate, 5 Structural Alloy, 10 Rigid Synthetics", "Large, with a weapon slot and two Secure Slots"),
+ ("Backpacks", "Large Backpack", F, "Legendary", "2 Nylon Laminate, 5 Structural Alloy, 10 Rigid Synthetics", "Large, with a weapon slot and two Secure Slots"),
  ("Backpacks", "Large Scavenger Backpack", F, "Legendary", "2 Nylon Laminate, 5 High-Tenacity Fibers, 10 Rigid Synthetics", "Large, three Secure Slots and room for more resources"),
  ("Backpacks", "Medium Secure Backpack", F, "Legendary", "2 Alloyed Plating, 5 Nylon Cloth, 10 Reactive Metals", "Four Secure Slots"),
  ("Backpacks", "Large Secure Backpack", F, "Ultra", "2 Prototype RF Module, 4 Alloyed Plating, 10 Rigid Synthetics", "Large, with a weapon slot and four Secure Slots"),
@@ -472,7 +472,7 @@ EXTRA_ITEMS = [
  {"id": "silver-dog-tag", "name": "Silver Dog Tag", "kind": "Valuable", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
  {"id": "gold-dog-tag", "name": "Gold Dog Tag", "kind": "Valuable", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
  {"id": "damascus-dog-tag", "name": "Damascus Dog Tag", "kind": "Valuable", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
- {"id": "onyx-dog-tag", "name": "Onyx Dog Tag", "kind": "Valuable", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
+ {"id": "onyx-dog-tag", "name": "Onyx Dog Tag", "kind": "Valuable", "rarity": "Ultra", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
  {"id": "counterfeit-cash", "name": "Counterfeit Cash", "kind": "Other", "note": "A DMZ Order item: in Execute Intel, hack a UAV Tower in Deadtown and loot it from the soldiers it pings"},
  {"id": "k9-battery-core", "name": "K9 Battery Core", "kind": "Other", "note": "A mission item from Operation Shopping Hacks in NuriGO Mall: collect four working ones"},
  {"id": "drone-motherboard", "name": "Drone Motherboard", "kind": "Other", "note": "A DMZ Order item: in Death from Above, take it from a drone you destroy"},
@@ -948,7 +948,17 @@ SELL_VALUES = {"argonaut-armor": 7500, "biomaterials": 800, "cpu": 500, "infantr
                "scavengers-dog-tag": 25000, "the-doctors-dog-tag": 25000, "goranis-dog-tag": 25000,
                "lieutenant-dog-tag-case": 25000,
                # the manual's tooltip: "WEAPON MANUAL | $5000"
-               "weapon-manual": 5000}
+               "weapon-manual": 5000,
+               # "Listed value" on dmzcodex.com item pages (2026-12-05), for items we had no price for
+               "1-plate-armor-vest": 500, "2-plate-armor-vest": 1000, "3-plate-armor-vest": 5000, "35-plate-armor-vest": 15000,
+               "advanced-uav": 2500, "ammo-box": 100, "armor-box": 300, "bandage": 200, "decoy-grenade": 50,
+               "defibrillator": 300, "drill-charge": 100, "durable-gas-mask": 1000, "flash": 100, "frag-grenade": 100,
+               "gas-mask": 300, "high-tenacity-fibers": 500, "medium-backpack": 1000, "medium-scavenger-backpack": 2500,
+               "medium-weapon-backpack": 2500, "power-regulator": 1500, "radiation-blockers": 100, "recon-drone": 300,
+               "riot-shield": 100, "screamer-mine": 50, "sedative-inhaler": 100, "self-revive-kit": 2500,
+               "small-backpack": 500, "smelling-salts": 100, "smoke-grenade": 50, "snapshot-grenade": 50,
+               "spotter-scope": 100, "sr-16-bio-agent-sample": 4500, "stim": 200, "tank-water-pump": 100,
+               "throwing-knife": 100, "trip-wire": 200, "uav": 1000}
 
 def sell_values(items):
     for it in items:
