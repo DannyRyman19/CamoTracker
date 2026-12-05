@@ -265,7 +265,8 @@ private struct GameCamosStatsCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("ct.ui.stats.game_camos".localized())
+            // As the Mastery tab heads them where the game has Mastery
+            Text((GameRegistry.hasMastery && GameRegistry.current.capstone != nil ? "ct.mastery.global" : "ct.ui.stats.game_camos").localized())
                 .hitmarkerFont(17)
                 .foregroundStyle(Color.appInk)
                 .accessibilityAddTraits(.isHeader)

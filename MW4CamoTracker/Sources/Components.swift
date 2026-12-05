@@ -741,6 +741,7 @@ struct StatSummaryCard: View {
     /// worked on, past the ones already earned).
     var focus: Int? = nil
     @State private var rowWidth: CGFloat = 0
+    private var scrolls: Bool { focus != nil && stats.count > 4 }
 
     private func spokenValue(_ stat: Stat) -> String {
         if let hint = stat.lockedHint {
@@ -777,7 +778,7 @@ struct StatSummaryCard: View {
                     .frame(width: 1, height: 34)
             }
 
-            if focus != nil && stats.count > 4 {
+            if scrolls {
                 // Four to a screen, the rest a swipe away
                 let width = rowWidth > 0 ? (rowWidth - 3) / 4 : 80
                 ScrollViewReader { proxy in
@@ -788,6 +789,9 @@ struct StatSummaryCard: View {
                                 if index < stats.count - 1 { divider }
                             }
                         }
+                        // Inside the scroll view, which clips: the rings
+                        // and their shimmer stay whole
+                        .padding(.vertical, verticalPadding)
                     }
                     .onAppear { if let focus { proxy.scrollTo(focus, anchor: .trailing) } }
                     .onChange(of: rowWidth) { _ in if let focus { proxy.scrollTo(focus, anchor: .trailing) } }
@@ -803,7 +807,7 @@ struct StatSummaryCard: View {
                 }
             }
         }
-        .padding(.vertical, verticalPadding)
+        .padding(.vertical, scrolls ? 0 : verticalPadding)
         .padding(.horizontal, horizontalPadding)
         // Four columns a quarter of the card wide: past the largest
         // standard size "PLATINUM" and "0/33 Harmonic Break" broke
