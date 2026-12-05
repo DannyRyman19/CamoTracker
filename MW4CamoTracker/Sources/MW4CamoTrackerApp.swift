@@ -41,8 +41,10 @@ struct MW4CamoTrackerApp: App {
                     StreamOverlay.shared.refresh(immediately: true)
                     // The Lock Screen's challenges, from the same game
                     LockScreenChallenges.shared.makeState = {
-                        store.viewModel.lockScreenChallenges(source: LockScreenChallenges.shared.source)
+                        store.viewModel.lockScreenChallenges()
                     }
+                    // Next on a finished weapon's card: up to date at once
+                    ChallengeActions.nextHandler = { LockScreenChallenges.shared.refresh(immediately: true) }
                     // Its Done button ticks the challenge here, and any taps
                     // made while the app was closed are applied now
                     ChallengeActions.handler = { store.viewModel.completeFromLockScreen($0) }
@@ -84,6 +86,8 @@ struct MW4CamoTrackerApp: App {
             if newPhase == .active { StreamOverlay.shared.refresh(immediately: true) }
             // And the Lock Screen's challenges: a fresh one if iOS ended the last (8 hours)
             if newPhase == .active {
+                // Back in the app: a finished weapon's card has been seen
+                LockScreenChallenges.shared.appOpened()
                 viewModel.applyPendingLockScreenTaps()
                 LockScreenChallenges.shared.refresh(immediately: true)
             }

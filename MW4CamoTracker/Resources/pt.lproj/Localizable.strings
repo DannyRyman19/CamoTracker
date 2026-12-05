@@ -767,3 +767,23 @@
 "ct.filter.camos_to_earn" = "Camuflagens a obter";
 "ct.whatsnew.filters.title" = "Encontre a próxima camuflagem";
 "ct.whatsnew.filters.body" = "Novos filtros de armas: Em Ouro, Em Platina, Em Harmonic Break, Quase lá e Não iniciadas, uma ordem pela camuflagem mais próxima e um menu de filtros mais claro.";
+
+/* Lock Screen challenges: what it follows, the goal, switching and Mastery */
+"ct.live.source.pinned" = "Armas fixadas";
+"ct.live.source.lastViewed" = "Última arma aberta";
+"ct.live.source.closest" = "Mais perto de uma camuflagem";
+"ct.live.source.byClass" = "Uma classe de cada vez";
+"ct.live.source.mastery" = "Maestria";
+"ct.live.goal" = "Avançar depois de";
+"ct.live.goal.camos" = "Todas as camuflagens";
+"ct.live.goal.everything" = "Tudo";
+"ct.live.switch" = "Quando uma terminar";
+"ct.live.switch.card" = "Mostrar um cartão de concluído";
+"ct.live.switch.immediately" = "Avançar logo";
+"ct.live.mastery" = "Maestria";
+"ct.live.mastery.header" = "Abaixo da arma";
+"ct.live.mastery.rows" = "Nas linhas vazias";
+"ct.live.mastery.off" = "Desativado";
+"ct.live.finished.camos" = "Todas as camuflagens obtidas";
+"ct.live.finished.camo" = "%@ obtida";
+"widget.live.next_button" = "Próxima";

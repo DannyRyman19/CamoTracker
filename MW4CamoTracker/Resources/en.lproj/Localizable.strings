@@ -766,3 +766,23 @@
 "ct.filter.camos_to_earn" = "Camos to earn";
 "ct.whatsnew.filters.title" = "Find the next camo to chase";
 "ct.whatsnew.filters.body" = "New weapon filters: On Gold, On Platinum, On Harmonic Break, Almost there and Not started, a Closest to next camo sort, and a clearer Filter menu.";
+
+/* Lock Screen challenges: what it follows, the goal, switching and Mastery */
+"ct.live.source.pinned" = "Pinned weapons";
+"ct.live.source.lastViewed" = "Last weapon opened";
+"ct.live.source.closest" = "Closest to a camo";
+"ct.live.source.byClass" = "Work through a class";
+"ct.live.source.mastery" = "Mastery";
+"ct.live.goal" = "Move on after";
+"ct.live.goal.camos" = "All camos";
+"ct.live.goal.everything" = "Everything";
+"ct.live.switch" = "When one is done";
+"ct.live.switch.card" = "Show a done card";
+"ct.live.switch.immediately" = "Move on straight away";
+"ct.live.mastery" = "Mastery";
+"ct.live.mastery.header" = "Under the weapon";
+"ct.live.mastery.rows" = "In empty rows";
+"ct.live.mastery.off" = "Off";
+"ct.live.finished.camos" = "Every camo earned";
+"ct.live.finished.camo" = "%@ earned";
+"widget.live.next_button" = "Next";

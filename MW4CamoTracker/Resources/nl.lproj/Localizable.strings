@@ -766,3 +766,23 @@
 "ct.filter.camos_to_earn" = "Camo's te halen";
 "ct.whatsnew.filters.title" = "Vind je volgende camo";
 "ct.whatsnew.filters.body" = "Nieuwe wapenfilters: Bij Goud, Bij Platina, Bij Harmonic Break, Bijna klaar en Niet begonnen, sorteren op dichtstbijzijnde camo en een duidelijker filtermenu.";
+
+/* Lock Screen challenges: what it follows, the goal, switching and Mastery */
+"ct.live.source.pinned" = "Vastgezette wapens";
+"ct.live.source.lastViewed" = "Laatst geopende wapen";
+"ct.live.source.closest" = "Dichtst bij een camo";
+"ct.live.source.byClass" = "Een klasse afwerken";
+"ct.live.source.mastery" = "Meesterschap";
+"ct.live.goal" = "Door na";
+"ct.live.goal.camos" = "Alle camo’s";
+"ct.live.goal.everything" = "Alles";
+"ct.live.switch" = "Als er een klaar is";
+"ct.live.switch.card" = "Toon een klaar-kaart";
+"ct.live.switch.immediately" = "Meteen door";
+"ct.live.mastery" = "Meesterschap";
+"ct.live.mastery.header" = "Onder het wapen";
+"ct.live.mastery.rows" = "In lege regels";
+"ct.live.mastery.off" = "Uit";
+"ct.live.finished.camos" = "Alle camo’s verdiend";
+"ct.live.finished.camo" = "%@ verdiend";
+"widget.live.next_button" = "Volgende";

@@ -11,6 +11,8 @@ struct ChallengeLiveActivity: Widget {
         ActivityConfiguration(for: ChallengeActivity.self) { context in
             ChallengeLockScreen(attributes: context.attributes, state: context.state,
                                 doneButton: context.state.doneButton(game: context.attributes.game,
+                                                                     accent: Color(widgetHex: context.state.accentHex) ?? .widgetGold),
+                                nextButton: context.state.nextButton(game: context.attributes.game,
                                                                      accent: Color(widgetHex: context.state.accentHex) ?? .widgetGold))
                 .activityBackgroundTint(Color(widgetHex: context.attributes.backgroundHex) ?? .widgetBackground)
                 .activitySystemActionForegroundColor(.white)
@@ -19,12 +21,18 @@ struct ChallengeLiveActivity: Widget {
             let s = context.state
             let a = context.attributes
             let accent = Color(widgetHex: s.accentHex) ?? .widgetGold
-            let current = s.challenges.first
+            let current = s.finished ? nil : s.challenges.first
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    GunPicture(file: s.weaponImage)
-                        .frame(width: 92, height: 46)
-                        .padding(.leading, 4)
+                    Group {
+                        if s.isMastery {
+                            Swatch(file: s.weaponImage, accent: accent, size: 42)
+                        } else {
+                            GunPicture(file: s.weaponImage)
+                        }
+                    }
+                    .frame(width: 92, height: 46)
+                    .padding(.leading, 4)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     CamoCount(done: s.camosDone, total: s.camosTotal, accent: accent, size: 44)
@@ -38,7 +46,15 @@ struct ChallengeLiveActivity: Widget {
                     }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    if let current {
+                    if s.finished {
+                        HStack(spacing: 10) {
+                            Label(s.finishedLabel, systemImage: "checkmark.seal.fill")
+                                .font(a.title(17)).foregroundStyle(accent).lineLimit(1).minimumScaleFactor(0.7)
+                            Spacer(minLength: 6)
+                            if let next = s.nextButton(game: a.game, accent: accent) { next }
+                        }
+                        .padding(.horizontal, 4)
+                    } else if let current {
                         CurrentChallenge(challenge: current, accent: accent, titleFont: a.title(17), doneButton: s.doneButton(game: a.game, accent: accent))
                             .padding(.horizontal, 4)
                     }
@@ -51,7 +67,7 @@ struct ChallengeLiveActivity: Widget {
                     Image(systemName: "scope").foregroundStyle(accent)
                 }
             } compactTrailing: {
-                if let current {
+                if !s.finished, let current {
                     Text(current.total > 1 ? "\(current.done)/\(current.total)" : current.name)
                         .font(.system(size: 13, weight: .bold, design: .monospaced)).foregroundStyle(accent).lineLimit(1)
                 } else {
@@ -73,12 +89,22 @@ struct ChallengeLiveActivity: Widget {
 extension ChallengeActivity.ContentState {
     /// The Done button for the challenge it's on.
     func doneButton(game: String, accent: Color) -> AnyView? {
-        guard let first = challenges.first, !first.key.isEmpty, !first.locked, !mode.isEmpty else { return nil }
+        guard !finished, let first = challenges.first, !first.key.isEmpty, !first.locked, !mode.isEmpty else { return nil }
         return AnyView(Button(intent: CompleteChallenge(game: game, weaponId: weaponId, mode: mode, key: first.key)) {
             DoneTick(accent: accent)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("widget.live.done_button")))
+    }
+
+    /// The finished card's Next button, when there's a weapon to move to.
+    func nextButton(game: String, accent: Color) -> AnyView? {
+        guard finished, !nextName.isEmpty else { return nil }
+        return AnyView(Button(intent: NextWeapon(game: game)) {
+            NextPill(name: nextName, accent: accent)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("widget.live.next_button")))
     }
 }
 

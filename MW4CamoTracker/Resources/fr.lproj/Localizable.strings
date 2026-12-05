@@ -766,3 +766,23 @@
 "ct.filter.camos_to_earn" = "Camos à obtenir";
 "ct.whatsnew.filters.title" = "Trouve le prochain camo";
 "ct.whatsnew.filters.body" = "Nouveaux filtres d'armes : En Or, En Platine, En Harmonic Break, Presque et Pas commencées, un tri par camo le plus proche et un menu Filtre plus clair.";
+
+/* Lock Screen challenges: what it follows, the goal, switching and Mastery */
+"ct.live.source.pinned" = "Armes épinglées";
+"ct.live.source.lastViewed" = "Dernière arme ouverte";
+"ct.live.source.closest" = "Le plus proche d’un camo";
+"ct.live.source.byClass" = "Toute une catégorie";
+"ct.live.source.mastery" = "Maîtrise";
+"ct.live.goal" = "Passer à la suite après";
+"ct.live.goal.camos" = "Tous les camos";
+"ct.live.goal.everything" = "Tout";
+"ct.live.switch" = "Quand une est terminée";
+"ct.live.switch.card" = "Afficher une carte « terminé »";
+"ct.live.switch.immediately" = "Passer directement à la suite";
+"ct.live.mastery" = "Maîtrise";
+"ct.live.mastery.header" = "Sous l’arme";
+"ct.live.mastery.rows" = "Dans les lignes vides";
+"ct.live.mastery.off" = "Désactivé";
+"ct.live.finished.camos" = "Tous les camos obtenus";
+"ct.live.finished.camo" = "%@ obtenu";
+"widget.live.next_button" = "Suivante";

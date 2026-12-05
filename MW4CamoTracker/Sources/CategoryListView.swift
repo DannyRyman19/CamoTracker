@@ -992,7 +992,11 @@ struct CustomiseHomeSheet: View {
                     }
                     .foregroundStyle(accent)
                     .accessibilityIdentifier("customise.overlay")
-                    LockScreenChallengesRows(accent: accent)
+                    LockScreenChallengesRows(accent: accent,
+                                             steps: AppMode.start(UserDefaults.standard.string(forKey: AppMode.startKey) ?? "",
+                                                                  played: UserDefaults.standard.string(forKey: AppMode.playedKey) ?? "")
+                                                 .completionistCamos.map(\.name),
+                                             hasMastery: viewModel.game.hasMastery != false)
                     // The home tab's widget card goes once it's opened or
                     // closed; the guide stays here
                     if #available(iOS 17, *) {

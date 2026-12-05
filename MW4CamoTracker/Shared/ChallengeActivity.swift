@@ -45,6 +45,18 @@ struct ChallengeActivity: ActivityAttributes {
         var challenges: [Challenge]
         /// Opens this weapon in the app (mw4camo://mode/<mode>/weapon/<id>).
         var link: String
+        /// The weapon has reached the goal the player set (Gold, everything):
+        /// a "done" card, held until they tap Next or open the app.
+        var finished: Bool = false
+        /// What the card says ("Gold earned") and the weapon Next moves to.
+        var finishedLabel: String = ""
+        var nextName: String = ""
+        /// The mode's Mastery camo it's on, under the weapon's name.
+        var mastery: Challenge? = nil
+
+        /// Showing the mode's Mastery camos rather than a weapon.
+        var isMastery: Bool { weaponId < 0 }
+        static let masteryWeaponId = -1
     }
 
     /// The game's id ("mw4") and short name ("MW4").
@@ -109,7 +121,54 @@ struct CompleteChallenge: LiveActivityIntent {
     }
 }
 
+/// The Next button on a finished weapon's card: moves on to the weapon the
+/// app lined up (saved with the card, so it works with the app closed) and
+/// tells the app the card has been seen.
+@available(iOS 17.0, *)
+struct NextWeapon: LiveActivityIntent {
+    static let title: LocalizedStringResource = "widget.live.next_button"
+    static let isDiscoverable = false
+
+    @Parameter(title: "Game") var game: String
+
+    init() {}
+    init(game: String) { self.game = game }
+
+    func perform() async throws -> some IntentResult {
+        ChallengeActions.finishedSeen = true
+        if let next = ChallengeActions.lined(game: game) {
+            for activity in Activity<ChallengeActivity>.activities where activity.attributes.game == game {
+                await activity.update(ActivityContent(state: next, staleDate: nil))
+            }
+        }
+        await ChallengeActions.moveOn()
+        return .result()
+    }
+}
+
 enum ChallengeActions {
+    /// Set by the app once its tracker is up: brings the Lock Screen up to date after Next.
+    @MainActor static var nextHandler: (() -> Void)?
+    @MainActor static func moveOn() { nextHandler?() }
+
+    private static let seenKey = "ct_live_finished_seen", linedKey = "ct_live_lined_"
+
+    /// The finished card has been dealt with (Next, or the app opened): the
+    /// app moves on instead of holding it.
+    static var finishedSeen: Bool {
+        get { UserDefaults.standard.bool(forKey: seenKey) }
+        set { UserDefaults.standard.set(newValue, forKey: seenKey) }
+    }
+
+    /// The state Next moves to, saved with each finished card.
+    static func line(_ state: ChallengeActivity.ContentState?, game: String) {
+        UserDefaults.standard.set(state.flatMap { try? JSONEncoder().encode($0) }, forKey: linedKey + game)
+    }
+
+    static func lined(game: String) -> ChallengeActivity.ContentState? {
+        UserDefaults.standard.data(forKey: linedKey + game).flatMap { try? JSONDecoder().decode(ChallengeActivity.ContentState.self, from: $0) }
+    }
+
     struct Request: Codable, Equatable {
         var game: String
         var weaponId: Int

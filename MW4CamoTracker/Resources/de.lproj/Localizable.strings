@@ -766,3 +766,23 @@
 "ct.filter.camos_to_earn" = "Tarnungen offen";
 "ct.whatsnew.filters.title" = "Finde die nächste Tarnung";
 "ct.whatsnew.filters.body" = "Neue Waffenfilter: Bei Gold, Bei Platin, Bei Harmonic Break, Fast geschafft und Nicht begonnen, eine Sortierung nach der nächsten Tarnung und ein übersichtlicheres Filtermenü.";
+
+/* Lock Screen challenges: what it follows, the goal, switching and Mastery */
+"ct.live.source.pinned" = "Angeheftete Waffen";
+"ct.live.source.lastViewed" = "Zuletzt geöffnete Waffe";
+"ct.live.source.closest" = "Am nächsten an einer Tarnung";
+"ct.live.source.byClass" = "Eine Klasse durcharbeiten";
+"ct.live.source.mastery" = "Meisterschaft";
+"ct.live.goal" = "Weiter nach";
+"ct.live.goal.camos" = "Alle Tarnungen";
+"ct.live.goal.everything" = "Alles";
+"ct.live.switch" = "Wenn eine fertig ist";
+"ct.live.switch.card" = "Fertig-Karte zeigen";
+"ct.live.switch.immediately" = "Sofort weiter";
+"ct.live.mastery" = "Meisterschaft";
+"ct.live.mastery.header" = "Unter der Waffe";
+"ct.live.mastery.rows" = "In leeren Zeilen";
+"ct.live.mastery.off" = "Aus";
+"ct.live.finished.camos" = "Alle Tarnungen verdient";
+"ct.live.finished.camo" = "%@ verdient";
+"widget.live.next_button" = "Weiter";

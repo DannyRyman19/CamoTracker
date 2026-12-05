@@ -134,6 +134,8 @@ struct ChallengeLockScreen: View {
     let attributes: ChallengeActivity
     let state: ChallengeActivity.ContentState
     var doneButton: AnyView?
+    /// The finished card's Next button.
+    var nextButton: AnyView?
 
     var body: some View {
         let accent = Color(widgetHex: state.accentHex) ?? .widgetGold
@@ -144,15 +146,29 @@ struct ChallengeLockScreen: View {
                         .font(.system(size: 10, weight: .heavy)).tracking(0.5).foregroundStyle(accent)
                         .lineLimit(1).minimumScaleFactor(0.7).fixedSize()
                     Text(state.weaponName).font(attributes.title(26)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.6)
-                    if !state.category.isEmpty {
+                    // The mode's Mastery camo takes the class's line
+                    if let mastery = state.mastery {
+                        MasteryLine(challenge: mastery, accent: accent)
+                    } else if !state.category.isEmpty {
                         Text(state.category).font(.system(size: 11)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
                     }
                 }
                 Spacer(minLength: 4)
-                GunPicture(file: state.weaponImage).frame(maxWidth: 112, maxHeight: 50)
+                if state.isMastery {
+                    Swatch(file: state.weaponImage, accent: accent, size: 46)
+                } else {
+                    GunPicture(file: state.weaponImage).frame(maxWidth: 112, maxHeight: 50)
+                }
                 CamoCount(done: state.camosDone, total: state.camosTotal, accent: accent, size: 48)
             }
-            if let current = state.challenges.first {
+            if state.finished {
+                HStack(spacing: 10) {
+                    Label(state.finishedLabel, systemImage: "checkmark.seal.fill")
+                        .font(attributes.title(18)).foregroundStyle(accent).lineLimit(1).minimumScaleFactor(0.7)
+                    Spacer(minLength: 6)
+                    if let nextButton { nextButton }
+                }
+            } else if let current = state.challenges.first {
                 CurrentChallenge(challenge: current, accent: accent, titleFont: attributes.title(18), doneButton: doneButton)
                 if state.challenges.count > 1 {
                     HStack(spacing: 10) {
@@ -169,6 +185,40 @@ struct ChallengeLockScreen: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
+    }
+}
+
+/// The mode's Mastery camo under the weapon's name: a small swatch, its
+/// name and count.
+struct MasteryLine: View {
+    let challenge: ChallengeActivity.ContentState.Challenge
+    let accent: Color
+    var body: some View {
+        HStack(spacing: 5) {
+            Swatch(file: challenge.image, accent: accent, size: 13, locked: challenge.locked)
+            Text(challenge.name).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.75)).lineLimit(1)
+            if challenge.total > 1 {
+                Text("\(challenge.done)/\(challenge.total)")
+                    .font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundStyle(accent.opacity(0.9))
+            }
+        }
+    }
+}
+
+/// The Next button's look: the weapon it moves to, in the mode's colour.
+struct NextPill: View {
+    let name: String
+    let accent: Color
+    var body: some View {
+        HStack(spacing: 4) {
+            Text(name).lineLimit(1)
+            Image(systemName: "chevron.right")
+        }
+        .font(.system(size: 13, weight: .heavy))
+        .foregroundStyle(.black)
+        .padding(.horizontal, 12)
+        .frame(height: 32)
+        .background(accent, in: Capsule())
     }
 }
 

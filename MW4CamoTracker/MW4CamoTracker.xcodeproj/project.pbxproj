@@ -50,6 +50,7 @@
 		493FF74AFCE3979467F65C8D /* ChallengeActivityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDE28F966F7BF0B48FDD6EAD /* ChallengeActivityViews.swift */; };
 		4A966CC7FAD515F78E58DF2A /* bocw_weapons.json in Resources */ = {isa = PBXBuildFile; fileRef = 720B910C97D171B41F9FC261 /* bocw_weapons.json */; };
 		4D1F6A0C25E8B37F9A0C1D2E /* CachedImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2A7B1D36F9C4809B1D2E3F /* CachedImage.swift */; };
+		4D8F0F02E446083031525DE0 /* LockScreenSwitchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DDD7ECCE73925CBAB8B6E51 /* LockScreenSwitchTests.swift */; };
 		50ABA7D24D1C051E2996042A /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E7E53AF5B26DF707884D61 /* Components.swift */; };
 		515902E4FC12F771B0982C14 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE4BE3652110866D27D44F53 /* WidgetSnapshot.swift */; };
 		526CD7FDF12954A43CA48504 /* UnityAdsAdapter in Frameworks */ = {isa = PBXBuildFile; productRef = 3B4630512069BC35E2FFB348 /* UnityAdsAdapter */; };
@@ -206,6 +207,7 @@
 		138D08992F58AB543118D7C6 /* StreamOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamOverlayView.swift; sourceTree = "<group>"; };
 		168914AE193FC3A43CA6E617 /* es.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = es.lproj; sourceTree = "<group>"; };
 		1A7C3E9F2B4D5F6071829305 /* it.lproj */ = {isa = PBXFileReference; lastKnownFileType = folder; path = it.lproj; sourceTree = "<group>"; };
+		1DDD7ECCE73925CBAB8B6E51 /* LockScreenSwitchTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LockScreenSwitchTests.swift; sourceTree = "<group>"; };
 		1E0DF182AEC198D2D6539365 /* WeaponPeek.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeaponPeek.swift; sourceTree = "<group>"; };
 		1F0444E41EF781730B5B9B23 /* WidgetViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
 		1F4D4216871DE1E40B303C87 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
@@ -545,6 +547,7 @@
 				A2113858AE231E57620D9C91 /* stash_tile_r2c0.png */,
 				40871AED1E535DDB2165F9B9 /* stash_tile_r3c2.png */,
 				0E99897AFAD8B8C42566C95F /* stash_tile_r4c3.png */,
+				1DDD7ECCE73925CBAB8B6E51 /* LockScreenSwitchTests.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -868,6 +871,7 @@
 				A7C3E5F1B2D4068A9C1E3F53 /* LegacyImportTests.swift in Sources */,
 				1BCCA22573A93A1291A56BC6 /* HajinStashScanTests.swift in Sources */,
 				AFF910D8F380DA81A577C4B1 /* HajinStackCountTests.swift in Sources */,
+				4D8F0F02E446083031525DE0 /* LockScreenSwitchTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

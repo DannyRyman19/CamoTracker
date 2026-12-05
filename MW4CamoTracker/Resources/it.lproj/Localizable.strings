@@ -766,3 +766,23 @@
 "ct.filter.camos_to_earn" = "Camo da ottenere";
 "ct.whatsnew.filters.title" = "Trova il prossimo camo";
 "ct.whatsnew.filters.body" = "Nuovi filtri armi: Verso Oro, Verso Platino, Verso Harmonic Break, Quasi fatto e Non iniziate, un ordinamento per il camo più vicino e un menu Filtro più chiaro.";
+
+/* Lock Screen challenges: what it follows, the goal, switching and Mastery */
+"ct.live.source.pinned" = "Armi fissate";
+"ct.live.source.lastViewed" = "Ultima arma aperta";
+"ct.live.source.closest" = "Più vicina a una mimetica";
+"ct.live.source.byClass" = "Una classe alla volta";
+"ct.live.source.mastery" = "Maestria";
+"ct.live.goal" = "Passa oltre dopo";
+"ct.live.goal.camos" = "Tutte le mimetiche";
+"ct.live.goal.everything" = "Tutto";
+"ct.live.switch" = "Quando una è finita";
+"ct.live.switch.card" = "Mostra una scheda di completamento";
+"ct.live.switch.immediately" = "Passa subito oltre";
+"ct.live.mastery" = "Maestria";
+"ct.live.mastery.header" = "Sotto l’arma";
+"ct.live.mastery.rows" = "Nelle righe vuote";
+"ct.live.mastery.off" = "Disattivato";
+"ct.live.finished.camos" = "Tutte le mimetiche ottenute";
+"ct.live.finished.camo" = "%@ ottenuta";
+"widget.live.next_button" = "Avanti";
