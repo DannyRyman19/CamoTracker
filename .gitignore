@@ -50,3 +50,6 @@ MW4CamoTracker/fastlane/search-tiles/
 # App Review contact number. Kept out of git: deliver reads it from disk at
 # upload time, so it only needs to exist on the machine running the lane.
 MW4CamoTracker/fastlane/metadata/review_information/phone_number.txt
+
+# Python bytecode
+__pycache__/
