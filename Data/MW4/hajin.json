@@ -1,6 +1,6 @@
 {
- "version": "0.9.64",
- "updated": "2026-12-03",
+ "version": "0.9.66",
+ "updated": "2026-12-05",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -1564,7 +1564,7 @@
    "name": "Fire Station Storage",
    "x": 0.3196,
    "y": 0.8823,
-   "note": "A locked room players have reported, grid D8. Which key opens it isn't known yet. Roughly here: the exact door isn't pinned yet."
+   "note": "The door its key opens, grid D8. Roughly here: the exact door isn't pinned yet."
   },
   {
    "id": "k-coin-mining-den",
@@ -1724,7 +1724,7 @@
    "name": "Fire Station Storage",
    "x": 0.4827,
    "y": 0.4872,
-   "note": "A locked room players have reported, grid E4. Which key opens it isn't known yet."
+   "note": "The door its key opens, grid E4."
   },
   {
    "id": "k-police-station-armory-2",
@@ -4833,7 +4833,7 @@
     },
     {
      "title": "Medium Backpack",
-     "subtitle": "50 Synthetics, 5 Rigid Synthetics. One Secure Slot",
+     "subtitle": "Rare. 50 Synthetics, 5 Rigid Synthetics. One Secure Slot",
      "group": "Backpacks",
      "value": "Lv 2",
      "image": "https://camo-track.app/Images/DMZ/medium-backpack.png?v=1",
@@ -4865,7 +4865,7 @@
     },
     {
      "title": "Large Backpack",
-     "subtitle": "2 Nylon Laminate, 5 Structural Alloy, 10 Rigid Synthetics. Large, with a weapon slot and two Secure Slots",
+     "subtitle": "Legendary. 2 Nylon Laminate, 5 Structural Alloy, 10 Rigid Synthetics. Large, with a weapon slot and two Secure Slots",
      "group": "Backpacks",
      "value": "Find",
      "image": "https://camo-track.app/Images/DMZ/large-backpack.png?v=1",
@@ -5306,14 +5306,14 @@
     },
     {
      "title": "Survivor Box",
-     "subtitle": "Ultra. 1 SR-16 Bio Agent Sample, 2 Ballistic Fabric, 3 High-Tenacity Fibers. Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; one guide says the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead",
+     "subtitle": "Ultra. 1 SR-16 Bio Agent Sample, 2 Ballistic Fabric, 3 High-Tenacity Fibers. Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead (dmzcodex lists it too)",
      "group": "Gear",
      "value": "X01 printer",
      "item": "survivor-box"
     },
     {
      "title": "Staff Emergency Exfil Keycard",
-     "subtitle": "Epic. 2 CPU, 4 Printed Circuit Board, 8 Control Unit. Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. Cost from dmzcodex, not confirmed in game yet",
+     "subtitle": "Epic. 2 CPU, 4 Printed Circuit Board, 8 Control Unit. Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. The same recipe works at the FOB 3D Printer, where it costs 80 Electronics, 6 Printed Circuit Board and 10 Control Unit. Costs from dmzcodex, not confirmed in game yet",
      "group": "Gear",
      "value": "X01 printer",
      "item": "staff-emergency-exfil-keycard"
@@ -6719,7 +6719,7 @@
     },
     {
      "title": "Police Station Key",
-     "subtitle": "Comes in the Recon Equipment Kit (DMZ level 19). Reported to open the Police Station Armory in the basement of the Pyonghwa Village station, and some say the Revolution Dam one too",
+     "subtitle": "Uncommon. Comes in the Recon Equipment Kit (DMZ level 19). Reported to open the Police Station Armory in the basement of the Pyonghwa Village station, and some say the Revolution Dam one too",
      "item": "police-station-key"
     },
     {
@@ -6755,13 +6755,13 @@
     {
      "title": "Jin-Tae's Private Lounge",
      "value": "F4",
-     "subtitle": "The upper-floor lounge of the Heavenly Luck Casino: take the lobby elevator to the penthouse. Reported as a drop from Jin-Tae",
+     "subtitle": "Legendary. The upper-floor lounge of the Heavenly Luck Casino: take the lobby elevator to the penthouse. Reported as a drop from Jin-Tae",
      "item": "jin-taes-private-lounge"
     },
     {
      "title": "Gorani's Scout Overlook",
      "value": "D8",
-     "subtitle": "The Scout Overlook, reached from the Rice Mill roof, Imjin Farmland. Gorani sometimes drops it",
+     "subtitle": "Legendary. The Scout Overlook, reached from the Rice Mill roof, Imjin Farmland. Gorani sometimes drops it",
      "item": "goranis-scout-overlook"
     },
     {
@@ -6887,13 +6887,18 @@
     {
      "title": "Staff Emergency Exfil Keycard",
      "value": "X01",
-     "subtitle": "Epic. Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its X01 printer recipe is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab",
+     "subtitle": "Epic. Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its printer recipe, for the X01 and FOB printers, is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab",
      "item": "staff-emergency-exfil-keycard"
     },
     {
      "title": "Boathouse Key",
      "subtitle": "A mission key in Operation Fallen Ember: Colossus drops it in the warhead fight, and it opens the boathouse garage door for the boat escape. Its rarity and sell value aren't known yet",
      "item": "boathouse-key"
+    },
+    {
+     "title": "Fire Station Storage Key",
+     "subtitle": "Uncommon. Opens the Fire Station Storage room upstairs in a fire station: a brown single door by the stairs with the yellow-and-red striped wall. The key names the Cheongun Village, NuriGO and Imjin fire stations, and players have opened the first two. Look one floor up from the entrance: one was on the meeting-room table in Cheongun, another on a restroom sink in NuriGO. Players found Biomaterials and Synthetics in its yellow chemical cabinets",
+     "item": "fire-station-storage-key"
     }
    ]
   },
@@ -9415,7 +9420,8 @@
      "qty": 25
     }
    ],
-   "effect": "One armor plate"
+   "effect": "One armor plate",
+   "value": 500
   },
   {
    "id": "2-plate-armor-vest",
@@ -9434,7 +9440,8 @@
      "qty": 5
     }
    ],
-   "effect": "Two armor plates"
+   "effect": "Two armor plates",
+   "value": 1000
   },
   {
    "id": "2-plate-ballistic-gel-vest",
@@ -9506,7 +9513,8 @@
      "qty": 10
     }
    ],
-   "effect": "Three armor plates"
+   "effect": "Three armor plates",
+   "value": 5000
   },
   {
    "id": "3-plate-ballistic-gel-vest",
@@ -9578,7 +9586,8 @@
     }
    ],
    "effect": "New in Season 1. Four plate slots, and the third plate counts as one and a half",
-   "image": "https://camo-track.app/Images/DMZ/35-plate-armor-vest.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/35-plate-armor-vest.png?v=1",
+   "value": 15000
   },
   {
    "id": "advanced-uav",
@@ -9602,7 +9611,15 @@
     }
    ],
    "effect": "An orbital UAV that can't be shot down; shows which way enemies face. Disabled inside X01 since the 10 November update",
-   "image": "https://camo-track.app/Images/DMZ/advanced-uav.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/advanced-uav.png?v=1",
+   "value": 2500
+  },
+  {
+   "id": "agentic-targeting-core",
+   "name": "Agentic Targeting Core",
+   "kind": "Other",
+   "note": "The event item for Threat Briefing: Deathstalker. Shoot down the Deathstalker Commander, search the wreck for the core and extract with it. Its rarity and sell value aren't known yet",
+   "symbol": "cube.fill"
   },
   {
    "id": "air-base-access-card-multi-use",
@@ -9690,7 +9707,8 @@
     }
    ],
    "effect": "Refills ammo and equipment for you and your allies",
-   "image": "https://camo-track.app/Images/DMZ/ammo-box.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/ammo-box.png?v=1",
+   "value": 100
   },
   {
    "id": "animal-trial-records-r-4",
@@ -9753,7 +9771,8 @@
      "qty": 3
     }
    ],
-   "effect": "Armor plates for you and your squad"
+   "effect": "Armor plates for you and your squad",
+   "value": 300
   },
   {
    "id": "armor-plate",
@@ -9846,7 +9865,8 @@
      "qty": 15
     }
    ],
-   "effect": "Restores max health for 180 seconds after you're hurt"
+   "effect": "Restores max health for 180 seconds after you're hurt",
+   "value": 200
   },
   {
    "id": "bank-branch-vault-access",
@@ -10540,7 +10560,8 @@
     }
    ],
    "effect": "Fakes gunfire, movement and radar signatures",
-   "image": "https://camo-track.app/Images/DMZ/decoy-grenade.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/decoy-grenade.png?v=1",
+   "value": 50
   },
   {
    "id": "deep-vault-106-keycard",
@@ -10593,7 +10614,8 @@
     }
    ],
    "effect": "Revive downed operators instantly",
-   "note": "A reward from Operation Critical Extraction; DMZ level 67 gives one"
+   "note": "A reward from Operation Critical Extraction; DMZ level 67 gives one",
+   "value": 300
   },
   {
    "id": "degraded-execution-footage",
@@ -10788,7 +10810,8 @@
     }
    ],
    "effect": "Burrows into a surface before it blows",
-   "image": "https://camo-track.app/Images/DMZ/drill-charge.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/drill-charge.png?v=1",
+   "value": 100
   },
   {
    "id": "drone-motherboard",
@@ -10819,7 +10842,8 @@
     }
    ],
    "effect": "Protects you from radiation",
-   "image": "https://camo-track.app/Images/DMZ/durable-gas-mask.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/durable-gas-mask.png?v=1",
+   "value": 1000
   },
   {
    "id": "electronic-sensors",
@@ -11001,6 +11025,17 @@
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
   },
   {
+   "id": "fire-station-storage-key",
+   "name": "Fire Station Storage Key",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Uncommon",
+   "note": "Opens the Fire Station Storage room upstairs in a fire station: a brown single door by the stairs with the yellow-and-red striped wall. The key names the Cheongun Village, NuriGO and Imjin fire stations, and players have opened the first two. Look one floor up from the entrance: one was on the meeting-room table in Cheongun, another on a restroom sink in NuriGO. Players found Biomaterials and Synthetics in its yellow chemical cabinets",
+   "marker": "k-fire-station-storage-2",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1"
+  },
+  {
    "id": "flash",
    "name": "Flash",
    "kind": "Tacticals",
@@ -11017,7 +11052,8 @@
     }
    ],
    "effect": "A blinding flash that disorients anyone nearby",
-   "image": "https://camo-track.app/Images/DMZ/flash.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/flash.png?v=1",
+   "value": 100
   },
   {
    "id": "foreign-intelligence-targets",
@@ -11044,7 +11080,8 @@
     }
    ],
    "effect": "Shrapnel grenade",
-   "image": "https://camo-track.app/Images/DMZ/frag-grenade.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/frag-grenade.png?v=1",
+   "value": 100
   },
   {
    "id": "fulton-drop-marker",
@@ -11109,7 +11146,8 @@
     }
    ],
    "effect": "Protects you from radiation",
-   "image": "https://camo-track.app/Images/DMZ/gas-mask.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/gas-mask.png?v=1",
+   "value": 300
   },
   {
    "id": "gas-station-electrical-room",
@@ -11190,6 +11228,7 @@
    "name": "Gorani's Scout Overlook",
    "kind": "Key",
    "symbol": "key.fill",
+   "rarity": "Legendary",
    "note": "The Scout Overlook, reached from the Rice Mill roof, Imjin Farmland. Gorani sometimes drops it",
    "grid": "D8",
    "marker": "k-goranis-scout-overlook",
@@ -11377,7 +11416,8 @@
     "m6008",
     "m6017"
    ],
-   "image": "https://camo-track.app/Images/DMZ/high-tenacity-fibers.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/high-tenacity-fibers.png?v=1",
+   "value": 500
   },
   {
    "id": "hoesik-supply-room",
@@ -11535,6 +11575,7 @@
    "name": "Jin-Tae's Private Lounge",
    "kind": "Key",
    "symbol": "key.fill",
+   "rarity": "Legendary",
    "note": "The upper-floor lounge of the Heavenly Luck Casino: take the lobby elevator to the penthouse. Reported as a drop from Jin-Tae",
    "grid": "F4",
    "marker": "k-jin-taes-private-lounge",
@@ -11565,6 +11606,7 @@
    "name": "Large Backpack",
    "image": "https://camo-track.app/Images/DMZ/large-backpack.png?v=1",
    "kind": "Backpacks",
+   "rarity": "Legendary",
    "unlock": "Find the recipe in Hajin and extract with it",
    "blueprint": true,
    "cost": [
@@ -11795,6 +11837,7 @@
    "name": "Medium Backpack",
    "image": "https://camo-track.app/Images/DMZ/medium-backpack.png?v=1",
    "kind": "Backpacks",
+   "rarity": "Rare",
    "unlock": "Reach DMZ level 2",
    "cost": [
     {
@@ -11806,7 +11849,8 @@
      "qty": 5
     }
    ],
-   "effect": "One Secure Slot"
+   "effect": "One Secure Slot",
+   "value": 1000
   },
   {
    "id": "medium-scavenger-backpack",
@@ -11830,7 +11874,8 @@
      "qty": 10
     }
    ],
-   "effect": "Two Secure Slots and room for more resources"
+   "effect": "Two Secure Slots and room for more resources",
+   "value": 2500
   },
   {
    "id": "medium-secure-backpack",
@@ -11878,7 +11923,8 @@
      "qty": 10
     }
    ],
-   "effect": "A weapon slot and one Secure Slot"
+   "effect": "A weapon slot and one Secure Slot",
+   "value": 2500
   },
   {
    "id": "medkit",
@@ -12127,6 +12173,7 @@
    "id": "onyx-dog-tag",
    "name": "Onyx Dog Tag",
    "kind": "Valuable",
+   "rarity": "Ultra",
    "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case",
    "image": "https://camo-track.app/Images/DMZ/onyx-dog-tag.png?v=1"
   },
@@ -12198,6 +12245,7 @@
    "name": "Police Station Key",
    "kind": "Key",
    "symbol": "key.fill",
+   "rarity": "Uncommon",
    "note": "Comes in the Recon Equipment Kit (DMZ level 19). Reported to open the Police Station Armory in the basement of the Pyonghwa Village station, and some say the Revolution Dam one too",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/police-station-key.png?v=1"
@@ -12255,7 +12303,8 @@
    "found": "Mainly the Haneul Nuclear Reactor and electrical substations",
    "foundPlaces": [
     "m6012"
-   ]
+   ],
+   "value": 1500
   },
   {
    "id": "printed-circuit-board",
@@ -12356,7 +12405,8 @@
      "qty": 3
     }
    ],
-   "effect": "Cuts the effects of radiation for a minute"
+   "effect": "Cuts the effects of radiation for a minute",
+   "value": 100
   },
   {
    "id": "radiation-gear",
@@ -12522,7 +12572,8 @@
     }
    ],
    "effect": "Remote drone that marks enemies, by hand or automatically",
-   "image": "https://camo-track.app/Images/DMZ/recon-drone.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/recon-drone.png?v=1",
+   "value": 300
   },
   {
    "id": "regional-combat-notes",
@@ -12602,7 +12653,8 @@
     }
    ],
    "effect": "A placeable shield to hold a position",
-   "image": "https://camo-track.app/Images/DMZ/riot-shield.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/riot-shield.png?v=1",
+   "value": 100
   },
   {
    "id": "rozes-dog-tag",
@@ -12652,7 +12704,8 @@
    "rarity": "Legendary",
    "kind": "Ingredient",
    "note": "Survivor Box (X01). Reported loose on the lab table in Deep Vault Room 406 in X01, though not every match. Some guides also list it as an X01 orders page reward; others say it isn't",
-   "image": "https://camo-track.app/Images/DMZ/sr-16-bio-agent-sample.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/sr-16-bio-agent-sample.png?v=1",
+   "value": 4500
   },
   {
    "id": "sanctioned-assassination-list",
@@ -12689,7 +12742,8 @@
     }
    ],
    "effect": "Proximity alarm that flashes enemies nearby",
-   "image": "https://camo-track.app/Images/DMZ/screamer-mine.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/screamer-mine.png?v=1",
+   "value": 50
   },
   {
    "id": "secure-scavenger-backpack",
@@ -12732,7 +12786,8 @@
      "qty": 15
     }
    ],
-   "effect": "Hides you from radar, marking and thermal"
+   "effect": "Hides you from radar, marking and thermal",
+   "value": 100
   },
   {
    "id": "seeker-drone",
@@ -12775,7 +12830,8 @@
      "qty": 3
     }
    ],
-   "effect": "Revive yourself when you're downed"
+   "effect": "Revive yourself when you're downed",
+   "value": 2500
   },
   {
    "id": "semtex",
@@ -12868,7 +12924,8 @@
      "qty": 25
     }
    ],
-   "effect": "Small, with limited space"
+   "effect": "Small, with limited space",
+   "value": 500
   },
   {
    "id": "small-secure-backpack",
@@ -12923,7 +12980,8 @@
      "qty": 3
     }
    ],
-   "effect": "Unlimited stamina, better movement and faster reloads for 60 seconds"
+   "effect": "Unlimited stamina, better movement and faster reloads for 60 seconds",
+   "value": 100
   },
   {
    "id": "smoke-grenade",
@@ -12942,7 +13000,8 @@
      "qty": 10
     }
    ],
-   "effect": "Smoke that blocks sight and automated targeting"
+   "effect": "Smoke that blocks sight and automated targeting",
+   "value": 50
   },
   {
    "id": "smoke-wall",
@@ -12981,7 +13040,8 @@
      "qty": 10
     }
    ],
-   "effect": "Launches up and scans the area for enemies"
+   "effect": "Launches up and scans the area for enemies",
+   "value": 50
   },
   {
    "id": "south-block-armory",
@@ -13030,7 +13090,8 @@
     }
    ],
    "effect": "Spot and mark enemies nearby",
-   "image": "https://camo-track.app/Images/DMZ/spotter-scope.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/spotter-scope.png?v=1",
+   "value": 100
   },
   {
    "id": "stabilized-reagents",
@@ -13075,9 +13136,9 @@
      "qty": 8
     }
    ],
-   "effect": "Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. Cost from dmzcodex, not confirmed in game yet",
+   "effect": "Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. The same recipe works at the FOB 3D Printer, where it costs 80 Electronics, 6 Printed Circuit Board and 10 Control Unit. Costs from dmzcodex, not confirmed in game yet",
    "symbol": "key.fill",
-   "note": "Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its X01 printer recipe is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab",
+   "note": "Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its printer recipe, for the X01 and FOB printers, is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab",
    "grid": "X01",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/vault-armory.png?v=1"
@@ -13278,7 +13339,8 @@
      "qty": 15
     }
    ],
-   "effect": "Starts health regen, refreshes Tactical Sprint, eases flash and stun"
+   "effect": "Starts health regen, refreshes Tactical Sprint, eases flash and stun",
+   "value": 200
   },
   {
    "id": "stock-rod",
@@ -13355,7 +13417,7 @@
      "qty": 3
     }
    ],
-   "effect": "Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; one guide says the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead",
+   "effect": "Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead (dmzcodex lists it too)",
    "value": 3000,
    "found": "A rare find in weapons lockers and Lieutenant crates",
    "note": "Its card says it deploys survival items for you and your teammates; the exact contents aren't listed yet. A recipe for it can be found too",
@@ -13393,7 +13455,8 @@
    "rarity": "Legendary",
    "note": "One of the four parts that repair the tank in the Chang-san Air Base Tank Depot; fit them at the back of the tank",
    "found": "Guides place it on the north side of Chang-san Air Base, near the fuel tanks and the hangar entrance, on rooftops, shelves and in building corners. The spot changes between deployments",
-   "image": "https://camo-track.app/Images/DMZ/tank-water-pump.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/tank-water-pump.png?v=1",
+   "value": 100
   },
   {
    "id": "tempered-armor-vest",
@@ -13585,7 +13648,8 @@
      "qty": 25
     }
    ],
-   "effect": "Retrievable; kills unarmored targets and on headshots"
+   "effect": "Retrievable; kills unarmored targets and on headshots",
+   "value": 100
   },
   {
    "id": "traindepot-storage-room",
@@ -13618,7 +13682,8 @@
     }
    ],
    "effect": "Thrown trap; several link into a network",
-   "image": "https://camo-track.app/Images/DMZ/trip-wire.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/trip-wire.png?v=1",
+   "value": 200
   },
   {
    "id": "trophy-system",
@@ -13685,7 +13750,8 @@
     }
    ],
    "effect": "Shows enemies on the minimap. Disabled inside X01 since the 10 November update",
-   "image": "https://camo-track.app/Images/DMZ/uav.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/uav.png?v=1",
+   "value": 1000
   },
   {
    "id": "uncommon-ingredient-printing",
