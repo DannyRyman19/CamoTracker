@@ -46,7 +46,7 @@ RES = ROOT / "MW4CamoTracker" / "Resources"
 SITE = "https://camo-track.app/"
 VERSION = "1.0.1"
 # A game whose files have moved on since
-VERSIONS = {"mw19": "1.0.2", "bocw": "1.0.2", "vanguard": "1.0.2", "bo4": "1.0.2", "bo3": "1.0.2"}
+VERSIONS = {"mw19": "1.0.2", "bocw": "1.0.2", "vanguard": "1.0.2", "bo4": "1.0.3", "bo3": "1.0.2"}
 # Gun pictures since cut out of their backgrounds (Tools/games/cut_out_guns.swift):
 # a new link, so an app that has the old picture fetches the new one
 RECUT = ("/Images/Guns/Vanguard/", "/Images/Guns/BOCW/")
@@ -992,7 +992,7 @@ BO4 = [
     ("Pistols", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Longshot"), 12, [
         ("Strife", "strife", True, ALL), ("RK 7 Garrison", "rk-7-garrison", True, ALL), ("Mozu", "mozu", True, ALL),
         ("Welling", "welling", True, (ZM,), "A Zombies weapon."),
-        ("KAP 45", "kap-45", False, ALL, "Added in a 2019 event.")]),
+        ("KAP 45", "kap-45", False, ALL, "Added in the Barbarians event (January 2019).")]),
     ("Shotguns", ("Get {0} one-hit kills.", HEADSHOT_LADDER), BO4_GUN_TECH("Revenge"), 12, [
         ("MOG 12", "mog-12", True, ALL), ("SG12", "sg12", True, ALL),
         ("M1897 Trebuchet", "m1897-trebuchet", True, (ZM,), "A Zombies weapon."),
@@ -1056,13 +1056,21 @@ def bo4():
         classes.append({"name": class_name, "weapons": entries})
     assert sum(1 for c in classes for w in c["weapons"] if w["launch"] and MP in w["modes"]) == 27
 
-    def steps():
+    def steps(by_class=None, needed=None):
+        diamond = {"name": "Diamond", "unlock": "category", "colors": ["#BFE6FF", "#FFFFFF", "#6FA8D6"], "image": camo_image("Diamond")}
+        dark = {"name": "Dark Matter", "unlock": "mode", "colors": ["#2A0A4A", "#B45CFF", "#0B0B14"], "image": camo_image("Dark Matter")}
+        if by_class:
+            diamond["neededByClass"] = by_class
+            dark["needed"] = needed
         return {"own": True, "steps": [
-            {"name": "Gold", "unlock": "weapon", "colors": GOLD, "image": camo_image("Gold")},
-            {"name": "Diamond", "unlock": "category", "colors": ["#BFE6FF", "#FFFFFF", "#6FA8D6"], "image": camo_image("Diamond")},
-            {"name": "Dark Matter", "unlock": "mode", "colors": ["#2A0A4A", "#B45CFF", "#0B0B14"], "image": camo_image("Dark Matter")},
-        ]}
-    emit("bo4", {"modes": {MP: steps(), ZM: steps(), BLK: steps()}}, classes)
+            {"name": "Gold", "unlock": "weapon", "colors": GOLD, "image": camo_image("Gold")}, diamond, dark]}
+    # Blackout's camos came on 31 January 2019, and its Mastery counts the
+    # 33 guns it had then (a guide's breakdown, 7 x 270 Paint Cans for the
+    # Assault Rifles...): the launch guns, the Grav, and the SWAT RFT, Daemon
+    # 3XB and KAP 45 added since. Later guns aren't needed.
+    blackout = {"Assault Rifles": 7, "SMGs": 7, "Tactical Rifles": 4, "LMGs": 4, "Sniper Rifles": 4,
+                "Pistols": 4, "Shotguns": 2, "Launchers": 1}
+    emit("bo4", {"modes": {MP: steps(), ZM: steps(), BLK: steps(blackout, sum(blackout.values()))}}, classes)
 
 
 def main():

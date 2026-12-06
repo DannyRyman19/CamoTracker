@@ -1,5 +1,5 @@
 {
- "version": "1.0.2",
+ "version": "1.0.3",
  "mode": "blackout",
  "completionist": {
   "steps": [
@@ -27,12 +27,12 @@
     ],
     "imageURL": "https://camo-track.app/Images/Camos/BO4/diamond.png",
     "neededByCategory": {
-     "0": 5,
-     "1": 6,
+     "0": 7,
+     "1": 7,
      "2": 4,
      "3": 4,
      "4": 4,
-     "5": 3,
+     "5": 4,
      "6": 2,
      "7": 1
     }
@@ -48,7 +48,7 @@
      "#0B0B14"
     ],
     "imageURL": "https://camo-track.app/Images/Camos/BO4/dark-matter.png",
-    "needed": 29
+    "needed": 33
    }
   ],
   "final": {

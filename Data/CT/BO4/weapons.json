@@ -1,5 +1,5 @@
 {
- "version": "1.0.2",
+ "version": "1.0.3",
  "baseWeaponCount": 36,
  "weaponPrestige": [],
  "prestigeCamos": [],
@@ -575,7 +575,7 @@
      },
      "maxLevel": 12,
      "unlockRequirement": {
-      "en": "Added in a 2019 event."
+      "en": "Added in the Barbarians event (January 2019)."
      },
      "imageURL": "https://camo-track.app/Images/BO4/kap-45.png",
      "acquiredBy": "challenge"
