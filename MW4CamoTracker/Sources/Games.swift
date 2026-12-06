@@ -100,6 +100,10 @@ struct GameMode: Codable, Hashable {
     /// modes track different guns (MW3's MWII tabs have the MWII weapons
     /// only). Absent: every class.
     var categories: [Int]? = nil
+    /// `true`: the mode shows only the weapons its file lists (Black Ops 4's
+    /// Zombies has guns Multiplayer hasn't, and the other way round). Absent:
+    /// every weapon of its classes.
+    var ownWeapons: Bool? = nil
 
     static func == (a: GameMode, b: GameMode) -> Bool { a.id == b.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }

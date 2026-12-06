@@ -1180,6 +1180,7 @@ struct ObjectiveWindowTests {
     /// Rally Point only in Warzone.
     @MainActor @Test func objectivesSayWhichModesTheyreIn() throws {
         let mw4 = GameRegistry.game("mw4") ?? GameRegistry.fallback
+        GameRegistry.current = mw4
         let suite = "objective-scope-\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
@@ -1483,5 +1484,42 @@ struct OlderGamesTests {
             let camos = model.camos(weaponId: weapon.weaponId, mode: "zombies")
             #expect(camos.allSatisfy { model.isCamoAvailable(mode: "zombies", weaponId: weapon.weaponId, camo: $0) }, "\(id)")
         }
+    }
+
+    /// Black Ops III: Dark Matter is the 31 launch weapons; Zombies' four
+    /// kill camos sit on the weapon's page outside the chain.
+    @MainActor @Test func blackOpsIIIDarkMatterIsTheLaunchWeapons() throws {
+        let model = try model("bo3")
+        let mode = "multiplayer"
+        #expect(model.stepCount(mode: mode) == 3)
+        #expect(model.baseWeaponCount == 31)
+        #expect(model.completionistModeGateProgress(mode: mode, step: 2).total == 31)
+        let kuda = try #require(model.catalog?.categories.first?.weapons.first)
+        #expect(model.camos(weaponId: kuda.weaponId, mode: mode).count == 14)
+        let zombies = model.allCamos(weaponId: kuda.weaponId, mode: mode).filter { $0.extra == true }
+        #expect(zombies.map { $0.name.resolved() } == ["Contagious", "Fear", "WMD", "Red Hex"])
+        // One running count of Zombies kills: 250 is Contagious and Fear
+        model.setCamoAmount(mode: mode, weaponId: kuda.weaponId, camo: zombies[0], amount: 250)
+        #expect(zombies.map { model.isCamoComplete(mode: mode, weaponId: kuda.weaponId, camo: $0) } == [true, true, false, false])
+        // Six launch SMGs make Diamond; the Black Market ones aren't needed
+        let smgs = try #require(model.catalog?.categories.first)
+        #expect(model.completionistCategoryGateProgress(smgs, mode: mode, step: 1).total == 6)
+    }
+
+    /// Black Ops 4: each mode lists its own guns.
+    @MainActor @Test func blackOps4ModesHaveTheirOwnWeapons() throws {
+        let model = try model("bo4")
+        let names = { (mode: String) in Set(model.weapons(mode: mode).map { $0.name.resolved() }) }
+        let mp = names("multiplayer"), zm = names("zombies"), blk = names("blackout")
+        #expect(mp.contains("Combat Knife") && !mp.contains("Hitchcock M9"))
+        #expect(zm.contains("Hitchcock M9") && zm.contains("Bowie Knife") && !zm.contains("Combat Knife"))
+        #expect(blk.contains("MP-40") && !blk.contains("Escargot") && !blk.contains("Combat Knife"))
+        #expect(model.launchRoster(mode: "multiplayer") == 27)
+        #expect(model.completionistModeGateProgress(mode: "multiplayer", step: 2).total == 27)
+        // Blackout's camos are bought in any order
+        let icr = try #require(model.weapons(mode: "blackout").first)
+        let camos = model.camos(weaponId: icr.weaponId, mode: "blackout")
+        #expect(camos.count == 14)
+        #expect(camos.allSatisfy { model.isCamoAvailable(mode: "blackout", weaponId: icr.weaponId, camo: $0) })
     }
 }

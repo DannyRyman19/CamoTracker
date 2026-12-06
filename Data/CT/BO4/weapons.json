@@ -1,0 +1,734 @@
+{
+ "version": "1.0.1",
+ "baseWeaponCount": 36,
+ "weaponPrestige": [],
+ "prestigeCamos": [],
+ "_note": "Built from the first trackers' lists by Tools/games/convert_classic.py.",
+ "categories": [
+  {
+   "categoryId": 0,
+   "name": {
+    "en": "Assault Rifles"
+   },
+   "weapons": [
+    {
+     "weaponId": 0,
+     "name": {
+      "en": "ICR-7"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/icr-7.png"
+    },
+    {
+     "weaponId": 1,
+     "name": {
+      "en": "Maddox RFB"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/maddox-rfb.png"
+    },
+    {
+     "weaponId": 2,
+     "name": {
+      "en": "KN-57"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/kn-57.png"
+    },
+    {
+     "weaponId": 3,
+     "name": {
+      "en": "Rampart 17"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/rampart-17.png"
+    },
+    {
+     "weaponId": 4,
+     "name": {
+      "en": "VAPR-XKG"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/vapr-xkg.png"
+    },
+    {
+     "weaponId": 5,
+     "name": {
+      "en": "Hitchcock M9"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "A Zombies weapon."
+     },
+     "imageURL": null,
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 36,
+     "name": {
+      "en": "Grav"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "In Blackout from launch; Zombies from January 2019; Multiplayer from June 2019."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/grav.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 37,
+     "name": {
+      "en": "SWAT RFT"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Added in Operation Absolute Zero (December 2018)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/swat-rft.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 38,
+     "name": {
+      "en": "Peacekeeper MK2"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "From the Black Market (June 2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/peacekeeper-mk2.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 39,
+     "name": {
+      "en": "AN-94"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Added in Operation Dark Divide (September 2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/an-94.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 40,
+     "name": {
+      "en": "DoubleCross"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Added in Operation Dark Divide (September 2019)."
+     },
+     "imageURL": null,
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 1,
+   "name": {
+    "en": "SMGs"
+   },
+   "weapons": [
+    {
+     "weaponId": 6,
+     "name": {
+      "en": "MX9"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/mx9.png"
+    },
+    {
+     "weaponId": 7,
+     "name": {
+      "en": "Spitfire"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/spitfire.png"
+    },
+    {
+     "weaponId": 8,
+     "name": {
+      "en": "Saug 9mm"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/saug-9mm.png"
+    },
+    {
+     "weaponId": 9,
+     "name": {
+      "en": "GKS"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/gks.png"
+    },
+    {
+     "weaponId": 10,
+     "name": {
+      "en": "Cordite"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/cordite.png"
+    },
+    {
+     "weaponId": 11,
+     "name": {
+      "en": "Escargot"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "A Zombies weapon."
+     },
+     "imageURL": null,
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 12,
+     "name": {
+      "en": "M1927"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "A Zombies weapon."
+     },
+     "imageURL": null,
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 13,
+     "name": {
+      "en": "MP-40"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "A Zombies and Blackout weapon."
+     },
+     "imageURL": null,
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 41,
+     "name": {
+      "en": "Daemon 3XB"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Added in Operation Absolute Zero (December 2018)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/daemon-3xb.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 42,
+     "name": {
+      "en": "Switchblade X9"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Added in Operation Grand Heist (2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/switchblade-x9.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 43,
+     "name": {
+      "en": "VMP"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Added in Operation Dark Divide (September 2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/vmp.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 44,
+     "name": {
+      "en": "MicroMG 9mm"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Added in Operation Dark Divide (September 2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/micromg-9mm.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 2,
+   "name": {
+    "en": "Tactical Rifles"
+   },
+   "weapons": [
+    {
+     "weaponId": 14,
+     "name": {
+      "en": "Swordfish"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/swordfish.png"
+    },
+    {
+     "weaponId": 15,
+     "name": {
+      "en": "ABR 223"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/abr-223.png"
+    },
+    {
+     "weaponId": 16,
+     "name": {
+      "en": "Auger DMR"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/auger-dmr.png"
+    },
+    {
+     "weaponId": 17,
+     "name": {
+      "en": "Essex Model 07"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "A Zombies and Blackout weapon."
+     },
+     "imageURL": null,
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 45,
+     "name": {
+      "en": "S6 Stingray"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "From the Black Market (June 2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/s6-stingray.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 46,
+     "name": {
+      "en": "M16"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Added in Operation Apocalypse Z (2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/m16.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 3,
+   "name": {
+    "en": "LMGs"
+   },
+   "weapons": [
+    {
+     "weaponId": 18,
+     "name": {
+      "en": "Titan"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/titan.png"
+    },
+    {
+     "weaponId": 19,
+     "name": {
+      "en": "Hades"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/hades.png"
+    },
+    {
+     "weaponId": 20,
+     "name": {
+      "en": "VKM 750"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/vkm-750.png"
+    },
+    {
+     "weaponId": 21,
+     "name": {
+      "en": "Zweihänder"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "A Zombies and Blackout weapon."
+     },
+     "imageURL": null,
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 47,
+     "name": {
+      "en": "Tigershark"
+     },
+     "maxLevel": 17,
+     "unlockRequirement": {
+      "en": "Added in Operation Spectre Rising (April 2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/tigershark.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 4,
+   "name": {
+    "en": "Sniper Rifles"
+   },
+   "weapons": [
+    {
+     "weaponId": 22,
+     "name": {
+      "en": "Paladin HB50"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/paladin-hb50.png"
+    },
+    {
+     "weaponId": 23,
+     "name": {
+      "en": "Koshka"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/koshka.png"
+    },
+    {
+     "weaponId": 24,
+     "name": {
+      "en": "Outlaw"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/outlaw.png"
+    },
+    {
+     "weaponId": 25,
+     "name": {
+      "en": "SDM"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/sdm.png"
+    },
+    {
+     "weaponId": 48,
+     "name": {
+      "en": "Vendetta"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "From the Contraband stream (June 2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/vendetta.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 49,
+     "name": {
+      "en": "Locus"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "From the Black Market (June 2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/locus.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 50,
+     "name": {
+      "en": "Havelina AA50"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Added in Operation Apocalypse Z (2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/havelina-aa50.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 5,
+   "name": {
+    "en": "Pistols"
+   },
+   "weapons": [
+    {
+     "weaponId": 26,
+     "name": {
+      "en": "Strife"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/strife.png"
+    },
+    {
+     "weaponId": 27,
+     "name": {
+      "en": "RK 7 Garrison"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/rk-7-garrison.png"
+    },
+    {
+     "weaponId": 28,
+     "name": {
+      "en": "Mozu"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/mozu.png"
+    },
+    {
+     "weaponId": 29,
+     "name": {
+      "en": "Welling"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "A Zombies weapon."
+     },
+     "imageURL": null,
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 51,
+     "name": {
+      "en": "KAP 45"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Added in a 2019 event."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/kap-45.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 6,
+   "name": {
+    "en": "Shotguns"
+   },
+   "weapons": [
+    {
+     "weaponId": 30,
+     "name": {
+      "en": "MOG 12"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/mog-12.png"
+    },
+    {
+     "weaponId": 31,
+     "name": {
+      "en": "SG12"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/sg12.png"
+    },
+    {
+     "weaponId": 32,
+     "name": {
+      "en": "M1897 Trebuchet"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "A Zombies weapon."
+     },
+     "imageURL": null,
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 52,
+     "name": {
+      "en": "Rampage"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Added in Operation Grand Heist (2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/rampage.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 53,
+     "name": {
+      "en": "Argus"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Added in Operation Apocalypse Z (July 2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/argus.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 7,
+   "name": {
+    "en": "Launchers"
+   },
+   "weapons": [
+    {
+     "weaponId": 33,
+     "name": {
+      "en": "Hellion Salvo"
+     },
+     "maxLevel": 5,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/hellion-salvo.png"
+    }
+   ]
+  },
+  {
+   "categoryId": 8,
+   "name": {
+    "en": "Specials"
+   },
+   "weapons": [
+    {
+     "weaponId": 54,
+     "name": {
+      "en": "Ballistic Knife"
+     },
+     "maxLevel": 5,
+     "unlockRequirement": {
+      "en": "From the Black Market (June 2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/ballistic-knife.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 55,
+     "name": {
+      "en": "Reaver C86"
+     },
+     "maxLevel": 5,
+     "unlockRequirement": {
+      "en": "Added in Operation Apocalypse Z (July 2019)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO4/reaver-c86.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 9,
+   "name": {
+    "en": "Melee"
+   },
+   "weapons": [
+    {
+     "weaponId": 34,
+     "name": {
+      "en": "Combat Knife"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "Available at launch."
+     },
+     "imageURL": null
+    },
+    {
+     "weaponId": 35,
+     "name": {
+      "en": "Bowie Knife"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "A Zombies weapon."
+     },
+     "imageURL": null,
+     "acquiredBy": "challenge"
+    }
+   ]
+  }
+ ]
+}

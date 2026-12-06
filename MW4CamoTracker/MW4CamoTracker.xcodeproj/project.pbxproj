@@ -78,6 +78,7 @@
 		82BA36D62555CC5C2819F760 /* vanguard_weapons.json in Resources */ = {isa = PBXBuildFile; fileRef = 4E01981BCDB49695E8EAEE5B /* vanguard_weapons.json */; };
 		83906DC00248DAED05AA3B39 /* FontLicences.txt in Resources */ = {isa = PBXBuildFile; fileRef = F73CE58EC80C0607A48BE095 /* FontLicences.txt */; };
 		848EAB652CE9C43C266F3F86 /* bo3_multiplayer.json in Resources */ = {isa = PBXBuildFile; fileRef = A3B8178D424125C562D85F78 /* bo3_multiplayer.json */; };
+		85DB925E9502BA3EB3602D2C /* bo4_multiplayer.json in Resources */ = {isa = PBXBuildFile; fileRef = E8EA8B4246CF41761B7B5303 /* bo4_multiplayer.json */; };
 		8BBCDAC269D29D4792A3AF9F /* WidgetSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE4427FBEDC7A7333BC088B7 /* WidgetSync.swift */; };
 		8BCCEBEA150DD9C2F3578DD1 /* HajinKeepSell.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCBB9591FAB4D463BFB6C38B /* HajinKeepSell.swift */; };
 		8D12F45D7BC27C1E9F3E1453 /* PremiumShowcase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B8D0F1E5FD04AD60667504C /* PremiumShowcase.swift */; };
@@ -142,12 +143,15 @@
 		DD8DA57611E4F76BB696DC1B /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE4BE3652110866D27D44F53 /* WidgetSnapshot.swift */; };
 		DEB65782F8907846529AFAB8 /* DataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1007D568D6EF400D6F8D97AB /* DataService.swift */; };
 		E041B76B185C5A1BE6F5D88F /* ChallengeActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D310B21C66B1AF17382EDBDC /* ChallengeActivity.swift */; };
+		E0F990B30FECD2BA6EB99986 /* bo4_zombies.json in Resources */ = {isa = PBXBuildFile; fileRef = C5EE913547EF01DF07CC2565 /* bo4_zombies.json */; };
 		E3B50F5B10BB841C54A0B0C0 /* games.json in Resources */ = {isa = PBXBuildFile; fileRef = 2A712475A599F815D28E68B4 /* games.json */; };
 		E4F159CCFEE9066C7A6B3223 /* HajinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65827CB775F1AFB05F6AD6C5 /* HajinView.swift */; };
 		E5D372300D33ED536E72212F /* HitmarkerText-VF.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E975DF91221439A0FB9F43A5 /* HitmarkerText-VF.ttf */; };
 		E5D477BF08C34A7DEE0B4C11 /* stash_tile_r2c0.png in Resources */ = {isa = PBXBuildFile; fileRef = A2113858AE231E57620D9C91 /* stash_tile_r2c0.png */; };
+		E67C4F08B5499B1B1F56DF30 /* bo4_weapons.json in Resources */ = {isa = PBXBuildFile; fileRef = CA23D06D1B08FA22160A767D /* bo4_weapons.json */; };
 		EA76D1EE791EC486AE90AD08 /* fr.lproj in Resources */ = {isa = PBXBuildFile; fileRef = A2E8CFFC9E147140CB22B860 /* fr.lproj */; };
 		EC29B5F9DA1BE7DC28872A37 /* ChallengeActivityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDE28F966F7BF0B48FDD6EAD /* ChallengeActivityViews.swift */; };
+		EE95CEBD2B594FA9A980CAAA /* bo4_blackout.json in Resources */ = {isa = PBXBuildFile; fileRef = D6148F94C4615524AE89EB8C /* bo4_blackout.json */; };
 		F007641376295D2DE45C6967 /* HajinTraitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD87D3E1EB0474E855A5E907 /* HajinTraitsView.swift */; };
 		F0FB59FF43BBA24C81F03496 /* bocw_zombies.json in Resources */ = {isa = PBXBuildFile; fileRef = 4FADAF2EA0D2330FD399B364 /* bocw_zombies.json */; };
 		F1550EE1FB888BA5AC98EA81 /* vanguard_zombies.json in Resources */ = {isa = PBXBuildFile; fileRef = 4558437E3322FB724AE36FF3 /* vanguard_zombies.json */; };
@@ -318,10 +322,13 @@
 		C2F78A30DF2A4DDBB022744E /* BackgroundRefreshCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundRefreshCoordinator.swift; sourceTree = "<group>"; };
 		C38D62716173086722580420 /* hajin_map.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = hajin_map.jpg; sourceTree = "<group>"; };
 		C3D5E7F9A1B2C4D6E8F0A1B2 /* MasteryTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasteryTabView.swift; sourceTree = "<group>"; };
+		C5EE913547EF01DF07CC2565 /* bo4_zombies.json */ = {isa = PBXFileReference; includeInIndex = 1; path = bo4_zombies.json; sourceTree = "<group>"; };
+		CA23D06D1B08FA22160A767D /* bo4_weapons.json */ = {isa = PBXFileReference; includeInIndex = 1; path = bo4_weapons.json; sourceTree = "<group>"; };
 		CE4BE3652110866D27D44F53 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
 		D100DFDB389467E961D75B94 /* HajinStashGrid.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HajinStashGrid.swift; sourceTree = "<group>"; };
 		D2545F0D6D707B0DFE010A2F /* MW4Widgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MW4Widgets.swift; sourceTree = "<group>"; };
 		D310B21C66B1AF17382EDBDC /* ChallengeActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ChallengeActivity.swift; sourceTree = "<group>"; };
+		D6148F94C4615524AE89EB8C /* bo4_blackout.json */ = {isa = PBXFileReference; includeInIndex = 1; path = bo4_blackout.json; sourceTree = "<group>"; };
 		D6D4CDA89124982F18FDAA90 /* multiplayer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = multiplayer.json; sourceTree = "<group>"; };
 		D6E7536352C6CFE7747A9B9F /* mw3_weapons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = mw3_weapons.json; sourceTree = "<group>"; };
 		D712A377EABACE253BE27F61 /* ItemListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemListView.swift; sourceTree = "<group>"; };
@@ -336,6 +343,7 @@
 		E2E50AE42F063B3CFE85D63E /* en.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = en.lproj; sourceTree = "<group>"; };
 		E5536CDF5268FB7F359C59A0 /* bocw_multiplayer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = bocw_multiplayer.json; sourceTree = "<group>"; };
 		E63CAA2281D717492836A497 /* MW4CamoTrackerWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MW4CamoTrackerWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E8EA8B4246CF41761B7B5303 /* bo4_multiplayer.json */ = {isa = PBXFileReference; includeInIndex = 1; path = bo4_multiplayer.json; sourceTree = "<group>"; };
 		E975DF91221439A0FB9F43A5 /* HitmarkerText-VF.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "HitmarkerText-VF.ttf"; sourceTree = "<group>"; };
 		ECE376FB912D5E08B09A2AA8 /* MW4CamoTracker.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = MW4CamoTracker.entitlements; sourceTree = "<group>"; };
 		EDEE27C592D138C3C06DF454 /* bo2_multiplayer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = bo2_multiplayer.json; sourceTree = "<group>"; };
@@ -427,6 +435,10 @@
 				71B567DA50280AD4B947CE4C /* PrivacyInfo.xcprivacy */,
 				8F0C16C9E5A7A0A89D69CF83 /* bo3_weapons.json */,
 				A3B8178D424125C562D85F78 /* bo3_multiplayer.json */,
+				CA23D06D1B08FA22160A767D /* bo4_weapons.json */,
+				E8EA8B4246CF41761B7B5303 /* bo4_multiplayer.json */,
+				C5EE913547EF01DF07CC2565 /* bo4_zombies.json */,
+				D6148F94C4615524AE89EB8C /* bo4_blackout.json */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -777,6 +789,10 @@
 				6AB4A9029D4D7D0A1E13EB65 /* PrivacyInfo.xcprivacy in Resources */,
 				0A25784DFEA81C06007F6F30 /* bo3_weapons.json in Resources */,
 				848EAB652CE9C43C266F3F86 /* bo3_multiplayer.json in Resources */,
+				E67C4F08B5499B1B1F56DF30 /* bo4_weapons.json in Resources */,
+				85DB925E9502BA3EB3602D2C /* bo4_multiplayer.json in Resources */,
+				E0F990B30FECD2BA6EB99986 /* bo4_zombies.json in Resources */,
+				EE95CEBD2B594FA9A980CAAA /* bo4_blackout.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

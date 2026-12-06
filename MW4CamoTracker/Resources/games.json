@@ -283,6 +283,50 @@
     }
   },
   {
+    "id": "bo4",
+    "name": {
+      "en": "Black Ops 4"
+    },
+    "shortName": "BO4",
+    "path": "Data/CT/BO4/",
+    "seedPrefix": "bo4_",
+    "hasMastery": false,
+    "modes": [
+      {
+        "id": "multiplayer",
+        "accent": "#F28C28",
+        "ownWeapons": true
+      },
+      {
+        "id": "zombies",
+        "accent": "#4FC36A",
+        "ownWeapons": true
+      },
+      {
+        "id": "blackout",
+        "name": {
+          "en": "Blackout"
+        },
+        "symbol": "airplane",
+        "accent": "#E8C547",
+        "ownWeapons": true
+      }
+    ],
+    "theme": {
+      "background": "#0B0B0C",
+      "surface": "#161618",
+      "surface2": "#212124",
+      "font": "Teko",
+      "fontScale": 1.3,
+      "fontWeight": "semibold",
+      "tint": "#F28C28",
+      "mark": "BO4",
+      "markWhite": 2,
+      "markColor": "#F28C28",
+      "accent": "#F28C28"
+    }
+  },
+  {
     "id": "bo3",
     "name": {
       "en": "Black Ops III"

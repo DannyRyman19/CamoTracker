@@ -1041,9 +1041,22 @@ final class TrackerViewModel: ObservableObject {
     /// The weapon classes a mode covers: every class, or the ones its game
     /// lists for it (MW3's MWII tabs have only the MWII guns).
     func categories(mode: String) -> [WeaponCategory] {
-        let all = catalog?.categories ?? []
-        guard let ids = modeCategoryIds(mode) else { return all }
-        return all.filter { ids.contains($0.categoryId) }
+        var all = catalog?.categories ?? []
+        if let ids = modeCategoryIds(mode) { all = all.filter { ids.contains($0.categoryId) } }
+        guard let covered = ownWeaponIds(mode) else { return all }
+        return all.compactMap { category in
+            var category = category
+            category.weapons = category.weapons.filter { covered.contains($0.weaponId) }
+            return category.weapons.isEmpty ? nil : category
+        }
+    }
+
+    /// The weapons a mode with weapons of its own lists (see
+    /// `GameMode.ownWeapons`); nil for one that has every weapon.
+    private func ownWeaponIds(_ mode: String) -> Set<Int>? {
+        guard game.modes.first(where: { $0.id == mode })?.ownWeapons == true,
+              let entries = modes[trackMode(mode)]?.weaponCamos else { return nil }
+        return Set(entries.map(\.weaponId))
     }
 
     private func modeCategoryIds(_ mode: String) -> Set<Int>? {
@@ -1056,7 +1069,7 @@ final class TrackerViewModel: ObservableObject {
 
     /// The launch roster of the guns this mode covers (MW3's 36, MWII's 51).
     func launchRoster(mode: String) -> Int {
-        guard modeCategoryIds(mode) != nil else { return launchRoster }
+        guard modeCategoryIds(mode) != nil || ownWeaponIds(mode) != nil else { return launchRoster }
         return max(1, weapons(mode: mode).filter { $0.weaponId < baseWeaponCount }.count)
     }
 

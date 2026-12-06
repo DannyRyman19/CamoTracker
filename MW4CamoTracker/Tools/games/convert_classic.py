@@ -175,9 +175,15 @@ def emit(game, spec, classes):
     })
 
     for mode, track in spec["modes"].items():
+        # A mode with weapons of its own (Black Ops 4's Zombies guns) lists
+        # only those; the app shows a mode just the weapons its file covers
+        own = track.get("own", False)
+        in_mode = lambda w: not own or mode in w["modes"]
         weapon_camos = []
         for ci, c in enumerate(classes):
             for w in c["weapons"]:
+                if not in_mode(w):
+                    continue
                 camos = []
                 for k, cat in enumerate(w["modes"].get(mode, [])):
                     base = cat.get("base", k * 10)
@@ -216,10 +222,11 @@ def emit(game, spec, classes):
             if step["unlock"] == "category":
                 # Every launch weapon of the class, where a later one can stand in
                 out["neededByCategory"] = {
-                    str(ci): step.get("neededByClass", {}).get(c["name"], sum(1 for w in c["weapons"] if w["launch"]) or len(c["weapons"]))
-                    for ci, c in enumerate(classes)}
+                    str(ci): step.get("neededByClass", {}).get(c["name"], sum(1 for w in c["weapons"] if w["launch"] and in_mode(w))
+                                                               or sum(1 for w in c["weapons"] if in_mode(w)))
+                    for ci, c in enumerate(classes) if any(in_mode(w) for w in c["weapons"])}
             if step["unlock"] == "mode":
-                out["needed"] = step.get("needed", len(launch))
+                out["needed"] = step.get("needed", sum(1 for w in launch if in_mode(w)))
             steps.append(out)
         completionist = {"steps": steps, "final": {"enabled": False}}
         if len(steps) < 3:
@@ -867,6 +874,154 @@ def bo3():
         {"name": "Diamond", "unlock": "category", "colors": ["#BFE6FF", "#FFFFFF", "#6FA8D6"], "image": camo_image("Diamond")},
         {"name": "Dark Matter", "unlock": "mode", "colors": ["#2A0A4A", "#B45CFF", "#0B0B14"], "image": camo_image("Dark Matter")},
     ]}}}, classes)
+
+
+# ── Black Ops 4 ──────────────────────────────────────────────────────────
+#
+# Three grinds of their own (Tools/games/research/bo4.md and wiki/bo4_camos.md):
+# Multiplayer, Zombies and Blackout each have 9 Performance and 5
+# Technical camos, then Gold (all fourteen), Diamond (Gold on the class's
+# launch weapons) and Dark Matter (Diamond in every class). Each mode lists
+# only its own guns (`own`): Zombies has the Hitchcock M9, Escargot, M1927,
+# Welling, Trebuchet and Bowie Knife; Blackout the MP-40, Essex and
+# Zweihänder; only Multiplayer has the melee weapons.
+#
+# Multiplayer's Performance counts are the wiki's (headshot medals, one-shot
+# kills, one-hit shotgun kills, scorestreaks destroyed: 5 to 100, one count);
+# the Technical ones bosslobbies.com's, open once Red Tiger is done, in any
+# order. Melee and Specials take kills at double (one source); their
+# Technical camos are tick boxes, as nobody published them.
+#
+# Zombies' counts aren't published anywhere found (the wiki leaves them
+# blank): every camo is a tick box, in order, the Technical five after
+# Green Tiger. Blackout's camos are bought with Paint Cans in any order
+# (Treyarch), each a tick with its cost.
+#
+# Max levels: the wiki's highest attachment level per class where it gives
+# one (ICR-7 14, AN-94 17, Swordfish 17, VMP 16, Locus 12, Argus 12). Approximate.
+
+BO4_PERF = ["Hunt", "Patrol", "Panther", "Monsoon", "Agitator", "URD", "Bengal", "Massacre", "Red Tiger"]
+BO4_TECH = ["Roller Rink", "Mother of Pearl", "Purple Hex", "Penthouse", "Spectrum"]
+BO4_ZM_PERF = ["Overgrowth", "Tundra", "Rend", "Tropic", "Roil", "Mangrove", "Clash", "Dune", "Green Tiger"]
+BO4_ZM_TECH = ["Gutter Ball", "Spore", "Red Hex Redux", "Emerald UG", "Silverfish"]
+BO4_BLK_PERF = ["Grassland", "Desert Fox", "Coral Panther", "Radar", "Roll", "Urban", "Platoon", "Frost", "Blue Tiger"]
+BO4_BLK_TECH = ["Fast Times", "Red Oyster", "Stealth Hex", "Yacht Club", "Infiltrator"]
+BO4_BLK_COST = [5, 5, 10, 10, 10, 15, 15, 25, 25] + [30] * 5
+BO4_KILLS = [10, 20, 30, 40, 60, 80, 100, 150, 200]
+BO4_GUN_TECH = lambda medal: [(f"Get {{0}} {medal} medals.", 10), ("Get {0} kills with no attachments.", 50),
+                              ("Get {0} kills with an optic and 5 attachments.", 50), ("Get {0} Double Kill medals.", 5),
+                              ("Get 5 kills without dying, {0} times.", 5)]
+BO4_TICKS = [(None, None)] * 5
+
+# (class, MP ladder challenge, MP technical, max level, [(weapon, picture, launch, modes, how it came)])
+MP, ZM, BLK = "multiplayer", "zombies", "blackout"
+ALL = (MP, ZM, BLK)
+BO4 = [
+    ("Assault Rifles", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Longshot"), 17, [
+        ("ICR-7", "icr-7", True, ALL), ("Maddox RFB", "maddox-rfb", True, ALL), ("KN-57", "kn-57", True, ALL),
+        ("Rampart 17", "rampart-17", True, ALL), ("VAPR-XKG", "vapr-xkg", True, ALL),
+        ("Hitchcock M9", None, True, (ZM,), "A Zombies weapon."),
+        ("Grav", "grav", False, ALL, "In Blackout from launch; Zombies from January 2019; Multiplayer from June 2019."),
+        ("SWAT RFT", "swat-rft", False, ALL, "Added in Operation Absolute Zero (December 2018)."),
+        ("Peacekeeper MK2", "peacekeeper-mk2", False, ALL, "From the Black Market (June 2019)."),
+        ("AN-94", "an-94", False, ALL, "Added in Operation Dark Divide (September 2019)."),
+        ("DoubleCross", None, False, ALL, "Added in Operation Dark Divide (September 2019).")]),
+    ("SMGs", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Revenge"), 16, [
+        ("MX9", "mx9", True, ALL), ("Spitfire", "spitfire", True, ALL), ("Saug 9mm", "saug-9mm", True, ALL),
+        ("GKS", "gks", True, ALL), ("Cordite", "cordite", True, ALL),
+        ("Escargot", None, True, (ZM,), "A Zombies weapon."), ("M1927", None, True, (ZM,), "A Zombies weapon."),
+        ("MP-40", None, True, (ZM, BLK), "A Zombies and Blackout weapon."),
+        ("Daemon 3XB", "daemon-3xb", False, ALL, "Added in Operation Absolute Zero (December 2018)."),
+        ("Switchblade X9", "switchblade-x9", False, ALL, "Added in Operation Grand Heist (2019)."),
+        ("VMP", "vmp", False, ALL, "Added in Operation Dark Divide (September 2019)."),
+        ("MicroMG 9mm", "micromg-9mm", False, ALL, "Added in Operation Dark Divide (September 2019).")]),
+    ("Tactical Rifles", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Longshot"), 17, [
+        ("Swordfish", "swordfish", True, ALL), ("ABR 223", "abr-223", True, ALL), ("Auger DMR", "auger-dmr", True, ALL),
+        ("Essex Model 07", None, True, (ZM, BLK), "A Zombies and Blackout weapon."),
+        ("S6 Stingray", "s6-stingray", False, ALL, "From the Black Market (June 2019)."),
+        ("M16", "m16", False, ALL, "Added in Operation Apocalypse Z (2019).")]),
+    ("LMGs", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Revenge"), 17, [
+        ("Titan", "titan", True, ALL), ("Hades", "hades", True, ALL), ("VKM 750", "vkm-750", True, ALL),
+        ("Zweihänder", None, True, (ZM, BLK), "A Zombies and Blackout weapon."),
+        ("Tigershark", "tigershark", False, ALL, "Added in Operation Spectre Rising (April 2019).")]),
+    ("Sniper Rifles", ("Get {0} One Shot, One Kill medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Longshot"), 12, [
+        ("Paladin HB50", "paladin-hb50", True, ALL), ("Koshka", "koshka", True, ALL), ("Outlaw", "outlaw", True, ALL),
+        ("SDM", "sdm", True, ALL),
+        ("Vendetta", "vendetta", False, ALL, "From the Contraband stream (June 2019)."),
+        ("Locus", "locus", False, ALL, "From the Black Market (June 2019)."),
+        ("Havelina AA50", "havelina-aa50", False, ALL, "Added in Operation Apocalypse Z (2019).")]),
+    ("Pistols", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Longshot"), 12, [
+        ("Strife", "strife", True, ALL), ("RK 7 Garrison", "rk-7-garrison", True, ALL), ("Mozu", "mozu", True, ALL),
+        ("Welling", None, True, (ZM,), "A Zombies weapon."),
+        ("KAP 45", "kap-45", False, ALL, "Added in a 2019 event.")]),
+    ("Shotguns", ("Get {0} one-hit kills.", HEADSHOT_LADDER), BO4_GUN_TECH("Revenge"), 12, [
+        ("MOG 12", "mog-12", True, ALL), ("SG12", "sg12", True, ALL),
+        ("M1897 Trebuchet", None, True, (ZM,), "A Zombies weapon."),
+        ("Rampage", "rampage", False, ALL, "Added in Operation Grand Heist (2019)."),
+        ("Argus", "argus", False, ALL, "Added in Operation Apocalypse Z (July 2019).")]),
+    ("Launchers", ("Destroy {0} scorestreaks.", HEADSHOT_LADDER), [
+        ("Get {0} direct-hit kills.", 10), ("Destroy 5 scorestreaks in one game.", 1), ("Destroy 2 scorestreaks rapidly.", 1),
+        ("Destroy {0} Sentries, Mantises, Sniper's Nests, Attack Choppers or Gunships.", 5),
+        ("Destroy {0} Razor Wire, Barricades or Tac-Deploys.", 25)], 5, [
+        ("Hellion Salvo", "hellion-salvo", True, ALL)]),
+    ("Specials", ("Get {0} kills.", BO4_KILLS), BO4_TICKS, 5, [
+        ("Ballistic Knife", "ballistic-knife", False, (MP, ZM), "From the Black Market (June 2019)."),
+        ("Reaver C86", "reaver-c86", False, (MP, ZM), "Added in Operation Apocalypse Z (July 2019).")]),
+    ("Melee", ("Get {0} kills.", BO4_KILLS), BO4_TICKS, 1, [
+        ("Combat Knife", None, True, (MP,)), ("Bowie Knife", None, True, (ZM,), "A Zombies weapon.")]),
+]
+
+
+@game("bo4")
+def bo4():
+    camo_image = lambda name: (SITE + "Images/Camos/BO4/" + slug(name) + ".png"
+                               if (ROOT / "Images/Camos/BO4" / f"{slug(name)}.png").exists() else None)
+    classes = []
+    for class_name, (first, ladder), tech, class_max, weapons in BO4:
+        entries = []
+        for weapon in weapons:
+            name, picture, launch, modes = weapon[:4]
+            how = weapon[4] if len(weapon) > 4 else None
+            image = f"{SITE}Images/BO4/{picture}.png" if picture and (ROOT / "Images/BO4" / f"{picture}.png").exists() else None
+            camo_modes = {}
+            if MP in modes:
+                camo_modes[MP] = [
+                    {"challenge": first, "base": 0,
+                     "camos": [{"name": BO4_PERF[i], "amount": n, "image": camo_image(BO4_PERF[i])} for i, n in enumerate(ladder)]},
+                    {"challenge": "", "base": 9, "counted": False, "after": 8,
+                     "camos": [{"name": BO4_TECH[i], "amount": n, "challenge": text or "",
+                                "text": text.replace("{0}", f"{n:,}") if text else None, "image": camo_image(BO4_TECH[i])}
+                               for i, (text, n) in enumerate(tech)]},
+                ]
+            if ZM in modes:
+                camo_modes[ZM] = [
+                    {"challenge": "", "base": 0, "counted": False,
+                     "camos": [{"name": c, "image": camo_image(c)} for c in BO4_ZM_PERF]},
+                    {"challenge": "", "base": 9, "counted": False, "after": 8,
+                     "camos": [{"name": c, "image": camo_image(c)} for c in BO4_ZM_TECH]},
+                ]
+            if BLK in modes:
+                # A section of its own lets each be bought in any order
+                camo_modes[BLK] = [{"name": "Armory", "challenge": "", "base": 0, "counted": False, "times": True, "camos": [
+                    {"name": c, "amount": 1, "challenge": "Unlock in the Armory.",
+                     "text": f"Unlock in the Armory for {cost} Paint Cans.", "image": camo_image(c)}
+                    for c, cost in zip(BO4_BLK_PERF + BO4_BLK_TECH, BO4_BLK_COST)]}]
+            entries.append({
+                "name": name, "launch": launch, "maxLevel": max(1, class_max),
+                "unlock": how or "Available at launch.",
+                "acquiredBy": None if launch and not how else "challenge",
+                "image": image, "modes": camo_modes,
+            })
+        classes.append({"name": class_name, "weapons": entries})
+    assert sum(1 for c in classes for w in c["weapons"] if w["launch"] and MP in w["modes"]) == 27
+
+    def steps():
+        return {"own": True, "steps": [
+            {"name": "Gold", "unlock": "weapon", "colors": GOLD, "image": camo_image("Gold")},
+            {"name": "Diamond", "unlock": "category", "colors": ["#BFE6FF", "#FFFFFF", "#6FA8D6"], "image": camo_image("Diamond")},
+            {"name": "Dark Matter", "unlock": "mode", "colors": ["#2A0A4A", "#B45CFF", "#0B0B14"], "image": camo_image("Dark Matter")},
+        ]}
+    emit("bo4", {"modes": {MP: steps(), ZM: steps(), BLK: steps()}}, classes)
 
 
 def main():
