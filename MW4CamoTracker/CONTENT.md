@@ -295,6 +295,14 @@ each game with `--game`. They grind differently from MW4:
   attachment categories are tick boxes with no count: nobody published
   those challenges. MW 2019's category unlock levels aren't published either.
 
+Black Ops III and Black Ops 4 (`bo3`, `bo4`) come from the Call of Duty Wiki
+and bosslobbies.com through the same script; the notes in
+`Tools/games/research/` say where each number comes from and what's still
+unknown (BO4's Zombies counts: tick boxes; max weapon levels: approximate).
+BO3's Zombies kill camos are `extra` camos on each launch weapon's page.
+BO4's three modes each list only their own guns: `"ownWeapons": true` on a
+mode in `games.json` shows just the weapons its file has.
+
 A mode in `games.json` can also list the weapon `categories` it covers, for
 a game whose modes track different guns; every count in such a mode is over
 its own guns. No game uses it at the moment.
