@@ -1368,6 +1368,9 @@ final class TrackerViewModel: ObservableObject {
                      requirement: completionistRequirement(mode: other, weaponId: weaponId, step: each), done: !wasDone)
             }
         }
+        // Ticking Gold by hand (quick tick) can open the class's Diamond and
+        // Dark Matter, which the older games give by themselves
+        if !wasDone { earnAutomaticSteps(mode: mode) }
         saveProgress()
         objectWillChange.send()
         checkCompletionistMilestone(mode: mode, weaponId: weaponId, before: before)

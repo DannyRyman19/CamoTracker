@@ -1523,6 +1523,22 @@ struct OlderGamesTests {
         #expect(!model.isCompletionistComplete(mode: mode, weaponId: kuda.weaponId, step: 1))
     }
 
+    /// Quick tick: ticking Gold by hand on the last of a class's guns brings
+    /// the class's Diamond with it, as finishing the camos does.
+    @MainActor @Test func quickTickGoldBringsTheClassDiamond() throws {
+        let model = try model("bo2")
+        let mode = "multiplayer"
+        model.setQuickTick(true)
+        let rifles = try #require(model.catalog?.categories.first)
+        for weapon in rifles.weapons.dropLast() {
+            model.toggleCompletionist(mode: mode, weaponId: weapon.weaponId, step: 0)
+            #expect(!model.isCompletionistComplete(mode: mode, weaponId: weapon.weaponId, step: 1))
+        }
+        let last = try #require(rifles.weapons.last)
+        model.toggleCompletionist(mode: mode, weaponId: last.weaponId, step: 0)
+        #expect(rifles.weapons.allSatisfy { model.isCompletionistComplete(mode: mode, weaponId: $0.weaponId, step: 1) })
+    }
+
     /// Black Ops 4: each mode lists its own guns.
     @MainActor @Test func blackOps4ModesHaveTheirOwnWeapons() throws {
         let model = try model("bo4")
