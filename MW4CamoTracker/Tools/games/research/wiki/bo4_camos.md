@@ -45,3 +45,19 @@ The Dark Matter and class progress percentages exclude DLC weapons.
 - **LMG:** Titan, Hades, VKM 750, Zweihander, Tigershark
 - **Sniper:** SDM, Paladin HB50, Koshka, Outlaw, Vendetta, Locus, Havelina AA50
 - **Secondaries** (one class in Zombacus): Bowie Knife, Welling, Mozu, M1897 Trebuchet, Strife, RK 7 Garrison, SG12, Hellion Salvo, MOG 12, KAP 45, Rampage, Ballistic Knife, Argus, Reaver C86
+
+## Zombies counts (Zombacus, read 2026-12-06)
+
+The full per-weapon table is in `convert_classic.py` (`BO4_ZM_PATTERNS`, `BO4_ZM_OF`). It was read from zombacus.com's own tracker script (`/scripts/camotracker.js`, function `load`). Here is a summary:
+
+- **Performance:** one running count.
+  - Headshot kills for most guns. AR, SMG, TR and LMG launch guns go 100 → 3,600; most later guns go 50 → 1,800.
+  - Snipers go 25 → 1,200, and pistols 50 → 2,400.
+  - Kills for the shotguns, Hellion Salvo, Bowie Knife and specials.
+- **Technical:**
+  - Kills while Pack-a-Punched.
+  - Kills with no attachments and kills with an optic and 5 attachments. Some guns use no Perks and 4 Perks instead.
+  - Heavy Zombie kills.
+  - Mini-Boss kills. The M1927 uses Vermin instead.
+  - The Bowie Knife, Ballistic Knife and Reaver use Insta-Kill, crawler and Perk challenges.
+- **Pictures:** the pictures of the Zombies-only guns and the DoubleCross came from zombacus.com/images/guns/, cut out with `cut_out_guns.swift`.

@@ -395,6 +395,7 @@ struct WeaponDetailView: View {
             lockedReason: viewModel.camoLockedReason(mode: mode.rawValue, weaponId: weapon.weaponId, camo: camo),
             detail: militaryDetail(camo),
             earnedOn: viewModel.camoUnlockedDate(mode: mode.rawValue, weaponId: weapon.weaponId, camo: camo),
+            sharedEnd: viewModel.sharedCountEnd(mode: mode.rawValue, weaponId: weapon.weaponId, camo: camo),
             onToggle: { viewModel.toggleCamo(mode: mode.rawValue, weaponId: weapon.weaponId, camo: camo) },
             onSetAmount: { viewModel.setCamoAmount(mode: mode.rawValue, weaponId: weapon.weaponId, camo: camo, amount: $0) }
         )

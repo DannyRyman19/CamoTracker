@@ -37,6 +37,7 @@
 "mw4.ui.set_amount.title" = "Menge Festlegen";
 "mw4.ui.set_amount.field" = "Menge";
 "mw4.ui.set_amount.message" = "Von %d erforderlich.";
+"ct.set_amount.shared" = "Dein bisheriger Gesamtwert: Jede Tarnung bis %1$@ (%2$d) wird unterwegs freigeschaltet.";
 "mw4.ui.set_level.title" = "Stufe Festlegen";
 "mw4.ui.set_level.message" = "Zwischen %d und %d.";
 "mw4.ui.max" = "MAX";

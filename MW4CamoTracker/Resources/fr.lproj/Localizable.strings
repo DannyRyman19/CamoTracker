@@ -37,6 +37,7 @@
 "mw4.ui.set_amount.title" = "Définir la Quantité";
 "mw4.ui.set_amount.field" = "Quantité";
 "mw4.ui.set_amount.message" = "Sur %d requis.";
+"ct.set_amount.shared" = "Votre total jusqu’ici : chaque camo jusqu’à %1$@ (%2$d) est obtenu en chemin.";
 "mw4.ui.set_level.title" = "Définir le Niveau";
 "mw4.ui.set_level.message" = "Entre %d et %d.";
 "mw4.ui.max" = "MAX";

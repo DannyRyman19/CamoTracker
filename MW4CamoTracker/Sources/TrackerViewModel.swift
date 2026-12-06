@@ -102,6 +102,9 @@ final class TrackerViewModel: ObservableObject {
             pinnedWeaponIds = [defaults.integer(forKey: pinnedWeaponKey)]
         }
         liftPrestigeFromTicks()
+        // A camo list finished before Gold came by itself (1.0.11 and
+        // earlier asked for it to be ticked)
+        for mode in game.modes.map(\.id) { earnAutomaticSteps(mode: mode) }
         recordFirstEarned()
     }
 
@@ -601,6 +604,17 @@ final class TrackerViewModel: ObservableObject {
     }
 
     /// The camos sharing this camo's count, itself included, in list order.
+    /// For a camo on a running count with more camos after it (BO3's nine
+    /// headshot camos): the last one and its number, so typing a total in
+    /// earns every camo up to it.
+    func sharedCountEnd(mode: String, weaponId: Int, camo: ChallengeItem) -> (name: String, amount: Int)? {
+        guard camo.counter != nil, let own = camo.requirement?.amount,
+              let last = counterGroup(mode: mode, weaponId: weaponId, camo: camo)
+                .max(by: { ($0.requirement?.amount ?? 0) < ($1.requirement?.amount ?? 0) }),
+              let end = last.requirement?.amount, end > own else { return nil }
+        return (last.name.resolved(), end)
+    }
+
     private func counterGroup(mode: String, weaponId: Int, camo: ChallengeItem) -> [ChallengeItem] {
         guard let counter = camo.counter else { return [camo] }
         return allCamos(weaponId: weaponId, mode: mode).filter { $0.counter == counter }
@@ -1249,10 +1263,47 @@ final class TrackerViewModel: ObservableObject {
         return (min(done, total), total)
     }
 
+    /// The steps with no challenge of their own (the older games' Gold,
+    /// Diamond and Dark Matter): the game awards them as soon as they open.
+    private func automaticSteps(mode: String) -> [Int] {
+        guard let steps = CompletionistOverrides.byMode[trackMode(mode)]?.steps else { return [] }
+        return (0..<stepCount(mode: mode)).filter { step in
+            steps.indices.contains(step)
+                && steps[step].requirement == nil && steps[step].byCategory == nil && steps[step].byWeapon == nil
+        }
+    }
+
+    func hasAutomaticSteps(mode: String) -> Bool { !automaticSteps(mode: mode).isEmpty }
+
+    /// Earns every automatic step that's open, a step at a time so Gold can
+    /// open Diamond and Diamond Dark Matter. Whether anything was earned.
+    @discardableResult
+    func earnAutomaticSteps(mode: String) -> Bool {
+        var earned = false
+        for step in automaticSteps(mode: mode) {
+            for weapon in weapons(mode: mode)
+            where !isCompletionistComplete(mode: mode, weaponId: weapon.weaponId, step: step)
+                && isCompletionistOpen(mode: mode, weaponId: weapon.weaponId, step: step) {
+                completed.insert(completionistKey(mode, weapon.weaponId, step))
+                earned = true
+            }
+        }
+        if earned {
+            saveProgress()
+            objectWillChange.send()
+        }
+        return earned
+    }
+
     /// Open once this weapon has the step before (its camo list for Gold)
     /// and the gate's wider condition holds. Earned stays open.
     func isCompletionistAvailable(mode: String, weaponId: Int, step: Int) -> Bool {
         if quickTick || isCompletionistComplete(mode: mode, weaponId: weaponId, step: step) { return true }
+        return isCompletionistOpen(mode: mode, weaponId: weaponId, step: step)
+    }
+
+    /// The step before is earned and the gate holds, whatever's ticked.
+    private func isCompletionistOpen(mode: String, weaponId: Int, step: Int) -> Bool {
         guard hasPrerequisite(mode: mode, weaponId: weaponId, step: step) else { return false }
         switch completionistGate(mode: mode, step: step) {
         case .weapon:

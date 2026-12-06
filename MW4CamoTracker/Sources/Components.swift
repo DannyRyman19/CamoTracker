@@ -1032,6 +1032,9 @@ struct ChallengeRow: View {
     var earnedOn: UnlockDate? = nil
     /// How long it took, after the date ("· in 6 days").
     var took: UnlockDuration? = nil
+    /// On a running count with camos after this one: the last of them and
+    /// its number. Typing a total in earns everything up to it.
+    var sharedEnd: (name: String, amount: Int)? = nil
     let onToggle: () -> Void
     let onSetAmount: (Int) -> Void
 
@@ -1143,7 +1146,9 @@ struct ChallengeRow: View {
                 if let value = Int(amountText) { onSetAmount(value) }
             }
         } message: {
-            if let requirement = item.requirement {
+            if let sharedEnd {
+                Text(String(format: "ct.set_amount.shared".localized(), sharedEnd.name, sharedEnd.amount))
+            } else if let requirement = item.requirement {
                 Text(String(format: "mw4.ui.set_amount.message".localized(), requirement.amount))
             }
         }
@@ -1183,7 +1188,9 @@ struct ChallengeRow: View {
                     amountText = "\(amount)"
                     showAmountEntry = true
                 } label: {
-                    Text("\(amount)/\(requirement.amount)")
+                    // The pencil says the count can be typed in
+                    (Text("\(amount)/\(requirement.amount) ")
+                     + Text(Image(systemName: "pencil")).font(.system(size: 9, weight: .semibold)))
                         .scaledFont(12.5, design: .monospaced)
                         .foregroundStyle(Color.appInkMuted)
                         // The count never wraps; the description beside it gives way.

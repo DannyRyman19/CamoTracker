@@ -37,6 +37,7 @@
 "mw4.ui.set_amount.title" = "Set Amount";
 "mw4.ui.set_amount.field" = "Amount";
 "mw4.ui.set_amount.message" = "Out of %d required.";
+"ct.set_amount.shared" = "Type your running total: every camo up to %1$@ (%2$d) is earned along the way.";
 "mw4.ui.set_level.title" = "Set Level";
 "mw4.ui.set_level.message" = "Between %d and %d.";
 "mw4.ui.max" = "MAX";

@@ -461,7 +461,7 @@ struct TrackerViewModelTests {
     /// A weapon moves Military → Special → Completionist → finished, and the
     /// stage filters follow it.
     @Test func stageFiltersFollowTheTrack() throws {
-        let model = try model(["completionist": #"{"final": {"harmonicBreaksNeeded": 0}, "steps": [{"unlock": "weapon"}, {"unlock": "weapon"}, {"unlock": "weapon"}]}"#])
+        let model = try model(["completionist": #"{"final": {"harmonicBreaksNeeded": 0}, "steps": [{"unlock": "weapon", "requirement": {"amount": 1, "unit": "times", "description": {"en": "Do it."}}}, {"unlock": "weapon", "requirement": {"amount": 1, "unit": "times", "description": {"en": "Do it."}}}, {"unlock": "weapon", "requirement": {"amount": 1, "unit": "times", "description": {"en": "Do it."}}}]}"#])
         let weapon = try anyWeapon(model)
         let id = weapon.weaponId
         #expect(model.matches(.onMilitary, mode: mp, weaponId: id))
@@ -478,7 +478,7 @@ struct TrackerViewModelTests {
     /// "On Gold / Platinum / Harmonic Break": the weapon has the camo before
     /// and not that one, so "On Harmonic Break" is every weapon with Platinum.
     @Test func stepFiltersFollowTheLadder() throws {
-        let model = try model(["completionist": #"{"final": {"harmonicBreaksNeeded": 0}, "steps": [{"unlock": "weapon"}, {"unlock": "weapon"}, {"unlock": "weapon"}]}"#])
+        let model = try model(["completionist": #"{"final": {"harmonicBreaksNeeded": 0}, "steps": [{"unlock": "weapon", "requirement": {"amount": 1, "unit": "times", "description": {"en": "Do it."}}}, {"unlock": "weapon", "requirement": {"amount": 1, "unit": "times", "description": {"en": "Do it."}}}, {"unlock": "weapon", "requirement": {"amount": 1, "unit": "times", "description": {"en": "Do it."}}}]}"#])
         let weapon = try anyWeapon(model)
         let id = weapon.weaponId
         let on = { (f: WeaponFilter) in model.matches(f, mode: mp, weaponId: id) }
@@ -1422,19 +1422,18 @@ struct OlderGamesTests {
         #expect(camos.prefix(9).allSatisfy { model.isCamoComplete(mode: mode, weaponId: mtar.weaponId, camo: $0) })
         #expect(camos.suffix(5).allSatisfy { model.isCamoAvailable(mode: mode, weaponId: mtar.weaponId, camo: $0) })
         #expect(!model.isCompletionistAvailable(mode: mode, weaponId: mtar.weaponId, step: 0))
-        // Gold on every Assault Rifle opens their Diamond, the end of the track
+        // Gold comes with the last camo, as in the game; Gold on every
+        // Assault Rifle brings their Diamond, the end of the track
         for weapon in rifles.weapons {
+            #expect(!model.isCompletionistComplete(mode: mode, weaponId: weapon.weaponId, step: 1))
             for camo in model.camos(weaponId: weapon.weaponId, mode: mode) {
                 model.setCamoAmount(mode: mode, weaponId: weapon.weaponId, camo: camo, amount: camo.requirement?.amount ?? 1)
             }
-            #expect(!model.isCompletionistAvailable(mode: mode, weaponId: weapon.weaponId, step: 1))
-            model.toggleCompletionist(mode: mode, weaponId: weapon.weaponId, step: 0)
+            #expect(model.isCompletionistComplete(mode: mode, weaponId: weapon.weaponId, step: 0))
         }
-        #expect(model.isCompletionistAvailable(mode: mode, weaponId: mtar.weaponId, step: 1))
-        model.toggleCompletionist(mode: mode, weaponId: mtar.weaponId, step: 1)
         #expect(model.highestCompletionist(mode: mode, weaponId: mtar.weaponId) == 1)
         #expect(model.hasLastCompletionist(mode: mode, weaponId: mtar.weaponId))
-        #expect(model.lastCompletionistCount(mode: mode) == 1)
+        #expect(model.lastCompletionistCount(mode: mode) == rifles.weapons.count)
         // Six SMGs: the Peacekeeper isn't needed
         let smgs = try #require(model.catalog?.categories.dropFirst().first)
         #expect(model.completionistCategoryGateProgress(smgs, mode: mode, step: 1).total == 6)
@@ -1465,9 +1464,10 @@ struct OlderGamesTests {
         }
         #expect(model.allCamosComplete(weaponId: kilo.weaponId, mode: mode))
         #expect(model.isCompletionistAvailable(mode: mode, weaponId: kilo.weaponId, step: 0))
-        // Obsidian waits for Gold
+        // Gold comes by itself, and with it Obsidian opens
+        #expect(model.isCompletionistComplete(mode: mode, weaponId: kilo.weaponId, step: 0))
         let obsidian = try #require(model.allCamos(weaponId: kilo.weaponId, mode: mode).first { $0.extra == true })
-        #expect(!model.isCamoAvailable(mode: mode, weaponId: kilo.weaponId, camo: obsidian))
+        #expect(model.isCamoAvailable(mode: mode, weaponId: kilo.weaponId, camo: obsidian))
     }
 
     @MainActor @Test func aCategoryOpensAtItsWeaponLevel() throws {
@@ -1504,6 +1504,18 @@ struct OlderGamesTests {
         // Six launch SMGs make Diamond; the Black Market ones aren't needed
         let smgs = try #require(model.catalog?.categories.first)
         #expect(model.completionistCategoryGateProgress(smgs, mode: mode, step: 1).total == 6)
+        // Typing 100 on the first headshot camo earns all nine; the end of
+        // the count is Policia
+        let ladder = model.camos(weaponId: kuda.weaponId, mode: mode)
+        #expect(model.sharedCountEnd(mode: mode, weaponId: kuda.weaponId, camo: ladder[0])?.amount == 100)
+        #expect(model.sharedCountEnd(mode: mode, weaponId: kuda.weaponId, camo: ladder[8]) == nil)
+        model.setCamoAmount(mode: mode, weaponId: kuda.weaponId, camo: ladder[0], amount: 100)
+        #expect(ladder.prefix(9).allSatisfy { model.isCamoComplete(mode: mode, weaponId: kuda.weaponId, camo: $0) })
+        #expect(!model.isCompletionistComplete(mode: mode, weaponId: kuda.weaponId, step: 0))
+        // The last five done: Gold comes by itself
+        for camo in ladder.suffix(5) { model.toggleCamo(mode: mode, weaponId: kuda.weaponId, camo: camo) }
+        #expect(model.isCompletionistComplete(mode: mode, weaponId: kuda.weaponId, step: 0))
+        #expect(!model.isCompletionistComplete(mode: mode, weaponId: kuda.weaponId, step: 1))
     }
 
     /// Black Ops 4: each mode lists its own guns.

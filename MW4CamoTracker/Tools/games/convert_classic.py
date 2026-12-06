@@ -46,7 +46,7 @@ RES = ROOT / "MW4CamoTracker" / "Resources"
 SITE = "https://camo-track.app/"
 VERSION = "1.0.1"
 # A game whose files have moved on since
-VERSIONS = {"mw19": "1.0.2", "bocw": "1.0.2", "vanguard": "1.0.2"}
+VERSIONS = {"mw19": "1.0.2", "bocw": "1.0.2", "vanguard": "1.0.2", "bo4": "1.0.2"}
 # Gun pictures since cut out of their backgrounds (Tools/games/cut_out_guns.swift):
 # a new link, so an app that has the old picture fetches the new one
 RECUT = ("/Images/Guns/Vanguard/", "/Images/Guns/BOCW/")
@@ -892,9 +892,8 @@ def bo3():
 # order. Melee and Specials take kills at double (one source); their
 # Technical camos are tick boxes, as nobody published them.
 #
-# Zombies' counts aren't published anywhere found (the wiki leaves them
-# blank): every camo is a tick box, in order, the Technical five after
-# Green Tiger. Blackout's camos are bought with Paint Cans in any order
+# Zombies' counts are Zombacus's (the wiki leaves them blank; see
+# BO4_ZM_PATTERNS), the Technical five open after Green Tiger. Blackout's camos are bought with Paint Cans in any order
 # (Treyarch), each a tick with its cost.
 #
 # Max levels: the wiki's highest attachment level per class where it gives
@@ -913,6 +912,54 @@ BO4_GUN_TECH = lambda medal: [(f"Get {{0}} {medal} medals.", 10), ("Get {0} kill
                               ("Get 5 kills without dying, {0} times.", 5)]
 BO4_TICKS = [(None, None)] * 5
 
+# Zombies, from Zombacus's BO4 Zombies tracker (zombacus.com/camotracker/
+# bo4-zombies, read 2026-12-06): the nine Performance camos are one count of
+# headshot kills (kills for shotguns, the launcher, knives and specials);
+# the five Technical ones each their own.
+_HS_BIG = ("Get {0} headshot kills.", [100, 300, 600, 900, 1200, 1600, 2200, 2800, 3600])
+_HS_MID = ("Get {0} headshot kills.", [50, 150, 300, 450, 600, 800, 1100, 1400, 1800])
+_HS_SNIPER = ("Get {0} headshot kills.", [25, 50, 150, 250, 400, 600, 800, 1000, 1200])
+_HS_PISTOL = ("Get {0} headshot kills.", [50, 100, 300, 500, 800, 1200, 1600, 2000, 2400])
+
+
+def _tech(n, kind, heavy, mini, last=None):
+    second, third = (("Get {0} kills with no attachments.", "Get {0} kills with an optic and 5 attachments.") if kind == "att"
+                     else ("Get {0} kills with no Perks.", "Get {0} kills with 4 Perks."))
+    return [("Get {0} kills while it's Pack-a-Punched.", n), (second, n), (third, n),
+            ("Get {0} Heavy Zombie kills.", heavy), last or ("Get {0} Mini-Boss Zombie kills.", mini)]
+
+
+BO4_ZM_PATTERNS = {
+    0: (_HS_BIG, _tech(2000, "att", 50, 10)),
+    1: (_HS_MID, _tech(1000, "perk", 25, 5)),
+    2: (_HS_MID, _tech(1000, "att", 25, 5)),
+    3: (_HS_BIG, _tech(2000, "perk", 50, 10)),
+    4: (_HS_BIG, _tech(2000, "perk", 500, 10)[:3] + [("Get {0} Vermin kills.", 500), ("Get {0} Mini-Boss Zombie kills.", 10)]),
+    5: (_HS_SNIPER, _tech(750, "att", 25, 5)),
+    6: (_HS_PISTOL, _tech(1500, "att", 50, 10)),
+    7: (("Get {0} kills.", [50, 100, 150, 200, 300, 400, 600, 800, 1000]),
+        [("Get {0} kills during Insta-Kill.", 500), ("Get {0} crawler kills.", 500), ("Get {0} kills with 4 Perks.", 500),
+         ("Get {0} electric kills with Pop Shocks.", 500), ("Get {0} Heavy Zombie kills.", 25)]),
+    8: (_HS_PISTOL, _tech(1500, "perk", 50, 10)),
+    9: (("Get {0} kills.", [200, 400, 600, 900, 1200, 1800, 2400, 3600, 4800]), _tech(1500, "perk", 50, 10)),
+    10: (("Get {0} kills.", [100, 200, 300, 450, 600, 900, 1200, 1800, 2400]), _tech(750, "att", 25, 5)),
+    11: (("Get {0} kills.", [25, 50, 150, 250, 400, 600, 800, 1000, 1200]), _tech(750, "perk", 25, 5)),
+    12: (("Get {0} kills.", [200, 400, 600, 900, 1200, 1800, 2400, 3600, 4800]), _tech(1500, "att", 50, 10)),
+    13: (("Get {0} kills.", [25, 50, 75, 100, 150, 200, 300, 400, 500]),
+         [("Get {0} kills during Insta-Kill.", 250), ("Get {0} crawler kills.", 250), ("Get {0} kills with 4 Perks.", 250),
+          ("Get {0} kills with no Perks.", 250), ("Get {0} Heavy Zombie kills.", 15)]),
+}
+BO4_ZM_OF = {
+    "ICR-7": 0, "Maddox RFB": 0, "KN-57": 0, "Hitchcock M9": 1, "Rampart 17": 2, "VAPR-XKG": 0, "Grav": 1, "SWAT RFT": 2,
+    "Peacekeeper MK2": 2, "AN-94": 2, "DoubleCross": 2, "Escargot": 3, "MX9": 0, "Spitfire": 0, "Saug 9mm": 0, "GKS": 0,
+    "Cordite": 2, "M1927": 4, "Daemon 3XB": 2, "MP-40": 1, "Switchblade X9": 2, "MicroMG 9mm": 2, "VMP": 2, "Swordfish": 0,
+    "Essex Model 07": 3, "ABR 223": 2, "Auger DMR": 0, "S6 Stingray": 2, "M16": 2, "Titan": 0, "Hades": 2, "VKM 750": 2,
+    "Zweihänder": 1, "Tigershark": 2, "SDM": 5, "Paladin HB50": 5, "Koshka": 6, "Outlaw": 5, "Vendetta": 5, "Locus": 5,
+    "Havelina AA50": 5, "Bowie Knife": 7, "Welling": 8, "Mozu": 6, "M1897 Trebuchet": 9, "Strife": 6, "RK 7 Garrison": 6,
+    "SG12": 10, "Hellion Salvo": 11, "MOG 12": 12, "KAP 45": 5, "Rampage": 10, "Ballistic Knife": 13, "Argus": 10,
+    "Reaver C86": 13,
+}
+
 # (class, MP ladder challenge, MP technical, max level, [(weapon, picture, launch, modes, how it came)])
 MP, ZM, BLK = "multiplayer", "zombies", "blackout"
 ALL = (MP, ZM, BLK)
@@ -920,29 +967,29 @@ BO4 = [
     ("Assault Rifles", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Longshot"), 17, [
         ("ICR-7", "icr-7", True, ALL), ("Maddox RFB", "maddox-rfb", True, ALL), ("KN-57", "kn-57", True, ALL),
         ("Rampart 17", "rampart-17", True, ALL), ("VAPR-XKG", "vapr-xkg", True, ALL),
-        ("Hitchcock M9", None, True, (ZM,), "A Zombies weapon."),
+        ("Hitchcock M9", "hitchcock-m9", True, (ZM,), "A Zombies weapon."),
         ("Grav", "grav", False, ALL, "In Blackout from launch; Zombies from January 2019; Multiplayer from June 2019."),
         ("SWAT RFT", "swat-rft", False, ALL, "Added in Operation Absolute Zero (December 2018)."),
         ("Peacekeeper MK2", "peacekeeper-mk2", False, ALL, "From the Black Market (June 2019)."),
         ("AN-94", "an-94", False, ALL, "Added in Operation Dark Divide (September 2019)."),
-        ("DoubleCross", None, False, ALL, "Added in Operation Dark Divide (September 2019).")]),
+        ("DoubleCross", "doublecross", False, ALL, "Added in Operation Dark Divide (September 2019).")]),
     ("SMGs", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Revenge"), 16, [
         ("MX9", "mx9", True, ALL), ("Spitfire", "spitfire", True, ALL), ("Saug 9mm", "saug-9mm", True, ALL),
         ("GKS", "gks", True, ALL), ("Cordite", "cordite", True, ALL),
-        ("Escargot", None, True, (ZM,), "A Zombies weapon."), ("M1927", None, True, (ZM,), "A Zombies weapon."),
-        ("MP-40", None, True, (ZM, BLK), "A Zombies and Blackout weapon."),
+        ("Escargot", "escargot", True, (ZM,), "A Zombies weapon."), ("M1927", "m1927", True, (ZM,), "A Zombies weapon."),
+        ("MP-40", "mp-40", True, (ZM, BLK), "A Zombies and Blackout weapon."),
         ("Daemon 3XB", "daemon-3xb", False, ALL, "Added in Operation Absolute Zero (December 2018)."),
         ("Switchblade X9", "switchblade-x9", False, ALL, "Added in Operation Grand Heist (2019)."),
         ("VMP", "vmp", False, ALL, "Added in Operation Dark Divide (September 2019)."),
         ("MicroMG 9mm", "micromg-9mm", False, ALL, "Added in Operation Dark Divide (September 2019).")]),
     ("Tactical Rifles", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Longshot"), 17, [
         ("Swordfish", "swordfish", True, ALL), ("ABR 223", "abr-223", True, ALL), ("Auger DMR", "auger-dmr", True, ALL),
-        ("Essex Model 07", None, True, (ZM, BLK), "A Zombies and Blackout weapon."),
+        ("Essex Model 07", "essex-model-07", True, (ZM, BLK), "A Zombies and Blackout weapon."),
         ("S6 Stingray", "s6-stingray", False, ALL, "From the Black Market (June 2019)."),
         ("M16", "m16", False, ALL, "Added in Operation Apocalypse Z (2019).")]),
     ("LMGs", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Revenge"), 17, [
         ("Titan", "titan", True, ALL), ("Hades", "hades", True, ALL), ("VKM 750", "vkm-750", True, ALL),
-        ("Zweihänder", None, True, (ZM, BLK), "A Zombies and Blackout weapon."),
+        ("Zweihänder", "zweihander", True, (ZM, BLK), "A Zombies and Blackout weapon."),
         ("Tigershark", "tigershark", False, ALL, "Added in Operation Spectre Rising (April 2019).")]),
     ("Sniper Rifles", ("Get {0} One Shot, One Kill medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Longshot"), 12, [
         ("Paladin HB50", "paladin-hb50", True, ALL), ("Koshka", "koshka", True, ALL), ("Outlaw", "outlaw", True, ALL),
@@ -952,11 +999,11 @@ BO4 = [
         ("Havelina AA50", "havelina-aa50", False, ALL, "Added in Operation Apocalypse Z (2019).")]),
     ("Pistols", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Longshot"), 12, [
         ("Strife", "strife", True, ALL), ("RK 7 Garrison", "rk-7-garrison", True, ALL), ("Mozu", "mozu", True, ALL),
-        ("Welling", None, True, (ZM,), "A Zombies weapon."),
+        ("Welling", "welling", True, (ZM,), "A Zombies weapon."),
         ("KAP 45", "kap-45", False, ALL, "Added in a 2019 event.")]),
     ("Shotguns", ("Get {0} one-hit kills.", HEADSHOT_LADDER), BO4_GUN_TECH("Revenge"), 12, [
         ("MOG 12", "mog-12", True, ALL), ("SG12", "sg12", True, ALL),
-        ("M1897 Trebuchet", None, True, (ZM,), "A Zombies weapon."),
+        ("M1897 Trebuchet", "m1897-trebuchet", True, (ZM,), "A Zombies weapon."),
         ("Rampage", "rampage", False, ALL, "Added in Operation Grand Heist (2019)."),
         ("Argus", "argus", False, ALL, "Added in Operation Apocalypse Z (July 2019).")]),
     ("Launchers", ("Destroy {0} scorestreaks.", HEADSHOT_LADDER), [
@@ -968,7 +1015,7 @@ BO4 = [
         ("Ballistic Knife", "ballistic-knife", False, (MP, ZM), "From the Black Market (June 2019)."),
         ("Reaver C86", "reaver-c86", False, (MP, ZM), "Added in Operation Apocalypse Z (July 2019).")]),
     ("Melee", ("Get {0} kills.", BO4_KILLS), BO4_TICKS, 1, [
-        ("Combat Knife", None, True, (MP,)), ("Bowie Knife", None, True, (ZM,), "A Zombies weapon.")]),
+        ("Combat Knife", None, True, (MP,)), ("Bowie Knife", "bowie-knife", True, (ZM,), "A Zombies weapon.")]),
 ]
 
 
@@ -994,11 +1041,13 @@ def bo4():
                                for i, (text, n) in enumerate(tech)]},
                 ]
             if ZM in modes:
+                (zm_first, zm_ladder), zm_tech = BO4_ZM_PATTERNS[BO4_ZM_OF[name]]
                 camo_modes[ZM] = [
-                    {"challenge": "", "base": 0, "counted": False,
-                     "camos": [{"name": c, "image": camo_image(c)} for c in BO4_ZM_PERF]},
+                    {"challenge": zm_first, "base": 0,
+                     "camos": [{"name": c, "amount": n, "image": camo_image(c)} for c, n in zip(BO4_ZM_PERF, zm_ladder)]},
                     {"challenge": "", "base": 9, "counted": False, "after": 8,
-                     "camos": [{"name": c, "image": camo_image(c)} for c in BO4_ZM_TECH]},
+                     "camos": [{"name": c, "amount": n, "challenge": text, "text": text.replace("{0}", f"{n:,}"),
+                                "image": camo_image(c)} for c, (text, n) in zip(BO4_ZM_TECH, zm_tech)]},
                 ]
             if BLK in modes:
                 # A section of its own lets each be bought in any order

@@ -120,6 +120,16 @@ extension TrackerViewModel {
     /// camo list was finished *before* it. Finishing the list opens Gold.
     func checkMilestone(weaponId: Int, mode: String, wasGold: Bool) {
         guard !wasGold, allCamosComplete(weaponId: weaponId, mode: mode) else { return }
+        // The older games hand out Gold (and Diamond, Dark Matter when their
+        // gates open) by themselves: celebrate the camo, not the camo list
+        if hasAutomaticSteps(mode: mode) {
+            let before = completionistSnapshot(mode: mode, weaponId: weaponId)
+            if earnAutomaticSteps(mode: mode) {
+                checkCompletionistMilestone(mode: mode, weaponId: weaponId, before: before)
+                if ReviewPrompt.shouldAsk(weaponsComplete: weaponsWithBaseCamosComplete) { raiseReviewRequest() }
+                return
+            }
+        }
         let weaponName = weapon(id: weaponId)?.name.resolved() ?? "This weapon"
         announce(mode: mode, title: "mw4.ui.milestone.camos_complete_title".localized(),
                  subtitle: "\(weaponName).", titleGradient: .gold, icon: "medal.fill", weaponId: weaponId)
