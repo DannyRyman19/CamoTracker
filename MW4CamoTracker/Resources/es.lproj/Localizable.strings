@@ -38,7 +38,7 @@
 "mw4.ui.set_amount.field" = "Cantidad";
 "mw4.ui.set_amount.message" = "De %d requeridos.";
 "ct.set_amount.shared" = "Tu total hasta ahora: cada camuflaje hasta %1$@ (%2$d) se consigue por el camino.";
-"ct.auto.camos" = "Se obtiene automáticamente al completar todos los camuflajes de arriba (%1$d/%2$d).";
+"ct.auto.camos" = "Se obtiene automáticamente al completar todos sus camuflajes (%1$d/%2$d).";
 "ct.auto.previous" = "Se obtiene automáticamente cuando esta arma tiene %@.";
 "ct.auto.class" = "Se obtiene automáticamente cuando %1$d %2$@ tienen %3$@ (%4$d/%1$d).";
 "ct.auto.mode" = "Se obtiene automáticamente cuando %1$d armas tienen %2$@ (%3$d/%1$d).";

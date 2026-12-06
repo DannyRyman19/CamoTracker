@@ -38,7 +38,7 @@
 "mw4.ui.set_amount.field" = "Quantità";
 "mw4.ui.set_amount.message" = "Su %d richieste.";
 "ct.set_amount.shared" = "Il tuo totale finora: ogni mimetica fino a %1$@ (%2$d) si ottiene lungo la strada.";
-"ct.auto.camos" = "Si ottiene da sola quando ogni mimetica qui sopra è completata (%1$d/%2$d).";
+"ct.auto.camos" = "Si ottiene da sola quando tutte le sue mimetiche sono completate (%1$d/%2$d).";
 "ct.auto.previous" = "Si ottiene da sola quando quest’arma ha %@.";
 "ct.auto.class" = "Si ottiene da sola quando %1$d %2$@ hanno %3$@ (%4$d/%1$d).";
 "ct.auto.mode" = "Si ottiene da sola quando %1$d armi hanno %2$@ (%3$d/%1$d).";

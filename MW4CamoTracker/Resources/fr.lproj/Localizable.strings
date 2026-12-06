@@ -38,7 +38,7 @@
 "mw4.ui.set_amount.field" = "Quantité";
 "mw4.ui.set_amount.message" = "Sur %d requis.";
 "ct.set_amount.shared" = "Votre total jusqu’ici : chaque camo jusqu’à %1$@ (%2$d) est obtenu en chemin.";
-"ct.auto.camos" = "Obtenu automatiquement une fois tous les camos ci-dessus terminés (%1$d/%2$d).";
+"ct.auto.camos" = "Obtenu automatiquement une fois tous ses camos terminés (%1$d/%2$d).";
 "ct.auto.previous" = "Obtenu automatiquement une fois que cette arme a %@.";
 "ct.auto.class" = "Obtenu automatiquement quand %1$d %2$@ ont %3$@ (%4$d/%1$d).";
 "ct.auto.mode" = "Obtenu automatiquement quand %1$d armes ont %2$@ (%3$d/%1$d).";
