@@ -721,6 +721,154 @@ def vanguard():
     }}, classes)
 
 
+# ── Black Ops III ────────────────────────────────────────────────────────
+#
+# From the Call of Duty Wiki's camo table ("Weapon Camouflage/Call of Duty:
+# Black Ops III", read 2026-12-06; Tools/games/research/wiki/bo3_camos.md),
+# with the roster and ranks from bosslobbies.com's weapon list
+# (Tools/games/research/bo3.md). Built like Black Ops II: the first nine
+# camos are one count (headshots, one-shot kills, scorestreaks destroyed or
+# kills, by class), the last five open with Policia and are done in any
+# order. Gold is all fourteen; Diamond is Gold on the class's launch weapons
+# (the Black Market guns aren't needed); Dark Matter is Diamond in every
+# class, so the 31 launch weapons.
+#
+# Zombies has no Gold or Diamond: four kill-count camos per weapon, launch
+# weapons only (the wiki: Zombies camos don't apply to post-release
+# weapons). They sit on the weapon's page as a "Zombies" section, outside
+# the camo chain, rather than as a mode of their own.
+#
+# Max levels are the last attachment's weapon level on the wiki's weapon
+# pages (KN-44: Rapid Fire at 18), by class.
+
+BO3_CAMOS = ["Jungle Tech", "Ash", "Flectarn", "Heat Stroke", "Snow Job", "Dante", "Integer", "6 Speed", "Policia",
+             "Ardent", "Burnt", "Bliss", "Battle", "Chameleon"]
+BO3_KILLS = [10, 20, 40, 60, 80, 100, 120, 160, 200]
+BO3_ZOMBIES = ["Contagious", "Fear", "WMD", "Red Hex"]
+BO3_GUN_FIVE = [("Get {0} kills with no attachments.", 50), ("Get {0} kills with an optic and 5 attachments.", 50),
+                ("Get {0} Double Kill medals with both kills from this weapon.", 5),
+                ("Get {0} Bloodthirsty medals with every kill from this weapon.", 5)]
+REVENGE10 = ("Get {0} Revenge medals.", 10)
+LONGSHOT10 = ("Get {0} Longshot medals.", 10)
+
+
+def bo3_set(first, ladder, five):
+    return (first, ladder, five)
+
+
+BO3_HS = lambda ardent: bo3_set("Get {0} Headshot medals.", HEADSHOT_LADDER, [ardent] + BO3_GUN_FIVE)
+BO3_OSOK = lambda ardent: bo3_set("Get {0} One Shot, One Kill medals.", HEADSHOT_LADDER, [ardent] + BO3_GUN_FIVE)
+BO3_LAUNCHER = lambda ardent: bo3_set("Destroy {0} scorestreaks.", HEADSHOT_LADDER, [
+    ardent, ("Destroy 5 scorestreaks in a single game.", 1), ("Destroy 2 scorestreaks rapidly.", 1),
+    ("Destroy {0} Talons or Cerberus.", 5), ("Destroy {0} Guardians, Hardened Sentries or Power Cores.", 10)])
+BO3_MELEE = bo3_set("Get {0} kills.", BO3_KILLS, [
+    ("Get {0} Backstabber medals.", 10), ("Get {0} Survivor medals.", 5), ("Get {0} Revenge medals.", 5),
+    ("Get {0} Backfire medals.", 5), ("Get {0} Bloodthirsty medals with every kill from this weapon.", 5)])
+BO3_SPECIAL = bo3_set("Get {0} kills.", BO3_KILLS, [
+    LONGSHOT10, ("Get {0} Survivor medals.", 50), ("Get {0} Revenge medals.", 50),
+    ("Get {0} Double Kill medals with both kills from this weapon.", 5),
+    ("Get {0} Bloodthirsty medals with every kill from this weapon.", 5)])
+# The wiki gives no Ardent for the MAX-GL: a tick box
+BO3_MAXGL = bo3_set("Get {0} kills.", BO3_KILLS, [
+    ("Complete the Ardent challenge (the wiki doesn't list it for the MAX-GL).", None),
+    ("Destroy {0} scorestreaks.", 10), ("Get {0} Revenge medals.", 5),
+    ("Get {0} Double Kill medals with both kills from this weapon.", 5), ("Get {0} Survivor medals.", 5)])
+BO3_DIRECT = ("Get {0} direct-hit infantry kills.", 10)
+
+# Zombies kills per class (XM-53; Snipers and Pistols; SMGs and Shotguns; ARs and LMGs)
+BO3_ZM_XM53 = [25, 50, 100, 200]
+BO3_ZM_LIGHT = [50, 100, 200, 400]
+BO3_ZM_MID = [80, 250, 500, 900]
+BO3_ZM_HEAVY = [100, 300, 600, 1000]
+
+BLACK_MARKET = "From the Black Market (supply drops)."
+# (class, its fourteen, max level, Zombies ladder, [(weapon, picture, rank or None for Black Market)])
+BO3 = [
+    ("SMGs", BO3_HS(REVENGE10), 16, BO3_ZM_MID, [
+        ("Kuda", "kuda", 1), ("VMP", "vmp", 1), ("Weevil", "weevil", 4), ("Vesper", "vesper", 19), ("Pharo", "pharo", 31),
+        ("Razorback", "razorback", 46), ("HG 40", "hg-40", None), ("DIY 11 Renovator", "diy-11-renovator", None),
+        ("HLX 4", "hlx-4", None), ("PPSh-41", "ppsh-41", None), ("AK-74u", "ak-74u", None), ("XMC", "xmc", None),
+        ("Sten", "sten", None)]),
+    ("Assault Rifles", BO3_HS(LONGSHOT10), 18, BO3_ZM_HEAVY, [
+        ("KN-44", "kn-44", 1), ("XR-2", "xr-2", 1), ("HVK-30", "hvk-30", 2), ("ICR-1", "icr-1", 16),
+        ("Man-O-War", "man-o-war", 28), ("Sheiva", "sheiva", 43), ("M8A7", "m8a7", 55), ("MX Garand", "mx-garand", None),
+        ("FFAR", "ffar", None), ("Peacekeeper MK2", "peacekeeper-mk2", None), ("M16", "m16", None),
+        ("LV8 Basilisk", "lv8-basilisk", None), ("Galil", "galil", None), ("KVK-99", "kvk-99", None), ("M14", "m14", None)]),
+    ("Shotguns", BO3_OSOK(REVENGE10), 12, BO3_ZM_MID, [
+        ("KRM-262", "krm-262", 1), ("205 Brecci", "205-brecci", 1), ("Haymaker 12", "haymaker-12", 10),
+        ("Argus", "argus", 37), ("Banshii", "banshii", None), ("Olympia", "olympia", None)]),
+    ("LMGs", BO3_HS(REVENGE10), 16, BO3_ZM_HEAVY, [
+        ("BRM", "brm", 1), ("Dingo", "dingo", 1), ("Gorgon", "gorgon", 7), ("48 Dredge", "48-dredge", 34),
+        ("R70 Ajax", "r70-ajax", None), ("RPK", "rpk", None)]),
+    ("Sniper Rifles", BO3_OSOK(LONGSHOT10), 12, BO3_ZM_LIGHT, [
+        ("Drakon", "drakon", 1), ("Locus", "locus", 1), ("P-06", "p-06", 25), ("SVG-100", "svg-100", 52),
+        ("RSA Interdiction", "rsa-interdiction", None), ("DBSR-50", "dbsr-50", None), ("Dragoon", "dragoon", None),
+        ("XPR-50", "xpr-50", None)]),
+    ("Pistols", BO3_HS(LONGSHOT10), 12, BO3_ZM_LIGHT, [
+        ("MR6", "mr6", 1), ("RK5", "rk5", 22), ("L-CAR 9", "l-car-9", 49), ("Marshal 16", "marshal-16", None),
+        ("Rift E9", "rift-e9", None), ("1911", "1911", None)]),
+    ("Launchers", None, 5, None, [
+        ("XM-53", "xm-53", 1, BO3_LAUNCHER(BO3_DIRECT), BO3_ZM_XM53),
+        ("BlackCell", "blackcell", 13, BO3_LAUNCHER(("Destroy {0} scorestreaks within 20 seconds of their deployment.", 5))),
+        ("L4 Siege", "l4-siege", None, BO3_LAUNCHER(BO3_DIRECT)), ("MAX-GL", "max-gl", None, BO3_MAXGL)]),
+    ("Specials", BO3_SPECIAL, 5, None, [
+        ("NX ShadowClaw", "nx-shadowclaw", None), ("D13 Sector", "d13-sector", None),
+        ("Ballistic Knife", "ballistic-knife", None)]),
+    ("Melee", BO3_MELEE, 1, None, [("Combat Knife", "combat-knife", 1)] + [(n, slug(n), None) for n in (
+        "Brass Knuckles", "Butterfly Knife", "Wrench", "Iron Jim", "Fury's Song", "MVP", "Carver", "Malice",
+        "Path of Sorrows", "Nightbreaker", "Buzz Cut", "Nunchucks", "Prizefighters", "Ace of Spades", "L3FT-E",
+        "Raven's Eye", "Skull Splitter", "Slash N' Burn", "Enforcer", "Bushwhacker")]),
+]
+
+
+@game("bo3")
+def bo3():
+    camo_image = lambda name: SITE + "Images/Camos/BO3/" + slug(name) + ".png"
+    classes = []
+    for class_name, shared, class_max, zm_ladder, weapons in BO3:
+        entries = []
+        for weapon in weapons:
+            name, picture, rank = weapon[:3]
+            first, ladder, five = weapon[3] if len(weapon) > 3 else shared
+            zombies = weapon[4] if len(weapon) > 4 else zm_ladder
+            assert (ROOT / "Images/BO3" / f"{picture}.png").exists(), picture
+            launch = rank is not None
+            extras = []
+            if launch and zombies:
+                # One running count of Zombies kills, outside the camo chain
+                extras = [{"itemId": 100 + i, "name": {"en": camo}, "tier": None, "unlockLevel": None,
+                           "requirement": {"amount": n, "unit": "kills",
+                                           "description": {"en": f"Get {n:,} kills in Zombies."}},
+                           "children": [], "imageURL": camo_image(camo), "section": {"en": "Zombies"},
+                           "extra": True, "counter": 100}
+                          for i, (camo, n) in enumerate(zip(BO3_ZOMBIES, zombies))]
+            entries.append({
+                "name": name, "launch": launch, "maxLevel": max(1, class_max),
+                "unlock": ("Available from the start." if rank == 1 else f"Unlocked at level {rank}.") if launch else BLACK_MARKET,
+                "acquiredBy": None if launch else "challenge",
+                "image": f"{SITE}Images/BO3/{picture}.png",
+                "modes": {"multiplayer": [
+                    {"challenge": first, "base": 0,
+                     "camos": [{"name": BO3_CAMOS[i], "amount": n, "image": camo_image(BO3_CAMOS[i])}
+                               for i, n in enumerate(ladder)]},
+                    {"challenge": "", "base": 9, "counted": False, "after": 8,
+                     "camos": [{"name": BO3_CAMOS[9 + i], "amount": n, "challenge": text,
+                                "text": text.replace("{0}", f"{n:,}") if n else text,
+                                "image": camo_image(BO3_CAMOS[9 + i])}
+                               for i, (text, n) in enumerate(five)]},
+                ]},
+                "extras": {"multiplayer": extras},
+            })
+        classes.append({"name": class_name, "weapons": entries})
+    assert sum(len(c["weapons"]) for c in classes) == 82
+    assert sum(w["launch"] for c in classes for w in c["weapons"]) == 31
+    emit("bo3", {"modes": {"multiplayer": {"steps": [
+        {"name": "Gold", "unlock": "weapon", "colors": GOLD, "image": camo_image("Gold")},
+        {"name": "Diamond", "unlock": "category", "colors": ["#BFE6FF", "#FFFFFF", "#6FA8D6"], "image": camo_image("Diamond")},
+        {"name": "Dark Matter", "unlock": "mode", "colors": ["#2A0A4A", "#B45CFF", "#0B0B14"], "image": camo_image("Dark Matter")},
+    ]}}}, classes)
+
+
 def main():
     for name in sys.argv[1:] or GAMES:
         GAMES[name]()

@@ -10,6 +10,7 @@
 		03435C017A92906079E0AD6C /* WidgetGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = F798CEA79936E3B8F3F32ABB /* WidgetGuide.swift */; };
 		05B97224043C5B44BFEE69FA /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 613DA0B92D98434F953C3144 /* StatsView.swift */; };
 		061AF3F322A05D82472AD02D /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F00C36E336BC0A943B5CBFB /* SplashView.swift */; };
+		0A25784DFEA81C06007F6F30 /* bo3_weapons.json in Resources */ = {isa = PBXBuildFile; fileRef = 8F0C16C9E5A7A0A89D69CF83 /* bo3_weapons.json */; };
 		0D06644637814F96A8671ADB /* ItemDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB2F5D24163231262425B4C4 /* ItemDetailView.swift */; };
 		0EC35E8B8AA5FC37FC6C0D45 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B68295CC227225DC6C73D4 /* ContentView.swift */; };
 		103879EEFBA21BB61C26318D /* ChallengeLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4876A81CC0820062E8812C4C /* ChallengeLiveActivity.swift */; };
@@ -76,6 +77,7 @@
 		82530A59F09C16EAC5E89AB1 /* bo6_multiplayer.json in Resources */ = {isa = PBXBuildFile; fileRef = 89B7270C94E8C4B0C9AA1A18 /* bo6_multiplayer.json */; };
 		82BA36D62555CC5C2819F760 /* vanguard_weapons.json in Resources */ = {isa = PBXBuildFile; fileRef = 4E01981BCDB49695E8EAEE5B /* vanguard_weapons.json */; };
 		83906DC00248DAED05AA3B39 /* FontLicences.txt in Resources */ = {isa = PBXBuildFile; fileRef = F73CE58EC80C0607A48BE095 /* FontLicences.txt */; };
+		848EAB652CE9C43C266F3F86 /* bo3_multiplayer.json in Resources */ = {isa = PBXBuildFile; fileRef = A3B8178D424125C562D85F78 /* bo3_multiplayer.json */; };
 		8BBCDAC269D29D4792A3AF9F /* WidgetSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE4427FBEDC7A7333BC088B7 /* WidgetSync.swift */; };
 		8BCCEBEA150DD9C2F3578DD1 /* HajinKeepSell.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCBB9591FAB4D463BFB6C38B /* HajinKeepSell.swift */; };
 		8D12F45D7BC27C1E9F3E1453 /* PremiumShowcase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B8D0F1E5FD04AD60667504C /* PremiumShowcase.swift */; };
@@ -272,6 +274,7 @@
 		89B7270C94E8C4B0C9AA1A18 /* bo6_multiplayer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = bo6_multiplayer.json; sourceTree = "<group>"; };
 		89EFA2A972DD69632EC339FF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8CFB66123432A590A91A8AA7 /* de.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = de.lproj; sourceTree = "<group>"; };
+		8F0C16C9E5A7A0A89D69CF83 /* bo3_weapons.json */ = {isa = PBXFileReference; includeInIndex = 1; path = bo3_weapons.json; sourceTree = "<group>"; };
 		9609BFBA582D6262A98AD63A /* MW4CamoTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MW4CamoTrackerApp.swift; sourceTree = "<group>"; };
 		97A39FDC7376E2120B670A81 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		9A9CB5733AB58EA752B5754E /* HajinShoppingList.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HajinShoppingList.swift; sourceTree = "<group>"; };
@@ -285,6 +288,7 @@
 		A2113858AE231E57620D9C91 /* stash_tile_r2c0.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = stash_tile_r2c0.png; sourceTree = "<group>"; };
 		A2E8CFFC9E147140CB22B860 /* fr.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = fr.lproj; sourceTree = "<group>"; };
 		A38A3998F284D63BB1F5E0D6 /* HajinStackCountTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HajinStackCountTests.swift; sourceTree = "<group>"; };
+		A3B8178D424125C562D85F78 /* bo3_multiplayer.json */ = {isa = PBXFileReference; includeInIndex = 1; path = bo3_multiplayer.json; sourceTree = "<group>"; };
 		A7C1E5F3B9D2048A6C8E0F22 /* SharedCamoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedCamoTests.swift; sourceTree = "<group>"; };
 		A7C3E5F1B2D4068A9C1E3F52 /* UnreadableSaveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnreadableSaveTests.swift; sourceTree = "<group>"; };
 		A7C3E5F1B2D4068A9C1E3F54 /* LegacyImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyImportTests.swift; sourceTree = "<group>"; };
@@ -421,6 +425,8 @@
 				63D676EEC8CACBE3AB71F0CF /* hajin.json */,
 				C38D62716173086722580420 /* hajin_map.jpg */,
 				71B567DA50280AD4B947CE4C /* PrivacyInfo.xcprivacy */,
+				8F0C16C9E5A7A0A89D69CF83 /* bo3_weapons.json */,
+				A3B8178D424125C562D85F78 /* bo3_multiplayer.json */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -769,6 +775,8 @@
 				8D7BE2A36F683B63203F1B3C /* hajin.json in Resources */,
 				57A4C1D86FEE9699E045533B /* hajin_map.jpg in Resources */,
 				6AB4A9029D4D7D0A1E13EB65 /* PrivacyInfo.xcprivacy in Resources */,
+				0A25784DFEA81C06007F6F30 /* bo3_weapons.json in Resources */,
+				848EAB652CE9C43C266F3F86 /* bo3_multiplayer.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

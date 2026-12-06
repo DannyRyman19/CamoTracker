@@ -1,0 +1,15 @@
+{
+  "catalog": {
+    "version": "1.0.1",
+    "path": "weapons.json"
+  },
+  "modes": {
+    "multiplayer": {
+      "version": "1.0.1",
+      "path": "multiplayer.json"
+    }
+  },
+  "notification": {
+    "silent": true
+  }
+}

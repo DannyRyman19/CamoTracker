@@ -283,6 +283,35 @@
     }
   },
   {
+    "id": "bo3",
+    "name": {
+      "en": "Black Ops III"
+    },
+    "shortName": "BO3",
+    "path": "Data/CT/BO3/",
+    "seedPrefix": "bo3_",
+    "hasMastery": false,
+    "modes": [
+      {
+        "id": "multiplayer",
+        "accent": "#E8432E"
+      }
+    ],
+    "theme": {
+      "background": "#0B0B0C",
+      "surface": "#161618",
+      "surface2": "#212124",
+      "font": "Teko",
+      "fontScale": 1.3,
+      "fontWeight": "semibold",
+      "tint": "#E8432E",
+      "mark": "BO3",
+      "markWhite": 2,
+      "markColor": "#E8432E",
+      "accent": "#E8432E"
+    }
+  },
+  {
     "id": "bo2",
     "name": {
       "en": "Black Ops II"

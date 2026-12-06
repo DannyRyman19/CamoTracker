@@ -1,0 +1,1034 @@
+{
+ "version": "1.0.1",
+ "baseWeaponCount": 31,
+ "weaponPrestige": [],
+ "prestigeCamos": [],
+ "_note": "Built from the first trackers' lists by Tools/games/convert_classic.py.",
+ "categories": [
+  {
+   "categoryId": 0,
+   "name": {
+    "en": "SMGs"
+   },
+   "weapons": [
+    {
+     "weaponId": 0,
+     "name": {
+      "en": "Kuda"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Available from the start."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/kuda.png"
+    },
+    {
+     "weaponId": 1,
+     "name": {
+      "en": "VMP"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Available from the start."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/vmp.png"
+    },
+    {
+     "weaponId": 2,
+     "name": {
+      "en": "Weevil"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 4."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/weevil.png"
+    },
+    {
+     "weaponId": 3,
+     "name": {
+      "en": "Vesper"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 19."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/vesper.png"
+    },
+    {
+     "weaponId": 4,
+     "name": {
+      "en": "Pharo"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 31."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/pharo.png"
+    },
+    {
+     "weaponId": 5,
+     "name": {
+      "en": "Razorback"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 46."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/razorback.png"
+    },
+    {
+     "weaponId": 31,
+     "name": {
+      "en": "HG 40"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/hg-40.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 32,
+     "name": {
+      "en": "DIY 11 Renovator"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/diy-11-renovator.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 33,
+     "name": {
+      "en": "HLX 4"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/hlx-4.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 34,
+     "name": {
+      "en": "PPSh-41"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/ppsh-41.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 35,
+     "name": {
+      "en": "AK-74u"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/ak-74u.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 36,
+     "name": {
+      "en": "XMC"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/xmc.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 37,
+     "name": {
+      "en": "Sten"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/sten.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 1,
+   "name": {
+    "en": "Assault Rifles"
+   },
+   "weapons": [
+    {
+     "weaponId": 6,
+     "name": {
+      "en": "KN-44"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "Available from the start."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/kn-44.png"
+    },
+    {
+     "weaponId": 7,
+     "name": {
+      "en": "XR-2"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "Available from the start."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/xr-2.png"
+    },
+    {
+     "weaponId": 8,
+     "name": {
+      "en": "HVK-30"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "Unlocked at level 2."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/hvk-30.png"
+    },
+    {
+     "weaponId": 9,
+     "name": {
+      "en": "ICR-1"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "Unlocked at level 16."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/icr-1.png"
+    },
+    {
+     "weaponId": 10,
+     "name": {
+      "en": "Man-O-War"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "Unlocked at level 28."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/man-o-war.png"
+    },
+    {
+     "weaponId": 11,
+     "name": {
+      "en": "Sheiva"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "Unlocked at level 43."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/sheiva.png"
+    },
+    {
+     "weaponId": 12,
+     "name": {
+      "en": "M8A7"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "Unlocked at level 55."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/m8a7.png"
+    },
+    {
+     "weaponId": 38,
+     "name": {
+      "en": "MX Garand"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/mx-garand.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 39,
+     "name": {
+      "en": "FFAR"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/ffar.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 40,
+     "name": {
+      "en": "Peacekeeper MK2"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/peacekeeper-mk2.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 41,
+     "name": {
+      "en": "M16"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/m16.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 42,
+     "name": {
+      "en": "LV8 Basilisk"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/lv8-basilisk.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 43,
+     "name": {
+      "en": "Galil"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/galil.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 44,
+     "name": {
+      "en": "KVK-99"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/kvk-99.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 45,
+     "name": {
+      "en": "M14"
+     },
+     "maxLevel": 18,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/m14.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 2,
+   "name": {
+    "en": "Shotguns"
+   },
+   "weapons": [
+    {
+     "weaponId": 13,
+     "name": {
+      "en": "KRM-262"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available from the start."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/krm-262.png"
+    },
+    {
+     "weaponId": 14,
+     "name": {
+      "en": "205 Brecci"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available from the start."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/205-brecci.png"
+    },
+    {
+     "weaponId": 15,
+     "name": {
+      "en": "Haymaker 12"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Unlocked at level 10."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/haymaker-12.png"
+    },
+    {
+     "weaponId": 16,
+     "name": {
+      "en": "Argus"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Unlocked at level 37."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/argus.png"
+    },
+    {
+     "weaponId": 46,
+     "name": {
+      "en": "Banshii"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/banshii.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 47,
+     "name": {
+      "en": "Olympia"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/olympia.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 3,
+   "name": {
+    "en": "LMGs"
+   },
+   "weapons": [
+    {
+     "weaponId": 17,
+     "name": {
+      "en": "BRM"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Available from the start."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/brm.png"
+    },
+    {
+     "weaponId": 18,
+     "name": {
+      "en": "Dingo"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Available from the start."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/dingo.png"
+    },
+    {
+     "weaponId": 19,
+     "name": {
+      "en": "Gorgon"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 7."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/gorgon.png"
+    },
+    {
+     "weaponId": 20,
+     "name": {
+      "en": "48 Dredge"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "Unlocked at level 34."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/48-dredge.png"
+    },
+    {
+     "weaponId": 48,
+     "name": {
+      "en": "R70 Ajax"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/r70-ajax.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 49,
+     "name": {
+      "en": "RPK"
+     },
+     "maxLevel": 16,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/rpk.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 4,
+   "name": {
+    "en": "Sniper Rifles"
+   },
+   "weapons": [
+    {
+     "weaponId": 21,
+     "name": {
+      "en": "Drakon"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available from the start."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/drakon.png"
+    },
+    {
+     "weaponId": 22,
+     "name": {
+      "en": "Locus"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available from the start."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/locus.png"
+    },
+    {
+     "weaponId": 23,
+     "name": {
+      "en": "P-06"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Unlocked at level 25."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/p-06.png"
+    },
+    {
+     "weaponId": 24,
+     "name": {
+      "en": "SVG-100"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Unlocked at level 52."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/svg-100.png"
+    },
+    {
+     "weaponId": 50,
+     "name": {
+      "en": "RSA Interdiction"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/rsa-interdiction.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 51,
+     "name": {
+      "en": "DBSR-50"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/dbsr-50.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 52,
+     "name": {
+      "en": "Dragoon"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/dragoon.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 53,
+     "name": {
+      "en": "XPR-50"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/xpr-50.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 5,
+   "name": {
+    "en": "Pistols"
+   },
+   "weapons": [
+    {
+     "weaponId": 25,
+     "name": {
+      "en": "MR6"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Available from the start."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/mr6.png"
+    },
+    {
+     "weaponId": 26,
+     "name": {
+      "en": "RK5"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Unlocked at level 22."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/rk5.png"
+    },
+    {
+     "weaponId": 27,
+     "name": {
+      "en": "L-CAR 9"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "Unlocked at level 49."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/l-car-9.png"
+    },
+    {
+     "weaponId": 54,
+     "name": {
+      "en": "Marshal 16"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/marshal-16.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 55,
+     "name": {
+      "en": "Rift E9"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/rift-e9.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 56,
+     "name": {
+      "en": "1911"
+     },
+     "maxLevel": 12,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/1911.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 6,
+   "name": {
+    "en": "Launchers"
+   },
+   "weapons": [
+    {
+     "weaponId": 28,
+     "name": {
+      "en": "XM-53"
+     },
+     "maxLevel": 5,
+     "unlockRequirement": {
+      "en": "Available from the start."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/xm-53.png"
+    },
+    {
+     "weaponId": 29,
+     "name": {
+      "en": "BlackCell"
+     },
+     "maxLevel": 5,
+     "unlockRequirement": {
+      "en": "Unlocked at level 13."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/blackcell.png"
+    },
+    {
+     "weaponId": 57,
+     "name": {
+      "en": "L4 Siege"
+     },
+     "maxLevel": 5,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/l4-siege.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 58,
+     "name": {
+      "en": "MAX-GL"
+     },
+     "maxLevel": 5,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/max-gl.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 7,
+   "name": {
+    "en": "Specials"
+   },
+   "weapons": [
+    {
+     "weaponId": 59,
+     "name": {
+      "en": "NX ShadowClaw"
+     },
+     "maxLevel": 5,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/nx-shadowclaw.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 60,
+     "name": {
+      "en": "D13 Sector"
+     },
+     "maxLevel": 5,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/d13-sector.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 61,
+     "name": {
+      "en": "Ballistic Knife"
+     },
+     "maxLevel": 5,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/ballistic-knife.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  },
+  {
+   "categoryId": 8,
+   "name": {
+    "en": "Melee"
+   },
+   "weapons": [
+    {
+     "weaponId": 30,
+     "name": {
+      "en": "Combat Knife"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "Available from the start."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/combat-knife.png"
+    },
+    {
+     "weaponId": 62,
+     "name": {
+      "en": "Brass Knuckles"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/brass-knuckles.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 63,
+     "name": {
+      "en": "Butterfly Knife"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/butterfly-knife.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 64,
+     "name": {
+      "en": "Wrench"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/wrench.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 65,
+     "name": {
+      "en": "Iron Jim"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/iron-jim.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 66,
+     "name": {
+      "en": "Fury's Song"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/furys-song.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 67,
+     "name": {
+      "en": "MVP"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/mvp.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 68,
+     "name": {
+      "en": "Carver"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/carver.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 69,
+     "name": {
+      "en": "Malice"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/malice.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 70,
+     "name": {
+      "en": "Path of Sorrows"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/path-of-sorrows.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 71,
+     "name": {
+      "en": "Nightbreaker"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/nightbreaker.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 72,
+     "name": {
+      "en": "Buzz Cut"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/buzz-cut.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 73,
+     "name": {
+      "en": "Nunchucks"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/nunchucks.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 74,
+     "name": {
+      "en": "Prizefighters"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/prizefighters.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 75,
+     "name": {
+      "en": "Ace of Spades"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/ace-of-spades.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 76,
+     "name": {
+      "en": "L3FT-E"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/l3ft-e.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 77,
+     "name": {
+      "en": "Raven's Eye"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/ravens-eye.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 78,
+     "name": {
+      "en": "Skull Splitter"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/skull-splitter.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 79,
+     "name": {
+      "en": "Slash N' Burn"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/slash-n-burn.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 80,
+     "name": {
+      "en": "Enforcer"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/enforcer.png",
+     "acquiredBy": "challenge"
+    },
+    {
+     "weaponId": 81,
+     "name": {
+      "en": "Bushwhacker"
+     },
+     "maxLevel": 1,
+     "unlockRequirement": {
+      "en": "From the Black Market (supply drops)."
+     },
+     "imageURL": "https://camo-track.app/Images/BO3/bushwhacker.png",
+     "acquiredBy": "challenge"
+    }
+   ]
+  }
+ ]
+}
