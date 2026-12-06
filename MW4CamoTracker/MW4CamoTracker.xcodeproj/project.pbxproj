@@ -24,6 +24,7 @@
 		1BCCA22573A93A1291A56BC6 /* HajinStashScanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA90B17E131D56C079D82D0A /* HajinStashScanTests.swift */; };
 		1BF00A9ABB744995496686E3 /* Games.swift in Sources */ = {isa = PBXBuildFile; fileRef = E123056CE45A50392C830785 /* Games.swift */; };
 		1E73E547F98260736571AA27 /* HajinTracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFE12D1B0A1C282353985A8 /* HajinTracking.swift */; };
+		23F49EA67EC80984E6425462 /* bo3_zombies.json in Resources */ = {isa = PBXBuildFile; fileRef = FE2C7DEEF825F0B779E5EA47 /* bo3_zombies.json */; };
 		24605FFFE88F2B4A8C117DF3 /* Teko-VF.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4C7797B8D4AD5F09E48930DB /* Teko-VF.ttf */; };
 		258A36FB90154BE1773C3A32 /* MW4CamoTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9609BFBA582D6262A98AD63A /* MW4CamoTrackerApp.swift */; };
 		28C95A58BA9A07D1A6D557BC /* stash_tile_r4c3.png in Resources */ = {isa = PBXBuildFile; fileRef = 0E99897AFAD8B8C42566C95F /* stash_tile_r4c3.png */; };
@@ -354,6 +355,7 @@
 		F798CEA79936E3B8F3F32ABB /* WidgetGuide.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetGuide.swift; sourceTree = "<group>"; };
 		F8E860783F8E1045E96B2B82 /* bo2_weapons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = bo2_weapons.json; sourceTree = "<group>"; };
 		FA3ED108B1397A391030D68A /* mw19_weapons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = mw19_weapons.json; sourceTree = "<group>"; };
+		FE2C7DEEF825F0B779E5EA47 /* bo3_zombies.json */ = {isa = PBXFileReference; includeInIndex = 1; path = bo3_zombies.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -439,6 +441,7 @@
 				E8EA8B4246CF41761B7B5303 /* bo4_multiplayer.json */,
 				C5EE913547EF01DF07CC2565 /* bo4_zombies.json */,
 				D6148F94C4615524AE89EB8C /* bo4_blackout.json */,
+				FE2C7DEEF825F0B779E5EA47 /* bo3_zombies.json */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -793,6 +796,7 @@
 				85DB925E9502BA3EB3602D2C /* bo4_multiplayer.json in Resources */,
 				E0F990B30FECD2BA6EB99986 /* bo4_zombies.json in Resources */,
 				EE95CEBD2B594FA9A980CAAA /* bo4_blackout.json in Resources */,
+				23F49EA67EC80984E6425462 /* bo3_zombies.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

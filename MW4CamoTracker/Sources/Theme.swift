@@ -193,12 +193,16 @@ extension AppMode {
     var stepCount: Int {
         let source = TrackSharing.byMode[rawValue] ?? rawValue
         let count = CompletionistOverrides.byMode[source]?.stepCount ?? TrackerViewModel.completionistStepCount
-        return min(TrackerViewModel.completionistStepCount, max(1, count))
+        // 0: no Mastery camos at all (Black Ops III Zombies' kill camos)
+        return min(TrackerViewModel.completionistStepCount, max(0, count))
     }
 
-    /// The last step (Harmonic Break; Diamond in a two-step game) and its place.
-    var lastStepIndex: Int { stepCount - 1 }
-    var lastStep: MasteryCamo { completionist.steps[lastStepIndex] }
+    /// The last step (Harmonic Break; Diamond in a two-step game) and its
+    /// place. A mode with no steps reads as Gold, never earned.
+    var lastStepIndex: Int { max(0, stepCount - 1) }
+    var lastStep: MasteryCamo {
+        completionist.steps.last ?? MasteryCamo(nameKey: "mw4.ui.completionist.gold", color: .camoGold, gradient: .gold)
+    }
 
     /// Gold, Platinum, Harmonic Break, and the final camo when there is one.
     var completionistCamos: [MasteryCamo] {

@@ -188,9 +188,10 @@ struct CategoryListView: View {
                     // Mastery camo being worked on takes its place
                     let locks = CategoryStats.Locks(viewModel: viewModel, mode: mode)
                     let steps = mode.completionist.steps
-                    let gold = steps[0]
+                    // A mode with no Mastery camos counts weapons with every camo
+                    let gold = steps.first
                     var stats: [StatSummaryCard.Stat] = [
-                        .init(value: "\(completeCount)/\(total)", label: gold.name, labelGradient: total > 0 && completeCount == total ? gold.gradient : nil, ringFraction: fraction(completeCount, total), ringColor: .camoGold)
+                        .init(value: "\(completeCount)/\(total)", label: gold?.name ?? "ct.filter.all_camos".localized(), labelGradient: total > 0 && completeCount == total ? (gold?.gradient ?? .gold) : nil, ringFraction: fraction(completeCount, total), ringColor: .camoGold)
                     ]
                     // Platinum, then Harmonic Break (a two-step game has just the one)
                     for step in steps.indices.dropFirst() {
@@ -484,7 +485,7 @@ private struct WeaponCategoryRow: View {
         guard !category.weapons.isEmpty else { return nil }
         let count = category.weapons.count
         if mode.hasFinalCamo, viewModel.categoryFinalCount(category, mode: mode.rawValue) == count { return mode.completionist.final.color }
-        if viewModel.categoryCompletionistCount(category, mode: mode.rawValue, step: mode.lastStepIndex) == count { return mode.lastStep.color }
+        if mode.stepCount > 0, viewModel.categoryCompletionistCount(category, mode: mode.rawValue, step: mode.lastStepIndex) == count { return mode.lastStep.color }
         return nil
     }
 
@@ -632,7 +633,7 @@ enum CategoryStats {
         let final = mode.completionist.final
         let finalCount = viewModel.categoryFinalCount(category, mode: mode.rawValue)
         var stats: [StatSummaryCard.Stat] = [
-            .init(value: "\(gold)/\(count)", label: mode.completionist.steps[0].name, labelGradient: count > 0 && gold == count ? mode.completionist.steps[0].gradient : nil, ringFraction: viewModel.weaponCategoryProgressFraction(category, mode: mode.rawValue), ringColor: .camoGold),
+            .init(value: "\(gold)/\(count)", label: mode.completionist.steps.first?.name ?? "ct.filter.all_camos".localized(), labelGradient: count > 0 && gold == count ? (mode.completionist.steps.first?.gradient ?? .gold) : nil, ringFraction: viewModel.weaponCategoryProgressFraction(category, mode: mode.rawValue), ringColor: .camoGold),
         ]
         for step in mode.completionist.steps.indices.dropFirst() {
             let camo = mode.completionist.steps[step]

@@ -46,7 +46,7 @@ RES = ROOT / "MW4CamoTracker" / "Resources"
 SITE = "https://camo-track.app/"
 VERSION = "1.0.1"
 # A game whose files have moved on since
-VERSIONS = {"mw19": "1.0.2", "bocw": "1.0.2", "vanguard": "1.0.2", "bo4": "1.0.2"}
+VERSIONS = {"mw19": "1.0.2", "bocw": "1.0.2", "vanguard": "1.0.2", "bo4": "1.0.2", "bo3": "1.0.2"}
 # Gun pictures since cut out of their backgrounds (Tools/games/cut_out_guns.swift):
 # a new link, so an app that has the old picture fetches the new one
 RECUT = ("/Images/Guns/Vanguard/", "/Images/Guns/BOCW/")
@@ -742,8 +742,7 @@ def vanguard():
 #
 # Zombies has no Gold or Diamond: four kill-count camos per weapon, launch
 # weapons only (the wiki: Zombies camos don't apply to post-release
-# weapons). They sit on the weapon's page as a "Zombies" section, outside
-# the camo chain, rather than as a mode of their own.
+# weapons), in a mode of its own with no Mastery camos (`stepCount` 0).
 #
 # Max levels are the last attachment's weapon level on the wiki's weapon
 # pages (KN-44: Rapid Fire at 18), by class.
@@ -840,15 +839,6 @@ def bo3():
             zombies = weapon[4] if len(weapon) > 4 else zm_ladder
             assert (ROOT / "Images/BO3" / f"{picture}.png").exists(), picture
             launch = rank is not None
-            extras = []
-            if launch and zombies:
-                # One running count of Zombies kills, outside the camo chain
-                extras = [{"itemId": 100 + i, "name": {"en": camo}, "tier": None, "unlockLevel": None,
-                           "requirement": {"amount": n, "unit": "kills",
-                                           "description": {"en": f"Get {n:,} kills in Zombies."}},
-                           "children": [], "imageURL": camo_image(camo), "section": {"en": "Zombies"},
-                           "extra": True, "counter": 100}
-                          for i, (camo, n) in enumerate(zip(BO3_ZOMBIES, zombies))]
             entries.append({
                 "name": name, "launch": launch, "maxLevel": max(1, class_max),
                 "unlock": ("Available from the start." if rank == 1 else f"Unlocked at level {rank}.") if launch else BLACK_MARKET,
@@ -863,8 +853,10 @@ def bo3():
                                 "text": text.replace("{0}", f"{n:,}") if n else text,
                                 "image": camo_image(BO3_CAMOS[9 + i])}
                                for i, (text, n) in enumerate(five)]},
-                ]},
-                "extras": {"multiplayer": extras},
+                ]} | ({"zombies": [{"challenge": "Get {0} kills.", "base": 0,
+                                    "camos": [{"name": camo, "amount": n, "image": camo_image(camo)}
+                                              for camo, n in zip(BO3_ZOMBIES, zombies)]}]}
+                      if launch and zombies else {}),
             })
         classes.append({"name": class_name, "weapons": entries})
     assert sum(len(c["weapons"]) for c in classes) == 82
@@ -873,7 +865,7 @@ def bo3():
         {"name": "Gold", "unlock": "weapon", "colors": GOLD, "image": camo_image("Gold")},
         {"name": "Diamond", "unlock": "category", "colors": ["#BFE6FF", "#FFFFFF", "#6FA8D6"], "image": camo_image("Diamond")},
         {"name": "Dark Matter", "unlock": "mode", "colors": ["#2A0A4A", "#B45CFF", "#0B0B14"], "image": camo_image("Dark Matter")},
-    ]}}}, classes)
+    ]}, "zombies": {"own": True, "steps": []}}}, classes)
 
 
 # ── Black Ops 4 ──────────────────────────────────────────────────────────

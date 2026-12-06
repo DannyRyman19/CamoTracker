@@ -35,7 +35,8 @@ struct MasteryTabView: View {
     }
 
     private var ordered: [AppMode] {
-        let modes = viewModel.visibleModes
+        // A mode with no Mastery camos (Black Ops III Zombies) has nothing here
+        let modes = viewModel.visibleModes.filter { $0.stepCount > 0 }
         guard let first = modes.first(where: { $0.rawValue == primaryModeRaw }) else { return modes }
         return [first] + modes.filter { $0 != first }
     }

@@ -1,0 +1,2248 @@
+{
+ "version": "1.0.2",
+ "mode": "zombies",
+ "completionist": {
+  "steps": [],
+  "final": {
+   "enabled": false
+  },
+  "stepCount": 0
+ },
+ "weaponCamos": [
+  {
+   "weaponId": 0,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 80,
+      "unit": "times",
+      "description": {
+       "en": "Get 80 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 250,
+      "unit": "times",
+      "description": {
+       "en": "Get 250 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 500,
+      "unit": "times",
+      "description": {
+       "en": "Get 500 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 900,
+      "unit": "times",
+      "description": {
+       "en": "Get 900 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 1,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 80,
+      "unit": "times",
+      "description": {
+       "en": "Get 80 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 250,
+      "unit": "times",
+      "description": {
+       "en": "Get 250 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 500,
+      "unit": "times",
+      "description": {
+       "en": "Get 500 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 900,
+      "unit": "times",
+      "description": {
+       "en": "Get 900 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 2,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 80,
+      "unit": "times",
+      "description": {
+       "en": "Get 80 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 250,
+      "unit": "times",
+      "description": {
+       "en": "Get 250 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 500,
+      "unit": "times",
+      "description": {
+       "en": "Get 500 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 900,
+      "unit": "times",
+      "description": {
+       "en": "Get 900 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 3,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 80,
+      "unit": "times",
+      "description": {
+       "en": "Get 80 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 250,
+      "unit": "times",
+      "description": {
+       "en": "Get 250 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 500,
+      "unit": "times",
+      "description": {
+       "en": "Get 500 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 900,
+      "unit": "times",
+      "description": {
+       "en": "Get 900 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 4,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 80,
+      "unit": "times",
+      "description": {
+       "en": "Get 80 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 250,
+      "unit": "times",
+      "description": {
+       "en": "Get 250 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 500,
+      "unit": "times",
+      "description": {
+       "en": "Get 500 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 900,
+      "unit": "times",
+      "description": {
+       "en": "Get 900 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 5,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 80,
+      "unit": "times",
+      "description": {
+       "en": "Get 80 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 250,
+      "unit": "times",
+      "description": {
+       "en": "Get 250 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 500,
+      "unit": "times",
+      "description": {
+       "en": "Get 500 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 900,
+      "unit": "times",
+      "description": {
+       "en": "Get 900 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 6,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 300,
+      "unit": "times",
+      "description": {
+       "en": "Get 300 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 600,
+      "unit": "times",
+      "description": {
+       "en": "Get 600 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 1000,
+      "unit": "times",
+      "description": {
+       "en": "Get 1000 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 7,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 300,
+      "unit": "times",
+      "description": {
+       "en": "Get 300 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 600,
+      "unit": "times",
+      "description": {
+       "en": "Get 600 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 1000,
+      "unit": "times",
+      "description": {
+       "en": "Get 1000 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 8,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 300,
+      "unit": "times",
+      "description": {
+       "en": "Get 300 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 600,
+      "unit": "times",
+      "description": {
+       "en": "Get 600 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 1000,
+      "unit": "times",
+      "description": {
+       "en": "Get 1000 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 9,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 300,
+      "unit": "times",
+      "description": {
+       "en": "Get 300 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 600,
+      "unit": "times",
+      "description": {
+       "en": "Get 600 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 1000,
+      "unit": "times",
+      "description": {
+       "en": "Get 1000 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 10,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 300,
+      "unit": "times",
+      "description": {
+       "en": "Get 300 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 600,
+      "unit": "times",
+      "description": {
+       "en": "Get 600 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 1000,
+      "unit": "times",
+      "description": {
+       "en": "Get 1000 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 11,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 300,
+      "unit": "times",
+      "description": {
+       "en": "Get 300 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 600,
+      "unit": "times",
+      "description": {
+       "en": "Get 600 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 1000,
+      "unit": "times",
+      "description": {
+       "en": "Get 1000 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 12,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 300,
+      "unit": "times",
+      "description": {
+       "en": "Get 300 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 600,
+      "unit": "times",
+      "description": {
+       "en": "Get 600 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 1000,
+      "unit": "times",
+      "description": {
+       "en": "Get 1000 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 13,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 80,
+      "unit": "times",
+      "description": {
+       "en": "Get 80 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 250,
+      "unit": "times",
+      "description": {
+       "en": "Get 250 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 500,
+      "unit": "times",
+      "description": {
+       "en": "Get 500 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 900,
+      "unit": "times",
+      "description": {
+       "en": "Get 900 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 14,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 80,
+      "unit": "times",
+      "description": {
+       "en": "Get 80 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 250,
+      "unit": "times",
+      "description": {
+       "en": "Get 250 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 500,
+      "unit": "times",
+      "description": {
+       "en": "Get 500 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 900,
+      "unit": "times",
+      "description": {
+       "en": "Get 900 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 15,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 80,
+      "unit": "times",
+      "description": {
+       "en": "Get 80 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 250,
+      "unit": "times",
+      "description": {
+       "en": "Get 250 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 500,
+      "unit": "times",
+      "description": {
+       "en": "Get 500 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 900,
+      "unit": "times",
+      "description": {
+       "en": "Get 900 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 16,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 80,
+      "unit": "times",
+      "description": {
+       "en": "Get 80 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 250,
+      "unit": "times",
+      "description": {
+       "en": "Get 250 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 500,
+      "unit": "times",
+      "description": {
+       "en": "Get 500 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 900,
+      "unit": "times",
+      "description": {
+       "en": "Get 900 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 17,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 300,
+      "unit": "times",
+      "description": {
+       "en": "Get 300 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 600,
+      "unit": "times",
+      "description": {
+       "en": "Get 600 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 1000,
+      "unit": "times",
+      "description": {
+       "en": "Get 1000 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 18,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 300,
+      "unit": "times",
+      "description": {
+       "en": "Get 300 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 600,
+      "unit": "times",
+      "description": {
+       "en": "Get 600 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 1000,
+      "unit": "times",
+      "description": {
+       "en": "Get 1000 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 19,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 300,
+      "unit": "times",
+      "description": {
+       "en": "Get 300 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 600,
+      "unit": "times",
+      "description": {
+       "en": "Get 600 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 1000,
+      "unit": "times",
+      "description": {
+       "en": "Get 1000 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 20,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 300,
+      "unit": "times",
+      "description": {
+       "en": "Get 300 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 600,
+      "unit": "times",
+      "description": {
+       "en": "Get 600 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 1000,
+      "unit": "times",
+      "description": {
+       "en": "Get 1000 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 21,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 50,
+      "unit": "times",
+      "description": {
+       "en": "Get 50 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 200,
+      "unit": "times",
+      "description": {
+       "en": "Get 200 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 400,
+      "unit": "times",
+      "description": {
+       "en": "Get 400 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 22,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 50,
+      "unit": "times",
+      "description": {
+       "en": "Get 50 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 200,
+      "unit": "times",
+      "description": {
+       "en": "Get 200 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 400,
+      "unit": "times",
+      "description": {
+       "en": "Get 400 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 23,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 50,
+      "unit": "times",
+      "description": {
+       "en": "Get 50 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 200,
+      "unit": "times",
+      "description": {
+       "en": "Get 200 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 400,
+      "unit": "times",
+      "description": {
+       "en": "Get 400 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 24,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 50,
+      "unit": "times",
+      "description": {
+       "en": "Get 50 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 200,
+      "unit": "times",
+      "description": {
+       "en": "Get 200 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 400,
+      "unit": "times",
+      "description": {
+       "en": "Get 400 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 25,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 50,
+      "unit": "times",
+      "description": {
+       "en": "Get 50 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 200,
+      "unit": "times",
+      "description": {
+       "en": "Get 200 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 400,
+      "unit": "times",
+      "description": {
+       "en": "Get 400 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 26,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 50,
+      "unit": "times",
+      "description": {
+       "en": "Get 50 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 200,
+      "unit": "times",
+      "description": {
+       "en": "Get 200 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 400,
+      "unit": "times",
+      "description": {
+       "en": "Get 400 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 27,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 50,
+      "unit": "times",
+      "description": {
+       "en": "Get 50 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 200,
+      "unit": "times",
+      "description": {
+       "en": "Get 200 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 400,
+      "unit": "times",
+      "description": {
+       "en": "Get 400 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  },
+  {
+   "weaponId": 28,
+   "camos": [
+    {
+     "itemId": 0,
+     "name": {
+      "en": "Contagious"
+     },
+     "tier": 1,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 25,
+      "unit": "times",
+      "description": {
+       "en": "Get 25 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/contagious.png",
+     "counter": 0
+    },
+    {
+     "itemId": 1,
+     "name": {
+      "en": "Fear"
+     },
+     "tier": 2,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 50,
+      "unit": "times",
+      "description": {
+       "en": "Get 50 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/fear.png",
+     "counter": 0
+    },
+    {
+     "itemId": 2,
+     "name": {
+      "en": "WMD"
+     },
+     "tier": 3,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 100,
+      "unit": "times",
+      "description": {
+       "en": "Get 100 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/wmd.png",
+     "counter": 0
+    },
+    {
+     "itemId": 3,
+     "name": {
+      "en": "Red Hex"
+     },
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 200,
+      "unit": "times",
+      "description": {
+       "en": "Get 200 kills."
+      }
+     },
+     "children": [],
+     "imageURL": "https://camo-track.app/Images/Camos/BO3/red-hex.png",
+     "counter": 0
+    }
+   ]
+  }
+ ],
+ "objectives": [],
+ "_note": "Built from the first trackers' lists by Tools/games/convert_classic.py."
+}

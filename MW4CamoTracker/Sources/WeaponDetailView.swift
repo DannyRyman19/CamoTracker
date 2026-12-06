@@ -277,6 +277,8 @@ struct WeaponDetailView: View {
     private var parts: [(part: Part, title: String)] {
         // Badges, where the weapon has them, go last, a tab per section
         let badges = badgeGroups.enumerated().map { (Part.badges($0.offset), $0.element.title) }
+        // A mode with no Mastery camos (Black Ops III Zombies): just its camos
+        guard mode.stepCount > 0 else { return [(.camos, "mw4.ui.section.camos".localized())] + badges }
         // A game without account Mastery (Black Ops) calls its per-weapon
         // Completionist camos Mastery, as the game does
         guard GameRegistry.hasMastery else {
@@ -297,7 +299,7 @@ struct WeaponDetailView: View {
 
     private var shownPart: Part {
         if let pickedPart, parts.contains(where: { $0.part == pickedPart }) { return pickedPart }
-        if camos.contains(where: { $0.extra != true && !viewModel.isCamoComplete(mode: mode.rawValue, weaponId: weapon.weaponId, camo: $0) }) {
+        if mode.stepCount == 0 || camos.contains(where: { $0.extra != true && !viewModel.isCamoComplete(mode: mode.rawValue, weaponId: weapon.weaponId, camo: $0) }) {
             return .camos
         }
         return GameRegistry.hasMastery && viewModel.hasLastCompletionist(mode: mode.rawValue, weaponId: weapon.weaponId) ? .mastery : .completionist

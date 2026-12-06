@@ -1134,11 +1134,11 @@ final class TrackerViewModel: ObservableObject {
     /// How many steps this mode's track has (see `AppMode.stepCount`).
     func stepCount(mode: String) -> Int {
         let count = CompletionistOverrides.byMode[trackMode(mode)]?.stepCount ?? Self.completionistStepCount
-        return min(Self.completionistStepCount, max(1, count))
+        return min(Self.completionistStepCount, max(0, count))
     }
 
     /// The last step's index: Harmonic Break, or Diamond in a two-step game.
-    func lastStep(mode: String) -> Int { stepCount(mode: mode) - 1 }
+    func lastStep(mode: String) -> Int { max(0, stepCount(mode: mode) - 1) }
 
     /// The mode whose camo list and Completionist progress this mode uses:
     /// itself, or the one its file's `trackFrom` names for a grind shared

@@ -1496,11 +1496,16 @@ struct OlderGamesTests {
         #expect(model.completionistModeGateProgress(mode: mode, step: 2).total == 31)
         let kuda = try #require(model.catalog?.categories.first?.weapons.first)
         #expect(model.camos(weaponId: kuda.weaponId, mode: mode).count == 14)
-        let zombies = model.allCamos(weaponId: kuda.weaponId, mode: mode).filter { $0.extra == true }
+        // Zombies is a mode of its own with no Mastery camos: four kill camos
+        // on one count, on the launch weapons only
+        #expect(model.stepCount(mode: "zombies") == 0)
+        #expect(model.weapons(mode: "zombies").count == 29)
+        let zombies = model.camos(weaponId: kuda.weaponId, mode: "zombies")
         #expect(zombies.map { $0.name.resolved() } == ["Contagious", "Fear", "WMD", "Red Hex"])
         // One running count of Zombies kills: 250 is Contagious and Fear
-        model.setCamoAmount(mode: mode, weaponId: kuda.weaponId, camo: zombies[0], amount: 250)
-        #expect(zombies.map { model.isCamoComplete(mode: mode, weaponId: kuda.weaponId, camo: $0) } == [true, true, false, false])
+        model.setCamoAmount(mode: "zombies", weaponId: kuda.weaponId, camo: zombies[0], amount: 250)
+        #expect(zombies.map { model.isCamoComplete(mode: "zombies", weaponId: kuda.weaponId, camo: $0) } == [true, true, false, false])
+        #expect(!model.hasLastCompletionist(mode: "zombies", weaponId: kuda.weaponId))
         // Six launch SMGs make Diamond; the Black Market ones aren't needed
         let smgs = try #require(model.catalog?.categories.first)
         #expect(model.completionistCategoryGateProgress(smgs, mode: mode, step: 1).total == 6)

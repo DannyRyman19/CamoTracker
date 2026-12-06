@@ -339,6 +339,11 @@
       {
         "id": "multiplayer",
         "accent": "#E8432E"
+      },
+      {
+        "id": "zombies",
+        "accent": "#4FC36A",
+        "ownWeapons": true
       }
     ],
     "theme": {
