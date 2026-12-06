@@ -11,6 +11,73 @@ struct StatsView: View {
     @EnvironmentObject private var hajin: HajinStore
     @State private var width: CGFloat = 0
     @State private var sharing = false
+    @State private var editingLayout = false
+    @AppStorage(TabLayout.orderKey(.stats)) private var layoutOrder = ""
+    @AppStorage(TabLayout.hiddenKey(.stats)) private var layoutHidden = ""
+    @ObservedObject private var premium = Premium.shared
+
+    private var layout: TabLayout { TabLayout(order: layoutOrder, hidden: layoutHidden) }
+
+    /// Global Mastery (or Black Ops' Game camos): camos earned across the game.
+    private var hasGameCamos: Bool {
+        !viewModel.gameCamoProgress.isEmpty || (GameRegistry.hasMastery && GameRegistry.current.capstone != nil)
+    }
+
+    /// The tab's sections in their default order, with names for the editor.
+    private var layoutItems: [TabLayout.Item] {
+        var items = [TabLayout.Item(id: "overall", title: "mw4.ui.stats.overall".localized(), symbol: "chart.pie"),
+                     TabLayout.Item(id: "weapons", title: "mw4.ui.section.weapons".localized(), symbol: "scope")]
+        if GameRegistry.hasMastery {
+            items += viewModel.visibleModes.map {
+                TabLayout.Item(id: "mastery.\($0.rawValue)", title: "\($0.displayName) \("mw4.ui.section.mastery".localized())",
+                               symbol: "diamond")
+            }
+        }
+        if hasGameCamos {
+            let global = GameRegistry.hasMastery && GameRegistry.current.capstone != nil
+            items.append(.init(id: "global", title: (global ? "ct.mastery.global" : "ct.ui.stats.game_camos").localized(), symbol: "crown"))
+        }
+        if viewModel.visibleModes.contains(.dmz), hajin.guide != nil {
+            items.append(.init(id: "dmz", title: "mw4.ui.stats.dmz".localized(), symbol: "map"))
+        }
+        return items
+    }
+
+    private func shows(_ id: String) -> Bool { layout.shows(id, premium: premium.isPremium) }
+
+    /// One section on the phone, by its layout id.
+    @ViewBuilder private func phoneSection(_ id: String) -> some View {
+        switch id {
+        case "overall":
+            OverallStatsHero()
+                .listRowInsets(Self.rowInsets)
+                .listRowBackground(Color.clear)
+        case "weapons":
+            // One weapons card where camos count in every mode (MW4), else
+            // one per mode: each is its own grind
+            let modes = viewModel.visibleModes
+            let weaponModes = GameRegistry.current.sharedCamos == true ? Array(modes.prefix(1)) : modes
+            ForEach(weaponModes) { mode in
+                ModeStatsCard(mode: mode, part: .weapons)
+                    .listRowInsets(Self.rowInsets)
+                    .listRowBackground(Color.clear)
+            }
+        case "global":
+            GameCamosStatsCard()
+                .listRowInsets(Self.rowInsets)
+                .listRowBackground(Color.clear)
+        case "dmz":
+            DMZStatsCard()
+                .listRowInsets(Self.rowInsets)
+                .listRowBackground(Color.clear)
+        default:
+            if id.hasPrefix("mastery."), let mode = AppMode(rawValue: String(id.dropFirst(8))) {
+                ModeStatsCard(mode: mode, part: .mastery)
+                    .listRowInsets(Self.rowInsets)
+                    .listRowBackground(Color.clear)
+            }
+        }
+    }
 
     /// Something on the card besides 0%: a brand-new player has nothing
     /// to share yet.
@@ -33,63 +100,64 @@ struct StatsView: View {
             AppBackground(accent: .accentMultiplayer)
             List {
                 let modes = viewModel.visibleModes
-                // Camos are one track per weapon, so the weapons are shown
-                // once; only Mastery is per mode
-                OverallStatsHero()
-                    .listRowInsets(Self.rowInsets)
-                    .listRowBackground(Color.clear)
-                if width >= 800, GameRegistry.hasMastery, let first = modes.first {
-                    // iPad: the weapons on the left, each mode's Mastery
-                    // stacked beside them
-                    cardRow {
-                        ModeStatsCard(mode: first, part: .weapons)
+                if width < 600 {
+                    // The phone: one column, in the player's order
+                    ForEach(layout.visible(layoutItems.map(\.id), premium: premium.isPremium), id: \.self) { id in
+                        phoneSection(id)
+                    }
+                } else {
+                    // Wider: the cards side by side as before, less any hidden
+                    if shows("overall") {
+                        OverallStatsHero()
+                            .listRowInsets(Self.rowInsets)
+                            .listRowBackground(Color.clear)
+                    }
+                    let masteryModes = modes.filter { shows("mastery.\($0.rawValue)") }
+                    if width >= 800, GameRegistry.hasMastery, let first = modes.first {
+                        // iPad: the weapons on the left, each mode's Mastery
+                        // stacked beside them
+                        cardRow {
+                            if shows("weapons") {
+                                ModeStatsCard(mode: first, part: .weapons)
+                                    .frame(maxWidth: .infinity, alignment: .top)
+                            }
+                            VStack(spacing: 12) {
+                                ForEach(masteryModes) { mode in
+                                    ModeStatsCard(mode: mode, part: .mastery)
+                                }
+                            }
                             .frame(maxWidth: .infinity, alignment: .top)
-                        VStack(spacing: 12) {
-                            ForEach(modes) { mode in
-                                ModeStatsCard(mode: mode, part: .mastery)
+                            .accessibilityElement(children: .contain)
+                        }
+                    } else {
+                        if shows("weapons") {
+                            let weaponModes = GameRegistry.current.sharedCamos == true ? Array(modes.prefix(1)) : modes
+                            ForEach(weaponModes) { mode in
+                                ModeStatsCard(mode: mode, part: .weapons)
+                                    .listRowInsets(Self.rowInsets)
+                                    .listRowBackground(Color.clear)
                             }
                         }
-                        .frame(maxWidth: .infinity, alignment: .top)
-                        .accessibilityElement(children: .contain)
-                    }
-                } else {
-                    // One weapons card where camos count in every mode
-                    // (MW4), else one per mode: each is its own grind
-                    let weaponModes = GameRegistry.current.sharedCamos == true ? Array(modes.prefix(1)) : modes
-                    ForEach(weaponModes) { mode in
-                        ModeStatsCard(mode: mode, part: .weapons)
-                            .listRowInsets(Self.rowInsets)
-                            .listRowBackground(Color.clear)
-                    }
-                }
-                if width >= 800 || !GameRegistry.hasMastery {
-                    // Mastery is in the row above, or the game has none
-                    EmptyView()
-                } else if width >= 600 {
-                    cardRow {
-                        ForEach(modes) { mode in
-                            ModeStatsCard(mode: mode, part: .mastery).frame(maxWidth: .infinity, alignment: .top)
+                        if GameRegistry.hasMastery {
+                            cardRow {
+                                ForEach(masteryModes) { mode in
+                                    ModeStatsCard(mode: mode, part: .mastery).frame(maxWidth: .infinity, alignment: .top)
+                                }
+                            }
                         }
                     }
-                } else {
-                    ForEach(modes) { mode in
-                        ModeStatsCard(mode: mode, part: .mastery)
+                    if hasGameCamos, shows("global") {
+                        // The camos earned across the whole game: Deepfield and
+                        // Flashpoint (MW4), Cold Snap and Nexus Horizon (BO7)
+                        GameCamosStatsCard()
                             .listRowInsets(Self.rowInsets)
                             .listRowBackground(Color.clear)
                     }
-                }
-                if !viewModel.gameCamoProgress.isEmpty || (GameRegistry.hasMastery && GameRegistry.current.capstone != nil) {
-                    // The camos earned across the whole game: Deepfield and
-                    // Flashpoint (MW4), Cold Snap and Nexus Horizon (BO7)
-                    GameCamosStatsCard()
-                        .listRowInsets(Self.rowInsets)
-                        .listRowBackground(Color.clear)
-                }
-
-                if modes.contains(.dmz), hajin.guide != nil {
-                    DMZStatsCard()
-                        .listRowInsets(Self.rowInsets)
-                        .listRowBackground(Color.clear)
+                    if modes.contains(.dmz), hajin.guide != nil, shows("dmz") {
+                        DMZStatsCard()
+                            .listRowInsets(Self.rowInsets)
+                            .listRowBackground(Color.clear)
+                    }
                 }
 
                 SupportRow()
@@ -103,12 +171,19 @@ struct StatsView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { AdBanner(placement: "stats") }
         .navigationTitle("mw4.ui.tab.stats".localized())
         .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button { editingLayout = true } label: { Image(systemName: "slider.horizontal.3") }
+                    .accessibilityLabel("ct.layout.title".localized())
+            }
             ToolbarItem(placement: .primaryAction) {
                 if hasProgress {
                     Button { sharing = true } label: { Image(systemName: "square.and.arrow.up") }
                         .accessibilityLabel("mw4.ui.share.title".localized())
                 }
             }
+        }
+        .sheet(isPresented: $editingLayout) {
+            TabLayoutSheet(tab: .stats, items: layoutItems, accent: viewModel.visibleModes.first?.accent ?? .accentMultiplayer)
         }
         .sheet(isPresented: $sharing) {
             ProgressShareSheet()

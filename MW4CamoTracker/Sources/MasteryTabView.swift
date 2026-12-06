@@ -9,6 +9,30 @@ struct MasteryTabView: View {
     /// Beside the weapons on the iPad home: no background or title of its
     /// own, a heading instead.
     var embedded = false
+    @State private var editingLayout = false
+    @AppStorage(TabLayout.orderKey(.mastery)) private var layoutOrder = ""
+    @AppStorage(TabLayout.hiddenKey(.mastery)) private var layoutHidden = ""
+    @ObservedObject private var premium = Premium.shared
+
+    private var hasGameCamos: Bool {
+        !GameRegistry.hasMastery
+            && (GameRegistry.current.capstone != nil || viewModel.prestigeCamos.contains(where: { $0.weaponsNeeded != nil }))
+    }
+    private var hasGlobal: Bool { GameRegistry.hasMastery && GameRegistry.current.capstone != nil }
+
+    /// The sections in their default order (Black Ops' Game camos, each
+    /// mode with the one picked first, Global Mastery), named for the editor.
+    private var layoutItems: [TabLayout.Item] {
+        var items: [TabLayout.Item] = []
+        if hasGameCamos { items.append(.init(id: "game", title: "ct.ui.stats.game_camos".localized(), symbol: "crown")) }
+        items += ordered.map { .init(id: "mode.\($0.rawValue)", title: $0.displayName, symbol: "diamond") }
+        if hasGlobal { items.append(.init(id: "global", title: "ct.mastery.global".localized(), symbol: "crown")) }
+        return items
+    }
+
+    private var visibleSections: [String] {
+        TabLayout(order: layoutOrder, hidden: layoutHidden).visible(layoutItems.map(\.id), premium: premium.isPremium)
+    }
 
     private var ordered: [AppMode] {
         let modes = viewModel.visibleModes
@@ -30,6 +54,15 @@ struct MasteryTabView: View {
             }
             .safeAreaInset(edge: .bottom, spacing: 0) { AdBanner(placement: "mastery") }
             .navigationTitle("mw4.ui.section.mastery".localized())
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { editingLayout = true } label: { Image(systemName: "slider.horizontal.3") }
+                        .accessibilityLabel("ct.layout.title".localized())
+                }
+            }
+            .sheet(isPresented: $editingLayout) {
+                TabLayoutSheet(tab: .mastery, items: layoutItems, accent: ordered.first?.accent ?? .accentMultiplayer)
+            }
         }
     }
 
@@ -42,47 +75,51 @@ struct MasteryTabView: View {
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
                 }
-                if !GameRegistry.hasMastery,
-                   GameRegistry.current.capstone != nil || viewModel.prestigeCamos.contains(where: { $0.weaponsNeeded != nil }) {
-                    // Black Ops: the camos earned across the whole game
-                    Section {
-                        GameCamoRows()
-                    } header: {
-                        // Not sparkles: across the app those mean Premium
-                        Label("ct.ui.stats.game_camos".localized(), systemImage: "crown.fill")
-                            .foregroundStyle(Palette.accent ?? .camoGold)
-                    }
-                    .listRowBackground(Color.appSurface)
-                }
-                ForEach(ordered) { mode in
-                    Section {
-                        if GameRegistry.hasMastery {
-                            ForEach(1...3, id: \.self) { tier in
-                                row(mode: mode, tier: tier)
-                            }
-                        } else {
-                            TrackCamoRows(mode: mode)
-                        }
-                    } header: {
-                        ListHeading(title: Label { Text(mode.displayName) } icon: { ModeIcon(mode, size: 15) }
-                            .foregroundStyle(mode.textAccent), opaque: false)
-                    }
-                    .listRowBackground(Color.appSurface)
-                }
-                if GameRegistry.hasMastery, let capstone = GameRegistry.current.capstone {
-                    // MW4: the camo for every mode's Mastery, under them as in the game
-                    Section {
-                        GlobalMasteryRow(capstone: capstone)
-                        // Deepfield: Prestige Master level 250 on 33 weapons
-                        PrestigeGameCamoRows()
-                    } header: {
-                        Label("ct.mastery.global".localized(), systemImage: "crown.fill")
-                            .foregroundStyle(Palette.accent ?? .camoGold)
-                    }
-                    .listRowBackground(Color.appSurface)
+                ForEach(visibleSections, id: \.self) { id in
+                    section(id)
                 }
             }
             .scrollContentBackground(.hidden)
+    }
+
+    /// One section by its layout id.
+    @ViewBuilder private func section(_ id: String) -> some View {
+        if id == "game" {
+            // Black Ops: the camos earned across the whole game
+            Section {
+                GameCamoRows()
+            } header: {
+                // Not sparkles: across the app those mean Premium
+                Label("ct.ui.stats.game_camos".localized(), systemImage: "crown.fill")
+                    .foregroundStyle(Palette.accent ?? .camoGold)
+            }
+            .listRowBackground(Color.appSurface)
+        } else if id == "global", let capstone = GameRegistry.current.capstone {
+            // MW4: the camo for every mode's Mastery, under them as in the game
+            Section {
+                GlobalMasteryRow(capstone: capstone)
+                // Deepfield: Prestige Master level 250 on 33 weapons
+                PrestigeGameCamoRows()
+            } header: {
+                Label("ct.mastery.global".localized(), systemImage: "crown.fill")
+                    .foregroundStyle(Palette.accent ?? .camoGold)
+            }
+            .listRowBackground(Color.appSurface)
+        } else if id.hasPrefix("mode."), let mode = AppMode(rawValue: String(id.dropFirst(5))) {
+            Section {
+                if GameRegistry.hasMastery {
+                    ForEach(1...3, id: \.self) { tier in
+                        row(mode: mode, tier: tier)
+                    }
+                } else {
+                    TrackCamoRows(mode: mode)
+                }
+            } header: {
+                ListHeading(title: Label { Text(mode.displayName) } icon: { ModeIcon(mode, size: 15) }
+                    .foregroundStyle(mode.textAccent), opaque: false)
+            }
+            .listRowBackground(Color.appSurface)
+        }
     }
 
     /// A mode-wide challenge to tick and count (any weapon counts; the

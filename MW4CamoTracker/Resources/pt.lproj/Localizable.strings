@@ -792,3 +792,10 @@
 "ct.ui.stats.unit_weapons" = "armas";
 "ct.ui.stats.unit_modes" = "modos";
 "ct.ui.stats.unit_mastery" = "camuflagens de Maestria";
+"ct.layout.title" = "Editar layout";
+"ct.layout.footer" = "Arraste para reordenar e desative o que não usa. Um layout para todos os jogos.";
+"ct.layout.reset" = "Voltar ao padrão";
+"ct.whatsnew.livemoves.title" = "Tela bloqueada que acompanha";
+"ct.whatsnew.livemoves.body" = "Os desafios da tela bloqueada passam para a próxima arma quando você atinge sua meta, podem seguir suas armas fixadas, uma classe ou a arma mais perto de uma camuflagem, e mostram suas camuflagens de Maestria.";
+"ct.whatsnew.layouts.title" = "Estatísticas e Maestria do seu jeito";
+"ct.whatsnew.layouts.body" = "Reordene e oculte as seções de Estatísticas e Maestria, veja a Maestria global com a imagem de cada camuflagem e deslize o cabeçalho do modo além de Divergence até suas camuflagens de Maestria.";

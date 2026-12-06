@@ -742,6 +742,7 @@ struct StatSummaryCard: View {
     var focus: Int? = nil
     @State private var rowWidth: CGFloat = 0
     private var scrolls: Bool { focus != nil && stats.count > 4 }
+    private static let focusAnchor = UnitPoint(x: 0.78, y: 0.5)
 
     private func spokenValue(_ stat: Stat) -> String {
         if let hint = stat.lockedHint {
@@ -779,8 +780,9 @@ struct StatSummaryCard: View {
             }
 
             if scrolls {
-                // Four to a screen, the rest a swipe away
-                let width = rowWidth > 0 ? (rowWidth - 3) / 4 : 80
+                // A little under four to a screen, so the next one peeks in
+                // at the edge and the row reads as one to swipe
+                let width = rowWidth > 0 ? (rowWidth - 3) / 4.4 : 80
                 ScrollViewReader { proxy in
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 0) {
@@ -793,9 +795,17 @@ struct StatSummaryCard: View {
                         // and their shimmer stay whole
                         .padding(.vertical, verticalPadding)
                     }
-                    .onAppear { if let focus { proxy.scrollTo(focus, anchor: .trailing) } }
-                    .onChange(of: rowWidth) { _ in if let focus { proxy.scrollTo(focus, anchor: .trailing) } }
+                    // The camo being worked on towards the right, the one
+                    // after it peeking in beyond
+                    .onAppear { if let focus { proxy.scrollTo(focus, anchor: Self.focusAnchor) } }
+                    .onChange(of: rowWidth) { _ in if let focus { proxy.scrollTo(focus, anchor: Self.focusAnchor) } }
                 }
+                // Soft edges: there's more either side
+                .mask(HStack(spacing: 0) {
+                    LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing).frame(width: 18)
+                    Rectangle()
+                    LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: 18)
+                })
                 .frame(maxWidth: .infinity)
                 .readingWidth($rowWidth)
             } else {

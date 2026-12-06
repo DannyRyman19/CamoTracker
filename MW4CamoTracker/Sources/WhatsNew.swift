@@ -36,6 +36,10 @@ enum WhatsNew {
         "1.0.10": [
             Item(id: "filters", symbol: "line.3.horizontal.decrease.circle.fill"),
         ],
+        "1.0.11": [
+            Item(id: "livemoves", symbol: "lock.rectangle.stack.fill"),
+            Item(id: "layouts", symbol: "slider.horizontal.3"),
+        ],
         "1.0.8": [
             Item(id: "games", symbol: "gamecontroller.fill"),
             Item(id: "deepfield", symbol: "crown.fill"),

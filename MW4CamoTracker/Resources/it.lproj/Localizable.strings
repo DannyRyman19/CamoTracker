@@ -791,3 +791,10 @@
 "ct.ui.stats.unit_weapons" = "armi";
 "ct.ui.stats.unit_modes" = "modalità";
 "ct.ui.stats.unit_mastery" = "mimetiche Maestria";
+"ct.layout.title" = "Modifica layout";
+"ct.layout.footer" = "Trascina per riordinare, disattiva ciò che non usi. Un layout per ogni gioco.";
+"ct.layout.reset" = "Torna al predefinito";
+"ct.whatsnew.livemoves.title" = "Schermata di blocco che ti segue";
+"ct.whatsnew.livemoves.body" = "Le sfide nella schermata di blocco passano all’arma successiva quando raggiungi l’obiettivo, possono seguire le armi fissate, una classe o l’arma più vicina a una mimetica, e mostrano le mimetiche Maestria.";
+"ct.whatsnew.layouts.title" = "Statistiche e Maestria a modo tuo";
+"ct.whatsnew.layouts.body" = "Riordina e nascondi le sezioni di Statistiche e Maestria, guarda la Maestria globale con l’immagine di ogni mimetica e scorri l’intestazione della modalità oltre Divergence fino alle mimetiche Maestria.";

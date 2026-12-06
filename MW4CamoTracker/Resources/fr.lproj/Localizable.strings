@@ -791,3 +791,10 @@
 "ct.ui.stats.unit_weapons" = "armes";
 "ct.ui.stats.unit_modes" = "modes";
 "ct.ui.stats.unit_mastery" = "camos de Maîtrise";
+"ct.layout.title" = "Modifier la disposition";
+"ct.layout.footer" = "Faites glisser pour réorganiser, désactivez ce que vous n’utilisez pas. Une seule disposition pour tous les jeux.";
+"ct.layout.reset" = "Revenir à la disposition par défaut";
+"ct.whatsnew.livemoves.title" = "Un écran verrouillé qui suit";
+"ct.whatsnew.livemoves.body" = "Les défis sur l’écran verrouillé passent à l’arme suivante quand vous atteignez votre objectif, peuvent suivre vos épingles, une catégorie ou l’arme la plus proche d’un camo, et affichent vos camos de Maîtrise.";
+"ct.whatsnew.layouts.title" = "Stats et Maîtrise à votre façon";
+"ct.whatsnew.layouts.body" = "Réorganisez et masquez les sections de Stats et Maîtrise, voyez la Maîtrise globale avec l’image de chaque camo, et faites défiler l’en-tête du mode au-delà de Divergence jusqu’à vos camos de Maîtrise.";

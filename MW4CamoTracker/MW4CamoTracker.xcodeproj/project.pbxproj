@@ -153,6 +153,7 @@
 		F232E4EB1262B8606A18D98B /* LegacyImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31A4F254E79FDD61B6A99A26 /* LegacyImport.swift */; };
 		F5D5CD635665FC9842106B65 /* HajinStashScanIntro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 616A3C9A9B7D6370DB71FE67 /* HajinStashScanIntro.swift */; };
 		F9D0014D048706C5D4F695A0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 89EFA2A972DD69632EC339FF /* Assets.xcassets */; };
+		FC4D442223126D286CE5D0A1 /* TabLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1298DD09AFFEA526361F413A /* TabLayout.swift */; };
 		FF8EE1DB9AE29E26AC9D7CD0 /* HajinStashIcons.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 46EA4BFDA01A9BF80E040943 /* HajinStashIcons.mlmodel */; };
 /* End PBXBuildFile section */
 
@@ -203,6 +204,7 @@
 		0F00C36E336BC0A943B5CBFB /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		1007D568D6EF400D6F8D97AB /* DataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataService.swift; sourceTree = "<group>"; };
 		1159B423149587E45D2B5F5A /* Navigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Navigation.swift; sourceTree = "<group>"; };
+		1298DD09AFFEA526361F413A /* TabLayout.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TabLayout.swift; sourceTree = "<group>"; };
 		137CA712348610EDF30BE314 /* HajinModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HajinModels.swift; sourceTree = "<group>"; };
 		138D08992F58AB543118D7C6 /* StreamOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamOverlayView.swift; sourceTree = "<group>"; };
 		168914AE193FC3A43CA6E617 /* es.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = es.lproj; sourceTree = "<group>"; };
@@ -494,6 +496,7 @@
 				BFE07F41351D87A8F3E1EB42 /* HajinBlueprints.swift */,
 				9D9CC6EB2E09C0080AC2A591 /* LockScreenChallenges.swift */,
 				7B8D0F1E5FD04AD60667504C /* PremiumShowcase.swift */,
+				1298DD09AFFEA526361F413A /* TabLayout.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -850,6 +853,7 @@
 				901FDE8727A210BF462D8198 /* LockScreenChallenges.swift in Sources */,
 				493FF74AFCE3979467F65C8D /* ChallengeActivityViews.swift in Sources */,
 				8D12F45D7BC27C1E9F3E1453 /* PremiumShowcase.swift in Sources */,
+				FC4D442223126D286CE5D0A1 /* TabLayout.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

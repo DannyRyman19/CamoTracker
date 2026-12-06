@@ -791,3 +791,10 @@
 "ct.ui.stats.unit_weapons" = "armas";
 "ct.ui.stats.unit_modes" = "modos";
 "ct.ui.stats.unit_mastery" = "camuflajes de Maestría";
+"ct.layout.title" = "Editar diseño";
+"ct.layout.footer" = "Arrastra para reordenar y desactiva lo que no uses. Un diseño para todos los juegos.";
+"ct.layout.reset" = "Volver al diseño predeterminado";
+"ct.whatsnew.livemoves.title" = "Pantalla de bloqueo que te sigue";
+"ct.whatsnew.livemoves.body" = "Los desafíos de la pantalla de bloqueo pasan a la siguiente arma al alcanzar tu objetivo, pueden seguir tus armas fijadas, una clase o el arma más cerca de un camuflaje, y muestran tus camuflajes de Maestría.";
+"ct.whatsnew.layouts.title" = "Estadísticas y Maestría a tu manera";
+"ct.whatsnew.layouts.body" = "Reordena y oculta las secciones de Estadísticas y Maestría, mira la Maestría global con la imagen de cada camuflaje y desliza la cabecera del modo más allá de Divergence hasta tus camuflajes de Maestría.";
