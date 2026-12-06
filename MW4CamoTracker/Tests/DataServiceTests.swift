@@ -224,7 +224,7 @@ struct DataServiceTests {
     @Test(arguments: [403, 0])
     func aFailedJsDelivrRequestIsAskedOfGitHubOnce(status: Int) async throws {
         RecordingProtocol.requests = []
-        RecordingProtocol.failingHosts = ["cdn.jsdelivr.net": status]
+        RecordingProtocol.failingHosts = ["camo-track.app": status]
         defer { RecordingProtocol.failingHosts = [:] }
         RecordingProtocol.bodies = [
             "manifest.json": #"{"catalog": {"version": "999.0.0", "path": "weapons.json"}, "modes": {}}"#,
@@ -235,9 +235,9 @@ struct DataServiceTests {
 
         let asked = RecordingProtocol.requests.compactMap(\.url?.absoluteString)
         #expect(asked == [
-            "https://cdn.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/Data/MW4/manifest.json",
+            "https://camo-track.app/Data/MW4/manifest.json",
             "https://raw.githubusercontent.com/DannyRyman19/CamoTracker/master/Data/MW4/manifest.json",
-            "https://cdn.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/Data/MW4/weapons.json",
+            "https://camo-track.app/Data/MW4/weapons.json",
             "https://raw.githubusercontent.com/DannyRyman19/CamoTracker/master/Data/MW4/weapons.json",
         ])
         #expect(RecordingProtocol.requests.allSatisfy { $0.cachePolicy == .reloadIgnoringLocalCacheData })
@@ -246,7 +246,7 @@ struct DataServiceTests {
     @Test func gitHubsCopyIsVersionCheckedToo() async throws {
         let cache = newCache()
         try bundled("weapons", version: "9.9.9").write(to: cache.appendingPathComponent("weapons.json"), atomically: true, encoding: .utf8)
-        RecordingProtocol.failingHosts = ["cdn.jsdelivr.net": 403]
+        RecordingProtocol.failingHosts = ["camo-track.app": 403]
         defer { RecordingProtocol.failingHosts = [:] }
         RecordingProtocol.bodies = [
             "manifest.json": #"{"catalog": {"version": "5.0.0", "path": "weapons.json"}, "modes": {}}"#,
@@ -259,7 +259,7 @@ struct DataServiceTests {
 
     @Test func bothFailingIsAnError() async {
         RecordingProtocol.requests = []
-        RecordingProtocol.failingHosts = ["cdn.jsdelivr.net": 403, "raw.githubusercontent.com": 404]
+        RecordingProtocol.failingHosts = ["camo-track.app": 403, "raw.githubusercontent.com": 404]
         defer { RecordingProtocol.failingHosts = [:] }
         await #expect(throws: (any Error).self) {
             try await self.service().refreshIfNeeded(knownCatalogVersion: "1", knownModeVersions: [:])

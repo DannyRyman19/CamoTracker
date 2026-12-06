@@ -13,7 +13,7 @@ anything newer.
 | What | Where |
 |---|---|
 | The data you edit (source of truth) | `MW4CamoTracker/Resources/weapons.json`, `multiplayer.json`, `warzone.json`, `dmz.json` |
-| What installed apps download | `Data/MW4/` (same four files plus `manifest.json`), served by jsDelivr from the `master` branch (a file jsDelivr fails to serve is fetched from raw.githubusercontent.com instead) |
+| What installed apps download | `Data/MW4/` (same four files plus `manifest.json`), served by camo-track.app from Cloudflare (`Tools/images-worker/deploy.sh`; app 1.0.11 and earlier read jsDelivr from the `master` branch; a file the host fails to serve is fetched from raw.githubusercontent.com instead) |
 | The script that copies one to the other | `MW4CamoTracker/Tools/publish_data.py` |
 | A local editor for the JSON, with image upload | `python3 MW4CamoTracker/Tools/editor/serve.py` |
 | Weapon and camo images | `Images/Guns/MW4/`, `Images/Camos/MW4/` in this repo, served at `https://camo-track.app/Images/...` by the `camo-track-images` Worker (static assets, free); run `MW4CamoTracker/Tools/images-worker/deploy.sh` after adding or changing images |
@@ -82,19 +82,21 @@ new flags.
    part with letters counts as 0). The publish script refuses to run if a
    file changed and its version did not, if a version isn't plain numbers,
    or if a changed file's version isn't higher than the live copy: the one
-   on jsDelivr, and the one on `origin/master` (which can be newer while
-   jsDelivr still caches the old one). When jsDelivr can't be reached it
+   on camo-track.app, and the one on `origin/master` (which can be newer
+   until it is deployed). When camo-track.app can't be reached it
    says so and checks `origin/master` alone, as of your last `git fetch`, so
    fetch first.
 3. **Publish** with one of the commands above. Read what it prints: which
    files changed, and what the notification will be.
 4. **Commit `Resources/` and `Data/MW4/` together and push to `master`.**
-5. **Optional: skip the CDN cache.** jsDelivr caches `@master` paths for about
-   12 hours. To go live at once, open the purge URL for the manifest and for
-   each file that changed:
-   `https://purge.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/Data/MW4/manifest.json`
-6. **Check it is live:**
-   `curl -s https://cdn.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/Data/MW4/manifest.json`
+5. **Deploy:** `MW4CamoTracker/Tools/images-worker/deploy.sh` puts the data on
+   camo-track.app, which app 1.0.12 and later read; it is live there at once.
+6. **For older builds,** which read jsDelivr (it caches `@master` for about
+   12 hours), open the purge URL for the manifest and each changed file:
+   `https://purge.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/Data/MW4/manifest.json`.
+   jsDelivr refuses files it hasn't cached yet (the repo is past its 50 MB
+   limit); those builds then fetch them from GitHub.
+7. **Check it is live:** `curl -s https://camo-track.app/Data/MW4/manifest.json`
 
 ## Rules that protect players' progress
 
@@ -363,9 +365,10 @@ python3 MW4CamoTracker/Tools/notices.py on android-testers
 python3 MW4CamoTracker/Tools/notices.py off android-testers
 ```
 
-Then commit `Data/CT/notices.json` and push to `master`. The app asks for the
-file at launch and each time it comes back to the front; jsDelivr keeps its
-copy for up to 12 hours, so open the purge link the script prints to switch
+Then commit `Data/CT/notices.json`, push to `master` and run
+`Tools/images-worker/deploy.sh` (app 1.0.12+ reads camo-track.app). The app asks
+for the file at launch and each time it comes back to the front. Older builds
+read jsDelivr, which keeps its copy for up to 12 hours, so open the purge link the script prints to switch
 at once.
 
 To change the words, link or dates, edit the file and run the script with no

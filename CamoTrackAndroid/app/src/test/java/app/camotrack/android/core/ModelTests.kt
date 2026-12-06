@@ -81,7 +81,7 @@ class ModelTests {
     @Test fun gameKeysKeepMW4sOriginalNames() {
         assertEquals("mw4_progress_v2", Fixtures.mw4.key("mw4_progress_v2", "progress"))
         assertEquals("ct_progress_bo7", Fixtures.game("bo7").key("mw4_progress_v2", "progress"))
-        assertEquals("https://cdn.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/Data/CT/BO7/", Fixtures.game("bo7").dataURL)
+        assertEquals("https://camo-track.app/Data/CT/BO7/", Fixtures.game("bo7").dataURL)
         assertEquals(listOf(GameRegistry.fallback), GameRegistry.parse("not json"))
     }
 

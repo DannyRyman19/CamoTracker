@@ -51,10 +51,11 @@ manifest's `notification` block:
 The block is regenerated every time, so a message never carries over to the
 next publish by accident.
 
-jsDelivr caches a branch-pinned path (@master) for around 12 hours, so purge
+App 1.0.12 and later read camo-track.app: nothing is live for them until
+Tools/images-worker/deploy.sh has run. Older builds read jsDelivr from master,
+which caches for around 12 hours: purge
 https://purge.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/Data/MW4/manifest.json
-(and each changed file, same URL shape) if you need it live sooner. Nothing is
-live until the commit is pushed to master.
+(and each changed file, same URL shape) after pushing.
 """
 import argparse
 import datetime
@@ -82,7 +83,9 @@ PREFIX = ""
 MODE_CATEGORIES = {}
 # Where installed apps fetch from: Game.dataURL in Games.swift, plus OUT's
 # path in the repo
-CDN = "https://cdn.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/"
+# What app 1.0.12 and later read (Tools/images-worker/deploy.sh puts it
+# there); older builds read jsDelivr, so the data is pushed as well
+CDN = "https://camo-track.app/"
 
 
 def use_game(game_id):
@@ -147,7 +150,7 @@ def plain_version(version):
 
 
 def fetch_cdn(name):
-    """The live file from jsDelivr, as the app gets it: (data, None), (None,
+    """The live file from camo-track.app, as the app gets it: (data, None), (None,
     None) when it isn't published, or (None, reason) when it can't be read."""
     url = CDN + f"{OUT.relative_to(ROOT).as_posix()}/{name}.json"
     try:
@@ -828,7 +831,8 @@ def main():
     (OUT / "manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"published -> {OUT}")
-    print(f"next: commit Resources/ and {OUT.relative_to(ROOT)}/ together and push to master. It is live once pushed (purge jsDelivr to skip its cache).")
+    print(f"next: commit Resources/ and {OUT.relative_to(ROOT)}/ together, push to master, then run "
+          "MW4CamoTracker/Tools/images-worker/deploy.sh: live for app 1.0.12+ once deployed, for older builds once pushed (purge jsDelivr).")
     if notification and not args.silent:
         print(f"then: python3 MW4CamoTracker/Tools/send_push.py --game {args.game}  (waits for jsDelivr, then pushes the announcement to every registered phone)")
 

@@ -135,12 +135,12 @@ class DataServiceTests {
                 "manifest.json" to """{"catalog": {"version": "999.0.0", "path": "weapons.json"}, "modes": {}}""",
                 "weapons.json" to Fixtures.withVersion("weapons", "999.0.0"),
             ))
-            fetcher.failingHosts = mapOf("cdn.jsdelivr.net" to status)
+            fetcher.failingHosts = mapOf("camo-track.app" to status)
             assertEquals("999.0.0", service(fetcher).refreshIfNeeded("1", emptyMap()).catalog?.version)
             assertEquals(listOf(
-                "https://cdn.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/Data/MW4/manifest.json",
+                "https://camo-track.app/Data/MW4/manifest.json",
                 "https://raw.githubusercontent.com/DannyRyman19/CamoTracker/master/Data/MW4/manifest.json",
-                "https://cdn.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/Data/MW4/weapons.json",
+                "https://camo-track.app/Data/MW4/weapons.json",
                 "https://raw.githubusercontent.com/DannyRyman19/CamoTracker/master/Data/MW4/weapons.json",
             ), fetcher.requests)
         }
@@ -153,7 +153,7 @@ class DataServiceTests {
             "manifest.json" to """{"catalog": {"version": "5.0.0", "path": "weapons.json"}, "modes": {}}""",
             "weapons.json" to Fixtures.withVersion("weapons", "5.0.0"),
         ))
-        fetcher.failingHosts = mapOf("cdn.jsdelivr.net" to 403)
+        fetcher.failingHosts = mapOf("camo-track.app" to 403)
         val s = service(fetcher, cache)
         assertNull(s.refreshIfNeeded("1", emptyMap()).catalog)
         assertEquals("9.9.9", s.loadCachedCatalog()?.version)
@@ -161,7 +161,7 @@ class DataServiceTests {
 
     @Test fun bothFailingIsAnError() = runTest {
         val fetcher = RecordingFetcher()
-        fetcher.failingHosts = mapOf("cdn.jsdelivr.net" to 403, "raw.githubusercontent.com" to 404)
+        fetcher.failingHosts = mapOf("camo-track.app" to 403, "raw.githubusercontent.com" to 404)
         assertTrue(runCatching { service(fetcher).refreshIfNeeded("1", emptyMap()) }.isFailure)
         assertEquals(2, fetcher.requests.size)
         // And a tracker reports it without losing its data

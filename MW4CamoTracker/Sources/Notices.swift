@@ -97,9 +97,9 @@ final class NoticeStore: ObservableObject {
     static let shared = NoticeStore()
     static let dismissedKey = "ct_notices_dismissed"
     private static let path = "Data/CT/notices.json"
-    /// jsDelivr first, GitHub when it fails, as `DataService` does
+    /// camo-track.app first, GitHub when it fails, as `DataService` does
     private static let sources = [
-        URL(string: "https://cdn.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/")!,
+        URL(string: "https://camo-track.app/")!,
         URL(string: "https://raw.githubusercontent.com/DannyRyman19/CamoTracker/master/")!
     ].map { $0.appendingPathComponent(path) }
 

@@ -20,7 +20,7 @@ import argparse, json, pathlib, sys, time, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 TOKEN_FILE = ROOT / "MW4CamoTracker/Backend/push/.admin-token"
 API = "https://camo-track.app/api/push"
-CDN = "https://cdn.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/"
+CDN = "https://camo-track.app/"  # what app 1.0.12+ reads; deploy.sh puts it there
 PURGE = "https://purge.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/"
 
 
@@ -65,17 +65,18 @@ def main():
                     live = json.load(r).get("notification") or {}
             except Exception as e:
                 live = {}
-                print(f"jsDelivr: {e}")
+                print(f"camo-track.app: {e}")
             if live.get("id") == note["id"]:
-                print("jsDelivr has it")
+                print("camo-track.app has it")
                 break
             if not tried_purge:
+                # Older builds still read jsDelivr
                 urllib.request.urlopen(PURGE + rel, timeout=30).read()
                 tried_purge = True
-            print("waiting for jsDelivr…")
+            print("waiting for camo-track.app (run Tools/images-worker/deploy.sh)…")
             time.sleep(30)
         else:
-            raise SystemExit("jsDelivr still serves the old manifest after 30 minutes: is it pushed to master? (--no-wait to send anyway)")
+            raise SystemExit("camo-track.app still serves the old manifest after 30 minutes: was deploy.sh run? (--no-wait to send anyway)")
 
     totals = {"sent": 0, "failed": 0, "removed": 0}
     cursor = None

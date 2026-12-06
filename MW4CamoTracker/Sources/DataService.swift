@@ -46,13 +46,13 @@ struct Manifest: Codable {
 /// `manifest.json`, and caches each file to disk so nothing re-downloads
 /// unless its version bumps.
 ///
-/// Data lives in the same GitHub repo as the app, served through jsDelivr's
-/// GitHub CDN rather than raw.githubusercontent.com — same $0 cost, but backed
-/// by a real CDN with no per-IP rate limit as the install base grows.
-/// raw.githubusercontent.com is only asked for a file jsDelivr fails on.
+/// Data lives in the same GitHub repo as the app and is served by
+/// camo-track.app from Cloudflare's edge (`Game.dataURL`), at $0 and with
+/// no per-IP rate limit. raw.githubusercontent.com is only asked for a file
+/// camo-track.app fails on.
 final class DataService: Sendable {
     private let baseURL: URL
-    /// Asked once for a file jsDelivr didn't serve (`Game.dataMirrorURL`)
+    /// Asked once for a file camo-track.app didn't serve (`Game.dataMirrorURL`)
     private let mirrorURL: URL
     private let cacheDir: URL
     private let session: URLSession
@@ -235,14 +235,14 @@ final class DataService: Sendable {
     private static let keepLock = NSLock()
     private struct Versioned: Decodable { let version: String }
 
-    /// Always asks the server. jsDelivr sends `max-age=604800`, and a plain
+    /// Always asks the server. jsDelivr (the host before 1.0.12) sent
+    /// `max-age=604800`, and a plain
     /// `session.data(from:)` honours it, so a phone that had fetched the
     /// manifest once kept reading its own week-old copy and missed every
     /// update published in between. The files are tiny; the CDN still
     /// answers from its edge cache, so this costs nothing.
     ///
-    /// When jsDelivr fails (an error status, such as its 403 for a repo
-    /// over its size limit, or no answer) the same path is asked of GitHub
+    /// When camo-track.app fails (an error status, or no answer) the same path is asked of GitHub
     /// once. Whichever copy arrives goes through the same version checks.
     private func fetch(_ path: String) async throws -> Data {
         do {

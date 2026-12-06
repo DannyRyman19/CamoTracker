@@ -37,13 +37,14 @@ struct Game: Codable, Identifiable, Hashable {
     static func == (a: Game, b: Game) -> Bool { a.id == b.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 
+    /// camo-track.app, which serves the repo's data from Cloudflare
+    /// (Tools/images-worker/deploy.sh). Before 1.0.12 this was jsDelivr,
+    /// which stopped serving new files once the repo passed its 50 MB limit.
     var dataURL: URL {
-        URL(string: "https://cdn.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/")!.appendingPathComponent(path, isDirectory: true)
+        URL(string: "https://camo-track.app/")!.appendingPathComponent(path, isDirectory: true)
     }
 
-    /// The same files straight from GitHub, asked when jsDelivr fails: it
-    /// has answered 403 "Package size exceeded" for this repo's `@master`
-    /// files at times.
+    /// The same files straight from GitHub, asked when camo-track.app fails.
     var dataMirrorURL: URL {
         URL(string: "https://raw.githubusercontent.com/DannyRyman19/CamoTracker/master/")!.appendingPathComponent(path, isDirectory: true)
     }

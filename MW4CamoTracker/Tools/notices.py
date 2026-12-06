@@ -8,9 +8,10 @@ the file, switch one on or off.
     python3 MW4CamoTracker/Tools/notices.py off android-testers
 
 The words, link and dates are edited in the file by hand; run this afterwards
-to check them. Nothing is live until the file is committed and pushed to
-master (and jsDelivr keeps its copy for up to 12 hours unless purged: the
-script prints the link). The app reads the file in Sources/Notices.swift.
+to check them. Nothing is live until the file is committed, pushed to
+master and deployed (Tools/images-worker/deploy.sh, which app 1.0.12+ reads;
+older builds read jsDelivr, which keeps its copy for up to 12 hours unless
+purged: the script prints the link). The app reads the file in Sources/Notices.swift.
 """
 import datetime, json, pathlib, re, sys
 
@@ -126,7 +127,7 @@ def main(argv):
 
     if argv:
         FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"saved. Commit Data/CT/notices.json and push to master to make it live, then open {PURGE} to skip jsDelivr's cache.")
+        print(f"saved. Commit Data/CT/notices.json, push to master and run MW4CamoTracker/Tools/images-worker/deploy.sh; open {PURGE} so older builds skip jsDelivr's cache.")
 
 
 if __name__ == "__main__":

@@ -42,7 +42,8 @@ data class Game(
     override fun hashCode(): Int = id.hashCode()
 
     companion object {
-        const val DATA_BASE = "https://cdn.jsdelivr.net/gh/DannyRyman19/CamoTracker@master/"
+        // camo-track.app serves the repo's data from Cloudflare (MW4CamoTracker/Tools/images-worker/deploy.sh)
+        const val DATA_BASE = "https://camo-track.app/"
         const val MIRROR_BASE = "https://raw.githubusercontent.com/DannyRyman19/CamoTracker/master/"
     }
 }
