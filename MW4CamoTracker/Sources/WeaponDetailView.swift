@@ -676,8 +676,13 @@ private struct CompletionistStepRow: View {
     }
 
     /// What still stands in the way (see `completionistLockedReason`).
+    /// A camo the game hands out by itself says what earns it, open or not
+    private var rule: String? {
+        viewModel.automaticStepRule(mode: mode, weaponId: weapon.weaponId, step: step)
+    }
+
     private var lockedReason: String {
-        viewModel.completionistLockedReason(mode: mode, weaponId: weapon.weaponId, step: step)
+        rule ?? viewModel.completionistLockedReason(mode: mode, weaponId: weapon.weaponId, step: step)
     }
 
     var body: some View {
@@ -689,6 +694,7 @@ private struct CompletionistStepRow: View {
             isAvailable: viewModel.isCompletionistAvailable(mode: mode.rawValue, weaponId: weapon.weaponId, step: step),
             lockedReason: lockedReason,
             titleGradient: camo.gradient,
+            detail: rule,
             earnedOn: viewModel.completionistUnlockedDate(mode: mode.rawValue, weaponId: weapon.weaponId, step: step),
             took: viewModel.completionistDuration(mode: mode.rawValue, weaponId: weapon.weaponId, step: step),
             onToggle: { viewModel.toggleCompletionist(mode: mode.rawValue, weaponId: weapon.weaponId, step: step) },

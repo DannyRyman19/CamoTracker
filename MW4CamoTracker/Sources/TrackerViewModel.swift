@@ -1275,6 +1275,33 @@ final class TrackerViewModel: ObservableObject {
 
     func hasAutomaticSteps(mode: String) -> Bool { !automaticSteps(mode: mode).isEmpty }
 
+    func isAutomaticStep(mode: String, step: Int) -> Bool { automaticSteps(mode: mode).contains(step) }
+
+    /// What earns an automatic step, with how far along it is: "Comes
+    /// automatically once 6 SMGs have Gold (2/6)." Nil for a step with a
+    /// challenge of its own.
+    func automaticStepRule(mode: AppMode, weaponId: Int, step: Int) -> String? {
+        guard isAutomaticStep(mode: mode.rawValue, step: step) else { return nil }
+        guard step > 0 else {
+            let camos = camos(weaponId: weaponId, mode: mode.rawValue).flatMap(leafItems)
+            let done = camos.filter { isCamoComplete(mode: mode.rawValue, weaponId: weaponId, camo: $0) }.count
+            return String(format: "ct.auto.camos".localized(), done, camos.count)
+        }
+        let before = mode.completionist.steps[step - 1].name
+        switch completionistGate(mode: mode.rawValue, step: step) {
+        case .weapon:
+            return String(format: "ct.auto.previous".localized(), before)
+        case .category:
+            guard let category = categories(mode: mode.rawValue).first(where: { $0.weapons.contains { $0.weaponId == weaponId } })
+            else { return nil }
+            let progress = completionistCategoryGateProgress(category, mode: mode.rawValue, step: step)
+            return String(format: "ct.auto.class".localized(), progress.total, category.name.resolved(), before, progress.done)
+        case .mode:
+            let progress = completionistModeGateProgress(mode: mode.rawValue, step: step)
+            return String(format: "ct.auto.mode".localized(), progress.total, before, progress.done)
+        }
+    }
+
     /// Earns every automatic step that's open, a step at a time so Gold can
     /// open Diamond and Diamond Dark Matter. Whether anything was earned.
     @discardableResult

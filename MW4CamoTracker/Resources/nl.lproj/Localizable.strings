@@ -38,6 +38,10 @@
 "mw4.ui.set_amount.field" = "Aantal";
 "mw4.ui.set_amount.message" = "Van %d vereist.";
 "ct.set_amount.shared" = "Je totaal tot nu toe: elke camo tot en met %1$@ (%2$d) verdien je onderweg.";
+"ct.auto.camos" = "Komt vanzelf zodra elke camo hierboven klaar is (%1$d/%2$d).";
+"ct.auto.previous" = "Komt vanzelf zodra dit wapen %@ heeft.";
+"ct.auto.class" = "Komt vanzelf zodra %1$d %2$@ %3$@ hebben (%4$d/%1$d).";
+"ct.auto.mode" = "Komt vanzelf zodra %1$d wapens %2$@ hebben (%3$d/%1$d).";
 "mw4.ui.set_level.title" = "Niveau Instellen";
 "mw4.ui.set_level.message" = "Tussen %d en %d.";
 "mw4.ui.max" = "MAX";

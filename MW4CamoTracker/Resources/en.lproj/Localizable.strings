@@ -38,6 +38,10 @@
 "mw4.ui.set_amount.field" = "Amount";
 "mw4.ui.set_amount.message" = "Out of %d required.";
 "ct.set_amount.shared" = "Type your running total: every camo up to %1$@ (%2$d) is earned along the way.";
+"ct.auto.camos" = "Comes automatically once every camo above is done (%1$d/%2$d).";
+"ct.auto.previous" = "Comes automatically once this weapon has %@.";
+"ct.auto.class" = "Comes automatically once %1$d %2$@ have %3$@ (%4$d/%1$d).";
+"ct.auto.mode" = "Comes automatically once %1$d weapons have %2$@ (%3$d/%1$d).";
 "mw4.ui.set_level.title" = "Set Level";
 "mw4.ui.set_level.message" = "Between %d and %d.";
 "mw4.ui.max" = "MAX";

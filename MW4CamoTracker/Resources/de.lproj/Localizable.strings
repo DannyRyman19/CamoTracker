@@ -38,6 +38,10 @@
 "mw4.ui.set_amount.field" = "Menge";
 "mw4.ui.set_amount.message" = "Von %d erforderlich.";
 "ct.set_amount.shared" = "Dein bisheriger Gesamtwert: Jede Tarnung bis %1$@ (%2$d) wird unterwegs freigeschaltet.";
+"ct.auto.camos" = "Kommt automatisch, sobald jede Tarnung oben erledigt ist (%1$d/%2$d).";
+"ct.auto.previous" = "Kommt automatisch, sobald diese Waffe %@ hat.";
+"ct.auto.class" = "Kommt automatisch, sobald %1$d %2$@ %3$@ haben (%4$d/%1$d).";
+"ct.auto.mode" = "Kommt automatisch, sobald %1$d Waffen %2$@ haben (%3$d/%1$d).";
 "mw4.ui.set_level.title" = "Stufe Festlegen";
 "mw4.ui.set_level.message" = "Zwischen %d und %d.";
 "mw4.ui.max" = "MAX";
