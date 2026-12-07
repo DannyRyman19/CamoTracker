@@ -1,5 +1,5 @@
 {
- "version": "1.0.4",
+ "version": "1.0.5",
  "baseWeaponCount": 36,
  "weaponPrestige": [],
  "prestigeCamos": [],
@@ -85,7 +85,7 @@
      },
      "maxLevel": 17,
      "unlockRequirement": {
-      "en": "In Blackout from launch; Zombies from January 2019; Multiplayer from the Days of Summer community challenge (June 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/grav.png",
      "acquiredBy": "challenge"
@@ -97,7 +97,7 @@
      },
      "maxLevel": 17,
      "unlockRequirement": {
-      "en": "Contraband tier 100 in Operation Absolute Zero (December 2018)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/swat-rft.png",
      "acquiredBy": "challenge"
@@ -109,7 +109,7 @@
      },
      "maxLevel": 17,
      "unlockRequirement": {
-      "en": "From the Black Market: Reserves or a weapon bribe (June 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/peacekeeper-mk2.png",
      "acquiredBy": "challenge"
@@ -121,7 +121,7 @@
      },
      "maxLevel": 17,
      "unlockRequirement": {
-      "en": "From the Black Market: Reserves or a weapon bribe (Operation Dark Divide, September 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/an-94.png",
      "acquiredBy": "challenge"
@@ -133,7 +133,7 @@
      },
      "maxLevel": 17,
      "unlockRequirement": {
-      "en": "From the Black Market: Reserves or a weapon bribe (Operation Dark Divide, September 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/doublecross.png",
      "acquiredBy": "challenge"
@@ -244,7 +244,7 @@
      },
      "maxLevel": 16,
      "unlockRequirement": {
-      "en": "Contraband tier 50 in Operation Absolute Zero (December 2018)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/daemon-3xb.png",
      "acquiredBy": "challenge"
@@ -256,7 +256,7 @@
      },
      "maxLevel": 16,
      "unlockRequirement": {
-      "en": "Contraband tier 100 in Operation Grand Heist (2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/switchblade-x9.png",
      "acquiredBy": "challenge"
@@ -268,7 +268,7 @@
      },
      "maxLevel": 16,
      "unlockRequirement": {
-      "en": "From the Black Market: Reserves or a weapon bribe (Operation Dark Divide, September 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/vmp.png",
      "acquiredBy": "challenge"
@@ -280,7 +280,7 @@
      },
      "maxLevel": 16,
      "unlockRequirement": {
-      "en": "From the Black Market: Reserves or a weapon bribe (Operation Dark Divide, September 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/micromg-9mm.png",
      "acquiredBy": "challenge"
@@ -345,7 +345,7 @@
      },
      "maxLevel": 17,
      "unlockRequirement": {
-      "en": "From the Black Market: Reserves or a weapon bribe (Days of Summer, June 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/s6-stingray.png",
      "acquiredBy": "challenge"
@@ -357,7 +357,7 @@
      },
      "maxLevel": 17,
      "unlockRequirement": {
-      "en": "From the Black Market: Reserves or a weapon bribe (Operation Apocalypse Z, 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/m16.png",
      "acquiredBy": "challenge"
@@ -422,7 +422,7 @@
      },
      "maxLevel": 17,
      "unlockRequirement": {
-      "en": "Contraband tier 50 in Operation Spectre Rising (April 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/tigershark.png",
      "acquiredBy": "challenge"
@@ -486,7 +486,7 @@
      },
      "maxLevel": 12,
      "unlockRequirement": {
-      "en": "Contraband tier 50 in Days of Summer (June 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/vendetta.png",
      "acquiredBy": "challenge"
@@ -498,7 +498,7 @@
      },
      "maxLevel": 12,
      "unlockRequirement": {
-      "en": "From the Black Market: Reserves or a weapon bribe (Days of Summer, June 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/locus.png",
      "acquiredBy": "challenge"
@@ -510,7 +510,7 @@
      },
      "maxLevel": 12,
      "unlockRequirement": {
-      "en": "From the Black Market: Reserves or a weapon bribe (Operation Apocalypse Z, 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/havelina-aa50.png",
      "acquiredBy": "challenge"
@@ -575,7 +575,7 @@
      },
      "maxLevel": 12,
      "unlockRequirement": {
-      "en": "Tier 25 of the Barbarians event (January 2019), or a Black Market weapon bribe."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/kap-45.png",
      "acquiredBy": "challenge"
@@ -629,7 +629,7 @@
      },
      "maxLevel": 12,
      "unlockRequirement": {
-      "en": "From the Black Market: Reserves or a weapon bribe (Operation Grand Heist, 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/rampage.png",
      "acquiredBy": "challenge"
@@ -641,7 +641,7 @@
      },
      "maxLevel": 12,
      "unlockRequirement": {
-      "en": "From the Black Market: Reserves or a weapon bribe (Operation Apocalypse Z, July 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/argus.png",
      "acquiredBy": "challenge"
@@ -680,7 +680,7 @@
      },
      "maxLevel": 5,
      "unlockRequirement": {
-      "en": "From the Black Market: Reserves or a weapon bribe (Days of Summer, June 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/ballistic-knife.png",
      "acquiredBy": "challenge"
@@ -692,7 +692,7 @@
      },
      "maxLevel": 5,
      "unlockRequirement": {
-      "en": "From the Black Market (Operation Apocalypse Z, July 2019)."
+      "en": "From Reserves in the Black Market."
      },
      "imageURL": "https://camo-track.app/Images/BO4/reaver-c86.png",
      "acquiredBy": "challenge"
