@@ -46,7 +46,7 @@ RES = ROOT / "MW4CamoTracker" / "Resources"
 SITE = "https://camo-track.app/"
 VERSION = "1.0.1"
 # A game whose files have moved on since
-VERSIONS = {"mw19": "1.0.2", "bocw": "1.0.2", "vanguard": "1.0.2", "bo4": "1.0.3", "bo3": "1.0.2"}
+VERSIONS = {"mw19": "1.0.2", "bocw": "1.0.2", "vanguard": "1.0.2", "bo4": "1.0.4", "bo3": "1.0.2"}
 # Gun pictures since cut out of their backgrounds (Tools/games/cut_out_guns.swift):
 # a new link, so an app that has the old picture fetches the new one
 RECUT = ("/Images/Guns/Vanguard/", "/Images/Guns/BOCW/")
@@ -953,6 +953,12 @@ BO4_ZM_OF = {
 }
 
 # (class, MP ladder challenge, MP technical, max level, [(weapon, picture, launch, modes, how it came)])
+# How it came: BO4 had no supply drops. Its new guns were Contraband tier
+# rewards (free, by playing an operation) or Black Market items (Reserve
+# cases, or a weapon bribe), per each gun's page on the Call of Duty wiki
+# (December 2026). Rampage, VMP, Havelina, Argus, M16, Peacekeeper, Locus
+# and the Ballistic Knife follow the Black Market rule without a page saying
+# so outright.
 MP, ZM, BLK = "multiplayer", "zombies", "blackout"
 ALL = (MP, ZM, BLK)
 BO4 = [
@@ -960,52 +966,52 @@ BO4 = [
         ("ICR-7", "icr-7", True, ALL), ("Maddox RFB", "maddox-rfb", True, ALL), ("KN-57", "kn-57", True, ALL),
         ("Rampart 17", "rampart-17", True, ALL), ("VAPR-XKG", "vapr-xkg", True, ALL),
         ("Hitchcock M9", "hitchcock-m9", True, (ZM,), "A Zombies weapon."),
-        ("Grav", "grav", False, ALL, "In Blackout from launch; Zombies from January 2019; Multiplayer from June 2019."),
-        ("SWAT RFT", "swat-rft", False, ALL, "Added in Operation Absolute Zero (December 2018)."),
-        ("Peacekeeper MK2", "peacekeeper-mk2", False, ALL, "From the Black Market (June 2019)."),
-        ("AN-94", "an-94", False, ALL, "Added in Operation Dark Divide (September 2019)."),
-        ("DoubleCross", "doublecross", False, ALL, "Added in Operation Dark Divide (September 2019).")]),
+        ("Grav", "grav", False, ALL, "In Blackout from launch; Zombies from January 2019; Multiplayer from the Days of Summer community challenge (June 2019)."),
+        ("SWAT RFT", "swat-rft", False, ALL, "Contraband tier 100 in Operation Absolute Zero (December 2018)."),
+        ("Peacekeeper MK2", "peacekeeper-mk2", False, ALL, "From the Black Market: Reserves or a weapon bribe (June 2019)."),
+        ("AN-94", "an-94", False, ALL, "From the Black Market: Reserves or a weapon bribe (Operation Dark Divide, September 2019)."),
+        ("DoubleCross", "doublecross", False, ALL, "From the Black Market: Reserves or a weapon bribe (Operation Dark Divide, September 2019).")]),
     ("SMGs", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Revenge"), 16, [
         ("MX9", "mx9", True, ALL), ("Spitfire", "spitfire", True, ALL), ("Saug 9mm", "saug-9mm", True, ALL),
         ("GKS", "gks", True, ALL), ("Cordite", "cordite", True, ALL),
         ("Escargot", "escargot", True, (ZM,), "A Zombies weapon."), ("M1927", "m1927", True, (ZM,), "A Zombies weapon."),
         ("MP-40", "mp-40", True, (ZM, BLK), "A Zombies and Blackout weapon."),
-        ("Daemon 3XB", "daemon-3xb", False, ALL, "Added in Operation Absolute Zero (December 2018)."),
-        ("Switchblade X9", "switchblade-x9", False, ALL, "Added in Operation Grand Heist (2019)."),
-        ("VMP", "vmp", False, ALL, "Added in Operation Dark Divide (September 2019)."),
-        ("MicroMG 9mm", "micromg-9mm", False, ALL, "Added in Operation Dark Divide (September 2019).")]),
+        ("Daemon 3XB", "daemon-3xb", False, ALL, "Contraband tier 50 in Operation Absolute Zero (December 2018)."),
+        ("Switchblade X9", "switchblade-x9", False, ALL, "Contraband tier 100 in Operation Grand Heist (2019)."),
+        ("VMP", "vmp", False, ALL, "From the Black Market: Reserves or a weapon bribe (Operation Dark Divide, September 2019)."),
+        ("MicroMG 9mm", "micromg-9mm", False, ALL, "From the Black Market: Reserves or a weapon bribe (Operation Dark Divide, September 2019).")]),
     ("Tactical Rifles", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Longshot"), 17, [
         ("Swordfish", "swordfish", True, ALL), ("ABR 223", "abr-223", True, ALL), ("Auger DMR", "auger-dmr", True, ALL),
         ("Essex Model 07", "essex-model-07", True, (ZM, BLK), "A Zombies and Blackout weapon."),
-        ("S6 Stingray", "s6-stingray", False, ALL, "From the Black Market (June 2019)."),
-        ("M16", "m16", False, ALL, "Added in Operation Apocalypse Z (2019).")]),
+        ("S6 Stingray", "s6-stingray", False, ALL, "From the Black Market: Reserves or a weapon bribe (Days of Summer, June 2019)."),
+        ("M16", "m16", False, ALL, "From the Black Market: Reserves or a weapon bribe (Operation Apocalypse Z, 2019).")]),
     ("LMGs", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Revenge"), 17, [
         ("Titan", "titan", True, ALL), ("Hades", "hades", True, ALL), ("VKM 750", "vkm-750", True, ALL),
         ("Zweihänder", "zweihander", True, (ZM, BLK), "A Zombies and Blackout weapon."),
-        ("Tigershark", "tigershark", False, ALL, "Added in Operation Spectre Rising (April 2019).")]),
+        ("Tigershark", "tigershark", False, ALL, "Contraband tier 50 in Operation Spectre Rising (April 2019).")]),
     ("Sniper Rifles", ("Get {0} One Shot, One Kill medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Longshot"), 12, [
         ("Paladin HB50", "paladin-hb50", True, ALL), ("Koshka", "koshka", True, ALL), ("Outlaw", "outlaw", True, ALL),
         ("SDM", "sdm", True, ALL),
-        ("Vendetta", "vendetta", False, ALL, "From the Contraband stream (June 2019)."),
-        ("Locus", "locus", False, ALL, "From the Black Market (June 2019)."),
-        ("Havelina AA50", "havelina-aa50", False, ALL, "Added in Operation Apocalypse Z (2019).")]),
+        ("Vendetta", "vendetta", False, ALL, "Contraband tier 50 in Days of Summer (June 2019)."),
+        ("Locus", "locus", False, ALL, "From the Black Market: Reserves or a weapon bribe (Days of Summer, June 2019)."),
+        ("Havelina AA50", "havelina-aa50", False, ALL, "From the Black Market: Reserves or a weapon bribe (Operation Apocalypse Z, 2019).")]),
     ("Pistols", ("Get {0} Headshot medals.", HEADSHOT_LADDER), BO4_GUN_TECH("Longshot"), 12, [
         ("Strife", "strife", True, ALL), ("RK 7 Garrison", "rk-7-garrison", True, ALL), ("Mozu", "mozu", True, ALL),
         ("Welling", "welling", True, (ZM,), "A Zombies weapon."),
-        ("KAP 45", "kap-45", False, ALL, "Added in the Barbarians event (January 2019).")]),
+        ("KAP 45", "kap-45", False, ALL, "Tier 25 of the Barbarians event (January 2019), or a Black Market weapon bribe.")]),
     ("Shotguns", ("Get {0} one-hit kills.", HEADSHOT_LADDER), BO4_GUN_TECH("Revenge"), 12, [
         ("MOG 12", "mog-12", True, ALL), ("SG12", "sg12", True, ALL),
         ("M1897 Trebuchet", "m1897-trebuchet", True, (ZM,), "A Zombies weapon."),
-        ("Rampage", "rampage", False, ALL, "Added in Operation Grand Heist (2019)."),
-        ("Argus", "argus", False, ALL, "Added in Operation Apocalypse Z (July 2019).")]),
+        ("Rampage", "rampage", False, ALL, "From the Black Market: Reserves or a weapon bribe (Operation Grand Heist, 2019)."),
+        ("Argus", "argus", False, ALL, "From the Black Market: Reserves or a weapon bribe (Operation Apocalypse Z, July 2019).")]),
     ("Launchers", ("Destroy {0} scorestreaks.", HEADSHOT_LADDER), [
         ("Get {0} direct-hit kills.", 10), ("Destroy 5 scorestreaks in one game.", 1), ("Destroy 2 scorestreaks rapidly.", 1),
         ("Destroy {0} Sentries, Mantises, Sniper's Nests, Attack Choppers or Gunships.", 5),
         ("Destroy {0} Razor Wire, Barricades or Tac-Deploys.", 25)], 5, [
         ("Hellion Salvo", "hellion-salvo", True, ALL)]),
     ("Specials", ("Get {0} kills.", BO4_KILLS), BO4_TICKS, 5, [
-        ("Ballistic Knife", "ballistic-knife", False, (MP, ZM), "From the Black Market (June 2019)."),
-        ("Reaver C86", "reaver-c86", False, (MP, ZM), "Added in Operation Apocalypse Z (July 2019).")]),
+        ("Ballistic Knife", "ballistic-knife", False, (MP, ZM), "From the Black Market: Reserves or a weapon bribe (Days of Summer, June 2019)."),
+        ("Reaver C86", "reaver-c86", False, (MP, ZM), "From the Black Market (Operation Apocalypse Z, July 2019).")]),
     ("Melee", ("Get {0} kills.", BO4_KILLS), BO4_TICKS, 1, [
         ("Combat Knife", None, True, (MP,)), ("Bowie Knife", "bowie-knife", True, (ZM,), "A Zombies weapon.")]),
 ]

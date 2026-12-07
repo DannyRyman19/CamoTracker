@@ -1,19 +1,19 @@
 {
   "catalog": {
-    "version": "1.0.3",
+    "version": "1.0.4",
     "path": "weapons.json"
   },
   "modes": {
     "multiplayer": {
-      "version": "1.0.3",
+      "version": "1.0.4",
       "path": "multiplayer.json"
     },
     "zombies": {
-      "version": "1.0.3",
+      "version": "1.0.4",
       "path": "zombies.json"
     },
     "blackout": {
-      "version": "1.0.3",
+      "version": "1.0.4",
       "path": "blackout.json"
     }
   },
