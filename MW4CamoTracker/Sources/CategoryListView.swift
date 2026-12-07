@@ -31,9 +31,10 @@ struct CategoryListView: View {
 
     private var weaponCategories: [WeaponCategory] { viewModel.categories(mode: mode.rawValue) }
     private var objectiveCategories: [Category] { viewModel.modes[mode.rawValue]?.objectives ?? [] }
+    /// Ranked across every weapon, so worked out once per redraw.
     private var allSuggestions: [Suggestion] { viewModel.suggestions(mode: mode.rawValue) }
     /// Free players see the top suggestion; Premium, all of them.
-    private var suggestions: [Suggestion] { premium.isPremium ? allSuggestions : Array(allSuggestions.prefix(1)) }
+    private func shown(_ all: [Suggestion]) -> [Suggestion] { premium.isPremium ? all : Array(all.prefix(1)) }
     @ObservedObject private var premium = Premium.shared
     @ObservedObject private var syncState = CloudSyncState.shared
     @State private var showsPremium = false
@@ -249,15 +250,17 @@ struct CategoryListView: View {
             }
 
         case .suggested:
+            let all = allSuggestions
+            let suggestions = shown(all)
             if !suggestions.isEmpty {
                 Section(heading: "mw4.ui.section.suggested".localized()) {
                     CardGrid(items: suggestions, columns: columns, route: { .weapon($0.weaponId) }) { suggestion in
                         SuggestionRow(mode: mode, suggestion: suggestion)
                     }
                     // Free: the rest of the list is Premium's
-                    if allSuggestions.count > suggestions.count {
+                    if all.count > suggestions.count {
                         Button { showsPremium = true } label: {
-                            Label(String(format: "mw4.ui.premium.more_suggestions".localized(), allSuggestions.count - suggestions.count),
+                            Label(String(format: "mw4.ui.premium.more_suggestions".localized(), all.count - suggestions.count),
                                   systemImage: "sparkles")
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(mode.accent)

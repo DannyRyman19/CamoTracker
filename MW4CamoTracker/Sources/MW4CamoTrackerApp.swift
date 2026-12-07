@@ -67,6 +67,8 @@ struct MW4CamoTrackerApp: App {
         }
         .onChange(of: scenePhase) { newPhase in
             if newPhase == .background {
+                // Dates for the last taps, before the app can be closed
+                viewModel.flushFirstEarned()
                 BackgroundRefreshCoordinator.scheduleNext()
                 // The end of a session: onboarded by now, the next one may
                 // ask about ads (see `Ads.pastFirstSessionKey`)

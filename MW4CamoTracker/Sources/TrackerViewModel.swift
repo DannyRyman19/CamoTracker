@@ -839,8 +839,11 @@ final class TrackerViewModel: ObservableObject {
     /// takes what's already done from sync's stamps as estimates (0 where
     /// there's none), and so does a device that ran a build from before
     /// estimates, for what it had marked 0.
-    private func recordFirstEarned(remote: Bool = false) {
-        guard !modes.isEmpty else { return }
+    @discardableResult
+    private func recordFirstEarned(remote: Bool = false) -> Bool {
+        firstEarnedPass?.cancel()
+        firstEarnedPass = nil
+        guard !modes.isEmpty else { return false }
         let baseline = defaults.object(forKey: firstEarnedKey) == nil
         if !baseline, firstEarned.isEmpty,
            let saved = defaults.dictionary(forKey: firstEarnedKey) as? [String: Double] {
@@ -872,6 +875,7 @@ final class TrackerViewModel: ObservableObject {
             bulkWindows = Self.bulkWindows(in: firstEarned)
         }
         if estimating { defaults.set(true, forKey: estimatedKey) }
+        return changed
     }
 
     /// Ten-minute windows holding 15 or more estimates: a restore or an
@@ -1304,13 +1308,42 @@ final class TrackerViewModel: ObservableObject {
 
     /// Earns every automatic step that's open, a step at a time so Gold can
     /// open Diamond and Diamond Dark Matter. Whether anything was earned.
+    /// Each class's or the mode's gate is counted once per step, not once
+    /// per weapon (it only reads the step before, which this doesn't change).
     @discardableResult
     func earnAutomaticSteps(mode: String) -> Bool {
         var earned = false
         for step in automaticSteps(mode: mode) {
-            for weapon in weapons(mode: mode)
-            where !isCompletionistComplete(mode: mode, weaponId: weapon.weaponId, step: step)
-                && isCompletionistOpen(mode: mode, weaponId: weapon.weaponId, step: step) {
+            let waiting = weapons(mode: mode).filter {
+                !isCompletionistComplete(mode: mode, weaponId: $0.weaponId, step: step)
+                    && hasPrerequisite(mode: mode, weaponId: $0.weaponId, step: step)
+            }
+            guard !waiting.isEmpty else { continue }
+            let gate = completionistGate(mode: mode, step: step)
+            var classOpen: [Int: Bool] = [:]
+            var modeOpen: Bool?
+            for weapon in waiting {
+                let open: Bool
+                switch gate {
+                case .weapon:
+                    open = true
+                case .category:
+                    guard let category = category(containingWeaponId: weapon.weaponId) else { open = true; break }
+                    if let known = classOpen[category.categoryId] {
+                        open = known
+                    } else {
+                        let progress = completionistCategoryGateProgress(category, mode: mode, step: step)
+                        open = progress.done >= progress.total
+                        classOpen[category.categoryId] = open
+                    }
+                case .mode:
+                    if modeOpen == nil {
+                        let progress = completionistModeGateProgress(mode: mode, step: step)
+                        modeOpen = progress.done >= progress.total
+                    }
+                    open = modeOpen ?? false
+                }
+                guard open else { continue }
                 completed.insert(completionistKey(mode, weapon.weaponId, step))
                 earned = true
             }
@@ -2183,7 +2216,28 @@ final class TrackerViewModel: ObservableObject {
     private func saveProgress() {
         writeProgress()
         cloud?.recordLocal(syncValues())
-        recordFirstEarned()
+        scheduleFirstEarned()
+    }
+
+    /// Noting first-earned dates reads every camo of every weapon in every
+    /// mode: tens of milliseconds, too long to do on each tap. It runs once
+    /// the taps stop instead (and when the app leaves the screen), and
+    /// redraws so the new "earned" dates show.
+    private var firstEarnedPass: Task<Void, Never>?
+
+    private func scheduleFirstEarned() {
+        firstEarnedPass?.cancel()
+        firstEarnedPass = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 400_000_000)
+            guard !Task.isCancelled else { return }
+            self?.flushFirstEarned()
+        }
+    }
+
+    /// Notes any first-earned dates still waiting from the last taps.
+    func flushFirstEarned() {
+        guard firstEarnedPass != nil else { return }
+        if recordFirstEarned() { objectWillChange.send() }
     }
 
     private func writeProgress() {
