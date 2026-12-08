@@ -1,6 +1,6 @@
 {
- "version": "0.9.66",
- "updated": "2026-12-05",
+ "version": "0.9.67",
+ "updated": "2026-12-08",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -8251,9 +8251,10 @@
      ]
     },
     {
-     "title": "Rule of Three",
-     "group": "DMZ Orders: Page 23, other route",
+     "title": "High Quality Loot",
+     "group": "DMZ Orders: Page 24",
      "check": "op-rule-of-three-2",
+     "pageReward": "$25,000, 2 Gold Bars and a SERE Kit",
      "objectives": [
       "Extract 2 Weapon Manuals",
       "Extract 4 Recipes",
@@ -8261,18 +8262,20 @@
      ]
     },
     {
-     "title": "Rule of Three",
-     "group": "DMZ Orders: Page 23, other route",
+     "title": "You Won't See Me",
+     "group": "DMZ Orders: Page 24",
      "check": "op-rule-of-three-3",
+     "pageReward": "$25,000, 2 Gold Bars and a SERE Kit",
      "objectives": [
       "Build a Legendary sniper rifle with at least 5 attachments at the Gunsmith",
       "Kill 100 enemies with it"
      ]
     },
     {
-     "title": "Rule of Three",
-     "group": "DMZ Orders: Page 23, other route",
+     "title": "Upper Class",
+     "group": "DMZ Orders: Page 24",
      "check": "op-rule-of-three-4",
+     "pageReward": "$25,000, 2 Gold Bars and a SERE Kit",
      "objectives": [
       "Earn $250,000 from Story Missions or Dynamic Ops"
      ]
@@ -8783,8 +8786,9 @@
     {
      "title": "Christmas Truce",
      "group": "Seasonal events",
-     "place": "Any helicopter exfil",
+     "place": "Contested Hajin, any helicopter exfil",
      "objectives": [
+      "Deploy into Contested (PvP) Hajin",
       "Two squads leave on the same helicopter",
       "At least one operator in each squad carries a Lieutenant Dog Tag"
      ],
@@ -8793,7 +8797,8 @@
      ],
      "rewards": [
       "From 7 December",
-      "A special gift; what it is isn't known yet"
+      "Reported reward: the Printed weapon camo",
+      "Request Truce on the ping wheel helps find the other squad"
      ]
     },
     {
@@ -10141,7 +10146,7 @@
    ],
    "effect": "Needs Uncommon Ingredient Printing",
    "found": "Hospitals and chemical lockers",
-   "value": 800
+   "value": 200
   },
   {
    "id": "blackmarket-weapons-locker",
@@ -12128,7 +12133,7 @@
     "m6049"
    ],
    "image": "https://camo-track.app/Images/DMZ/nylon-cloth.png?v=1",
-   "value": 1000
+   "value": 500
   },
   {
    "id": "nylon-laminate",

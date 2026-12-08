@@ -19,27 +19,11 @@
   },
   "guides": {
     "hajin": {
-      "version": "0.9.66",
+      "version": "0.9.67",
       "path": "hajin.json"
     }
   },
   "notification": {
-    "title": {
-      "en": "Season 1 Reloaded is here",
-      "fr": "La Saison 1 Rechargée est là",
-      "es": "Ya está aquí la Temporada 1 Recargada",
-      "de": "Season 1 Reloaded ist da",
-      "nl": "Seizoen 1 Reloaded is er",
-      "it": "È arrivata la Stagione 1 Ricaricata"
-    },
-    "body": {
-      "en": "Two new weapons to unlock in the War on Christmas event: the JAK 12 and the ZLR Talonhawk.",
-      "fr": "Deux nouvelles armes à débloquer dans l’événement War on Christmas : le JAK 12 et le ZLR Talonhawk.",
-      "es": "Dos armas nuevas para desbloquear en el evento War on Christmas: la JAK 12 y el ZLR Talonhawk.",
-      "de": "Zwei neue Waffen zum Freischalten im Event War on Christmas: die JAK 12 und der ZLR Talonhawk.",
-      "nl": "Twee nieuwe wapens om te ontgrendelen in het War on Christmas-evenement: de JAK 12 en de ZLR Talonhawk.",
-      "it": "Due nuove armi da sbloccare nell’evento War on Christmas: il JAK 12 e lo ZLR Talonhawk."
-    },
-    "id": "mw4-20261202T190003Z"
+    "silent": true
   }
 }
