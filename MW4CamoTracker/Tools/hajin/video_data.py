@@ -935,8 +935,8 @@ def tier_upgrades(guide, items):
 
 # Sell prices listed on dmzcodex.com item pages (2026-10-21) for ingredients
 # the in-game screens we read didn't price
-SELL_VALUES = {"argonaut-armor": 7500, "biomaterials": 800, "cpu": 500, "infantry-invasion-plans": 1000, "military-composites": 3500,
-               "nuclear-program-files": 2000, "nylon-cloth": 1000,
+SELL_VALUES = {"argonaut-armor": 7500, "biomaterials": 200, "cpu": 500, "infantry-invasion-plans": 1000, "military-composites": 3500,
+               "nuclear-program-files": 2000, "nylon-cloth": 500,  # biomaterials and nylon-cloth re-read 2026-12-08
                # from the user, read in game (2026-10-22)
                "alloyed-plating": 1500, "ballistic-fabric": 1500, "binding-catalyst": 500, "comms-module": 1500,
                "control-unit": 200, "degraded-execution-footage": 2000, "detonators": 200, "experimental-compounds": 3500,
@@ -1073,9 +1073,9 @@ MISSIONS = [
  ('DMZ Orders: Page 23', 'Rule of Three', None, ['Print or extract 2 Ballistic Fabric', 'Extract 5 Nylon Cloth', 'Print a 3-Plate Armor Vest'], None, [], []),
  ('DMZ Orders: Page 23', 'Temp Job', None, ['Complete 40 Side Ops'], None, [], []),
  ('DMZ Orders: Page 23', 'No Time', None, ['Complete 4 Dynamic Ops in one deployment'], None, [], []),
- ('DMZ Orders: Page 23, other route', 'Rule of Three', None, ['Extract 2 Weapon Manuals', 'Extract 4 Recipes', 'Extract 1 Ultra weapon'], None, [], []),
- ('DMZ Orders: Page 23, other route', 'Rule of Three', None, ['Build a Legendary sniper rifle with at least 5 attachments at the Gunsmith', 'Kill 100 enemies with it'], None, [], []),
- ('DMZ Orders: Page 23, other route', 'Rule of Three', None, ['Earn $250,000 from Story Missions or Dynamic Ops'], None, [], []),
+ ('DMZ Orders: Page 24', 'High Quality Loot', None, ['Extract 2 Weapon Manuals', 'Extract 4 Recipes', 'Extract 1 Ultra weapon'], None, [], ['Page reward: $25,000, 2 Gold Bars and a SERE Kit']),
+ ('DMZ Orders: Page 24', "You Won't See Me", None, ['Build a Legendary sniper rifle with at least 5 attachments at the Gunsmith', 'Kill 100 enemies with it'], None, [], ['Page reward: $25,000, 2 Gold Bars and a SERE Kit']),
+ ('DMZ Orders: Page 24', 'Upper Class', None, ['Earn $250,000 from Story Missions or Dynamic Ops'], None, [], ['Page reward: $25,000, 2 Gold Bars and a SERE Kit']),
  ("Dynamic Ops", "Dead Man's Cache", "Cheongun Outskirts", ["Find the enemy comms server", "Collect the Encrypted Drive"], None, [], ["$10,000 to $20,000", "Supply Drop"]),
  ("Dynamic Ops", "Domino Protocol", None, ["Kill the two marked HVTs and collect their intel", "Follow the Lieutenant marker it gives", "Kill the Lieutenant"], None, [], ["$10,000 to $20,000", "Supply Drop"]),
  ("Dynamic Ops", "Toxic Intercept", None, ["Recover the drive and decrypt it, defending the transfer", "Request fuel at the marked UAV Tower", "Take the marked fuel tanker and deliver it"], None, [], ["$10,000 to $20,000", "Supply Drop"]),
@@ -1113,9 +1113,9 @@ MISSIONS = [
  ("Seasonal events", "Resupply Run: X01", "X01", ["Collect the resources each supply request asks for in X01", "Hand them in"], None,
   ["survivor-box", "35-plate-armor-vest"],
   ["Runs 15 December to 5 January", "Hand-ins trade for high-value items: Call of Duty names Gilded Guardians of Allegiance, Survivor Boxes, Deep Vault 406 Keycards, Large Weapon Backpacks, Door Breacher Charges and 3.5-Plate Armor Vests. Finishing every request earns the Advanced SERE Kit"]),
- ("Seasonal events", "Christmas Truce", "Any helicopter exfil", ["Two squads leave on the same helicopter", "At least one operator in each squad carries a Lieutenant Dog Tag"], None,
+ ("Seasonal events", "Christmas Truce", "Contested Hajin, any helicopter exfil", ["Deploy into Contested (PvP) Hajin", "Two squads leave on the same helicopter", "At least one operator in each squad carries a Lieutenant Dog Tag"], None,
   ["lieutenant-dog-tag-case"],
-  ["From 7 December", "A special gift; what it is isn't known yet"]),
+  ["From 7 December", "Reported reward: the Printed weapon camo", "Request Truce on the ping wheel helps find the other squad"]),
  ("Seasonal events", "Seasonal Contraband", "Hajin", ["Find Seasonal Contraband and extract with it", "Use it at the 3D Printer for high-value gear"], None, [],
   ["From 11 December", "What it prints isn't known yet"]),
 ]
@@ -1186,7 +1186,11 @@ ORDER_TIPS = {
 }
 # Orders that share a title get their page in the tick key; the radiation
 # page's Healer keeps the plain key (it's the earlier page)
-CHECK_KEYS = {("DMZ Orders: Page 10", "Healer"): "op-page-10-healer"}
+CHECK_KEYS = {("DMZ Orders: Page 10", "Healer"): "op-page-10-healer",
+              # page 24 was first listed as three "Rule of Three" orders; keep their tick keys
+              ("DMZ Orders: Page 24", "High Quality Loot"): "op-rule-of-three-2",
+              ("DMZ Orders: Page 24", "You Won't See Me"): "op-rule-of-three-3",
+              ("DMZ Orders: Page 24", "Upper Class"): "op-rule-of-three-4"}
 
 # DMZ Orders pages in the game's order (page numbers from the Gamer's Heroes
 # orders guide; the route you take can change which page comes next)
@@ -1207,7 +1211,6 @@ ORDER_PAGES = {
     "DMZ Orders: Jail Break page": (13, "DMZ Orders: Page 13, Hornet's Nest"),
     "DMZ Orders: Fire Insurance page": (15, "DMZ Orders: Page 15"),
     "DMZ Orders: The Grid": (16, "DMZ Orders: Pages 16-17, The Grid"),
-    "DMZ Orders: Page 23, other route": (23.5, "DMZ Orders: Page 23, other route"),
 }
 # Repeatable ops: guide reading, not ticked
 REPEATABLE = ("Dynamic Ops", "Side Ops", "Threat Briefings", "Seasonal events")
