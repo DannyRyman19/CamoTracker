@@ -298,9 +298,27 @@ platform :ios do
       set = sets.find { |s| s.preview_type == type } ||
             loc.create_app_preview_set(attributes: { previewType: type })
       (set.app_previews || []).each(&:delete!)
-      set.upload_preview(path: "#{dir}/#{locale}/mw4-camo-tracker-preview.mp4",
-                         frame_time_code: PREVIEW_POSTER_FRAME)
-      UI.message("#{locale}: preview uploaded")
+      # Not `set.upload_preview(frame_time_code:)`: it sets the poster as soon
+      # as a video URL appears, before the asset is COMPLETE, and Apple
+      # refuses ("Asset Not in Complete state"), as it did for 1.0.12. So
+      # upload without waiting, then poll until COMPLETE and set it.
+      preview = set.upload_preview(path: "#{dir}/#{locale}/mw4-camo-tracker-preview.mp4",
+                                   wait_for_processing: false)
+      poster_set = false
+      30.times do
+        sleep(20)
+        current = Spaceship::ConnectAPI::AppPreview.get(app_preview_id: preview.id)
+        next unless current.asset_delivery_state&.dig("state") == "COMPLETE" && current.video_url
+        begin
+          current.update(attributes: { previewFrameTimeCode: PREVIEW_POSTER_FRAME })
+          poster_set = true
+          break
+        rescue Spaceship::UnexpectedResponse => e
+          UI.message("#{locale}: poster not taken yet (#{e.message[0, 80]}), retrying")
+        end
+      end
+      UI.user_error!("#{locale}: preview never finished processing") unless poster_set
+      UI.message("#{locale}: preview uploaded, poster frame set")
     end
 
     UI.success("Previews uploaded for #{version.version_string}. Apple keeps processing for a few minutes.")
