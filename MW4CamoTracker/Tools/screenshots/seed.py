@@ -50,6 +50,8 @@ PREVIEW_MODE = "warzone"
 
 MAXED = {1, 3, 5, 13}          # M4, Kastov 762, ISO Nightshade, KG-7 Vulcan
 PINNED_WEAPON = 3              # Kastov 762, so the Pinned card is populated
+LOCK_WEAPON = 9                # FINN LMG: on the Lock Screen, on its last Special camo
+LOCK_SPECIAL_DONE = 22         # of Thunderhead's 30 Longshot kills
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "..", "..", "Resources")
@@ -132,6 +134,24 @@ def build(preview=False):
         completionist("multiplayer", weapon_id, 2)
     for weapon_id in assault_rifles + smgs:
         completionist("warzone", weapon_id, 0)
+    # The Lock Screen card's gun: every camo but its last Special
+    # (Thunderhead), which is partway, so the card shows a Special with a
+    # bar and its Done tick, and Gold next. A camo done in any mode counts in
+    # all, so it's cleared in every mode, and its Completionist camos with it.
+    for mode in plans:
+        entry = next((e for e in load(f"{mode}.json").get("weaponCamos", []) if e["weaponId"] == LOCK_WEAPON), None)
+        specials = [c for c in (entry or {}).get("camos", []) if c.get("group") != "military"]
+        if not specials:
+            continue
+        key = camo_key(mode, LOCK_WEAPON, specials[-1]["itemId"])
+        completed[:] = [k for k in completed if k != key]
+        amounts.pop(key, None)
+        if mode == "multiplayer":
+            amounts[key] = LOCK_SPECIAL_DONE
+        for step in range(4):
+            step_key = completionist_key(mode, LOCK_WEAPON, step)
+            completed[:] = [k for k in completed if k != step_key]
+            amounts.pop(step_key, None)
 
     if preview:
         # Undo the random plan for this one weapon: every Special camo but
@@ -196,6 +216,13 @@ def main():
     defaults[PINNED_KEY] = PINNED_WEAPON
     defaults["mw4_has_onboarded"] = True
     defaults["mw4_image_cache_token"] = 1
+    # Lock Screen challenges on, following the last weapon opened (the FINN
+    # LMG in Multiplayer), for the Lock Screen shot: the UI test
+    # LockScreenShotUITests opens it and locks the simulator
+    defaults["ct_live_on"] = True
+    defaults["ct_live_source"] = "lastViewed"
+    defaults["ct_last_weapon_mw4"] = LOCK_WEAPON
+    defaults["ct_last_weapon_mode_mw4"] = "multiplayer"
     # The preview's weapon page: Special camos above Military, so the two
     # it works on are on screen without scrolling
     if preview:

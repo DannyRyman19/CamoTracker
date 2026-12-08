@@ -70,3 +70,18 @@ ASC_KEY_ID=... ASC_ISSUER_ID=... ASC_KEY_P8=<base64 of the .p8> fastlane preview
 Connect API and replaces the video in each locale's iPhone 6.7"/6.9" preview
 set. It needs a version in an editable state; an approved version's media
 cannot be changed.
+
+## The Lock Screen take
+
+simctl can't lock a simulator or tap a Lock Screen card, so this take is
+driven by a UI test, `UITests/LockScreenShotUITests.swift` (skipped unless a
+script asks). It opens the Kastov 762 in Warzone, which the preview seed
+leaves two camos short with the Lock Screen card switched on, locks the
+simulator, wakes it on the Lock Screen, allows Live Activities and clears the
+system's notifications. `make.sh` starts recording, and the test taps the
+card's ✓ half a second after go (1.5 s into the recording). iOS takes a few
+seconds to wake the app and redraw the card, so `assemble.py`'s `lock`
+segment runs to 7.5 s. It's recorded before the grind take, then the save is
+seeded again. The simulator's own language is switched per take, for the
+Lock Screen's date. The screenshot script's `lockscreen` shot uses the same
+test (the FINN LMG, partway into its last Special camo).

@@ -98,6 +98,12 @@ xcodebuild -project MW4CamoTracker.xcodeproj -scheme MW4CamoTracker \
   -destination "generic/platform=iOS Simulator" \
   -derivedDataPath "$DD" build >/dev/null
 APP="$DD/Build/Products/Debug-iphonesimulator/MW4CamoTracker.app"
+# The UI test that locks the simulator for the Lock Screen shot
+if [[ $DEVICE == iphone ]]; then
+  xcodebuild -project MW4CamoTracker.xcodeproj -scheme MW4CamoTracker \
+    -destination "generic/platform=iOS Simulator" \
+    -derivedDataPath "$DD-ui" build-for-testing >/dev/null
+fi
 
 # Parse the JSON rather than the human-readable list: the plain-text format
 # puts the udid and the state in parentheses and is easy to mis-slice.
@@ -146,7 +152,7 @@ if [[ -n "$DISPLAY_ID" ]]; then
   # what is there and load the seed through cfprefsd, which is what holds
   # the save while the simulator is booted.
   xcrun simctl install "$UDID" "$APP"
-  xcrun simctl status_bar "$UDID" override --time "9:41" \
+  xcrun simctl status_bar "$UDID" override --time "9:41" --operatorName "" \
     --dataNetwork wifi --wifiMode active --wifiBars 3 \
     --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
   xcrun simctl launch "$UDID" "$BID" >/dev/null; sleep 5
@@ -165,7 +171,7 @@ else
   xcrun simctl boot "$UDID" 2>/dev/null || true
   sleep 8
   xcrun simctl install "$UDID" "$APP"
-  xcrun simctl status_bar "$UDID" override --time "9:41" \
+  xcrun simctl status_bar "$UDID" override --time "9:41" --operatorName "" \
     --dataNetwork wifi --wifiMode active --wifiBars 3 \
     --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
 
@@ -181,6 +187,25 @@ else
   sleep 2
   /usr/bin/python3 Tools/screenshots/seed.py "$DATA/Library/Preferences/$BID.plist"
 fi
+
+# Sets the simulator's own language and region (for the Lock Screen shot,
+# whose date is the system's), rebooting it only when they change.
+# SYS_LANG/SYS_LOCALE keep what it had, given back at the end.
+SYS_LANG=""; SYS_LOCALE=""
+system_language () { # <language tag> <posix locale>
+  local cur
+  cur=$(xcrun simctl spawn "$UDID" defaults read -g AppleLanguages 2>/dev/null | sed -n '2p' | tr -d ' ",')
+  [[ -z "$SYS_LANG" ]] && { SYS_LANG="${cur:-en-GB}"; SYS_LOCALE=$(xcrun simctl spawn "$UDID" defaults read -g AppleLocale 2>/dev/null || echo en_GB); }
+  [[ "$cur" == "$1" && "$(xcrun simctl spawn "$UDID" defaults read -g AppleLocale 2>/dev/null)" == "$2" ]] && return
+  xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array "$1"
+  xcrun simctl spawn "$UDID" defaults write -g AppleLocale "$2"
+  xcrun simctl shutdown "$UDID"; xcrun simctl boot "$UDID"
+  xcrun simctl bootstatus "$UDID" -b >/dev/null
+  xcrun simctl status_bar "$UDID" override --time "9:41" --operatorName "" \
+    --dataNetwork wifi --wifiMode active --wifiBars 3 \
+    --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
+  sleep 5
+}
 
 for LANG_CODE in "${LANGS[@]}"; do
   if [[ $ALL -eq 1 ]]; then
@@ -225,12 +250,44 @@ for LANG_CODE in "${LANGS[@]}"; do
     fi
     echo "    $2"
   }
+  # Lock Screen challenges: the UI test LockScreenShotUITests opens the FINN
+  # LMG (partway into its last Special camo, with the seed's Lock Screen card on, so its
+  # Live Activity starts), locks the simulator, wakes it on the Lock Screen,
+  # clears the system's prompt and notifications, and drops `locked` in a
+  # folder here: then the capture, and `done` lets the test finish. simctl
+  # can't lock a device; a UI test can. The iPhone set only: no Live
+  # Activities on iPad.
+  lockshot () { # <name>
+    if [[ $DEVICE != iphone ]]; then return 0; fi
+    if [[ -n "${SS_ONLY:-}" && " $SS_ONLY " != *" $1 "* ]]; then return 0; fi
+    # The Lock Screen's date and the system's prompt are the simulator's own,
+    # so it's switched to this language
+    system_language "$(asc_locale "$LANG_CODE" | sed 's/^it$/it-IT/')" "$(posix_locale "$LANG_CODE")"
+    local sig; sig=$(mktemp -d)
+    xcrun simctl terminate "$UDID" "$BID" 2>/dev/null || true
+    TEST_RUNNER_SS_LOCK=shot TEST_RUNNER_SS_LANG="$LANG_CODE" TEST_RUNNER_SS_LOCALE="$(posix_locale "$LANG_CODE")" \
+    TEST_RUNNER_SS_SIGNAL="$sig" xcodebuild test-without-building -project MW4CamoTracker.xcodeproj \
+      -scheme MW4CamoTracker -destination "id=$UDID" -derivedDataPath "$DD-ui" \
+      -only-testing:MW4CamoTrackerUITests/LockScreenShotUITests >"$sig/test.log" 2>&1 &
+    local test=$! i
+    for i in $(seq 1 240); do [[ -f "$sig/locked" ]] && break; sleep 1; done
+    if [[ ! -f "$sig/locked" ]]; then
+      kill $test 2>/dev/null || true
+      echo "error: the Lock Screen test never locked the simulator (log: $sig/test.log)" >&2; exit 1
+    fi
+    xcrun simctl io "$UDID" screenshot "$RAW/$1.png" >/dev/null 2>&1
+    touch "$sig/done"
+    wait $test || { echo "error: the Lock Screen test failed (log: $sig/test.log)" >&2; exit 1; }
+    rm -rf "$sig"
+    echo "    $1"
+  }
   # Where the Tac Map shot is framed: zoom (times the whole-map fit), then
 # the centre, so the city fills it rather than the out-of-bounds edge
 if [[ $DEVICE == ipad ]]; then MAP_VIEW="1.8,0.52,0.56"; else MAP_VIEW="3.0,0.52,0.62"; fi
   echo "==> capture [$LANG_CODE]"
   shot multiplayer multiplayer
-  shot games       games             # the game picker: MW4, BO7, BO6, MW3, MW2
+  shot games       games             # the game picker, every game
+  lockshot lockscreen                # the Live Activity on the Lock Screen
   shot hajin       dmzmap  "" "" SS_HAJIN=map "SS_MAP_VIEW=$MAP_VIEW"  # the Tac Map, on the city
   shot hajin       scan    "" "" SS_GRID_INTRO=1                  # Read your stash
   shot stats       stats
@@ -247,9 +304,10 @@ if [[ $DEVICE == ipad ]]; then MAP_VIEW="1.8,0.52,0.56"; else MAP_VIEW="3.0,0.52
     for n in $SS_ONLY; do cp "$RAW/$n.png" "$ONLY_RAW/"; done
     SS_DEVICE="$DEVICE" swift Tools/screenshots/frame.swift "$ONLY_RAW" "$ONLY_OUT" "$LANG_CODE"
     i=1
-    for n in multiplayer games dmzmap scan stats weapon icons widgets category; do
+    for n in multiplayer games lockscreen dmzmap scan stats weapon icons widgets category; do
+      if [[ $n == lockscreen && $DEVICE != iphone ]]; then continue; fi
       if [[ -f "$ONLY_OUT/$n.png" ]]; then
-        if [[ $ALL -eq 1 ]]; then mv "$ONLY_OUT/$n.png" "$FRAMED/${SHOT_PREFIX}${i}_$n${SHOT_SUFFIX}.png"; else mv "$ONLY_OUT/$n.png" "$FRAMED/$n.png"; fi
+        if [[ $ALL -eq 1 ]]; then mv "$ONLY_OUT/$n.png" "$FRAMED/${SHOT_PREFIX}$(printf %02d $i)_$n${SHOT_SUFFIX}.png"; else mv "$ONLY_OUT/$n.png" "$FRAMED/$n.png"; fi
       fi
       i=$((i + 1))
     done
@@ -258,12 +316,20 @@ if [[ $DEVICE == ipad ]]; then MAP_VIEW="1.8,0.52,0.56"; else MAP_VIEW="3.0,0.52
   SS_DEVICE="$DEVICE" swift Tools/screenshots/frame.swift "$RAW" "$FRAMED" "$LANG_CODE"
 
   if [[ $ALL -eq 1 ]]; then
+    # Numbered 01, 02 ... so ten or more still sort in order (fastlane
+    # uploads them by name); the iPad set has no Lock Screen shot, so its
+    # numbers close up behind it
     i=1
-    for n in multiplayer games dmzmap scan stats weapon icons widgets category; do
-      mv "$FRAMED/$n.png" "$FRAMED/${SHOT_PREFIX}${i}_$n${SHOT_SUFFIX}.png"
-      i=$((i + 1))
+    for n in multiplayer games lockscreen dmzmap scan stats weapon icons widgets category; do
+      if [[ -f "$FRAMED/$n.png" ]]; then
+        mv "$FRAMED/$n.png" "$FRAMED/${SHOT_PREFIX}$(printf %02d $i)_$n${SHOT_SUFFIX}.png"
+        i=$((i + 1))
+      fi
     done
   fi
 done
+
+# Give the simulator back the language it had before the Lock Screen shots
+if [[ -n "$SYS_LANG" ]]; then system_language "$SYS_LANG" "$SYS_LOCALE"; fi
 
 echo "==> done"

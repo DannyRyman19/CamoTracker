@@ -137,6 +137,7 @@
 		D48BE5C4D4E07D400C1EB04B /* en.lproj in Resources */ = {isa = PBXBuildFile; fileRef = 895B374FC30B3DC7C15333E3 /* en.lproj */; };
 		D5F090744B737F258FDDFFA3 /* nl.lproj in Resources */ = {isa = PBXBuildFile; fileRef = 87E24B1D1EBDC96E0CE57DEE /* nl.lproj */; };
 		D69692F3FBBF248C85FC8F56 /* SupportMail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FE011B12DC06CD3532E4EFB /* SupportMail.swift */; };
+		D6FACEBA267A1ABE34755773 /* LockScreenShotUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66897EBD88DE2CD97E40102E /* LockScreenShotUITests.swift */; };
 		D95EDFA993B844F557C8CD07 /* stash_tile_r1c2.png in Resources */ = {isa = PBXBuildFile; fileRef = 627B7A6AFF70E9E99035D097 /* stash_tile_r1c2.png */; };
 		DB3BF0D52FD458CB66229CC0 /* de.lproj in Resources */ = {isa = PBXBuildFile; fileRef = 8CFB66123432A590A91A8AA7 /* de.lproj */; };
 		DC7FFC235AE8053AF06157F2 /* mw19_multiplayer.json in Resources */ = {isa = PBXBuildFile; fileRef = 05051B2AAAF0A246D0EBDA5F /* mw19_multiplayer.json */; };
@@ -259,6 +260,7 @@
 		627B7A6AFF70E9E99035D097 /* stash_tile_r1c2.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = stash_tile_r1c2.png; sourceTree = "<group>"; };
 		63D676EEC8CACBE3AB71F0CF /* hajin.json */ = {isa = PBXFileReference; includeInIndex = 1; path = hajin.json; sourceTree = "<group>"; };
 		65827CB775F1AFB05F6AD6C5 /* HajinView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HajinView.swift; sourceTree = "<group>"; };
+		66897EBD88DE2CD97E40102E /* LockScreenShotUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LockScreenShotUITests.swift; sourceTree = "<group>"; };
 		67BAF9F1466FC4DB2C2C55BC /* bo7_weapons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = bo7_weapons.json; sourceTree = "<group>"; };
 		6AAB1385F43C0C7CE6A4AB8A /* HajinStashScan.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HajinStashScan.swift; sourceTree = "<group>"; };
 		6EB68432D312A0F51F891479 /* bo6_weapons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = bo6_weapons.json; sourceTree = "<group>"; };
@@ -580,6 +582,7 @@
 			isa = PBXGroup;
 			children = (
 				B9D0A1C3E5F7092B4D6E8F21 /* GridTapUITests.swift */,
+				66897EBD88DE2CD97E40102E /* LockScreenShotUITests.swift */,
 			);
 			path = UITests;
 			sourceTree = "<group>";
@@ -711,7 +714,6 @@
 				205462DD7BC9026DBFA80D4A /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */,
 				67C9D6E757407621C1C3BBCA /* XCRemoteSwiftPackageReference "LevelPlay-UnityAds-Adapter-Swift-Package" */,
 			);
-			preferredProjectObjectVersion = 77;
 			productRefGroup = 6C807CD8FE7BFAEC6E23B808 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -912,6 +914,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B9D0A1C3E5F7092B4D6E8F20 /* GridTapUITests.swift in Sources */,
+				D6FACEBA267A1ABE34755773 /* LockScreenShotUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1031,7 +1034,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1090,7 +1093,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1118,7 +1121,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				PRODUCT_BUNDLE_IDENTIFIER = com.DannyRyman.MW4CamoTracker.Widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "MW4 Camo Tracker Widgets CI App Store";
@@ -1218,7 +1221,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				PRODUCT_BUNDLE_IDENTIFIER = com.DannyRyman.MW4CamoTracker.Widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "MW4 Camo Tracker Widgets Dev";

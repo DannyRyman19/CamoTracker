@@ -65,6 +65,10 @@ xcodebuild -project MW4CamoTracker.xcodeproj -scheme MW4CamoTracker \
   -destination "generic/platform=iOS Simulator" \
   -derivedDataPath "$DD" build >/dev/null
 APP="$DD/Build/Products/Debug-iphonesimulator/MW4CamoTracker.app"
+# The UI test that locks the simulator and taps the card for the Lock Screen take
+xcodebuild -project MW4CamoTracker.xcodeproj -scheme MW4CamoTracker \
+  -destination "generic/platform=iOS Simulator" \
+  -derivedDataPath "$DD-ui" build-for-testing >/dev/null
 
 UDID=$(xcrun simctl list devices available -j | /usr/bin/python3 -c "
 import json, sys
@@ -81,7 +85,7 @@ echo "==> sim $UDID"
 xcrun simctl boot "$UDID" 2>/dev/null || true
 xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl install "$UDID" "$APP"
-xcrun simctl status_bar "$UDID" override --time "9:41" \
+xcrun simctl status_bar "$UDID" override --time "9:41" --operatorName "" \
   --dataNetwork wifi --wifiMode active --wifiBars 3 \
   --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
 # One launch so the data container exists to seed into.
@@ -95,6 +99,10 @@ seed () {
   # write (it holds the domain in memory from the last launch and would flush
   # its own copy over the file on the way out) - see Tools/screenshots/make.sh.
   xcrun simctl terminate "$UDID" "$BID" 2>/dev/null || true
+  # Looked up each time: the Lock Screen take's UI test reinstalls the app,
+  # which moves its data container
+  DATA=$(xcrun simctl get_app_container "$UDID" "$BID" data)
+  mkdir -p "$DATA/Library/Preferences"
   xcrun simctl spawn "$UDID" launchctl stop com.apple.cfprefsd.xpc.daemon 2>/dev/null || true
   sleep 2
   /usr/bin/python3 Tools/screenshots/seed.py --preview "$DATA/Library/Preferences/$BID.plist"
@@ -124,6 +132,61 @@ take () { # <take> <seconds after go> <extra SIMCTL_CHILD_ env...>
   echo "    $name"
 }
 
+# Sets the simulator's own language and region (the Lock Screen's date and
+# the system's prompt), rebooting it only when they change. SYS_LANG and
+# SYS_LOCALE keep what it had, given back at the end.
+SYS_LANG=""; SYS_LOCALE=""
+system_language () { # <language tag> <posix locale>
+  local cur
+  cur=$(xcrun simctl spawn "$UDID" defaults read -g AppleLanguages 2>/dev/null | sed -n '2p' | tr -d ' ",')
+  [[ -z "$SYS_LANG" ]] && { SYS_LANG="${cur:-en-GB}"; SYS_LOCALE=$(xcrun simctl spawn "$UDID" defaults read -g AppleLocale 2>/dev/null || echo en_GB); }
+  [[ "$cur" == "$1" && "$(xcrun simctl spawn "$UDID" defaults read -g AppleLocale 2>/dev/null)" == "$2" ]] && return
+  xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array "$1"
+  xcrun simctl spawn "$UDID" defaults write -g AppleLocale "$2"
+  xcrun simctl shutdown "$UDID"; xcrun simctl boot "$UDID"
+  xcrun simctl bootstatus "$UDID" -b >/dev/null
+  xcrun simctl status_bar "$UDID" override --time "9:41" --operatorName "" \
+    --dataNetwork wifi --wifiMode active --wifiBars 3 \
+    --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
+  sleep 5
+}
+
+# Lock Screen challenges: the UI test LockScreenShotUITests opens the Kastov
+# 762 in Warzone (the preview seed leaves it two camos short, with the Lock
+# Screen card on), locks
+# the simulator and wakes it on the Lock Screen, then drops `locked` here.
+# Recording starts, `go` tells the test to tap the card's ✓ (half a second
+# after go, which lands one second in), and `done` lets it finish. The card
+# redraws a few seconds later (iOS wakes the app for the tap), hence 8 s.
+# simctl can't lock a device or tap a Lock Screen card; a UI test can.
+locktake () {
+  system_language "$(asc_locale "$LANG_CODE" | sed 's/^it$/it-IT/')" "$(posix_locale "$LANG_CODE")"
+  local sig log rec test i
+  sig=$(mktemp -d); log="$WORK/takes/lock.log"
+  xcrun simctl terminate "$UDID" "$BID" 2>/dev/null || true
+  TEST_RUNNER_SS_LOCK=take TEST_RUNNER_SS_LANG="$LANG_CODE" TEST_RUNNER_SS_LOCALE="$(posix_locale "$LANG_CODE")" \
+  TEST_RUNNER_SS_SIGNAL="$sig" xcodebuild test-without-building -project MW4CamoTracker.xcodeproj \
+    -scheme MW4CamoTracker -destination "id=$UDID" -derivedDataPath "$DD-ui" \
+    -only-testing:MW4CamoTrackerUITests/LockScreenShotUITests >"$sig/test.log" 2>&1 &
+  test=$!
+  for i in $(seq 1 240); do [[ -f "$sig/locked" ]] && break; sleep 1; done
+  if [[ ! -f "$sig/locked" ]]; then
+    kill $test 2>/dev/null || true
+    echo "error: the Lock Screen test never locked the simulator (log: $sig/test.log)" >&2; exit 1
+  fi
+  xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$WORK/takes/lock.mov" 2>"$log" &
+  rec=$!
+  until grep -q "Recording started" "$log" 2>/dev/null; do sleep 0.05; done
+  sleep 1
+  touch "$sig/go"
+  sleep 8
+  kill -INT "$rec"; wait "$rec" || true
+  touch "$sig/done"
+  wait $test || { echo "error: the Lock Screen test failed (log: $sig/test.log)" >&2; exit 1; }
+  rm -rf "$sig"
+  echo "    lock"
+}
+
 for LANG_CODE in "${LANGS[@]}"; do
   WORK="build/preview/$LANG_CODE"
   rm -rf "$WORK"; mkdir -p "$WORK/takes"
@@ -137,6 +200,9 @@ for LANG_CODE in "${LANGS[@]}"; do
   echo "==> seed [$LANG_CODE]"
   seed
   echo "==> record [$LANG_CODE]"
+  # First, while the Kastov is two camos short; then a fresh seed for the grind
+  locktake
+  seed
   take grind   11.5 SIMCTL_CHILD_SS_SCREEN=warzone SIMCTL_CHILD_SS_WEAPON=$DEMO_WEAPON
   take games   4.5  SIMCTL_CHILD_SS_SCREEN=games
   take icons   4.5  SIMCTL_CHILD_SS_SCREEN=multiplayer SIMCTL_CHILD_SS_CUSTOMISE=1 SIMCTL_CHILD_SS_APP_ICONS=1
@@ -151,3 +217,6 @@ for LANG_CODE in "${LANGS[@]}"; do
 done
 
 echo "==> done"
+
+# Give the simulator back the language it had before the Lock Screen takes
+if [[ -n "$SYS_LANG" ]]; then system_language "$SYS_LANG" "$SYS_LOCALE"; fi

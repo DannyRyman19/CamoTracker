@@ -27,7 +27,8 @@ SEGMENTS = [
     ("grind",   1.00,  4.00, "challenges"),  # the weapon's camo list, settled
     ("grind",   3.50,  7.20, "tick"),        # 3.5 the bar fills to 10/10
     ("grind",   6.70, 11.00, "gold"),        # 6.5 last camo ticked, Gold banner
-    ("games",   0.50,  4.00, "games"),       # the game picker, all nine
+    ("lock",    0.50,  7.50, "lock"),        # the Lock Screen card: ✓ at 1.5, redrawn by ~6.5 (UI test)
+    ("games",   0.50,  4.00, "games"),       # the game picker, every game
     ("icons",   0.50,  4.00, "icons"),       # Customise > App icon
     ("suggest", 0.50,  4.30, "next"),        # the Suggested card
     ("stats",   0.50,  4.50, "stats"),
