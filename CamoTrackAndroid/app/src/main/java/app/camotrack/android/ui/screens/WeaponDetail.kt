@@ -99,7 +99,11 @@ fun WeaponDetailScreen(startMode: String, weapon: WeaponEntry) {
     val listedGroups = if (levelMilitary == null) camoGroups else camoGroups.filter { g -> !g.camos.all { it.group == "military" } }
     val badgeGroups = groups(camos.filter { it.extra == true })
     val hasMastery = t.game.hasAccountMastery
-    val parts: List<Pair<Part, String>> = (if (hasMastery) listOf(
+    // A mode with no Mastery camos (Black Ops III Zombies): just its camos
+    val noSteps = t.stepCount(mode) == 0
+    val parts: List<Pair<Part, String>> = (if (noSteps) listOf(
+        Part.Camos to L("mw4.ui.section.camos"),
+    ) else if (hasMastery) listOf(
         Part.Camos to L("mw4.ui.section.camos"),
         Part.Completionist to L("mw4.ui.section.completionist"),
         Part.Mastery to L("mw4.ui.section.mastery"),
@@ -108,7 +112,7 @@ fun WeaponDetailScreen(startMode: String, weapon: WeaponEntry) {
         Part.Completionist to L("mw4.ui.section.mastery"),
     )) + badgeGroups.mapIndexed { index, group -> Part.Badges(index) to group.title }
     val shownPart: Part = pickedPart?.takeIf { p -> parts.any { it.first == p } } ?: when {
-        camos.any { it.extra != true && !t.isCamoComplete(mode, id, it) } -> Part.Camos
+        noSteps || camos.any { it.extra != true && !t.isCamoComplete(mode, id, it) } -> Part.Camos
         hasMastery && t.hasLastCompletionist(mode, id) -> Part.Mastery
         else -> Part.Completionist
     }
@@ -268,6 +272,7 @@ private fun CamoChallengeRow(mode: String, weapon: WeaponEntry, camo: ChallengeI
         isAvailable = t.isCamoAvailable(mode, id, camo),
         lockedReason = lockedReason, detail = detail,
         earnedOn = t.camoUnlockedDate(mode, id, camo),
+        sharedEnd = t.sharedCountEnd(mode, id, camo),
         onToggle = { t.toggleCamo(mode, id, camo) },
         onSetAmount = { t.setCamoAmount(mode, id, camo, it) },
     )
@@ -301,17 +306,39 @@ private fun CompletionistStepRow(mode: String, weapon: WeaponEntry, step: Int) {
             L("mw4.ui.completionist.locked_mode", before ?: "", p.total, p.done)
         }
     }
+    // A camo the game hands out by itself says what earns it, open or not
+    val rule = automaticStepRule(t, mode, id, step, before)
     ChallengeRow(
         item = item, accent = camo.tint,
         amount = t.completionistAmount(mode, id, step),
         isDone = t.isCompletionistComplete(mode, id, step),
         isAvailable = t.isCompletionistAvailable(mode, id, step),
-        lockedReason = lockedReason, titleGradient = camo.colors,
+        lockedReason = rule ?: lockedReason, titleGradient = camo.colors, detail = rule,
         earnedOn = t.completionistUnlockedDate(mode, id, step),
         took = t.completionistDuration(mode, id, step),
         onToggle = { t.toggleCompletionist(mode, id, step) },
         onSetAmount = { t.setCompletionistAmount(mode, id, step, it) },
     )
+}
+
+/** What earns an automatic step, with how far along it is ("Comes automatically once 6 SMGs have Gold (2/6)."); null for a step with a challenge. */
+private fun automaticStepRule(t: GameTracker, mode: String, weaponId: Int, step: Int, before: String?): String? {
+    if (!t.isAutomaticStep(mode, step)) return null
+    if (step == 0 || before == null) {
+        val camos = t.camos(weaponId, mode).flatMap(t::leafItems)
+        return L("ct.auto.camos", camos.count { t.isCamoComplete(mode, weaponId, it) }, camos.size)
+    }
+    return when (t.completionistGate(mode, step)) {
+        CompletionistGate.WEAPON -> L("ct.auto.previous", before)
+        CompletionistGate.CATEGORY -> t.category(weaponId)?.let { category ->
+            val p = t.completionistCategoryGateProgress(category, mode, step)
+            L("ct.auto.class", p.total, category.name.resolved(), before, p.done)
+        }
+        CompletionistGate.MODE -> {
+            val p = t.completionistModeGateProgress(mode, step)
+            L("ct.auto.mode", p.total, before, p.done)
+        }
+    }
 }
 
 /** The final Completionist camo: read-only, earned by this weapon's Harmonic Break and the mode's count. */
@@ -321,7 +348,7 @@ private fun FinalCamoRow(mode: String, weapon: WeaponEntry) {
     val id = weapon.weaponId
     val track = t.completionist(mode)
     val camo = track.final
-    val harmonic = track.steps.last().name
+    val harmonic = track.last.name
     val needed = t.harmonicBreaksNeeded(mode)
     val done = t.harmonicBreakCount(mode)
     val detail = if (!t.isCompletionistComplete(mode, id, t.lastStep(mode))) {
@@ -358,7 +385,7 @@ internal fun MasteryRow(mode: String, weapon: WeaponEntry, tier: Int) {
             }
             if (t.modeMasteryCountsItself(mode, tier)) {
                 val p = t.masteryProgress(mode, tier)
-                val counted = t.modeMasteryCountedCamo(mode, tier) ?: t.completionist(mode).steps.last()
+                val counted = t.modeMasteryCountedCamo(mode, tier) ?: t.completionist(mode).last
                 StatusRow(
                     camo.name, t.isMasteryAchieved(mode, tier), camo.tint, camo.colors,
                     if (t.isModeMasteryAvailable(mode, tier)) L("mw4.ui.mastery.self_count", p.done, p.total, counted.name) else lockedReason,

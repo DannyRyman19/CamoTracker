@@ -31,7 +31,7 @@ class Locks(private val t: GameTracker, private val mode: String) {
             val needed = t.harmonicBreaksNeeded(mode)
             val have = t.harmonicBreakCount(mode)
             if (needed <= 0 || have >= needed) return null
-            return needs(needed, track.steps.last().name)
+            return needs(needed, track.last.name)
         }
 
     fun mastery(tier: Int): String? {
@@ -55,14 +55,14 @@ fun categoryStats(t: GameTracker, category: WeaponCategory, mode: String): List<
     val final = track.final
     val finalCount = t.categoryFinalCount(category, mode)
     val stats = mutableListOf(
-        Stat("$gold/$count", track.steps[0].name, if (count > 0 && gold == count) track.steps[0].colors else null,
+        Stat("$gold/$count", track.first.name, if (count > 0 && gold == count) track.first.colors else null,
             t.weaponCategoryProgressFraction(category, mode), CamoGold),
     )
     // Platinum, then Harmonic Break (a two-step game has just the one)
     for (step in 1 until track.steps.size) {
         val camo = track.steps[step]
         val has = t.categoryCompletionistCount(category, mode, step)
-        val hint = if (step == 1) (if (has == 0 && gold < count) Locks.needs(count, track.steps[0].name) else null)
+        val hint = if (step == 1) (if (has == 0 && gold < count) Locks.needs(count, track.first.name) else null)
         else (if (has == 0) locks.harmonic else null)
         stats += Stat("$has/$count", camo.name, if (count > 0 && has == count) camo.colors else null,
             fraction(has), camo.tint, camo.colors, lockedHint = hint)
@@ -89,7 +89,7 @@ fun summaryStats(t: GameTracker, mode: String): List<Stat> {
     val masteryProgress = t.masteryProgress(mode, tier)
     val masteryDone = t.isMasteryAchieved(mode, tier)
     val locks = Locks(t, mode)
-    val gold = track.steps[0]
+    val gold = track.first
     val stats = mutableListOf(
         Stat("$completeCount/$total", gold.name, if (total > 0 && completeCount == total) gold.colors else null,
             fraction(completeCount, total), CamoGold),

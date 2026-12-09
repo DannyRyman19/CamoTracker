@@ -68,7 +68,7 @@ class ModelTests {
     }
 
     @Test fun everyBundledGameAndFileDecodes() {
-        assertEquals(listOf("mw4", "bo7", "bo6", "mw3", "mw2", "bo2"), Fixtures.games.map { it.id })
+        assertEquals(listOf("mw4", "bo7", "bo6", "mw3", "mw2", "vanguard", "bocw", "mw19", "bo4", "bo3", "bo2"), Fixtures.games.map { it.id })
         for (game in Fixtures.games) {
             val service = DataService(game, Fixtures.tempDir(), Fixtures.seeds, Fixtures.offline)
             val catalog = service.loadSeedCatalog()

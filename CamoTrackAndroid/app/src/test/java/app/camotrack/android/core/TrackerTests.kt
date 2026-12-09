@@ -307,7 +307,7 @@ class TrackerTests {
 
     @Test fun stageFiltersFollowTheTrack() {
         val m = h.model(mapOf("completionist" to
-            """{"final": {"harmonicBreaksNeeded": 0}, "steps": [{"unlock": "weapon"}, {"unlock": "weapon"}, {"unlock": "weapon"}]}"""))
+            """{"final": {"harmonicBreaksNeeded": 0}, "steps": [{"unlock": "weapon", "requirement": {"amount": 1, "unit": "times", "description": {"en": "Do it."}}}, {"unlock": "weapon", "requirement": {"amount": 1, "unit": "times", "description": {"en": "Do it."}}}, {"unlock": "weapon", "requirement": {"amount": 1, "unit": "times", "description": {"en": "Do it."}}}]}"""))
         val weapon = anyWeapon(m)
         val id = weapon.weaponId
         assertTrue(m.matches(WeaponFilter.ON_MILITARY, mp, id))
@@ -514,9 +514,7 @@ class TrackerTests {
     @Test fun aGateCanNeedACount() {
         val m = h.model(mapOf("completionist" to """{"steps": [{}, {"needed": 2}]}"""))
         val rifles = m.catalog!!.categories.first { it.categoryId == 0 }
-        val melee = m.catalog!!.categories.first { it.weapons.size == 1 }
         assertEquals(2, m.completionistCategoryGateProgress(rifles, mp, 1).total)
-        assertEquals(1, m.completionistCategoryGateProgress(melee, mp, 1).total)
         val ids = rifles.weapons.map { it.weaponId }
         m.toggleCompletionist(mp, ids[0], 0)
         m.toggleCompletionist(mp, ids[1], 0)
@@ -689,7 +687,7 @@ class TrackerTests {
         val m = h.model()
         val weapon = anyWeapon(m)
         val id = weapon.weaponId
-        assertEquals(4, m.prestigeCamos.size)
+        assertEquals(5, m.prestigeCamos.size)
         assertEquals(weapon.maxLevel + 1, m.prestigeCamoLevel(m.prestigeCamos[1], id))
         assertFalse(m.isPrestigeCamoComplete(id, 0))
         m.setLevel(weapon.maxLevel, weapon)

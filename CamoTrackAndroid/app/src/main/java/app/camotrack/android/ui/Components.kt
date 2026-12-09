@@ -539,6 +539,8 @@ fun ChallengeRow(
     detail: String? = null,
     earnedOn: UnlockDate? = null,
     took: UnlockDuration? = null,
+    /** On a running count with camos after this one: the last of them and its number (typing a total earns everything up to it). */
+    sharedEnd: Pair<String, Int>? = null,
 ) {
     val t = tracker()
     val showLocked by Prefs.bool(Prefs.SHOW_LOCKED, false)
@@ -629,7 +631,7 @@ fun ChallengeRow(
     }
     if (askingAmount && requirement != null) {
         NumberDialog(
-            title = L("mw4.ui.set_amount.title"), message = L("mw4.ui.set_amount.message", requirement.amount),
+            title = L("mw4.ui.set_amount.title"), message = sharedEnd?.let { L("ct.set_amount.shared", it.first, it.second) } ?: L("mw4.ui.set_amount.message", requirement.amount),
             initial = amount, onDismiss = { askingAmount = false }, onSave = onSetAmount,
         )
     }

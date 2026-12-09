@@ -52,6 +52,11 @@ import app.camotrack.android.ui.sys
 import androidx.compose.ui.platform.LocalContext
 
 class MainActivity : ComponentActivity() {
+    override fun onStop() {
+        AppState.flushFirstEarned()
+        super.onStop()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Light status and navigation bar icons: the app is always on a dark ground

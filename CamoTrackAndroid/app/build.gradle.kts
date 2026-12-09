@@ -31,8 +31,8 @@ android {
         applicationId = "app.camotrack.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.0.1"
+        versionCode = 4
+        versionName = "1.0.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true; buildConfig = true }
@@ -72,6 +72,9 @@ val copySeeds by tasks.registering(Copy::class) {
 }
 android.sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/seeds"))
 tasks.named("preBuild") { dependsOn(copySeeds) }
+// The unit tests read the same files, so they test the data the app ships (not a copy that goes stale)
+android.sourceSets["test"].resources.srcDir(layout.buildDirectory.dir("generated/seeds/seeds"))
+tasks.matching { it.name.startsWith("process") && it.name.endsWith("UnitTestJavaRes") }.configureEach { dependsOn(copySeeds) }
 
 dependencies {
     val compose = platform("androidx.compose:compose-bom:2024.12.01")

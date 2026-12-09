@@ -116,7 +116,17 @@ data class MasteryCamo(
 }
 
 /** A mode's Completionist camos: Gold, Platinum, Harmonic Break, then the final camo. */
-data class CompletionistTrack(val steps: List<MasteryCamo>, val final: MasteryCamo)
+data class CompletionistTrack(val steps: List<MasteryCamo>, val final: MasteryCamo) {
+    /** Gold, or for a mode with no Mastery camos (Black Ops III Zombies) "All camos": weapons with every camo. */
+    val first: MasteryCamo get() = steps.firstOrNull() ?: allCamos
+
+    /** Harmonic Break (Diamond in a two-step game); a mode with no steps reads as Gold, never earned. */
+    val last: MasteryCamo get() = steps.lastOrNull() ?: MasteryCamo("mw4.ui.completionist.gold", BuiltInColors.gold, BuiltInColors.goldGradient)
+
+    private companion object {
+        val allCamos = MasteryCamo("ct.filter.all_camos", BuiltInColors.gold, BuiltInColors.goldGradient)
+    }
+}
 
 /** The modes the player picked (Customise > Modes you play), stored as a comma-separated list. */
 object ModeSelection {

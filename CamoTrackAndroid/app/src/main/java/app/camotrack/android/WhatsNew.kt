@@ -22,6 +22,7 @@ object WhatsNew {
 
     var releases: Map<String, List<Item>> = mapOf(
         "1.0.1" to listOf(Item("push", "bell", Action.NOTIFICATIONS), Item("sync", "sync")),
+        "1.0.2" to listOf(Item("moregames", "games"), Item("autocamos", "auto"), Item("filters", "filters")),
     )
 
     const val SEEN_KEY = "ct_whats_new_seen"

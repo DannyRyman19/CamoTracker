@@ -16,6 +16,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.NotificationsActive
@@ -74,6 +76,8 @@ private fun icon(symbol: String): ImageVector = when (symbol) {
     "bell" -> Icons.Filled.NotificationsActive
     "modes" -> Icons.Filled.Layers
     "hand" -> Icons.Filled.TouchApp
+    "games" -> Icons.Filled.SportsEsports
+    "filters" -> Icons.Filled.FilterList
     else -> Icons.Filled.AutoAwesome
 }
 

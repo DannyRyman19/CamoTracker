@@ -79,6 +79,8 @@ data class GameMode(
     val accent: String? = null,
     /** The weapon classes this mode covers; absent = every class. */
     val categories: List<Int>? = null,
+    /** `true`: only the weapons its file lists (Black Ops 4's Zombies has guns Multiplayer hasn't). */
+    val ownWeapons: Boolean? = null,
 ) {
     override fun equals(other: Any?): Boolean = other is GameMode && other.id == id
     override fun hashCode(): Int = id.hashCode()

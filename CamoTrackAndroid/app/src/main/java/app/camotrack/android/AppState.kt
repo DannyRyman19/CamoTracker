@@ -79,6 +79,13 @@ object AppState {
     val stacks: Map<Tab, MutableList<Route>> = Tab.entries.associateWith { mutableStateListOf<Route>() }
 
     private var watch: Job? = null
+    private var firstEarnedPass: Job? = null
+
+    /** Notes first-earned dates before the app goes to the background (the pass waits for the taps to stop). */
+    fun flushFirstEarned() {
+        firstEarnedPass?.cancel()
+        current?.flushFirstEarned()
+    }
 
     /** The walkthrough is up: on first launch, and from the Weapons title's help button. */
     var showsOnboarding by mutableStateOf(false)
@@ -146,6 +153,8 @@ object AppState {
     }
 
     fun open(game: Game) {
+        // The game being left notes its first-earned dates before it goes
+        flushFirstEarned()
         store.putString(GameRegistry.KEY, game.id)
         // The same name as the iPhone app's iCloud key; its saved entries can restore a save that won't read
         val syncKey = game.key("mw4_progress_sync", "sync")
@@ -153,6 +162,11 @@ object AppState {
             syncFallback = GoogleSync.engine(syncKey).snapshot.values.takeIf { it.isNotEmpty() })
         GoogleSync.attach(syncKey, t.syncValues(), holdsWrites = { !t.loadedCleanly }) { t.applySynced(it) }
         t.milestoneListener = { milestone = it }
+        // First-earned dates once the taps stop (0.4 s), not on every tick
+        t.firstEarnedScheduler = { pass ->
+            firstEarnedPass?.cancel()
+            firstEarnedPass = scope.launch { kotlinx.coroutines.delay(400); pass() }
+        }
         t.isPremium = Premium.isPremium
         current = t
         stacks.values.forEach { it.clear() }

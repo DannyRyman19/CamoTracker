@@ -36,7 +36,10 @@ import app.camotrack.android.ui.*
 fun MasteryScreen() {
     val t = tracker()
     // The mode picked in the Weapons title goes first
-    val modes = t.visibleModes.let { all -> listOf(AppState.mode) + all.filter { it != AppState.mode } }
+    // A mode with no Mastery camos (Black Ops III Zombies) has nothing here
+    val modes = t.visibleModes.filter { t.stepCount(it) > 0 }.let { all ->
+        if (AppState.mode in all) listOf(AppState.mode) + all.filter { it != AppState.mode } else all
+    }.ifEmpty { listOf(AppState.mode) }
     val hasMastery = t.game.hasAccountMastery
     val capstone = t.game.capstone
     val gameAccent = hexColor(t.game.theme?.accent) ?: CamoGold

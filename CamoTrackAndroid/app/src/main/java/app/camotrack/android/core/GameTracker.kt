@@ -214,6 +214,8 @@ class GameTracker(
         }
         pinnedWeaponIds = pins ?: store.getInt(pinnedWeaponKey)?.let { listOf(it) } ?: emptyList()
         liftPrestigeFromTicks()
+        // A camo list finished before Gold came by itself (1.0.1 asked for it to be ticked)
+        for (mode in game.modeIds) earnAutomaticSteps(mode)
         recordFirstEarned()
     }
 
@@ -608,6 +610,15 @@ class GameTracker(
 
     private fun counterKey(mode: String, weaponId: Int, camo: ChallengeItem) = camoKey(mode, weaponId, camo.counter ?: camo.itemId)
 
+    /** On a running count with more camos after this one (BO3's nine headshot camos): the last one's name and number. */
+    fun sharedCountEnd(mode: String, weaponId: Int, camo: ChallengeItem): Pair<String, Int>? {
+        if (camo.counter == null) return null
+        val own = camo.requirement?.amount ?: return null
+        val last = counterGroup(mode, weaponId, camo).maxByOrNull { it.requirement?.amount ?: 0 } ?: return null
+        val end = last.requirement?.amount ?: return null
+        return if (end > own) last.name.resolved() to end else null
+    }
+
     private fun counterGroup(mode: String, weaponId: Int, camo: ChallengeItem): List<ChallengeItem> {
         val counter = camo.counter ?: return listOf(camo)
         return allCamos(weaponId, mode).filter { it.counter == counter }
@@ -924,12 +935,23 @@ class GameTracker(
 
     /** The weapon classes a mode covers. */
     fun categories(mode: String): List<WeaponCategory> {
-        val all = catalog?.categories.orEmpty()
-        val ids = modeCategoryIds(mode) ?: return all
-        return all.filter { it.categoryId in ids }
+        var all = catalog?.categories.orEmpty()
+        modeCategoryIds(mode)?.let { ids -> all = all.filter { it.categoryId in ids } }
+        val covered = ownWeaponIds(mode) ?: return all
+        return all.mapNotNull { category ->
+            val weapons = category.weapons.filter { it.weaponId in covered }
+            if (weapons.isEmpty()) null else category.copy(weapons = weapons)
+        }
     }
 
     private fun modeCategoryIds(mode: String): Set<Int>? = modeDefinition(mode)?.categories?.toSet()
+
+    /** The weapons a mode with weapons of its own lists (`GameMode.ownWeapons`); null when it has every weapon. */
+    private fun ownWeaponIds(mode: String): Set<Int>? {
+        if (modeDefinition(mode)?.ownWeapons != true) return null
+        val entries = modes[trackMode(mode)]?.weaponCamos ?: return null
+        return entries.map { it.weaponId }.toSet()
+    }
 
     fun weapons(mode: String): List<WeaponEntry> = categories(mode).flatMap { it.weapons }
 
@@ -937,7 +959,7 @@ class GameTracker(
 
     /** The launch roster of the guns this mode covers. */
     fun launchRoster(mode: String): Int {
-        if (modeCategoryIds(mode) == null) return launchRoster
+        if (modeCategoryIds(mode) == null && ownWeaponIds(mode) == null) return launchRoster
         return maxOf(1, weapons(mode).count { it.weaponId < baseWeaponCount })
     }
 
@@ -967,10 +989,10 @@ class GameTracker(
 
     /** How many steps this mode's track has before any final camo: three, or fewer where the mode file says so. */
     fun stepCount(mode: String): Int =
-        (completionistOverrides[trackMode(mode)]?.stepCount ?: COMPLETIONIST_STEP_COUNT).coerceIn(1, COMPLETIONIST_STEP_COUNT)
+        (completionistOverrides[trackMode(mode)]?.stepCount ?: COMPLETIONIST_STEP_COUNT).coerceIn(0, COMPLETIONIST_STEP_COUNT)
 
-    /** The last step's index: Harmonic Break, or Diamond in a two-step game. */
-    fun lastStep(mode: String): Int = stepCount(mode) - 1
+    /** The last step's index: Harmonic Break, or Diamond in a two-step game (0 for a mode with no Mastery camos). */
+    fun lastStep(mode: String): Int = maxOf(0, stepCount(mode) - 1)
 
     private fun completionistKey(mode: String, weaponId: Int, step: Int) = "comp|${trackMode(mode)}|$weaponId|$step"
 
@@ -1029,6 +1051,65 @@ class GameTracker(
 
     fun isCompletionistAvailable(mode: String, weaponId: Int, step: Int): Boolean {
         if (quickTick || isCompletionistComplete(mode, weaponId, step)) return true
+        return isCompletionistOpen(mode, weaponId, step)
+    }
+
+    /** The steps with no challenge of their own (the older games' Gold, Diamond and Dark Matter): the game awards them as soon as they open. */
+    private fun automaticSteps(mode: String): List<Int> {
+        val steps = completionistOverrides[trackMode(mode)]?.steps ?: return emptyList()
+        return (0 until stepCount(mode)).filter { step ->
+            val config = steps.getOrNull(step) ?: return@filter false
+            config.requirement == null && config.byCategory == null && config.byWeapon == null
+        }
+    }
+
+    fun hasAutomaticSteps(mode: String): Boolean = automaticSteps(mode).isNotEmpty()
+
+    fun isAutomaticStep(mode: String, step: Int): Boolean = step in automaticSteps(mode)
+
+    /**
+     * Earns every automatic step that's open, a step at a time so Gold can open Diamond and Diamond Dark Matter.
+     * Each class's or the mode's gate is counted once per step, not once per weapon. Whether anything was earned.
+     */
+    fun earnAutomaticSteps(mode: String): Boolean {
+        var earned = false
+        for (step in automaticSteps(mode)) {
+            val waiting = weapons(mode).filter {
+                !isCompletionistComplete(mode, it.weaponId, step) && hasPrerequisite(mode, it.weaponId, step)
+            }
+            if (waiting.isEmpty()) continue
+            val gate = completionistGate(mode, step)
+            val classOpen = HashMap<Int, Boolean>()
+            var modeOpen: Boolean? = null
+            for (weapon in waiting) {
+                val open = when (gate) {
+                    CompletionistGate.WEAPON -> true
+                    CompletionistGate.CATEGORY -> {
+                        val category = category(weapon.weaponId)
+                        if (category == null) true else classOpen.getOrPut(category.categoryId) {
+                            val p = completionistCategoryGateProgress(category, mode, step)
+                            p.done >= p.total
+                        }
+                    }
+                    CompletionistGate.MODE -> modeOpen ?: run {
+                        val p = completionistModeGateProgress(mode, step)
+                        (p.done >= p.total).also { modeOpen = it }
+                    }
+                }
+                if (!open) continue
+                completed.add(completionistKey(mode, weapon.weaponId, step))
+                earned = true
+            }
+        }
+        if (earned) {
+            saveProgress()
+            changed()
+        }
+        return earned
+    }
+
+    /** The step before is earned and the gate holds, whatever's ticked. */
+    private fun isCompletionistOpen(mode: String, weaponId: Int, step: Int): Boolean {
         if (!hasPrerequisite(mode, weaponId, step)) return false
         return when (completionistGate(mode, step)) {
             CompletionistGate.WEAPON -> true
@@ -1064,6 +1145,8 @@ class GameTracker(
                 mark(completionistKey(other, weaponId, each), completionistRequirement(other, weaponId, each), !wasDone)
             }
         }
+        // Ticking Gold by hand (quick tick) can open the class's Diamond and Dark Matter, which the older games give by themselves
+        if (!wasDone) earnAutomaticSteps(mode)
         saveProgress()
         changed()
         checkCompletionistMilestone(mode, weaponId, before)
@@ -1646,6 +1729,14 @@ class GameTracker(
     /** After a camo or level change: finishing the list opens Gold. */
     private fun checkMilestone(weaponId: Int, mode: String, wasGold: Boolean) {
         if (wasGold || !allCamosComplete(weaponId, mode)) return
+        // The older games hand out Gold (and Diamond, Dark Matter when their gates open) by themselves: celebrate the camo, not the camo list
+        if (hasAutomaticSteps(mode)) {
+            val before = completionistSnapshot(mode, weaponId)
+            if (earnAutomaticSteps(mode)) {
+                checkCompletionistMilestone(mode, weaponId, before)
+                return
+            }
+        }
         announce(Milestone.CamosComplete(mode, named(mode, false), weaponId))
     }
 
@@ -1735,8 +1826,22 @@ class GameTracker(
 
     private fun saveProgress() {
         writeProgress()
-        recordFirstEarned()
+        scheduleFirstEarned()
     }
+
+    /**
+     * Runs the first-earned pass once the taps stop (a full scan of every camo, too slow for every tick on a big game).
+     * The app sets a debounce here; without one (tests) the pass runs straight away.
+     */
+    var firstEarnedScheduler: ((() -> Unit) -> Unit)? = null
+
+    private fun scheduleFirstEarned() {
+        val scheduler = firstEarnedScheduler ?: return recordFirstEarned()
+        scheduler { recordFirstEarned() }
+    }
+
+    /** Notes first-earned dates now (leaving the app): a pending pass that runs later finds nothing new. */
+    fun flushFirstEarned() = recordFirstEarned()
 
     private fun writeProgress() {
         val saved = ProgressStore(weaponLevels, weaponPrestige, amounts, completed.toList())

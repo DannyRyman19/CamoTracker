@@ -99,17 +99,73 @@ class SaveTests {
         m.setCamoAmount(mode, mtar, camos[0], 100)
         assertEquals(true, camos.take(9).all { m.isCamoComplete(mode, mtar, it) })
         assertEquals(true, camos.drop(9).all { m.isCamoAvailable(mode, mtar, it) })
+        // Gold comes with the last camo, as in the game; Gold on every Assault Rifle brings their Diamond, the end of the track
         for (weapon in rifles.weapons) {
+            assertEquals(false, m.isCompletionistComplete(mode, weapon.weaponId, 1))
             for (camo in m.camos(weapon.weaponId, mode)) m.setCamoAmount(mode, weapon.weaponId, camo, camo.requirement?.amount ?: 1)
-            assertEquals(false, m.isCompletionistAvailable(mode, weapon.weaponId, 1))
-            m.toggleCompletionist(mode, weapon.weaponId, 0)
+            assertEquals(true, m.isCompletionistComplete(mode, weapon.weaponId, 0))
         }
-        assertEquals(true, m.isCompletionistAvailable(mode, mtar, 1))
-        m.toggleCompletionist(mode, mtar, 1)
         assertEquals(1, m.highestCompletionist(mode, mtar))
-        assertEquals(1, m.lastCompletionistCount(mode))
+        assertEquals(rifles.weapons.size, m.lastCompletionistCount(mode))
         // Six SMGs: the Peacekeeper isn't needed
         assertEquals(6, m.completionistCategoryGateProgress(m.catalog!!.categories[1], mode, 1).total)
+    }
+
+    /** Quick tick: ticking Gold by hand on the last of a class's guns brings the class's Diamond, as finishing the camos does. */
+    @Test fun quickTickGoldBringsTheClassDiamond() {
+        val m = Harness(Fixtures.game("bo2")).plain()
+        val mode = "multiplayer"
+        m.quickTick = true
+        val rifles = m.catalog!!.categories.first()
+        for (weapon in rifles.weapons.dropLast(1)) {
+            m.toggleCompletionist(mode, weapon.weaponId, 0)
+            assertEquals(false, m.isCompletionistComplete(mode, weapon.weaponId, 1))
+        }
+        m.toggleCompletionist(mode, rifles.weapons.last().weaponId, 0)
+        assertTrue(rifles.weapons.all { m.isCompletionistComplete(mode, it.weaponId, 1) })
+    }
+
+    /** Black Ops III: Dark Matter is the 31 launch weapons; a running count types in; Gold comes by itself; Zombies has no Mastery camos. */
+    @Test fun blackOpsIII() {
+        val m = Harness(Fixtures.game("bo3")).plain()
+        val mode = "multiplayer"
+        assertEquals(3, m.stepCount(mode))
+        assertEquals(31, m.baseWeaponCount)
+        assertEquals(31, m.completionistModeGateProgress(mode, 2).total)
+        val kuda = m.catalog!!.categories.first().weapons.first().weaponId
+        assertEquals(6, m.completionistCategoryGateProgress(m.catalog!!.categories.first(), mode, 1).total)
+        val ladder = m.camos(kuda, mode)
+        assertEquals(100, m.sharedCountEnd(mode, kuda, ladder[0])?.second)
+        assertNull(m.sharedCountEnd(mode, kuda, ladder[8]))
+        m.setCamoAmount(mode, kuda, ladder[0], 100)
+        assertTrue(ladder.take(9).all { m.isCamoComplete(mode, kuda, it) })
+        assertEquals(false, m.isCompletionistComplete(mode, kuda, 0))
+        for (camo in ladder.takeLast(5)) m.toggleCamo(mode, kuda, camo)
+        assertEquals(true, m.isCompletionistComplete(mode, kuda, 0))
+        assertEquals(false, m.isCompletionistComplete(mode, kuda, 1))
+        // Zombies: four kill camos on one count, the launch weapons only, no Mastery camos
+        assertEquals(0, m.stepCount("zombies"))
+        assertEquals(29, m.weapons("zombies").size)
+        val zombies = m.camos(kuda, "zombies")
+        m.setCamoAmount("zombies", kuda, zombies[0], 250)
+        assertEquals(listOf(true, true, false, false), zombies.map { m.isCamoComplete("zombies", kuda, it) })
+        assertEquals(false, m.hasLastCompletionist("zombies", kuda))
+    }
+
+    /** Black Ops 4: each mode lists its own guns. */
+    @Test fun blackOps4ModesHaveTheirOwnWeapons() {
+        val m = Harness(Fixtures.game("bo4")).plain()
+        fun names(mode: String) = m.weapons(mode).map { it.name.resolved() }.toSet()
+        val mp = names("multiplayer"); val zm = names("zombies"); val blk = names("blackout")
+        assertTrue("Combat Knife" in mp && "Hitchcock M9" !in mp)
+        assertTrue("Hitchcock M9" in zm && "Bowie Knife" in zm && "Combat Knife" !in zm)
+        assertTrue("MP-40" in blk && "Escargot" !in blk && "Combat Knife" !in blk)
+        assertEquals(27, m.launchRoster("multiplayer"))
+        assertEquals(27, m.completionistModeGateProgress("multiplayer", 2).total)
+        val icr = m.weapons("blackout").first().weaponId
+        val camos = m.camos(icr, "blackout")
+        assertEquals(14, camos.size)
+        assertTrue(camos.all { m.isCamoAvailable("blackout", icr, it) })
     }
 
     @Test fun firstEarnedDatesAreExactForNewTicksAndUnknownForOldOnes() {
