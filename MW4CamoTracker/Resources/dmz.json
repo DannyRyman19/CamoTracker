@@ -1,5 +1,5 @@
 {
- "version": "0.8.51",
+ "version": "0.8.52",
  "mode": "dmz",
  "weaponCamos": [
   {
@@ -10063,6 +10063,55 @@
       }
      ],
      "ends": "2027-01-05"
+    },
+    {
+     "itemId": 106,
+     "name": {
+      "en": "Christmas Truce",
+      "fr": "Christmas Truce",
+      "es": "Christmas Truce",
+      "de": "Christmas Truce",
+      "nl": "Christmas Truce",
+      "it": "Christmas Truce",
+      "pt": "Christmas Truce"
+     },
+     "imageURL": null,
+     "tier": 4,
+     "unlockLevel": null,
+     "requirement": null,
+     "starts": "2026-12-07",
+     "ordered": false,
+     "children": [
+      {
+       "itemId": 60,
+       "name": {
+        "en": "Printed",
+        "fr": "Printed",
+        "es": "Printed",
+        "de": "Printed",
+        "nl": "Printed",
+        "it": "Printed",
+        "pt": "Printed"
+       },
+       "imageURL": "https://camo-track.app/Images/Camos/MW4/printed.png?v=promo",
+       "tier": null,
+       "unlockLevel": null,
+       "requirement": {
+        "amount": 1,
+        "unit": "times",
+        "description": {
+         "en": "Exfil on the same helicopter as another squad in DMZ PvP (Contested Hajin), with both squads carrying a Lieutenant Dog Tag. Request Truce on the ping wheel helps find a squad willing to team up.",
+         "fr": "Exfiltrez-vous dans le même hélicoptère qu’une autre escouade en DMZ JcJ (Hajin contesté), chaque escouade portant une plaque d’identité de lieutenant. « Demander une trêve » dans la roue de marquage aide à trouver une escouade partante.",
+         "es": "Extrae en el mismo helicóptero que otro escuadrón en DMZ JcJ (Hajin disputado), con ambos escuadrones llevando una placa de lugarteniente. «Pedir tregua» en la rueda de marcado ayuda a encontrar un escuadrón dispuesto.",
+         "de": "Exfiltriere im selben Helikopter wie ein anderer Trupp in DMZ-PvP (umkämpftes Hajin), wobei beide Trupps eine Leutnant-Erkennungsmarke tragen. „Waffenruhe anfragen“ im Markierungsrad hilft, einen bereiten Trupp zu finden.",
+         "nl": "Exfil in dezelfde helikopter als een ander squad in DMZ PvP (betwist Hajin), terwijl beide squads een Lieutenant Dog Tag dragen. ‘Wapenstilstand vragen’ in het pingwiel helpt een bereid squad te vinden.",
+         "it": "Esfiltra sullo stesso elicottero di un'altra squadra in DMZ PvP (Hajin conteso), con entrambe le squadre che portano una piastrina da tenente. «Richiedi tregua» nella ruota dei segnali aiuta a trovare una squadra disponibile.",
+         "pt": "Extraia no mesmo helicóptero que outro esquadrão no DMZ JxJ (Hajin disputado), com ambos os esquadrões carregando uma placa de identificação de tenente. \"Pedir trégua\" na roda de marcação ajuda a encontrar um esquadrão disposto."
+        }
+       },
+       "children": []
+      }
+     ]
     },
     {
      "itemId": 105,

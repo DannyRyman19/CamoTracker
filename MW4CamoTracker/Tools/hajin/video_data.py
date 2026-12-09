@@ -1115,7 +1115,7 @@ MISSIONS = [
   ["Runs 15 December to 5 January", "Hand-ins trade for high-value items: Call of Duty names Gilded Guardians of Allegiance, Survivor Boxes, Deep Vault 406 Keycards, Large Weapon Backpacks, Door Breacher Charges and 3.5-Plate Armor Vests. Finishing every request earns the Advanced SERE Kit"]),
  ("Seasonal events", "Christmas Truce", "Contested Hajin, any helicopter exfil", ["Deploy into Contested (PvP) Hajin", "Two squads leave on the same helicopter", "At least one operator in each squad carries a Lieutenant Dog Tag"], None,
   ["lieutenant-dog-tag-case"],
-  ["From 7 December", "Reported reward: the Printed weapon camo", "Request Truce on the ping wheel helps find the other squad"]),
+  ["From 7 December", "Reward: the Printed weapon camo (Infinity Ward's event art)", "Request Truce on the ping wheel helps find the other squad"]),
  ("Seasonal events", "Seasonal Contraband", "Hajin", ["Find Seasonal Contraband and extract with it", "Use it at the 3D Printer for high-value gear"], None, [],
   ["From 11 December", "What it prints isn't known yet"]),
 ]
