@@ -117,8 +117,8 @@ fun PremiumScreen(embedded: Boolean = false) {
                 }
             } else if (Premium.offersFake) {
                 Spacer(Modifier.height(0.dp).onGloballyPositioned { optionsAt = it.positionInParent().y.toInt() })
-                Option(yearly = true, price = "£1.99" + L("mw4.ui.premium.per_year") + " (test)", red) { Premium.fakeBuy(); if (!embedded) AppState.pop() }
-                Option(yearly = false, price = "£7.99 (test)", red) { Premium.fakeBuy(); if (!embedded) AppState.pop() }
+                Option(yearly = true, price = "£2.99" + L("mw4.ui.premium.per_year") + " (test)", red) { Premium.fakeBuy(); if (!embedded) AppState.pop() }
+                Option(yearly = false, price = "£9.99 (test)", red) { Premium.fakeBuy(); if (!embedded) AppState.pop() }
                 Text("Debug build: test purchases, nothing is charged.", color = Ink.muted, fontSize = 11.sp,
                      modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
             } else if (Premium.products.isEmpty() && Premium.loadFailed) {
@@ -171,7 +171,7 @@ fun PremiumScreen(embedded: Boolean = false) {
             Spacer(Modifier.height(24.dp))
         }
         if (!Premium.isPremium && !embedded) {
-            val yearly = Premium.price(Premium.YEARLY) ?: if (Premium.offersFake) "£1.99" else null
+            val yearly = Premium.price(Premium.YEARLY) ?: if (Premium.offersFake) "£2.99" else null
             Box(Modifier.fillMaxWidth().background(palette.background).navigationBarsPadding()
                 .padding(horizontal = readableInset()).padding(horizontal = 20.dp, vertical = 8.dp)) {
                 // Scrolled to the options (by the button or by hand): it buys the yearly plan, the highlighted one
