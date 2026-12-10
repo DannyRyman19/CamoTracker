@@ -46,16 +46,16 @@ object MoveToApp {
         }
     }
 
-    /** Straight into the app; if nothing took the link, the stores. */
-    private fun openHere(packed: String) {
-        window.location.href = "mw4camo://import?d=$packed"
-        window.setTimeout({
-            if (!document.asDynamic().hidden as Boolean) sheet {
-                add("h2", "nudge-title", L("ct.web.move.no_app.title"))
-                add("p", "nudge-body", L("ct.web.move.no_app.body"))
-                storeLinks()
-            }
-        }, 1800)
+    /**
+     * A sheet first, not a jump: a page can't tell whether the app is
+     * installed, and Safari shows an error for a link no app takes. Open
+     * goes to the app; without it, the stores, then back here to tap Open.
+     */
+    private fun openHere(packed: String) = sheet {
+        add("h2", "nudge-title", L("ct.web.move.title"))
+        add("a", "move-open", L("ct.web.move.open")) { setAttribute("href", "mw4camo://import?d=$packed") }
+        add("p", "nudge-body", L("ct.web.move.no_app"))
+        storeLinks()
     }
 
     private suspend fun showQR(packed: String) {
