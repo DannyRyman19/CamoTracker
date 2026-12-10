@@ -68,7 +68,7 @@ object Nudge {
                 add("h2", "nudge-title", L("ct.web.nudge.title")) { id = "nudge-title" }
                 add("p", "nudge-body", L("ct.web.nudge.body"))
                 add("ul", "nudge-points") {
-                    for (key in listOf("ct.web.nudge.point.phone", "ct.web.nudge.point.sync", "ct.web.nudge.point.widgets")) add("li", null, L(key))
+                    for (key in listOf("ct.web.nudge.point.phone", "ct.web.nudge.point.widgets", "ct.web.nudge.point.alerts")) add("li", null, L(key))
                 }
                 add("div", "nudge-actions") {
                     add("a", "app-badge") {
