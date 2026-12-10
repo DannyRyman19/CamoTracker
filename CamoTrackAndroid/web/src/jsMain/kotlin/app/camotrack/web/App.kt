@@ -80,6 +80,9 @@ private class MemoryDataCache : DataCache {
     }
 }
 
+/** Where Mastery moves beside the weapons (track.css's .mastery-side). */
+const val WIDE = "(min-width: 1100px)"
+
 object App {
     val store = LocalStorageKeyValueStore()
     private val scope = MainScope()
@@ -172,6 +175,11 @@ object App {
             window.location.replace(Route.tab(game.id, startMode(game, tracker), route.tab))
             return
         }
+        // Mastery is beside the weapons on a wide screen: its own tab only on a narrower one
+        if (route.page == Route.Page.MASTERY && window.matchMedia(WIDE).matches) {
+            window.location.replace(Route.home(game.id, mode))
+            return
+        }
         store.putString(ModeSelection.startKey(game), mode)
         applyTheme(game, tracker.modeAccent(mode))
         val view = when (route.page) {
@@ -255,7 +263,7 @@ private fun HTMLElement.tabBar(t: GameTracker, mode: String, current: Route.Page
         Triple(Route.Page.STATS, "tab_stats", "mw4.ui.tab.stats"),
     )) {
         val on = page == current
-        add("a", if (on) "tab on" else "tab") {
+        add("a", (if (on) "tab on" else "tab") + if (page == Route.Page.MASTERY) " tab-mastery" else "") {
             setAttribute("href", Route.tab(t.game.id, mode, page))
             if (on) setAttribute("aria-current", "page")
             add("span", "tab-icon") { glyph(glyph, if (on) "var(--accent)" else "var(--muted)") }

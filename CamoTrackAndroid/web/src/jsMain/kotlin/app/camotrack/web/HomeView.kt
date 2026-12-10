@@ -193,14 +193,24 @@ class HomeView(private val t: GameTracker, private val mode: String) {
         gameModeTitle(t, mode, Route.Page.WEAPONS)
         add("div", "bar-actions") { settingsButton(t, mode) }
     }) {
-        search()
-        add("div", "home-sections") {
-            statSummary(summaryStats(t, mode))
-            live()
-            pinned()
-            suggested()
-            weapons()
-            objectives()
+        add("div", "home-layout") {
+            add("div", "home-main") {
+                search()
+                add("div", "home-sections") {
+                    statSummary(summaryStats(t, mode))
+                    live()
+                    pinned()
+                    suggested()
+                    weapons()
+                    objectives()
+                }
+            }
+            // Wide enough, Mastery sits beside the weapons (iPad) instead of in its own tab
+            add("aside", "mastery-side") {
+                setAttribute("aria-label", L("mw4.ui.section.mastery"))
+                add("h2", "side-title", L("mw4.ui.section.mastery"))
+                with(MasteryView(t, mode)) { content() }
+            }
         }
     }
 

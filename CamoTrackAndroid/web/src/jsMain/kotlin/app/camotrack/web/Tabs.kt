@@ -23,6 +23,11 @@ class MasteryView(private val t: GameTracker, private val mode: String) {
         tabTitle(L("mw4.ui.section.mastery"))
         add("div", "bar-actions") { settingsButton(t, mode) }
     }) {
+        add("div", "narrow-column") { content() }
+    }
+
+    /** The tab's sections: in its own tab, or beside the weapons on a wide screen (as on iPad). */
+    fun HTMLElement.content() {
         val modes = t.visibleModes.filter { t.stepCount(it) > 0 }.let { all ->
             if (mode in all) listOf(mode) + all.filter { it != mode } else all
         }.ifEmpty { listOf(mode) }
@@ -30,7 +35,7 @@ class MasteryView(private val t: GameTracker, private val mode: String) {
         val capstone = t.game.capstone
         val gameAccent = t.game.theme?.accent ?: css(Palette.gold)
         val hasGameCamos = !hasMastery && (capstone != null || t.prestigeCamos.any { it.weaponsNeeded != null })
-        add("div", "narrow-column") {
+        run {
             if (hasGameCamos) {
                 section(L("ct.ui.stats.game_camos"), null, gameAccent)
                 add("div", "list") { gameCamoRows() }

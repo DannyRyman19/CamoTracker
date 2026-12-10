@@ -417,3 +417,22 @@ a.card:hover { filter: brightness(1.08); }
 @media (prefers-reduced-motion: reduce) {
   .gradient, .ring-track.complete, .spinner { animation: none; }
 }
+
+/* Mastery beside the weapons on a wide screen (as on iPad); its own tab otherwise */
+.mastery-side { display: none; }
+@media (min-width: 1100px) {
+  .content, .bar-row { max-width: 1400px; }
+  .home-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+  .home-layout .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mastery-side {
+    display: block; position: sticky; top: 64px; max-height: calc(100vh - 76px); overflow-y: auto;
+    padding: 0 4px 16px; scrollbar-width: thin;
+  }
+  .mastery-side .list { margin: 0; border-radius: 10px; overflow: hidden; }
+  .mastery-side .section-heading { padding-top: 14px; }
+  .side-title { font-family: var(--display); font-weight: 700; font-size: calc(20px * var(--display-scale)); margin: 10px 8px 0; }
+  .tab-mastery { display: none !important; }
+}
+@media (min-width: 1500px) {
+  .home-layout .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
