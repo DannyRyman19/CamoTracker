@@ -804,3 +804,11 @@
 "ct.whatsnew.livemoves.body" = "Os desafios da tela bloqueada passam para a próxima arma quando você atinge sua meta, podem seguir suas armas fixadas, uma classe ou a arma mais perto de uma camuflagem, e mostram suas camuflagens de Maestria.";
 "ct.whatsnew.layouts.title" = "Estatísticas e Maestria do seu jeito";
 "ct.whatsnew.layouts.body" = "Reordene e oculte as seções de Estatísticas e Maestria, veja a Maestria global com a imagem de cada camuflagem e deslize o cabeçalho do modo além de Divergence até suas camuflagens de Maestria.";
+"ct.transfer.title" = "Importar o teu progresso de %@ da web?";
+"ct.transfer.body" = "O que marcaste em camo-track.app é adicionado à app. Os contadores só sobem, por isso nada do que registaste aqui se perde.";
+"ct.transfer.import" = "Importar";
+"ct.transfer.cancel" = "Cancelar";
+"ct.transfer.done" = "Progresso importado.";
+"ct.transfer.nothing" = "Nada de novo para importar: a app já tem tudo.";
+"ct.transfer.expired" = "Não foi possível obter esse progresso";
+"ct.transfer.expired_body" = "Os links para mover o progresso duram um dia e precisam de ligação. Cria um novo no tracker do teu computador.";

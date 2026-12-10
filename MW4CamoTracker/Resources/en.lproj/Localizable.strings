@@ -803,3 +803,11 @@
 "ct.whatsnew.livemoves.body" = "Lock Screen challenges move on to the next weapon when you reach your goal, can follow your pins, a class or the weapon closest to a camo, and show your Mastery camos.";
 "ct.whatsnew.layouts.title" = "Stats and Mastery your way";
 "ct.whatsnew.layouts.body" = "Reorder and hide the sections on Stats and Mastery, see Global Mastery with every camo’s picture, and swipe the mode header past Divergence to your Mastery camos.";
+"ct.transfer.title" = "Import your %@ progress from the web?";
+"ct.transfer.body" = "Progress you've ticked on camo-track.app is added to the app. Counts only go up, so nothing you've tracked here is lost.";
+"ct.transfer.import" = "Import";
+"ct.transfer.cancel" = "Cancel";
+"ct.transfer.done" = "Progress imported.";
+"ct.transfer.nothing" = "Nothing new to import: the app already has it all.";
+"ct.transfer.expired" = "Couldn't get that progress";
+"ct.transfer.expired_body" = "Links to move progress work for a day and need a connection. Make a new one from the tracker on your computer.";

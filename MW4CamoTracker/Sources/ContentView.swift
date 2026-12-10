@@ -19,6 +19,10 @@ struct ContentView: View {
     @State private var splashDone = false
     /// What's new in this version, once after an update (see WhatsNew).
     @State private var showWhatsNew = false
+    /// Progress from the web tracker, waiting for a yes; then how it went
+    @State private var pendingImport: ProgressTransfer.Payload?
+    @State private var importResult: Bool?
+    @State private var importExpired = false
     @Environment(\.scenePhase) private var scenePhase
     /// A camo icon just earned, to say it can be switched to
     /// A camo icon the banner showing now earned.
@@ -230,6 +234,23 @@ struct ContentView: View {
             // A widget tap: mw4camo://mode/<mode>[/weapon/<id>] opens that
             // mode's tab, and the weapon on it when there is one.
             .onOpenURL { url in openLink(url) }
+            // Waits for onboarding and What's New to close: an alert can't show over them
+            .alert(importTitle, isPresented: Binding(get: { pendingImport != nil && !showOnboarding && !showWhatsNew },
+                                                     set: { if !$0 { pendingImport = nil } })) {
+                Button("ct.transfer.import".localized()) { acceptImport() }
+                Button("ct.transfer.cancel".localized(), role: .cancel) { pendingImport = nil }
+            } message: {
+                Text("ct.transfer.body".localized())
+            }
+            .alert((importResult ?? false) ? "ct.transfer.done".localized() : "ct.transfer.nothing".localized(),
+                   isPresented: Binding(get: { importResult != nil }, set: { if !$0 { importResult = nil } })) {
+                Button("mw4.ui.done".localized()) { importResult = nil }
+            }
+            .alert("ct.transfer.expired".localized(), isPresented: $importExpired) {
+                Button("mw4.ui.done".localized()) { importExpired = false }
+            } message: {
+                Text("ct.transfer.expired_body".localized())
+            }
             // A tapped notification's link (see DeepLink.pending)
             .onReceive(NotificationCenter.default.publisher(for: DeepLink.arrived)) { _ in takePendingLink() }
             .onAppear { takePendingLink() }
@@ -298,6 +319,11 @@ struct ContentView: View {
             if let link = GameStore.pendingLink {
                 GameStore.pendingLink = nil
                 openLink(link)
+            }
+            // Web progress accepted for this game before switching to it
+            if let payload = GameStore.pendingImport, payload.game == gameStore.game.id {
+                GameStore.pendingImport = nil
+                importResult = viewModel.importFromWeb(payload.values)
             }
         }
         .overlay {
@@ -489,6 +515,24 @@ struct ContentView: View {
     /// A widget tap: mw4camo://mode/<mode>[/weapon/<id>][?game=<game>]
     /// opens the mode's tab, and the weapon on it when there is one, in the
     /// widget's game (switching to it first).
+    private var importTitle: String {
+        let name = pendingImport.flatMap { GameRegistry.game($0.game) }?.name.resolved() ?? ""
+        return String(format: "ct.transfer.title".localized(), name)
+    }
+
+    /// Merges the accepted web progress, switching to its game first when it's another.
+    private func acceptImport() {
+        guard let payload = pendingImport else { return }
+        pendingImport = nil
+        if payload.game != gameStore.game.id, let game = GameRegistry.game(payload.game) {
+            GameStore.pendingImport = payload
+            gameStore.select(game)
+            return
+        }
+        importResult = viewModel.importFromWeb(payload.values)
+        selectedTab = 0
+    }
+
     private func takePendingLink() {
         guard let url = DeepLink.pending else { return }
         DeepLink.pending = nil
@@ -496,6 +540,22 @@ struct ContentView: View {
     }
 
     private func openLink(_ url: URL) {
+        // camo-track.app/move/<code>: the web tracker's QR, a universal link; the progress waits there
+        if let code = ProgressTransfer.moveCode(from: url) {
+            Task { @MainActor in
+                if let payload = await ProgressTransfer.collect(code: code), GameRegistry.game(payload.game) != nil {
+                    pendingImport = payload
+                } else {
+                    importExpired = true
+                }
+            }
+            return
+        }
+        // mw4camo://import?d=… : progress from the web tracker, once the player says yes
+        if url.host == "import" {
+            if let payload = ProgressTransfer.payload(from: url), GameRegistry.game(payload.game) != nil { pendingImport = payload }
+            return
+        }
         guard let target = DeepLink.parse(url) else { return }
         if let gameID = target.game, gameID != gameStore.game.id, let game = GameRegistry.game(gameID) {
             // The screens rebuild for the new game and open it on appearing

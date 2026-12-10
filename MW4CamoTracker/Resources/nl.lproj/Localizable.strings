@@ -803,3 +803,11 @@
 "ct.whatsnew.livemoves.body" = "Uitdagingen op het toegangsscherm gaan door naar het volgende wapen als je je doel haalt, volgen je pins, een klasse of het wapen dat het dichtst bij een camo is, en tonen je Meesterschap-camo’s.";
 "ct.whatsnew.layouts.title" = "Statistieken en Meesterschap zoals jij wilt";
 "ct.whatsnew.layouts.body" = "Orden en verberg de onderdelen van Statistieken en Meesterschap, bekijk Globaal Meesterschap met de afbeelding van elke camo en veeg in de moduskop voorbij Divergence naar je Meesterschap-camo’s.";
+"ct.transfer.title" = "Je %@-voortgang van het web importeren?";
+"ct.transfer.body" = "Wat je op camo-track.app hebt afgevinkt, komt in de app. Tellers gaan alleen omhoog, dus niets wat je hier bijhield gaat verloren.";
+"ct.transfer.import" = "Importeren";
+"ct.transfer.cancel" = "Annuleren";
+"ct.transfer.done" = "Voortgang geïmporteerd.";
+"ct.transfer.nothing" = "Niets nieuws om te importeren: de app heeft alles al.";
+"ct.transfer.expired" = "Kon die voortgang niet ophalen";
+"ct.transfer.expired_body" = "Links om voortgang over te zetten werken een dag en hebben verbinding nodig. Maak een nieuwe in de tracker op je computer.";

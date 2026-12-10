@@ -251,3 +251,34 @@ struct MW3Tests {
         #expect(mw2.camoAmount(mode: "multiplayer", weaponId: m4.weaponId, camo: scales) == 12)
     }
 }
+
+// MARK: - Moving progress from the web tracker (ProgressTransfer)
+
+struct ProgressTransferTests {
+    /// Packed the way the web packs it (CompressionStream "deflate-raw", URL-safe Base64)
+    private let webLink = "mw4camo://import?d=q1YqU7Iy1FFKT8xNVbJSSso3V9JRKkvMKU0tVrKqVkqpKTeoyS3NKcksyEmsTC2qMQSrTkQXNlKyMtdRyqkxULIyMqitBQA"
+
+    @Test func readsALinkPackedByTheWeb() throws {
+        let payload = try #require(ProgressTransfer.payload(from: URL(string: webLink)!))
+        #expect(payload.game == "bo7")
+        #expect(payload.values == ["d|w0|multiplayer|1": 1, "a|w0|multiplayer|2": 7, "l|0": 20])
+    }
+
+    @Test func refusesWhatIsNotATransfer() {
+        #expect(ProgressTransfer.payload(from: URL(string: "mw4camo://import?d=not-a-payload")!) == nil)
+        #expect(ProgressTransfer.payload(from: URL(string: "mw4camo://import")!) == nil)
+        #expect(ProgressTransfer.payload(from: URL(string: "mw4camo://mode/warzone")!) == nil)
+    }
+
+    @Test func mergeKeepsTheHigherOfEverything() {
+        let local = ["a|k1": 5, "d|t1": 1, "a|k3": 9]
+        let incoming = ["a|k1": 3, "a|k2": 7, "d|t2": 1, "a|k3": 12]
+        #expect(ProgressTransfer.merged(local, incoming) == ["a|k1": 5, "a|k2": 7, "a|k3": 12, "d|t1": 1, "d|t2": 1])
+    }
+
+    @Test func mergeTakesLevelAndPrestigeTogether() {
+        let local = ["p|7": 1, "l|7": 5, "l|8": 10]
+        let incoming = ["l|7": 40, "l|8": 30, "p|9": 2, "l|9": 1]
+        #expect(ProgressTransfer.merged(local, incoming) == ["p|7": 1, "l|7": 5, "l|8": 30, "p|9": 2, "l|9": 1])
+    }
+}

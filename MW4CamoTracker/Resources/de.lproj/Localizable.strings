@@ -803,3 +803,11 @@
 "ct.whatsnew.livemoves.body" = "Herausforderungen auf dem Sperrbildschirm wechseln zur nächsten Waffe, sobald du dein Ziel erreichst, folgen deinen Pins, einer Klasse oder der Waffe, die einer Tarnung am nächsten ist, und zeigen deine Meisterschafts-Tarnungen.";
 "ct.whatsnew.layouts.title" = "Statistiken und Meisterschaft nach deinem Geschmack";
 "ct.whatsnew.layouts.body" = "Ordne die Bereiche in Statistiken und Meisterschaft neu oder blende sie aus, sieh die globale Meisterschaft mit dem Bild jeder Tarnung und wische im Modus-Kopf über Divergence hinaus zu deinen Meisterschafts-Tarnungen.";
+"ct.transfer.title" = "Deinen %@-Fortschritt aus dem Web importieren?";
+"ct.transfer.body" = "Was du auf camo-track.app abgehakt hast, kommt in die App. Zähler steigen nur, hier Getracktes geht also nicht verloren.";
+"ct.transfer.import" = "Importieren";
+"ct.transfer.cancel" = "Abbrechen";
+"ct.transfer.done" = "Fortschritt importiert.";
+"ct.transfer.nothing" = "Nichts Neues zu importieren: Die App hat schon alles.";
+"ct.transfer.expired" = "Fortschritt nicht abrufbar";
+"ct.transfer.expired_body" = "Links zum Übertragen gelten einen Tag und brauchen eine Verbindung. Erstelle am Computer im Tracker einen neuen.";

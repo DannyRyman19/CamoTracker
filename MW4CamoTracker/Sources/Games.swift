@@ -156,6 +156,9 @@ final class GameStore: ObservableObject {
     /// A widget's link for another game: the app switches game, and the
     /// new game's screens open it once they're up.
     static var pendingLink: URL?
+    /// Progress from the web the player said yes to, for another game: the
+    /// app switches game and the new game's screens take it.
+    static var pendingImport: ProgressTransfer.Payload?
 
     @Published private(set) var game: Game
     @Published private(set) var viewModel: TrackerViewModel

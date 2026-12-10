@@ -72,6 +72,7 @@
 		79CC019812A53253ABEA5F4B /* bo7_warzone.json in Resources */ = {isa = PBXBuildFile; fileRef = 7F10A398AB5B57AA3DEB76EB /* bo7_warzone.json */; };
 		79E3FA53970CD8F923EFD868 /* WeaponListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82E6BE0838A8B785F45509FD /* WeaponListView.swift */; };
 		7A977FF5DB06808FC339171C /* Navigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1159B423149587E45D2B5F5A /* Navigation.swift */; };
+		3CCA3886036DD2C6327FF303 /* ProgressTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AE7FC3DF6119488FCB43B41 /* ProgressTransfer.swift */; };
 		7DFB400BF70B4F99A2D55921 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97A39FDC7376E2120B670A81 /* Models.swift */; };
 		7ECB0628434ED5587D5E203B /* en.lproj in Resources */ = {isa = PBXBuildFile; fileRef = E2E50AE42F063B3CFE85D63E /* en.lproj */; };
 		817F73CAD41BFF8E1E2C0991 /* es.lproj in Resources */ = {isa = PBXBuildFile; fileRef = 721F171FEBB0173685265D18 /* es.lproj */; };
@@ -212,6 +213,7 @@
 		0F00C36E336BC0A943B5CBFB /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		1007D568D6EF400D6F8D97AB /* DataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataService.swift; sourceTree = "<group>"; };
 		1159B423149587E45D2B5F5A /* Navigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Navigation.swift; sourceTree = "<group>"; };
+		3AE7FC3DF6119488FCB43B41 /* ProgressTransfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressTransfer.swift; sourceTree = "<group>"; };
 		1298DD09AFFEA526361F413A /* TabLayout.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TabLayout.swift; sourceTree = "<group>"; };
 		137CA712348610EDF30BE314 /* HajinModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HajinModels.swift; sourceTree = "<group>"; };
 		138D08992F58AB543118D7C6 /* StreamOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamOverlayView.swift; sourceTree = "<group>"; };
@@ -474,6 +476,7 @@
 				97A39FDC7376E2120B670A81 /* Models.swift */,
 				9609BFBA582D6262A98AD63A /* MW4CamoTrackerApp.swift */,
 				1159B423149587E45D2B5F5A /* Navigation.swift */,
+				3AE7FC3DF6119488FCB43B41 /* ProgressTransfer.swift */,
 				1F4D4216871DE1E40B303C87 /* OnboardingView.swift */,
 				0F00C36E336BC0A943B5CBFB /* SplashView.swift */,
 				BE5B37F6864F51DC74463B53 /* StreamOverlay.swift */,
@@ -839,6 +842,7 @@
 				258A36FB90154BE1773C3A32 /* MW4CamoTrackerApp.swift in Sources */,
 				7DFB400BF70B4F99A2D55921 /* Models.swift in Sources */,
 				7A977FF5DB06808FC339171C /* Navigation.swift in Sources */,
+				3CCA3886036DD2C6327FF303 /* ProgressTransfer.swift in Sources */,
 				B5901F3F78BA7F7BA03893A4 /* OnboardingView.swift in Sources */,
 				061AF3F322A05D82472AD02D /* SplashView.swift in Sources */,
 				9C0082EB41327DC865D7BFF8 /* StreamOverlay.swift in Sources */,

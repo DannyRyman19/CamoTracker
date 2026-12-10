@@ -803,3 +803,11 @@
 "ct.whatsnew.livemoves.body" = "Les défis sur l’écran verrouillé passent à l’arme suivante quand vous atteignez votre objectif, peuvent suivre vos épingles, une catégorie ou l’arme la plus proche d’un camo, et affichent vos camos de Maîtrise.";
 "ct.whatsnew.layouts.title" = "Stats et Maîtrise à votre façon";
 "ct.whatsnew.layouts.body" = "Réorganisez et masquez les sections de Stats et Maîtrise, voyez la Maîtrise globale avec l’image de chaque camo, et faites défiler l’en-tête du mode au-delà de Divergence jusqu’à vos camos de Maîtrise.";
+"ct.transfer.title" = "Importer ta progression %@ depuis le web ?";
+"ct.transfer.body" = "Ce que tu as coché sur camo-track.app est ajouté à l'app. Les compteurs ne font que monter : rien de ce que tu as suivi ici n'est perdu.";
+"ct.transfer.import" = "Importer";
+"ct.transfer.cancel" = "Annuler";
+"ct.transfer.done" = "Progression importée.";
+"ct.transfer.nothing" = "Rien de nouveau à importer : l'app a déjà tout.";
+"ct.transfer.expired" = "Impossible de récupérer cette progression";
+"ct.transfer.expired_body" = "Les liens de transfert durent un jour et demandent une connexion. Crée-en un nouveau depuis le tracker sur ton ordinateur.";

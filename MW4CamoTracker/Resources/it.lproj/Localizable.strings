@@ -803,3 +803,11 @@
 "ct.whatsnew.livemoves.body" = "Le sfide nella schermata di blocco passano all’arma successiva quando raggiungi l’obiettivo, possono seguire le armi fissate, una classe o l’arma più vicina a una mimetica, e mostrano le mimetiche Maestria.";
 "ct.whatsnew.layouts.title" = "Statistiche e Maestria a modo tuo";
 "ct.whatsnew.layouts.body" = "Riordina e nascondi le sezioni di Statistiche e Maestria, guarda la Maestria globale con l’immagine di ogni mimetica e scorri l’intestazione della modalità oltre Divergence fino alle mimetiche Maestria.";
+"ct.transfer.title" = "Importare i tuoi progressi di %@ dal web?";
+"ct.transfer.body" = "Quello che hai spuntato su camo-track.app viene aggiunto all'app. I contatori possono solo salire, quindi non perdi nulla di ciò che hai tracciato qui.";
+"ct.transfer.import" = "Importa";
+"ct.transfer.cancel" = "Annulla";
+"ct.transfer.done" = "Progressi importati.";
+"ct.transfer.nothing" = "Niente di nuovo da importare: l'app ha già tutto.";
+"ct.transfer.expired" = "Impossibile recuperare quei progressi";
+"ct.transfer.expired_body" = "I link per spostare i progressi durano un giorno e serve una connessione. Creane uno nuovo dal tracker sul computer.";

@@ -2284,6 +2284,18 @@ final class TrackerViewModel: ObservableObject {
         if let cloud { cloud.useCurrentAccount() } else { CloudSync.syncAll() }
     }
 
+    /// Progress moved from the web tracker (`ProgressTransfer`), merged in
+    /// keeping the higher of everything; whether it added anything.
+    func importFromWeb(_ values: [String: Int]) -> Bool {
+        let local = syncValues()
+        let merged = ProgressTransfer.merged(local, values)
+        guard merged != local else { return false }
+        objectWillChange.send()
+        restore(from: merged)
+        saveProgress()
+        return true
+    }
+
     /// Another device changed something: take the merged progress.
     private func applySynced(_ values: [String: Int]) {
         objectWillChange.send()
