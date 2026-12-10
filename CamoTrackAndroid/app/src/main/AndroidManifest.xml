@@ -24,6 +24,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="mw4camo" android:host="mode" />
             </intent-filter>
+            <!-- mw4camo://import?d=… : progress moved from the web tracker (ProgressTransfer) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="mw4camo" android:host="import" />
+            </intent-filter>
         </activity>
         <!-- The launcher icons: the usual one, and each camo icon a player can earn
              (AppIcons.kt switches which alias is enabled). Made by tools/make_icons.py. -->

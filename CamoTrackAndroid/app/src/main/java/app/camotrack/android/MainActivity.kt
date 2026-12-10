@@ -174,6 +174,45 @@ private fun Screens() {
         AdConsentQuestion()
         IconUnlockNotice()
         ShareSheetHost()
+        ImportHost()
+    }
+}
+
+/** "Import your BO7 progress from the web?" and, after, how it went. */
+@Composable
+private fun ImportHost() {
+    val payload = AppState.pendingImport
+    if (payload != null) {
+        val game = AppState.games.firstOrNull { it.id == payload.game }?.name?.resolved() ?: payload.game
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { AppState.pendingImport = null },
+            containerColor = app.camotrack.android.ui.LocalPalette.current.surface2,
+            title = { androidx.compose.material3.Text(app.camotrack.android.i18n.L("ct.transfer.title", game), color = app.camotrack.android.ui.Ink.text) },
+            text = { androidx.compose.material3.Text(app.camotrack.android.i18n.L("ct.transfer.body"), color = app.camotrack.android.ui.Ink.muted) },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { AppState.acceptImport() }) {
+                    androidx.compose.material3.Text(app.camotrack.android.i18n.L("ct.transfer.import"))
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { AppState.pendingImport = null }) {
+                    androidx.compose.material3.Text(app.camotrack.android.i18n.L("ct.transfer.cancel"))
+                }
+            },
+        )
+    }
+    val result = AppState.importResult
+    if (result != null) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { AppState.importResult = null },
+            containerColor = app.camotrack.android.ui.LocalPalette.current.surface2,
+            title = { androidx.compose.material3.Text(app.camotrack.android.i18n.L(if (result) "ct.transfer.done" else "ct.transfer.nothing"), color = app.camotrack.android.ui.Ink.text) },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { AppState.importResult = null }) {
+                    androidx.compose.material3.Text(app.camotrack.android.i18n.L("mw4.ui.done"))
+                }
+            },
+        )
     }
 }
 

@@ -50,9 +50,13 @@
 "ct.whatsnew.moregames.title": "Six jeux de plus",
 "ct.whatsnew.moregames.body": "Black Ops 4 (avec Blackout et Zombies), Black Ops III, Modern Warfare (2019), Black Ops Cold War, Vanguard et Black Ops II rejoignent l’app, chacun avec ses armes et ses camouflages.",
 "ct.whatsnew.autocamos.title": "L’Or arrive tout seul",
-"ct.whatsnew.autocamos.body": "Dans les anciens jeux, l’Or, le Diamant et la Matière noire se cochent d’eux-mêmes quand le jeu les donne, et indiquent ce qu’il leur manque. Touchez un compteur pour saisir votre total."
+"ct.whatsnew.autocamos.body": "Dans les anciens jeux, l’Or, le Diamant et la Matière noire se cochent d’eux-mêmes quand le jeu les donne, et indiquent ce qu’il leur manque. Touchez un compteur pour saisir votre total.",
+"ct.transfer.title": "Importer ta progression %s depuis le web ?",
+"ct.transfer.body": "Ce que tu as coché sur camo-track.app est ajouté à ce téléphone. Les compteurs ne font que monter : rien de ce que tu as suivi ici n'est perdu.",
+"ct.transfer.import": "Importer",
+"ct.transfer.cancel": "Annuler",
+"ct.transfer.done": "Progression importée.",
+"ct.transfer.nothing": "Rien de nouveau à importer : ce téléphone a déjà tout."
 },
-"plurals": {
-
-}
+"plurals": {}
 }

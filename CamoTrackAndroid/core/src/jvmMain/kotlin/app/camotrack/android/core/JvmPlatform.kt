@@ -76,3 +76,32 @@ fun DataService(game: Game, cacheDir: File, seeds: SeedSource, fetcher: Fetcher 
 /** Where a game's downloads are kept under the app's files dir (MW4's keeps its own folder name). */
 fun DataService.Companion.defaultCacheDir(filesDir: File, game: Game): File =
     if (game.isMW4) File(filesDir, "MW4CamoTracker") else File(File(filesDir, "CamoTracker"), game.id)
+
+/** A transfer link's `d`: the JSON deflated (raw) as URL-safe Base64, no padding. */
+fun ProgressTransfer.pack(json: String): String {
+    val deflater = java.util.zip.Deflater(java.util.zip.Deflater.BEST_COMPRESSION, true)
+    deflater.setInput(json.encodeToByteArray())
+    deflater.finish()
+    val out = java.io.ByteArrayOutputStream()
+    val buffer = ByteArray(8192)
+    while (!deflater.finished()) out.write(buffer, 0, deflater.deflate(buffer))
+    deflater.end()
+    return java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(out.toByteArray())
+}
+
+/** The JSON from a transfer link's `d`, or null when it isn't one (capped at 4 MB unpacked). */
+fun ProgressTransfer.unpack(data: String): String? = runCatching {
+    val bytes = java.util.Base64.getUrlDecoder().decode(data.trim().trimEnd('='))
+    val inflater = java.util.zip.Inflater(true)
+    inflater.setInput(bytes)
+    val out = java.io.ByteArrayOutputStream()
+    val buffer = ByteArray(8192)
+    while (!inflater.finished()) {
+        val n = inflater.inflate(buffer)
+        if (n == 0 && (inflater.needsInput() || inflater.needsDictionary())) break
+        out.write(buffer, 0, n)
+        if (out.size() > 4_000_000) error("too big")
+    }
+    inflater.end()
+    out.toByteArray().decodeToString()
+}.getOrNull()

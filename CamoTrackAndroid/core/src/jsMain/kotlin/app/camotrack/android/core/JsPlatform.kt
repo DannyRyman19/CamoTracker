@@ -50,3 +50,14 @@ class LocalStorageKeyValueStore(private val prefix: String = "") : KeyValueStore
     override fun keys(): Set<String> =
         (0 until localStorage.length).mapNotNull { localStorage.key(it) }.filter { it.startsWith(prefix) }.map { it.removePrefix(prefix) }.toSet()
 }
+
+/** A transfer link's `d`: the JSON deflated (raw) as URL-safe Base64, no padding (the browser's CompressionStream). */
+suspend fun ProgressTransfer.pack(json: String): String {
+    val stream = js("new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'))")
+    val buffer = (js("new Response(stream)").arrayBuffer() as kotlin.js.Promise<org.khronos.webgl.ArrayBuffer>).await()
+    val bytes = org.khronos.webgl.Uint8Array(buffer)
+    val binary = StringBuilder()
+    for (i in 0 until bytes.length) binary.append(bytes.asDynamic()[i].unsafeCast<Int>().toChar())
+    val base64 = window.asDynamic().btoa(binary.toString()) as String
+    return base64.replace('+', '-').replace('/', '_').trimEnd('=')
+}

@@ -89,6 +89,12 @@ object AppState {
 
     /** The walkthrough is up: on first launch, and from the Weapons title's help button. */
     var showsOnboarding by mutableStateOf(false)
+
+    /** Progress brought over from the web tracker, waiting for the player to say yes. */
+    var pendingImport by mutableStateOf<app.camotrack.android.core.ProgressTransfer.Payload?>(null)
+
+    /** How the last import went, for a moment's notice: true added progress, false had nothing new. */
+    var importResult by mutableStateOf<Boolean?>(null)
     /** What's New is up (after an update, or from Customise). */
     var showsWhatsNew by mutableStateOf(false)
     /** Bumped when the language changes, so every screen redraws in it. */
@@ -142,6 +148,10 @@ object AppState {
      * switching game first when it names another.
      */
     fun openLink(link: String) {
+        if (link.startsWith("mw4camo://import")) {
+            pendingImport = DeepLink.importPayload(link)?.takeIf { p -> games.any { it.id == p.game } }
+            return
+        }
         val target = DeepLink.parse(link) ?: return
         target.game?.let { id ->
             if (id != tracker.game.id) games.firstOrNull { it.id == id }?.let(::open)
@@ -150,6 +160,19 @@ object AppState {
         pickMode(m)
         tab = Tab.WEAPONS
         target.route?.let { push(it, Tab.WEAPONS) }
+    }
+
+    /** Merges the waiting import into that game's progress (switching to it), keeping the higher of everything. */
+    fun acceptImport() {
+        val payload = pendingImport ?: return
+        pendingImport = null
+        if (payload.game != tracker.game.id) games.firstOrNull { it.id == payload.game }?.let(::open)
+        val local = tracker.syncValues()
+        val merged = app.camotrack.android.core.ProgressTransfer.merged(local, payload.values)
+        val adds = merged != local
+        if (adds) tracker.applySynced(merged)
+        tab = Tab.WEAPONS
+        importResult = adds
     }
 
     fun open(game: Game) {

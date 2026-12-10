@@ -1,5 +1,7 @@
 package app.camotrack.android
 
+import app.camotrack.android.core.unpack
+
 /**
  * The app's links (`mw4camo://mode/<mode>/...`), from notifications (iOS
  * Navigation.swift's DeepLink):
@@ -20,6 +22,13 @@ object DeepLink {
         val route: Route?,
         val game: String?,
     )
+
+    /** The progress in a web tracker link (`mw4camo://import?d=…`), or null when it isn't one this build reads. */
+    fun importPayload(link: String): app.camotrack.android.core.ProgressTransfer.Payload? {
+        val data = link.substringAfter('?', "").split('&').firstOrNull { it.startsWith("d=") }?.removePrefix("d=") ?: return null
+        val json = app.camotrack.android.core.ProgressTransfer.unpack(java.net.URLDecoder.decode(data, "UTF-8")) ?: return null
+        return app.camotrack.android.core.ProgressTransfer.decode(json)
+    }
 
     fun parse(link: String): Target? = parse(link.substringBefore('?').removePrefix("mw4camo://").split('/'), link)
 
