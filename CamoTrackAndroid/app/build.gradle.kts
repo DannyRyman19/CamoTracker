@@ -77,6 +77,8 @@ android.sourceSets["test"].resources.srcDir(layout.buildDirectory.dir("generated
 tasks.matching { it.name.startsWith("process") && it.name.endsWith("UnitTestJavaRes") }.configureEach { dependsOn(copySeeds) }
 
 dependencies {
+    // The tracking rules, shared with the web tracker
+    implementation(project(":core"))
     val compose = platform("androidx.compose:compose-bom:2024.12.01")
     implementation(compose)
     implementation("androidx.compose.ui:ui")

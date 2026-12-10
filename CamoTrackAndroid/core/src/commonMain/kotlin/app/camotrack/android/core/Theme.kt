@@ -14,7 +14,7 @@ object HexColor {
     fun rgb(r: Double, g: Double, b: Double): Int =
         (0xFF shl 24) or ((r * 255).roundToInt() shl 16) or ((g * 255).roundToInt() shl 8) or (b * 255).roundToInt()
 
-    fun toHex(color: Int): String = "#%06X".format(color and 0xFFFFFF)
+    fun toHex(color: Int): String = "#" + (color and 0xFFFFFF).toString(16).uppercase().padStart(6, '0')
 
     fun parseAll(hexes: List<String>?): List<Int> = hexes.orEmpty().mapNotNull(::parse)
 }

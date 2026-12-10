@@ -88,7 +88,8 @@ fun WeaponRow(mode: String, weapon: WeaponEntry, showsCamoCount: Boolean = true,
                             val groups = mutableListOf<MutableList<ChallengeItem>>()
                             for (camo in camos) {
                                 val last = groups.lastOrNull()
-                                if (last != null && camo.section != null && last[0].section?.values == camo.section.values) last += camo
+                                val section = camo.section
+                                if (last != null && section != null && last[0].section?.values == section.values) last += camo
                                 else groups += mutableListOf(camo)
                             }
                             val pips = if (groups.size > 20) camos.chunked((camos.size + 11) / 12) else groups

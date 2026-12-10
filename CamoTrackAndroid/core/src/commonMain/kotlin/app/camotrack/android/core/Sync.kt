@@ -99,7 +99,7 @@ enum class SyncStatus {
  * Stamps are kept for every player, Premium or not, so switching sync on
  * later already knows when each entry last changed.
  */
-class SyncEngine(val key: String, private val store: KeyValueStore, private val clock: () -> Double = { System.currentTimeMillis() / 1000.0 }) {
+class SyncEngine(val key: String, private val store: KeyValueStore, private val clock: () -> Double = { nowSeconds() }) {
     var snapshot: SyncSnapshot =
         store.getString("${key}_stamps")?.let { (SyncSnapshot.read(it) as? SyncSnapshot.Read.Value)?.snapshot } ?: SyncSnapshot()
         private set

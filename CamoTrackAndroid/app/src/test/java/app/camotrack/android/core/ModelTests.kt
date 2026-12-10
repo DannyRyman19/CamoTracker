@@ -6,7 +6,8 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.Instant
+import kotlinx.datetime.Instant
+import kotlin.time.Duration.Companion.milliseconds
 
 /** Port of the iOS "Mastery overrides" suite, plus decoding of every bundled file. */
 class ModelTests {
@@ -114,7 +115,7 @@ class ModelTests {
     // Time-limited objectives (iOS ObjectiveWindowTests)
 
     private fun item(json: String) = CamoJson.decodeFromString(ChallengeItem.serializer(), json)
-    private fun day(s: String, hour: Double = 12.0): Instant = ChallengeItem.dayStart(s)!!.plusMillis((hour * 3_600_000).toLong())
+    private fun day(s: String, hour: Double = 12.0): Instant = ChallengeItem.dayStart(s)!! + (hour * 3_600_000).toLong().milliseconds
 
     @Test fun aSeasonIsLiveFromItsStartAndAnEventUntilTheEndOfItsLastDay() {
         val season = item("""{"itemId": 100, "name": {"en": "S1"}, "children": [], "starts": "2026-11-05"}""")

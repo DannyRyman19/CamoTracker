@@ -8,10 +8,13 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.Json
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneOffset
-import java.util.Locale
+import kotlin.concurrent.Volatile
+import kotlin.time.Duration.Companion.days
+import kotlinx.datetime.Clock
+import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atStartOfDayIn
 
 /** The decoder every data file goes through. Unknown keys (`_note`) are ignored, as Swift's decoders do. */
 val CamoJson: Json = Json {
@@ -37,7 +40,7 @@ data class LocalizedText(val values: Map<String, String>) {
     companion object {
         /** The languages to try, in order. The UI can replace it (an in-app language override). */
         @Volatile
-        var preferredLanguages: () -> List<String> = { listOf(Locale.getDefault().language) }
+        var preferredLanguages: () -> List<String> = { listOf(systemLanguage()) }
     }
 }
 
@@ -234,10 +237,10 @@ data class ChallengeItem(
 ) {
     enum class Window { UNDATED, UPCOMING, LIVE, ENDED }
 
-    fun window(now: Instant = Instant.now()): Window {
+    fun window(now: Instant = Clock.System.now()): Window {
         val start = starts?.let(::dayStart)
         // `ends` is inclusive: live until the end of that day (UTC)
-        val end = ends?.let(::dayStart)?.plusSeconds(86_400)
+        val end = ends?.let(::dayStart)?.plus(1.days)
         if (start == null && end == null) return Window.UNDATED
         if (start != null && now < start) return Window.UPCOMING
         if (end != null && now >= end) return Window.ENDED
@@ -251,7 +254,7 @@ data class ChallengeItem(
     companion object {
         /** Midnight UTC of a "yyyy-MM-dd" day; null for anything else. */
         fun dayStart(day: String): Instant? =
-            runCatching { LocalDate.parse(day).atStartOfDay().toInstant(ZoneOffset.UTC) }.getOrNull()
+            runCatching { LocalDate.parse(day).atStartOfDayIn(TimeZone.UTC) }.getOrNull()
     }
 }
 

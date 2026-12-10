@@ -81,7 +81,7 @@ class ObjectiveTests {
 
     @Test fun aFinishedObjectiveLeavesLiveNow() {
         val m = h.plain()
-        val now = ChallengeItem.dayStart("2026-11-15")!!.plusSeconds(12 * 3600)
+        val now = ChallengeItem.dayStart("2026-11-15")!! + kotlin.time.Duration.parse("12h")
         val live = m.liveObjectives("multiplayer", now)
         val entry = live.first { it.categoryId == 1 && it.item.itemId == 101 }
         for (leaf in m.leafItems(entry.item)) m.setObjectiveAmount("multiplayer", 1, leaf, leaf.requirement?.amount ?: 1)

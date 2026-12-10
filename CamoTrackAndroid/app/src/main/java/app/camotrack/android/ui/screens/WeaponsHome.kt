@@ -431,7 +431,7 @@ private fun LiveObjectiveRow(mode: String, entry: LiveObjective, category: Objec
             t.objectiveScope(entry.categoryId, entry.item.itemId)?.let { ObjectiveScopeTag(it, accent) }
             Spacer(Modifier.weight(1f))
             entry.item.endDate?.let {
-                Text(L("mw4.ui.objective.ends", shortDayText(it)), style = sys(11f, FontWeight.SemiBold), color = Ink.muted)
+                Text(L("mw4.ui.objective.ends", shortDayText(java.time.Instant.ofEpochMilli(it.toEpochMilliseconds()))), style = sys(11f, FontWeight.SemiBold), color = Ink.muted)
             }
         }
         Text(entry.item.name.resolved(), style = displayStyle(16.sp), color = Ink.text)

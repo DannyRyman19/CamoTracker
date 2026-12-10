@@ -16,10 +16,10 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.util.Locale
+import kotlinx.datetime.Clock
+import kotlinx.datetime.Instant
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.ceil
 
@@ -102,8 +102,8 @@ class GameTracker(
     private val dataService: DataService,
     private val store: KeyValueStore,
     /** Seconds since 1970, for first-earned dates. */
-    private val clock: () -> Double = { System.currentTimeMillis() / 1000.0 },
-    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val clock: () -> Double = { nowSeconds() },
+    private val ioDispatcher: CoroutineDispatcher = app.camotrack.android.core.ioDispatcher,
     /** The flat sync entries of the last save (see [syncValues]), used when the save can't be read. */
     syncFallback: Map<String, Int>? = null,
 ) {
@@ -175,8 +175,8 @@ class GameTracker(
         val byWeapon = HashMap<Int, WeaponCategory>()
         val weapons = HashMap<Int, WeaponEntry>()
         for (category in new?.categories.orEmpty()) for (weapon in category.weapons) {
-            byWeapon.putIfAbsent(weapon.weaponId, category)
-            weapons.putIfAbsent(weapon.weaponId, weapon)
+            byWeapon.getOrPut(weapon.weaponId) { category }
+            weapons.getOrPut(weapon.weaponId) { weapon }
         }
         categoryByWeapon = byWeapon
         weaponById = weapons
@@ -910,13 +910,13 @@ class GameTracker(
     }
 
     /** Time-limited objectives live now and not finished, soonest-ending first. */
-    fun liveObjectives(mode: String, now: Instant = Instant.now()): List<LiveObjective> =
+    fun liveObjectives(mode: String, now: Instant = Clock.System.now()): List<LiveObjective> =
         modes[mode]?.objectives.orEmpty().flatMap { category ->
             category.items
                 .filter { it.window(now) == ChallengeItem.Window.LIVE }
                 .filter { objectiveProgressFraction(it, mode, category.categoryId) < 1 }
                 .map { LiveObjective(category.categoryId, it) }
-        }.sortedBy { it.item.endDate ?: Instant.MAX }
+        }.sortedBy { it.item.endDate ?: Instant.DISTANT_FUTURE }
 
     // MARK: - Camo list counts
 
@@ -1818,8 +1818,9 @@ class GameTracker(
     private fun keepUnreadableSave(data: String) {
         val key = "${storeKey}_unreadable"
         if (store.getString(key) == data) return
-        val stamp = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss", Locale.US)
-            .withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli((clock() * 1000).toLong()))
+        val t = Instant.fromEpochMilliseconds((clock() * 1000).toLong()).toLocalDateTime(TimeZone.currentSystemDefault())
+        fun two(n: Int) = n.toString().padStart(2, '0')
+        val stamp = "${t.year}${two(t.monthNumber)}${two(t.dayOfMonth)}-${two(t.hour)}${two(t.minute)}${two(t.second)}"
         store.putString(key, data)
         store.putString("${key}_$stamp", data)
     }

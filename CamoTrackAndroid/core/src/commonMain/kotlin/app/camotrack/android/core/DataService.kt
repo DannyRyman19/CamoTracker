@@ -3,41 +3,11 @@ package app.camotrack.android.core
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.serialization.Serializable
-import java.io.File
-import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
 import kotlin.coroutines.cancellation.CancellationException
-
-/** Fetches one URL, throwing on a failed request or a non-2xx status. Must never answer from a local HTTP cache. */
-fun interface Fetcher {
-    @Throws(IOException::class)
-    fun get(url: String): ByteArray
-}
 
 /** The data files bundled with the app (assets on Android), by file name ("bo7_weapons.json"). */
 fun interface SeedSource {
     fun read(fileName: String): String?
-}
-
-class HttpStatusException(val url: String, val status: Int) : IOException("HTTP $status for $url")
-
-/** The default [Fetcher]: always asks the server (jsDelivr sends max-age=604800). */
-object HttpFetcher : Fetcher {
-    override fun get(url: String): ByteArray {
-        val connection = URL(url).openConnection() as HttpURLConnection
-        try {
-            connection.useCaches = false
-            connection.setRequestProperty("Cache-Control", "no-cache")
-            connection.connectTimeout = 15_000
-            connection.readTimeout = 30_000
-            val status = connection.responseCode
-            if (status !in 200..299) throw HttpStatusException(url, status)
-            return connection.inputStream.use { it.readBytes() }
-        } finally {
-            connection.disconnect()
-        }
-    }
 }
 
 /**
@@ -47,19 +17,15 @@ object HttpFetcher : Fetcher {
  */
 class DataService(
     private val game: Game,
-    private val cacheDir: File,
+    private val cache: DataCache,
     private val seeds: SeedSource,
-    private val fetcher: Fetcher = HttpFetcher,
+    private val fetcher: AsyncFetcher,
 ) {
     data class RefreshResult(
         val catalog: WeaponCatalog?,
         val modes: Map<String, ModeFile>,
         val notification: Manifest.Announcement?,
     )
-
-    init {
-        cacheDir.mkdirs()
-    }
 
     // Weapon catalog
 
@@ -137,36 +103,20 @@ class DataService(
     }
 
     /** Writes a download to the cache unless a newer copy is already kept. */
-    private fun keep(data: ByteArray, name: String, version: String): Boolean = synchronized(KEEP_LOCK) {
-        val current = readCache(name)?.let { runCatching { CamoJson.decodeFromString(Versioned.serializer(), it) }.getOrNull() }
-        if (!canReplace(current?.version, version)) return false
-        val target = cacheFile(name)
-        val temp = File(cacheDir, "$name.json.tmp")
-        temp.writeBytes(data)
-        if (!temp.renameTo(target)) {
-            target.delete()
-            if (!temp.renameTo(target)) throw IOException("Couldn't write $target")
-        }
-        true
+    private fun keep(data: ByteArray, name: String, version: String): Boolean = cache.write(name, data) { kept ->
+        val current = kept?.let { runCatching { CamoJson.decodeFromString(Versioned.serializer(), it) }.getOrNull() }
+        canReplace(current?.version, version)
     }
 
     @Serializable
     private data class Versioned(val version: String)
 
-    private fun cacheFile(name: String) = File(cacheDir, "$name.json")
-
-    private fun readCache(name: String): String? = cacheFile(name).takeIf { it.isFile }?.let { runCatching { it.readText() }.getOrNull() }
+    private fun readCache(name: String): String? = cache.read(name)
 
     private inline fun <reified T> decode(text: String?): T? =
         text?.let { runCatching { CamoJson.decodeFromString<T>(it) }.getOrNull() }
 
     companion object {
-        private val KEEP_LOCK = Any()
-
-        /** Where a game's downloads are kept under the app's files dir (MW4's keeps its own folder name). */
-        fun defaultCacheDir(filesDir: File, game: Game): File =
-            if (game.isMW4) File(filesDir, "MW4CamoTracker") else File(File(filesDir, "CamoTracker"), game.id)
-
         /** The bundled seed when it's newer than the kept download, else the download (or whichever exists). */
         fun <T> newest(seed: T?, cached: T?, version: (T) -> String): T? {
             if (seed != null && cached != null && isNewer(version(seed), version(cached))) return seed
