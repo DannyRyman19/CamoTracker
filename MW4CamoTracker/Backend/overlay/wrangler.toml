@@ -11,6 +11,8 @@ routes = [
   { pattern = "camo-track.app/overlay/*", zone_name = "camo-track.app" },
   { pattern = "camo-track.app/go/*", zone_name = "camo-track.app" },
   { pattern = "camo-track.app/api/overlay/*", zone_name = "camo-track.app" },
+  { pattern = "camo-track.app/api/transfer", zone_name = "camo-track.app" },
+  { pattern = "camo-track.app/move/*", zone_name = "camo-track.app" },
 ]
 
 [vars]

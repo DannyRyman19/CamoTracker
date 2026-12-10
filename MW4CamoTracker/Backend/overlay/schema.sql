@@ -29,3 +29,15 @@ CREATE TABLE IF NOT EXISTS scans (
   n     INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (code, day)
 );
+
+-- Progress moved from the web tracker to a phone (src/transfer.js): the
+-- packed progress behind a short code for a QR, kept a day.
+CREATE TABLE IF NOT EXISTS transfers (
+  code        TEXT PRIMARY KEY,
+  body        TEXT NOT NULL,
+  ip_hash     TEXT NOT NULL,
+  created_at  TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS transfers_created ON transfers (created_at);
+CREATE INDEX IF NOT EXISTS transfers_ip_recent ON transfers (ip_hash, created_at);
