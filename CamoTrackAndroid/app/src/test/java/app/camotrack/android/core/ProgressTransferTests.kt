@@ -48,4 +48,12 @@ class ProgressTransferTests {
         assertFalse(ProgressTransfer.addsAnything(local, mapOf("a|k" to 2, "l|1" to 3)))
         assertTrue(ProgressTransfer.addsAnything(local, mapOf("a|k" to 6)))
     }
+
+    @Test fun readsTheQrLink() {
+        assertEquals("MWG9EBKN", DeepLink.moveCode("https://camo-track.app/move/MWG9EBKN"))
+        assertEquals("MWG9EBKN", DeepLink.moveCode("https://camo-track.app/move/mwg9ebkn?x=1"))
+        assertNull(DeepLink.moveCode("https://camo-track.app/move/SHORT"))
+        assertNull(DeepLink.moveCode("https://evil.example/move/MWG9EBKN"))
+        assertNull(DeepLink.moveCode("https://camo-track.app/track/"))
+    }
 }

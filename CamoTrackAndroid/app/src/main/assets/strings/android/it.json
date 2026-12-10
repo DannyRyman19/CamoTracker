@@ -56,7 +56,9 @@
 "ct.transfer.import": "Importa",
 "ct.transfer.cancel": "Annulla",
 "ct.transfer.done": "Progressi importati.",
-"ct.transfer.nothing": "Niente di nuovo da importare: l'app ha già tutto."
+"ct.transfer.nothing": "Niente di nuovo da importare: l'app ha già tutto.",
+"ct.transfer.expired": "Impossibile recuperare quei progressi",
+"ct.transfer.expired_body": "I link per spostare i progressi durano un giorno e serve una connessione. Creane uno nuovo dal tracker sul computer."
 },
 "plurals": {}
 }

@@ -6,7 +6,10 @@
 // the web links straight to the app and never calls this.
 //
 //   POST /api/transfer        body: the packed progress  -> { code, url, qr (SVG) }
-//   GET  /move/<code>         the page that opens the app with it
+//   GET  /api/transfer/<code> the packed progress, for an app opened by /move/<code>
+//   GET  /move/<code>         the page that opens the app with it (or, where the
+//                             app is installed, the app itself: a universal link
+//                             on iPhone, an App Link on Android, see links.js)
 //
 // Codes last a day; nothing is tied to a person.
 
@@ -102,6 +105,16 @@ export async function transfer(request, env, url, json, hashIp, qrFor) {
       .bind(code, packed, ipHash, new Date(now).toISOString()).run();
     const link = `${env.PUBLIC_ORIGIN || url.origin}/move/${code}`;
     return json(201, { code, url: link, qr: qrFor(link) });
+  }
+  const collect = /^\/api\/transfer\/([^/]+)$/.exec(url.pathname);
+  if (collect && request.method === "GET") {
+    const code = collect[1].toUpperCase();
+    const row = isTransferCode(code)
+      ? await env.DB.prepare("SELECT body FROM transfers WHERE code = ? AND created_at > ?")
+        .bind(code, new Date(Date.now() - TRANSFER.ttlMs).toISOString()).first()
+      : null;
+    if (!row) return json(404, { message: "That link has expired." });
+    return new Response(row.body, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
   }
   const page = /^\/move\/([^/]+)$/.exec(url.pathname);
   if (page && request.method === "GET") {

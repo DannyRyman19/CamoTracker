@@ -31,6 +31,14 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="mw4camo" android:host="import" />
             </intent-filter>
+            <!-- camo-track.app/move/<code>: the web tracker's QR, opening the app when
+                 it's installed (App Links; camo-track.app/.well-known/assetlinks.json) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="camo-track.app" android:pathPrefix="/move/" />
+            </intent-filter>
         </activity>
         <!-- The launcher icons: the usual one, and each camo icon a player can earn
              (AppIcons.kt switches which alias is enabled). Made by tools/make_icons.py. -->

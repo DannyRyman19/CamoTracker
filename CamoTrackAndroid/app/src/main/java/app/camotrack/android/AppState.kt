@@ -95,6 +95,9 @@ object AppState {
 
     /** How the last import went, for a moment's notice: true added progress, false had nothing new. */
     var importResult by mutableStateOf<Boolean?>(null)
+
+    /** A web tracker QR whose progress couldn't be collected (a day old, or offline). */
+    var importExpired by mutableStateOf(false)
     /** What's New is up (after an update, or from Customise). */
     var showsWhatsNew by mutableStateOf(false)
     /** Bumped when the language changes, so every screen redraws in it. */
@@ -148,6 +151,19 @@ object AppState {
      * switching game first when it names another.
      */
     fun openLink(link: String) {
+        DeepLink.moveCode(link)?.let { code ->
+            // The progress waits on camo-track.app behind the QR's code
+            scope.launch {
+                val packed = runCatching {
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        app.camotrack.android.core.HttpFetcher.get("https://camo-track.app/api/transfer/$code").decodeToString()
+                    }
+                }.getOrNull()
+                val payload = packed?.let { DeepLink.importPayload("mw4camo://import?d=$it") }?.takeIf { p -> games.any { it.id == p.game } }
+                if (payload != null) pendingImport = payload else importExpired = true
+            }
+            return
+        }
         if (link.startsWith("mw4camo://import")) {
             pendingImport = DeepLink.importPayload(link)?.takeIf { p -> games.any { it.id == p.game } }
             return

@@ -56,7 +56,9 @@
 "ct.transfer.import": "Importeren",
 "ct.transfer.cancel": "Annuleren",
 "ct.transfer.done": "Voortgang geïmporteerd.",
-"ct.transfer.nothing": "Niets nieuws om te importeren: de app heeft alles al."
+"ct.transfer.nothing": "Niets nieuws om te importeren: de app heeft alles al.",
+"ct.transfer.expired": "Kon die voortgang niet ophalen",
+"ct.transfer.expired_body": "Links om voortgang over te zetten werken een dag en hebben verbinding nodig. Maak een nieuwe in de tracker op je computer."
 },
 "plurals": {}
 }

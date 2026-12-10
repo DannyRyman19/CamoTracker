@@ -30,6 +30,10 @@ object DeepLink {
         return app.camotrack.android.core.ProgressTransfer.decode(json)
     }
 
+    /** The code in a web tracker QR link (`https://camo-track.app/move/<code>`), or null. */
+    fun moveCode(link: String): String? =
+        Regex("^https://camo-track\\.app/move/([23456789A-Za-z]{8})(?:[/?#].*)?$").find(link)?.groupValues?.get(1)?.uppercase()
+
     fun parse(link: String): Target? = parse(link.substringBefore('?').removePrefix("mw4camo://").split('/'), link)
 
     private fun parse(segments: List<String>, link: String): Target? {

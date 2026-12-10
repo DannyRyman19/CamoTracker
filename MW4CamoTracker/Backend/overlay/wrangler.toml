@@ -12,11 +12,17 @@ routes = [
   { pattern = "camo-track.app/go/*", zone_name = "camo-track.app" },
   { pattern = "camo-track.app/api/overlay/*", zone_name = "camo-track.app" },
   { pattern = "camo-track.app/api/transfer", zone_name = "camo-track.app" },
+  { pattern = "camo-track.app/api/transfer/*", zone_name = "camo-track.app" },
+  { pattern = "camo-track.app/.well-known/apple-app-site-association", zone_name = "camo-track.app" },
+  { pattern = "camo-track.app/.well-known/assetlinks.json", zone_name = "camo-track.app" },
   { pattern = "camo-track.app/move/*", zone_name = "camo-track.app" },
 ]
 
 [vars]
 PUBLIC_ORIGIN = "https://camo-track.app"
+# The Android app's signing keys (Play app signing, then the upload key), for
+# assetlinks.json: Play Console > Test and release > App integrity
+ANDROID_CERT_SHA256 = ""
 
 [[d1_databases]]
 binding = "DB"

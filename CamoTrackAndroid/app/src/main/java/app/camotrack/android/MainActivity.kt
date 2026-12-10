@@ -90,7 +90,7 @@ class MainActivity : ComponentActivity() {
     /** A notification's (or any) mw4camo:// link. */
     private fun openLink(intent: Intent?) {
         val link = intent?.data?.toString() ?: return
-        if (link.startsWith("mw4camo://")) AppState.openLink(link)
+        if (link.startsWith("mw4camo://") || DeepLink.moveCode(link) != null) AppState.openLink(link)
     }
 }
 
@@ -197,6 +197,19 @@ private fun ImportHost() {
             dismissButton = {
                 androidx.compose.material3.TextButton(onClick = { AppState.pendingImport = null }) {
                     androidx.compose.material3.Text(app.camotrack.android.i18n.L("ct.transfer.cancel"))
+                }
+            },
+        )
+    }
+    if (AppState.importExpired) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { AppState.importExpired = false },
+            containerColor = app.camotrack.android.ui.LocalPalette.current.surface2,
+            title = { androidx.compose.material3.Text(app.camotrack.android.i18n.L("ct.transfer.expired"), color = app.camotrack.android.ui.Ink.text) },
+            text = { androidx.compose.material3.Text(app.camotrack.android.i18n.L("ct.transfer.expired_body"), color = app.camotrack.android.ui.Ink.muted) },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { AppState.importExpired = false }) {
+                    androidx.compose.material3.Text(app.camotrack.android.i18n.L("mw4.ui.done"))
                 }
             },
         )

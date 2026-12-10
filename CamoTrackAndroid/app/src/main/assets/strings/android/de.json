@@ -56,7 +56,9 @@
 "ct.transfer.import": "Importieren",
 "ct.transfer.cancel": "Abbrechen",
 "ct.transfer.done": "Fortschritt importiert.",
-"ct.transfer.nothing": "Nichts Neues zu importieren: Die App hat schon alles."
+"ct.transfer.nothing": "Nichts Neues zu importieren: Die App hat schon alles.",
+"ct.transfer.expired": "Fortschritt nicht abrufbar",
+"ct.transfer.expired_body": "Links zum Übertragen gelten einen Tag und brauchen eine Verbindung. Erstelle am Computer im Tracker einen neuen."
 },
 "plurals": {}
 }

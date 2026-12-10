@@ -9,12 +9,15 @@
 //                              sends the viewer to the App Store
 //   POST   /api/transfer       web progress, held a day for a phone to collect
 //   GET    /move/<code>        ...and the page that hands it to the app (transfer.js)
+//   GET    /api/transfer/<code>  ...or the progress itself, for the app
+//   GET    /.well-known/…      universal links and App Links for /move (links.js)
 //
 
 import qrcode from "qrcode-generator";
 import { OVERLAY, isToken, bearer, cleanOverlay, hashKey, hashIp, scanCode, isScanCode, qrSvg, APP_LINK } from "./overlay.js";
 import { overlayPage, DEMO } from "./overlay-page.js";
 import { transfer } from "./transfer.js";
+import { links } from "./links.js";
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), {
@@ -114,6 +117,9 @@ async function go(env, code) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    const appLinks = links(request, env, url);
+    if (appLinks) return appLinks;
 
     const moved = await transfer(request, env, url, json, hashIp, (link) => qrSvg(link, qrcode));
     if (moved) return moved;
