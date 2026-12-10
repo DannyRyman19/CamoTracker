@@ -1,6 +1,6 @@
 {
- "version": "0.9.68",
- "updated": "2026-12-09",
+ "version": "0.9.69",
+ "updated": "2026-12-10",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -7381,6 +7381,7 @@
      "title": "Gear Up",
      "group": "DMZ Orders: Page 1",
      "check": "op-gear-up",
+     "pageReward": "$20,000, a Medkit and a 2-Plate Armor Vest",
      "objectives": [
       "Equip a weapon, a backpack, an armor vest and a medkit from your stash"
      ]
@@ -7389,6 +7390,7 @@
      "title": "Crack Shot",
      "group": "DMZ Orders: Page 1",
      "check": "op-crack-shot",
+     "pageReward": "$20,000, a Medkit and a 2-Plate Armor Vest",
      "objectives": [
       "Knock down three firing-range targets"
      ]
@@ -7397,6 +7399,7 @@
      "title": "First OP",
      "group": "DMZ Orders: Page 1",
      "check": "op-first-op",
+     "pageReward": "$20,000, a Medkit and a 2-Plate Armor Vest",
      "objectives": [
       "Deploy to DMZ in Dynamic Operations"
      ]
@@ -7487,6 +7490,7 @@
      "tips": [
       "If no Dynamic Op phone turns up in Cheongun Village, deploy again"
      ],
+     "pageReward": "$20,000, a Medium Backpack and an Ammo Box (reported, not confirmed yet)",
      "place": "Cheongun Village",
      "objectives": [
       "Collect a Dynamic Op Phone in Cheongun Village",
@@ -7508,6 +7512,7 @@
        "qty": 1
       }
      ],
+     "pageReward": "$20,000, a Medium Backpack and an Ammo Box (reported, not confirmed yet)",
      "objectives": [
       "Print a Medium Backpack",
       "Print a 2-Plate Armor Vest"
@@ -7523,6 +7528,7 @@
        "qty": 1
       }
      ],
+     "pageReward": "$20,000, a Medium Backpack and an Ammo Box (reported, not confirmed yet)",
      "objectives": [
       "Fit a suppressor to a weapon at the Gunsmith",
       "Print a Throwing Knife",
@@ -7675,6 +7681,7 @@
      "title": "Hunter",
      "group": "DMZ Orders: Pages 8-9, Human Intel",
      "check": "op-hunter",
+     "pageReward": "$20,000, the Flash recipe and a Basic Triage Kit",
      "place": "Any Lieutenant Tower",
      "objectives": [
       "Climb a Lieutenant Tower",
@@ -7685,6 +7692,7 @@
      "title": "Triage Protocol",
      "group": "DMZ Orders: Pages 8-9, Human Intel",
      "check": "op-triage-protocol",
+     "pageReward": "$20,000, the Flash recipe and a Basic Triage Kit",
      "place": "Any Clinic",
      "objectives": [
       "Head to a Clinic",
@@ -7696,6 +7704,7 @@
      "title": "No One Left",
      "group": "DMZ Orders: Pages 8-9, Human Intel",
      "check": "op-no-one-left",
+     "pageReward": "$20,000, the Flash recipe and a Basic Triage Kit",
      "place": "Any Compound",
      "objectives": [
       "Clear a Compound",
@@ -7712,6 +7721,7 @@
        "qty": 4
       }
      ],
+     "pageReward": "$20,000, 3 UAVs, an Operator Rescue Beacon and a Weapon Insurance Contract (reported, not confirmed yet)",
      "objectives": [
       "Print 4 Flash grenades",
       "Kill 8 flashed enemies"
@@ -7721,6 +7731,7 @@
      "title": "Payment Due",
      "group": "DMZ Orders: Pages 8-9, Human Intel",
      "check": "op-payment-due",
+     "pageReward": "$20,000, 3 UAVs, an Operator Rescue Beacon and a Weapon Insurance Contract (reported, not confirmed yet)",
      "objectives": [
       "Collect a Dynamic Op Phone",
       "Earn $11,500 from Dynamic Ops"
@@ -7954,6 +7965,7 @@
      "title": "I'm Over Here",
      "group": "DMZ Orders: Pages 16-17, The Grid",
      "check": "op-im-over-here",
+     "pageReward": "$20,000, a 3-Plate Armor Vest (whether the vest or its recipe isn't settled) and a Triage Kit",
      "objectives": [
       "Distract a drone with an Inflatable Decoy",
       "Destroy 8 Combat Drones",
@@ -7968,6 +7980,7 @@
      "title": "Worth Every Penny",
      "group": "DMZ Orders: Pages 16-17, The Grid",
      "check": "op-worth-every-penny",
+     "pageReward": "$20,000, a 3-Plate Armor Vest (whether the vest or its recipe isn't settled) and a Triage Kit",
      "objectives": [
       "Buy a weapon from the Vendor",
       "Kill 50 enemies with a Rare or better weapon"
@@ -7980,6 +7993,7 @@
      "tips": [
       "Ghost Shipment is a quick one"
      ],
+     "pageReward": "$20,000, a 3-Plate Armor Vest (whether the vest or its recipe isn't settled) and a Triage Kit",
      "objectives": [
       "Finish a Dynamic Operation in under 8 minutes"
      ]
@@ -7988,6 +8002,7 @@
      "title": "Opulent",
      "group": "DMZ Orders: Pages 16-17, The Grid",
      "check": "op-opulent",
+     "pageReward": "$20,000, a Recon Equipment Kit, an Operator Rescue Beacon and a Weapon Insurance Contract",
      "objectives": [
       "Finish 6 Side Ops in one deployment"
      ]
@@ -7999,6 +8014,7 @@
      "tips": [
       "Deploy into Operation Shopping Hacks to start at NuriGO Mall"
      ],
+     "pageReward": "$20,000, a Recon Equipment Kit, an Operator Rescue Beacon and a Weapon Insurance Contract",
      "place": "City Hall, NuriGO Mall",
      "objectives": [
       "Enter NuriGO Mall",
@@ -9190,7 +9206,7 @@
     },
     {
      "title": "Faster Revive",
-     "subtitle": "Faster revives. One of the two fixed traits in the bottom section",
+     "subtitle": "Faster revives",
      "group": "Survivalist: fixed",
      "value": "Row 3",
      "image": "https://camo-track.app/Images/DMZ/traits/faster-revive.png?v=2"
@@ -9218,7 +9234,7 @@
     },
     {
      "title": "Numb the Pain",
-     "subtitle": "Revives also give Pain Killers and Smelling Salts effects",
+     "subtitle": "Revives also give you the Pain Killers and Smelling Salts effects",
      "group": "Survivalist: fixed",
      "value": "Row 9",
      "image": "https://camo-track.app/Images/DMZ/traits/numb-the-pain.png?v=2"
@@ -11592,7 +11608,8 @@
    "id": "k9-battery-core",
    "name": "K9 Battery Core",
    "kind": "Other",
-   "note": "A mission item from Operation Shopping Hacks in NuriGO Mall: collect four working ones",
+   "rarity": "Rare",
+   "note": "A mission item from Operation Shopping Hacks in NuriGO Mall: collect four working ones. Robot dogs drop them too: four in the terminal in the Citadel East Wing open the room with The Citadel Main Control Room key. Rarity as reported; its sell value isn't known yet",
    "image": "https://camo-track.app/Images/DMZ/k9-battery-core.png?v=1"
   },
   {
@@ -14254,13 +14271,6 @@
    "icon": "https://camo-track.app/Images/DMZ/traits/fast-learner.png?v=2"
   },
   {
-   "id": "faster-revive",
-   "name": "Faster Revive",
-   "tree": "Survivalist",
-   "effect": "Faster revives. One of the two fixed traits in the bottom section",
-   "icon": "https://camo-track.app/Images/DMZ/traits/faster-revive.png?v=2"
-  },
-  {
    "id": "field-crafting",
    "name": "Field Crafting",
    "tree": "Scout",
@@ -14438,21 +14448,29 @@
   {
    "id": "surv-r1a",
    "tree": "Survivalist",
+   "name": "Numb the Pain",
+   "effect": "Revives also give you the Pain Killers and Smelling Salts effects",
    "icon": "https://camo-track.app/Images/DMZ/traits/surv-r1a.png?v=2"
   },
   {
    "id": "surv-r4b",
    "tree": "Survivalist",
+   "name": "Free Revive",
+   "effect": "Your first Wound repairs itself",
    "icon": "https://camo-track.app/Images/DMZ/traits/surv-r4b.png?v=2"
   },
   {
    "id": "surv-r7a",
    "tree": "Survivalist",
+   "name": "Faster Revive",
+   "effect": "Faster revives",
    "icon": "https://camo-track.app/Images/DMZ/traits/surv-r7a.png?v=2"
   },
   {
    "id": "surv-r7b",
    "tree": "Survivalist",
+   "name": "Consumable Duration",
+   "effect": "Consumables last longer",
    "icon": "https://camo-track.app/Images/DMZ/traits/surv-r7b.png?v=2"
   },
   {
