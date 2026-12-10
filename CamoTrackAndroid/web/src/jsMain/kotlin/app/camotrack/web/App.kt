@@ -28,7 +28,7 @@ fun main() {
  * `…/settings`, `…/w/<weaponId>`, `…/o/<categoryId>[/<itemId>]`.
  */
 data class Route(val gameId: String?, val mode: String?, val page: Page, val id: Int? = null, val itemId: Int? = null) {
-    enum class Page { WEAPONS, MASTERY, STATS, SETTINGS, WEAPON, OBJECTIVES, OBJECTIVE }
+    enum class Page { WEAPONS, MASTERY, STATS, SETTINGS, OVERLAY, WEAPON, OBJECTIVES, OBJECTIVE }
 
     val tab: Page get() = when (page) {
         Page.MASTERY, Page.STATS, Page.SETTINGS -> page
@@ -45,6 +45,7 @@ data class Route(val gameId: String?, val mode: String?, val page: Page, val id:
                 "mastery" -> Page.MASTERY
                 "stats" -> Page.STATS
                 "settings" -> Page.SETTINGS
+                "overlay" -> Page.OVERLAY
                 "w" -> if (number != null) Page.WEAPON else Page.WEAPONS
                 "o" -> when {
                     number == null -> Page.WEAPONS
@@ -61,6 +62,7 @@ data class Route(val gameId: String?, val mode: String?, val page: Page, val id:
             Page.MASTERY -> "#/$game/$mode/mastery"
             Page.STATS -> "#/$game/$mode/stats"
             Page.SETTINGS -> "#/$game/$mode/settings"
+            Page.OVERLAY -> "#/$game/$mode/overlay"
             else -> home(game, mode)
         }
         fun weapon(game: String, mode: String, id: Int) = "#/$game/$mode/w/$id"
@@ -125,7 +127,8 @@ object App {
                 val service = DataService(game, MemoryDataCache(), SeedSource { null }, BrowserFetcher)
                 service.refreshIfNeeded(null, emptyMap())
                 val tracker = GameTracker(game, service, store)
-                tracker.changeListener = { queueRender() }
+                tracker.changeListener = { queueRender(); StreamOverlay.refresh(); Nudge.changed() }
+                tracker.milestoneListener = { Nudge.milestone(tracker, it) }
                 trackers[game.id] = tracker
                 loading.remove(game.id)
             } catch (e: Throwable) {
@@ -181,6 +184,12 @@ object App {
             return
         }
         store.putString(ModeSelection.startKey(game), mode)
+        // The overlay follows the game and mode in view, as the app's does
+        if (StreamOverlay.tracker !== tracker || StreamOverlay.currentMode != mode) {
+            StreamOverlay.tracker = tracker
+            StreamOverlay.currentMode = mode
+            StreamOverlay.refresh()
+        }
         applyTheme(game, tracker.modeAccent(mode))
         val view = when (route.page) {
             Route.Page.WEAPON -> route.id?.let(tracker::weapon)?.let { WeaponView(tracker, mode, it).render() }
@@ -189,6 +198,7 @@ object App {
             Route.Page.MASTERY -> MasteryView(tracker, mode).render()
             Route.Page.STATS -> StatsView(tracker, mode).render()
             Route.Page.SETTINGS -> SettingsView(tracker, mode).render()
+            Route.Page.OVERLAY -> OverlayView(tracker, mode).render()
             Route.Page.WEAPONS -> HomeView(tracker, mode).render()
         } ?: HomeView(tracker, mode).render()
         draw(view, scrollTop)
@@ -197,6 +207,7 @@ object App {
     private fun draw(view: HTMLElement, scrollTop: Boolean) {
         val y = window.scrollY
         root.innerHTML = ""
+        root.appendChild(el("div", "app-bar-slot") { with(Nudge) { appBar() } })
         root.appendChild(view)
         window.scrollTo(0.0, if (scrollTop) 0.0 else y)
     }

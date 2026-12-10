@@ -474,6 +474,9 @@ class SettingsView(private val t: GameTracker, private val mode: String) {
                 toggle(L("mw4.ui.quick_tick.title"), t.quickTick) { t.quickTick = it }
                 toggle(L("mw4.ui.specials_first.title"), store.getBoolean(SPECIALS_FIRST_KEY)) { store.putBoolean(SPECIALS_FIRST_KEY, it); App.render() }
             }
+            group(null, null) {
+                link(L("ct.overlay.title"), Route.tab(t.game.id, mode, Route.Page.OVERLAY))
+            }
             group(null, L("ct.web.saved_here")) {
                 link(L("mw4.ui.premium.privacy"), "/privacy-policy")
                 link(L("mw4.ui.support"), "/support")

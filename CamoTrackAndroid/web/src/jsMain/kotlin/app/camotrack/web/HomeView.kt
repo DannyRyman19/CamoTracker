@@ -279,7 +279,7 @@ class HomeView(private val t: GameTracker, private val mode: String) {
         listHeading(L("mw4.ui.section.suggested"))
         add("div", "grid") { all.take(1).forEach { suggestionRow(it) } }
         if (all.size > 1) add("a", "more-link") {
-            setAttribute("href", "/#download")
+            setAttribute("href", "/")
             icon(Icon.diamond, "icon small")
             add("span", null, Strings.plural("mw4.ui.premium.more_suggestions", all.size - 1))
         }
