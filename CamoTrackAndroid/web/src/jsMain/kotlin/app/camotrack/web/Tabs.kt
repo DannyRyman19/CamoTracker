@@ -487,7 +487,7 @@ class SettingsView(private val t: GameTracker, private val mode: String) {
             }
             group(null, null) {
                 link(L("ct.overlay.title"), Route.tab(t.game.id, mode, Route.Page.OVERLAY))
-                if (MoveToApp.ENABLED) button(cls = "setting accent-action", action = { MoveToApp.start(t) }) {
+                if (MoveToApp.enabled) button(cls = "setting accent-action", action = { MoveToApp.start(t) }) {
                     add("span", null, L("ct.web.move.button")) { style("color", accent) }
                 }
             }

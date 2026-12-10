@@ -24,6 +24,16 @@ object MoveToApp {
      */
     const val ENABLED = false
 
+    /** Testers: `?move=1` once turns it on in that browser (`?move=0` off), ahead of everyone. */
+    private const val TEST_KEY = "ct_web_move_test"
+
+    val enabled: Boolean get() = ENABLED || App.store.getBoolean(TEST_KEY)
+
+    fun readTestSwitch() {
+        val flag = Regex("[?&]move=([01])").find(window.location.search)?.groupValues?.get(1) ?: return
+        App.store.putBoolean(TEST_KEY, flag == "1")
+    }
+
     private val scope = MainScope()
 
     private val isPhone: Boolean
@@ -31,7 +41,7 @@ object MoveToApp {
 
     /** The button, where the app is offered. */
     fun HTMLElement.moveButton(t: GameTracker, cls: String = "pill move-button") {
-        if (!ENABLED) return
+        if (!enabled) return
         button(cls = cls, action = { start(t) }) {
             icon(Icon.northEast, "icon tiny")
             add("span", null, L("ct.web.move.button"))

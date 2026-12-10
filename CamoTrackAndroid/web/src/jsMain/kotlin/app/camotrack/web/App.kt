@@ -100,6 +100,7 @@ object App {
 
     fun start() {
         scope.launch {
+            MoveToApp.readTestSwitch()
             Strings.load(store.getString(Strings.KEY))
             LocalizedText.preferredLanguages = { listOf(Strings.language) }
             document.documentElement?.setAttribute("lang", Strings.language)
