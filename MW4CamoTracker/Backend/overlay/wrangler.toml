@@ -20,9 +20,9 @@ routes = [
 
 [vars]
 PUBLIC_ORIGIN = "https://camo-track.app"
-# The Android app's signing keys (Play app signing, then the upload key), for
+# The Android app's signing key (Play app signing: every Play install), for
 # assetlinks.json: Play Console > Test and release > App integrity
-ANDROID_CERT_SHA256 = ""
+ANDROID_CERT_SHA256 = "51:12:EF:DA:A0:1C:87:91:A0:F9:2A:53:0F:B8:05:56:DA:79:10:98:79:92:9C:05:06:96:4B:1C:FC:94:4D:D9"
 
 [[d1_databases]]
 binding = "DB"
