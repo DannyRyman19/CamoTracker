@@ -93,7 +93,11 @@ object Nudge {
     fun HTMLElement.appBar() {
         val hiddenUntil = store.getString(BAR_HIDDEN_UNTIL)?.toDoubleOrNull() ?: 0.0
         if (Date.now() < hiddenUntil) return
-        val ios = js("/iPhone|iPad|iPod/.test(navigator.userAgent)") as Boolean
+        // iPadOS Safari calls itself a Mac; a touch screen gives it away
+        val ios = js("/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)") as Boolean
+        // Safari itself shows Apple's App Store banner (index.html's apple-itunes-app); other iOS browsers and in-app views don't
+        val safari = ios && js("/Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|DuckDuckGo|Instagram|FBAN|FBAV|Twitter|Snapchat|TikTok|musical_ly|Line\\//.test(navigator.userAgent)") as Boolean
+        if (safari) return
         add("div", "app-bar") {
             img("/apple-touch-icon.png", "app-bar-icon", "")
             add("div", "app-bar-text") {
