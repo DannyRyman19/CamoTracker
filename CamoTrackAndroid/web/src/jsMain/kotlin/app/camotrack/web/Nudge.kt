@@ -77,6 +77,7 @@ object Nudge {
                     }
                     add("a", "pill", L("ct.web.app.android")) { setAttribute("href", "/android") }
                 }
+                StreamOverlay.tracker?.let { t -> with(MoveToApp) { moveButton(t, "nudge-move") } }
                 button(cls = "nudge-later", text = L("ct.web.nudge.later"), action = { close() })
             }
         }

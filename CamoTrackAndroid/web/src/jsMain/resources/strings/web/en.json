@@ -22,6 +22,12 @@
     "ct.web.nudge.point.alerts": "An alert when new weapons and camos drop",
     "ct.web.only.title": "%s is in the app",
     "ct.web.only.body": "Camo Track is free on iPhone, iPad and Android. Get it to see this, with widgets and new-camo alerts.",
-    "ct.web.only.stats": "Your stats are in the app"
+    "ct.web.only.stats": "Your stats are in the app",
+    "ct.web.move.button": "Move my progress to the app",
+    "ct.web.move.no_app.title": "Get Camo Track first",
+    "ct.web.move.no_app.body": "The app didn't open. Install it, then come back and tap Move again: your progress here waits.",
+    "ct.web.move.qr.title": "Scan with your phone",
+    "ct.web.move.qr.body": "Point your phone's camera at this, then tap Open in Camo Track. It works for a day.",
+    "ct.web.move.failed": "Couldn't make the link. Check your connection and try again."
   }
 }

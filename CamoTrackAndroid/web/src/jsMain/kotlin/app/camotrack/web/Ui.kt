@@ -429,6 +429,7 @@ fun HTMLElement.appStrip() = add("aside", "app-strip") {
         }
         add("a", "pill", L("ct.web.app.android")) { setAttribute("href", "/android") }
     }
+    StreamOverlay.tracker?.let { t -> with(MoveToApp) { moveButton(t) } }
 }
 
 // MARK: App-only parts

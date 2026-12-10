@@ -12,9 +12,15 @@ kotlin {
     }
     js {
         browser()
+        // The transfer packing is tested under Node (CompressionStream, as in browsers)
+        nodejs()
         binaries.library()
     }
     sourceSets {
+        jsTest.dependencies {
+            implementation(kotlin("test"))
+            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
+        }
         commonMain.dependencies {
             api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
             api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")

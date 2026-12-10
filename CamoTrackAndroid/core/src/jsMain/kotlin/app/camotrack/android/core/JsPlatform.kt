@@ -58,6 +58,7 @@ suspend fun ProgressTransfer.pack(json: String): String {
     val bytes = org.khronos.webgl.Uint8Array(buffer)
     val binary = StringBuilder()
     for (i in 0 until bytes.length) binary.append(bytes.asDynamic()[i].unsafeCast<Int>().toChar())
-    val base64 = window.asDynamic().btoa(binary.toString()) as String
+    val text = binary.toString()
+    val base64 = js("btoa(text)") as String
     return base64.replace('+', '-').replace('/', '_').trimEnd('=')
 }
