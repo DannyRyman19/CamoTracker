@@ -10,6 +10,12 @@ import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import app.camotrack.android.core.TabLayout
+import app.camotrack.android.services.Premium
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,34 +49,29 @@ fun MasteryScreen() {
     val hasMastery = t.game.hasAccountMastery
     val capstone = t.game.capstone
     val gameAccent = hexColor(t.game.theme?.accent) ?: CamoGold
+    val hasGameCamos = !hasMastery && (capstone != null || t.prestigeCamos.any { it.weaponsNeeded != null })
+    val crown = androidx.compose.ui.graphics.vector.rememberVectorPainter(Icons.Filled.WorkspacePremium)
+    var editingLayout by remember { mutableStateOf(false) }
+    val layout = tabLayout(TabLayout.Tab.MASTERY)
+    // The sections in their default order (Black Ops' Game camos, each mode
+    // with the one picked first, Global Mastery), named for the editor
+    val layoutItems = buildList {
+        if (hasGameCamos) add(LayoutItem("game", L("ct.ui.stats.game_camos"), crown))
+        for (mode in modes) add(LayoutItem("mode.$mode", modeName(mode), modeIcon(mode)))
+        if (hasMastery && capstone != null) add(LayoutItem("global", L("ct.mastery.global"), crown))
+    }
+    val shown = layout.visible(layoutItems.map { it.id }, Premium.isPremium)
     Column(Modifier.fillMaxSize().appBackground(modeAccent(modes.first()))) {
-        TopBar(L("mw4.ui.section.mastery"), onBack = null)
+        TopBar(L("mw4.ui.section.mastery"), onBack = null) { LayoutButton { editingLayout = true } }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = readableInset(), end = readableInset(), bottom = 24.dp)) {
-            if (!hasMastery && (capstone != null || t.prestigeCamos.any { it.weaponsNeeded != null })) {
-                item(key = "game-camos") {
+            for (id in shown) when {
+                id == "game" -> item(key = "game-camos") {
                     // Not sparkles: across the app those mean Premium
-                    SectionHeading(L("ct.ui.stats.game_camos"), androidx.compose.ui.graphics.vector.rememberVectorPainter(Icons.Filled.WorkspacePremium), gameAccent)
+                    SectionHeading(L("ct.ui.stats.game_camos"), crown, gameAccent)
                     SectionCard { GameCamoRows(t) }
                 }
-            }
-            for (mode in modes) {
-                item(key = "mode-$mode") {
-                    SectionHeading(modeName(mode), modeIcon(mode), modeTextAccent(mode))
-                    SectionCard {
-                        if (hasMastery) {
-                            for (tier in 1..3) {
-                                if (tier > 1) RowRule()
-                                MasteryTierRow(t, mode, tier)
-                            }
-                        } else {
-                            TrackCamoRows(t, mode)
-                        }
-                    }
-                }
-            }
-            if (hasMastery && capstone != null) {
-                item(key = "global") {
-                    SectionHeading(L("ct.mastery.global"), androidx.compose.ui.graphics.vector.rememberVectorPainter(Icons.Filled.WorkspacePremium), gameAccent)
+                id == "global" && capstone != null -> item(key = "global") {
+                    SectionHeading(L("ct.mastery.global"), crown, gameAccent)
                     SectionCard {
                         val progress = t.globalMasteryProgress
                         val colors = colorsOf(HexColor.parseAll(capstone.colors))
@@ -84,8 +85,24 @@ fun MasteryScreen() {
                         PrestigeGameCamoRows(t, first = false)
                     }
                 }
+                id.startsWith("mode.") -> { val mode = id.removePrefix("mode."); item(key = "mode-$mode") {
+                    SectionHeading(modeName(mode), modeIcon(mode), modeTextAccent(mode))
+                    SectionCard {
+                        if (hasMastery) {
+                            for (tier in 1..3) {
+                                if (tier > 1) RowRule()
+                                MasteryTierRow(t, mode, tier)
+                            }
+                        } else {
+                            TrackCamoRows(t, mode)
+                        }
+                    }
+                } }
             }
         }
+    }
+    if (editingLayout) {
+        TabLayoutSheet(TabLayout.Tab.MASTERY, layoutItems, modeAccent(modes.first())) { editingLayout = false }
     }
 }
 

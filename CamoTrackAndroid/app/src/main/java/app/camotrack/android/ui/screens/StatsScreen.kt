@@ -33,8 +33,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.filled.PieChart
+import app.camotrack.android.AppState
 import app.camotrack.android.core.GameTracker
 import app.camotrack.android.core.HexColor
+import app.camotrack.android.core.TabLayout
+import app.camotrack.android.services.Premium
 import app.camotrack.android.i18n.L
 import app.camotrack.android.ui.*
 import app.camotrack.android.ui.share.ShareRequest
@@ -53,33 +57,67 @@ fun StatsScreen() {
     val hasMastery = t.game.hasAccountMastery
     // Something on the card besides 0%: a brand-new player has nothing to share yet
     val hasProgress = modes.any { t.trueCompletionFraction(it) >= 0.01 }
+    // Global Mastery (MW4) or Black Ops' Game camos: camos earned across the game
+    val hasGlobal = hasMastery && t.game.capstone != null
+    val hasGameCamos = t.gameCamoProgress.isNotEmpty() || hasGlobal
+    var editingLayout by remember { mutableStateOf(false) }
+    val layout = tabLayout(TabLayout.Tab.STATS)
+    // The tab's sections in their default order, named for the editor (the iPhone's ids)
+    val crown = androidx.compose.ui.graphics.vector.rememberVectorPainter(Icons.Filled.WorkspacePremium)
+    val layoutItems = buildList {
+        add(LayoutItem("overall", L("mw4.ui.stats.overall"), androidx.compose.ui.graphics.vector.rememberVectorPainter(Icons.Filled.PieChart)))
+        add(LayoutItem("weapons", L("mw4.ui.section.weapons"), app.camotrack.android.ui.Glyphs.painter(app.camotrack.android.ui.Glyphs.tabWeapons, Icons.Filled.GpsFixed)))
+        if (hasMastery) for (mode in modes) add(LayoutItem("mastery.$mode", "${modeName(mode)} ${L("mw4.ui.section.mastery")}", modeIcon(mode)))
+        if (hasGameCamos) add(LayoutItem("global", L(if (hasGlobal) "ct.mastery.global" else "ct.ui.stats.game_camos"), crown))
+    }
+    val shown = layout.visible(layoutItems.map { it.id }, Premium.isPremium)
     Column(Modifier.fillMaxSize().appBackground(ModeColors.multiplayer)) {
         TopBar(L("mw4.ui.tab.stats"), onBack = null) {
+            LayoutButton { editingLayout = true }
             if (hasProgress) IconButton(onClick = { Sharing.open(ShareRequest.Progress) }) {
                 Icon(Icons.Filled.Share, L("mw4.ui.share.title"), tint = MaterialTheme.colorScheme.primary)
             }
         }
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val wide = maxWidth >= 600.dp
+            // One weapons card where camos count in every mode (MW4), else one per mode
+            val weaponModes = if (t.game.sharedCamos == true) modes.take(1) else modes
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                item(key = "hero") { OverallStatsHero(t) }
-                // One weapons card where camos count in every mode (MW4), else one per mode
-                val weaponModes = if (t.game.sharedCamos == true) modes.take(1) else modes
-                for (mode in weaponModes) item(key = "w-$mode") { ModeStatsCard(t, mode, weapons = true) }
-                if (hasMastery) {
-                    if (wide) item(key = "mastery-row") {
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            for (mode in modes) Box(Modifier.weight(1f)) { ModeStatsCard(t, mode, weapons = false) }
+                if (!wide) {
+                    // The phone: one column, in the player's order
+                    for (id in shown) when {
+                        id == "overall" -> item(key = "hero") { OverallStatsHero(t) }
+                        id == "weapons" -> for (mode in weaponModes) item(key = "w-$mode") { ModeStatsCard(t, mode, weapons = true) }
+                        id == "global" -> {
+                            if (t.gameCamoProgress.isNotEmpty()) item(key = "game-camos") { GameCamosStatsCard(t) }
+                            if (hasGlobal) item(key = "global") { GlobalMasteryStatsCard(t) }
                         }
-                    } else {
-                        for (mode in modes) item(key = "m-$mode") { ModeStatsCard(t, mode, weapons = false) }
+                        id.startsWith("mastery.") -> {
+                            val mode = id.removePrefix("mastery.")
+                            item(key = "m-$mode") { ModeStatsCard(t, mode, weapons = false) }
+                        }
+                    }
+                } else {
+                    // Wider: the cards in their places, each mode's Mastery side by side, less any hidden
+                    if ("overall" in shown) item(key = "hero") { OverallStatsHero(t) }
+                    if ("weapons" in shown) for (mode in weaponModes) item(key = "w-$mode") { ModeStatsCard(t, mode, weapons = true) }
+                    val masteryModes = modes.filter { "mastery.$it" in shown }
+                    if (hasMastery && masteryModes.isNotEmpty()) item(key = "mastery-row") {
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            for (mode in masteryModes) Box(Modifier.weight(1f)) { ModeStatsCard(t, mode, weapons = false) }
+                        }
+                    }
+                    if ("global" in shown) {
+                        if (t.gameCamoProgress.isNotEmpty()) item(key = "game-camos") { GameCamosStatsCard(t) }
+                        if (hasGlobal) item(key = "global") { GlobalMasteryStatsCard(t) }
                     }
                 }
-                if (t.gameCamoProgress.isNotEmpty()) item(key = "game-camos") { GameCamosStatsCard(t) }
-                if (hasMastery && t.game.capstone != null) item(key = "global") { GlobalMasteryStatsCard(t) }
                 item(key = "support") { SupportRow() }
             }
         }
+    }
+    if (editingLayout) {
+        TabLayoutSheet(TabLayout.Tab.STATS, layoutItems, modeAccent(modes.firstOrNull() ?: AppState.mode)) { editingLayout = false }
     }
 }
 

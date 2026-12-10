@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Podcasts
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material.icons.outlined.Notifications
@@ -78,6 +79,7 @@ private fun icon(symbol: String): ImageVector = when (symbol) {
     "hand" -> Icons.Filled.TouchApp
     "games" -> Icons.Filled.SportsEsports
     "filters" -> Icons.Filled.FilterList
+    "layout" -> Icons.Filled.Tune
     else -> Icons.Filled.AutoAwesome
 }
 
