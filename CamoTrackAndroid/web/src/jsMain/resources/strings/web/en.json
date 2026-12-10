@@ -7,6 +7,10 @@
     "ct.web.load_failed": "Couldn't load this game's camos. Check your connection and try again.",
     "ct.web.retry": "Try again",
     "ct.web.saved_here": "Your progress is saved in this browser. It doesn't sync with the app yet.",
-    "ct.web.search": "Search weapons"
+    "ct.web.search": "Search weapons",
+    "ct.web.app.title": "Camo Track is better in the app",
+    "ct.web.app.body": "Progress here stays in this browser. The app keeps it on your phone, syncs it, and adds widgets and Premium.",
+    "ct.web.app.android": "Android test",
+    "ct.web.language.browser": "Same as browser"
   }
 }
