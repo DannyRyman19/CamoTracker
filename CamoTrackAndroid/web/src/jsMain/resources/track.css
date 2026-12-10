@@ -480,3 +480,22 @@ a.card:hover { filter: brightness(1.08); }
 .nudge-later { color: var(--muted); font-size: 14px; padding: 8px 16px; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+
+/* App-only parts: the figures blurred under a card */
+.app-only { position: relative; border-radius: 12px; overflow: hidden; min-height: 260px; }
+.app-only.compact { min-height: 200px; }
+.app-only-content { filter: blur(7px) saturate(0.8); opacity: 0.5; pointer-events: none; user-select: none; max-height: 640px; overflow: hidden; }
+.app-only.compact .app-only-content { max-height: 360px; }
+.app-only-card {
+  position: absolute; left: 50%; top: 24px; transform: translateX(-50%); width: min(360px, calc(100% - 24px));
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+  padding: 18px 16px; border-radius: 14px; background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--edge); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+.app-only-lock { width: 22px; height: 22px; color: var(--accent); display: inline-flex; }
+.app-only-lock svg { width: 100%; height: 100%; fill: currentColor; }
+.app-only-title { font-family: var(--display); font-weight: 700; font-size: calc(18px * var(--display-scale)); }
+.app-only-body { font-size: 13px; color: var(--muted); }
+.app-only-links { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; justify-content: center; }
+.app-only-links .badge-img { height: 36px; }
+.mastery-side .app-only { min-height: 420px; }

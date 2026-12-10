@@ -93,7 +93,9 @@ class WeaponView(private val t: GameTracker, private val mode: String, private v
                     for (step in 0 until t.stepCount(mode)) completionistRow(step)
                     if (t.finalEnabled(mode)) finalRow()
                 }
-                Part.MASTERY -> add("div", "list spaced") { for (tier in 1..3) masteryRow(t, mode, weapon, tier) }
+                Part.MASTERY -> appOnly(L("mw4.ui.section.mastery"), compact = true) {
+                    add("div", "list spaced") { for (tier in 1..3) masteryRow(t, mode, weapon, tier) }
+                }
             }
         }
     }

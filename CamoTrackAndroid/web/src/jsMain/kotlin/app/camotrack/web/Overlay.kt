@@ -294,8 +294,14 @@ class OverlayView(private val t: GameTracker, private val mode: String) {
         return el("div", "page") {
             pushedBar(Route.tab(t.game.id, mode, Route.Page.SETTINGS), L("ct.overlay.title"))
             add("main", "content narrow") {
-                group(null, L("ct.overlay.footer")) {
-                    preview()
+                group(null, L("ct.overlay.footer")) { preview() }
+                appOnly(L("ct.overlay.title")) { settings() }
+            }
+        }
+    }
+
+    private fun HTMLElement.settings() {
+                run {
                     toggle(L("ct.overlay.on"), o.isOn) { if (it) o.turnOn() else o.turnOff(); App.render() }
                 }
                 group(L("ct.overlay.shows"), null) {
@@ -357,8 +363,6 @@ class OverlayView(private val t: GameTracker, private val mode: String) {
                         }
                     }
                 }
-            }
-        }
     }
 
     /** The overlay page at its Browser source size, scaled to fit, over a stand-in for gameplay. */

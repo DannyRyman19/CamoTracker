@@ -23,7 +23,7 @@ class MasteryView(private val t: GameTracker, private val mode: String) {
         tabTitle(L("mw4.ui.section.mastery"))
         add("div", "bar-actions") { settingsButton(t, mode) }
     }) {
-        add("div", "narrow-column") { content() }
+        add("div", "narrow-column") { appOnly(L("mw4.ui.section.mastery")) { content() } }
     }
 
     /** The tab's sections: in its own tab, or beside the weapons on a wide screen (as on iPad). */
@@ -172,13 +172,13 @@ class StatsView(private val t: GameTracker, private val mode: String) {
         val hasMastery = t.game.hasAccountMastery
         val hasGlobal = hasMastery && t.game.capstone != null
         val weaponModes = if (t.game.sharedCamos == true) modes.take(1) else modes
-        add("div", "stats") {
+        appOnly(L("mw4.ui.tab.stats"), title = L("ct.web.only.stats")) { add("div", "stats") {
             overall()
             for (m in weaponModes) modeCard(m, weapons = true)
             if (hasMastery) add("div", "stats-row") { for (m in modes) modeCard(m, weapons = false) }
             if (t.gameCamoProgress.isNotEmpty()) gameCamosCard()
             if (hasGlobal) globalCard()
-        }
+        } }
     }
 
     private fun HTMLElement.overall() = card("overall") {
@@ -352,9 +352,17 @@ class ObjectivesView(private val t: GameTracker, private val mode: String) {
     private val accent = css(t.modeAccent(mode))
     private val textAccent = css(t.modeTextAccent(mode))
 
-    fun list(categoryId: Int): HTMLElement {
+    fun list(categoryId: Int): HTMLElement = el("div", "page") {
         val category = t.modes[mode]?.objectives?.firstOrNull { it.categoryId == categoryId }
-            ?: return HomeView(t, mode).render()
+        pushedBar(Route.home(t.game.id, mode), category?.name?.resolved() ?: L("mw4.ui.section.objectives"))
+        add("main", "content narrow") {
+            appOnly(L("mw4.ui.section.objectives")) { if (category != null) appendChild(fullList(categoryId)) }
+        }
+    }
+
+    private fun fullList(categoryId: Int): HTMLElement {
+        val category = t.modes[mode]?.objectives?.firstOrNull { it.categoryId == categoryId }
+            ?: return el("div")
         val store = App.store
         val sortOptions = listOf(ProgressSort.NATURAL, ProgressSort.ALPHABETICAL, ProgressSort.PROGRESS_DESC, ProgressSort.PROGRESS_ASC)
         val sort = ProgressSort.from(store.getString("mw4_item_sort")).takeIf { it in sortOptions } ?: ProgressSort.NATURAL
@@ -420,7 +428,10 @@ class ObjectivesView(private val t: GameTracker, private val mode: String) {
         }
     }
 
-    fun item(categoryId: Int, itemId: Int): HTMLElement {
+    fun item(categoryId: Int, itemId: Int): HTMLElement = list(categoryId)
+
+    @Suppress("unused")
+    private fun fullItem(categoryId: Int, itemId: Int): HTMLElement {
         val category = t.modes[mode]?.objectives?.firstOrNull { it.categoryId == categoryId }
         val item = category?.items?.firstOrNull { it.itemId == itemId } ?: return HomeView(t, mode).render()
         val rows = item.children.ifEmpty { listOf(item) }

@@ -209,7 +209,7 @@ class HomeView(private val t: GameTracker, private val mode: String) {
             add("aside", "mastery-side") {
                 setAttribute("aria-label", L("mw4.ui.section.mastery"))
                 add("h2", "side-title", L("mw4.ui.section.mastery"))
-                with(MasteryView(t, mode)) { content() }
+                appOnly(L("mw4.ui.section.mastery"), compact = true) { with(MasteryView(t, mode)) { content() } }
             }
         }
     }
@@ -245,7 +245,9 @@ class HomeView(private val t: GameTracker, private val mode: String) {
         if (live.isEmpty()) return
         listHeading(L("mw4.ui.section.live"))
         val objectives = t.modes[mode]?.objectives.orEmpty()
-        add("div", "grid") { live.forEach { liveRow(it, objectives.firstOrNull { c -> c.categoryId == it.categoryId }) } }
+        appOnly(L("mw4.ui.section.objectives"), compact = true) {
+            add("div", "grid") { live.forEach { liveRow(it, objectives.firstOrNull { c -> c.categoryId == it.categoryId }) } }
+        }
     }
 
     private fun HTMLElement.liveRow(entry: LiveObjective, category: ObjectiveCategory?) {
@@ -346,7 +348,7 @@ class HomeView(private val t: GameTracker, private val mode: String) {
         val objectives = t.modes[mode]?.objectives.orEmpty()
         if (objectives.isEmpty()) return
         listHeading(L("mw4.ui.section.objectives"))
-        add("div", "grid") {
+        appOnly(L("mw4.ui.section.objectives"), compact = true) { add("div", "grid") {
             for (category in objectives) {
                 val fraction = t.objectiveProgressFraction(category, mode)
                 val complete = fraction >= 1 && category.items.isNotEmpty()
@@ -357,7 +359,7 @@ class HomeView(private val t: GameTracker, private val mode: String) {
                     add("span", "card-title", category.name.resolved())
                     progressBar(fraction, accent)
                 }
-            }
+            } }
         }
     }
 }

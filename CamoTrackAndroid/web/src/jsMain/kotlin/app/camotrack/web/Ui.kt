@@ -430,3 +430,30 @@ fun HTMLElement.appStrip() = add("aside", "app-strip") {
         add("a", "pill", L("ct.web.app.android")) { setAttribute("href", "/android") }
     }
 }
+
+// MARK: App-only parts
+
+/**
+ * A part the web only previews: the real figures, blurred and out of reach,
+ * under a card that sends to the apps. The web is the way in; Stats,
+ * Mastery, events and the overlay live in the apps.
+ */
+fun HTMLElement.appOnly(what: String, compact: Boolean = false, title: String = L("ct.web.only.title", what), content: HTMLElement.() -> Unit) = add("div", if (compact) "app-only compact" else "app-only") {
+    add("div", "app-only-content") {
+        setAttribute("aria-hidden", "true")
+        setAttribute("inert", "")
+        content()
+    }
+    add("div", "app-only-card") {
+        add("span", "app-only-lock") { innerHTML = Icon.lock }
+        add("strong", "app-only-title", title)
+        if (!compact) add("span", "app-only-body", L("ct.web.only.body"))
+        add("div", "app-only-links") {
+            add("a", "app-badge") {
+                setAttribute("href", "https://apps.apple.com/app/id6775247927")
+                img("/img/app-store-badge.svg", "badge-img", "Download on the App Store")
+            }
+            add("a", "pill", L("ct.web.app.android")) { setAttribute("href", "/android") }
+        }
+    }
+}
