@@ -1,0 +1,12 @@
+{
+  "strings": {
+    "ct.ui.games": "Games",
+    "ct.ui.switch_game": "Switch game",
+    "mw4.ui.back": "Back",
+    "ct.web.loading": "Loading %s camos…",
+    "ct.web.load_failed": "Couldn't load this game's camos. Check your connection and try again.",
+    "ct.web.retry": "Try again",
+    "ct.web.saved_here": "Your progress is saved in this browser. It doesn't sync with the app yet.",
+    "ct.web.search": "Search weapons"
+  }
+}
