@@ -137,14 +137,23 @@ def main(src, out_dir):
                 camos = []
                 groups = [("MilitaryCamos", "military"), ("UniqueCamos", "special")]
                 for grp, group in groups:
+                    # Military camos are one running count in steps (5, 5, 10
+                    # headshots: earned at 5, 10, 20), so they share a counter
+                    # and each needs the running total; Specials are their own
+                    counter, running = len(camos), 0
                     for i, c in enumerate(w.get(grp, [])):
-                        amount = int(c["AmountRequired"] or 1)
+                        step = int(c["AmountRequired"] or 1)
+                        running += step
+                        amount = running if group == "military" else step
                         path = [ci, "Weapons", wi, grp, i]
                         desc = texts(files, path, "CategoryRequirement", amount, name)
-                        camos.append({"itemId": len(camos), "name": texts(files, path, "CamoName") or {"en": c["CamoName"]},
-                                      "tier": len(camos) + 1, "unlockLevel": None,
-                                      "requirement": {"amount": amount, "unit": unit_of(desc["en"]), "description": desc},
-                                      "children": [], "imageURL": c["CamoURL"], "group": group})
+                        camo = {"itemId": len(camos), "name": texts(files, path, "CamoName") or {"en": c["CamoName"]},
+                                "tier": len(camos) + 1, "unlockLevel": None,
+                                "requirement": {"amount": amount, "unit": unit_of(desc["en"]), "description": desc},
+                                "children": [], "imageURL": c["CamoURL"], "group": group}
+                        if group == "military":
+                            camo["counter"] = counter
+                        camos.append(camo)
                 # The elimination badges: one count, earned at 100, 250 and 500
                 badges = [c for c in w["MasteryCamos"] if c["CamoName"].startswith("Badge") or c["CamoName"] == "Mastery"]
                 counter, total = len(camos), 0

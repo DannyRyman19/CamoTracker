@@ -1513,3 +1513,55 @@ private struct ProgressStore: Codable {
     var amounts: [String: Int]
     var completed: [String]
 }
+
+/// Progress brought in from elsewhere (an old tracker's export), already in
+/// the save's own keys. Merging only ever raises what's saved: a count goes
+/// to the higher of the two, a tick is added, never taken away.
+struct ImportedProgress {
+    var levels: [Int: Int] = [:]
+    var amounts: [String: Int] = [:]
+    var completed: Set<String> = []
+
+    var isEmpty: Bool { levels.isEmpty && amounts.isEmpty && completed.isEmpty }
+
+    /// The save's keys. The old games share no mode's track, so the mode
+    /// is the track.
+    static func camoKey(_ mode: String, _ weaponId: Int, _ camoId: Int) -> String { "camo|\(mode)|\(weaponId)|\(camoId)" }
+    static func completionistKey(_ mode: String, _ weaponId: Int, _ step: Int) -> String { "comp|\(mode)|\(weaponId)|\(step)" }
+
+    mutating func raise(_ key: String, to amount: Int) {
+        guard amount > 0 else { return }
+        amounts[key] = max(amounts[key] ?? 0, amount)
+    }
+
+    mutating func raiseLevel(_ weaponId: Int, to level: Int) {
+        guard level > 1 else { return }
+        levels[weaponId] = max(levels[weaponId] ?? 0, level)
+    }
+}
+
+extension TrackerViewModel {
+    /// Into the game on screen: saved and synced like any other change.
+    func merge(_ imported: ImportedProgress) {
+        guard !imported.isEmpty else { return }
+        for (id, level) in imported.levels { weaponLevels[id] = max(weaponLevels[id] ?? 0, level) }
+        for (key, amount) in imported.amounts { amounts[key] = max(amounts[key] ?? 0, amount) }
+        completed.formUnion(imported.completed)
+        saveProgress()
+        objectWillChange.send()
+    }
+
+    /// Into another game's save, without loading that game: a tracker's init
+    /// sets the shared per-game rules, which belong to the game on screen.
+    /// iCloud picks it up the next time that game is opened.
+    static func merge(_ imported: ImportedProgress, intoSavedGame game: Game, defaults: UserDefaults = .standard) {
+        guard !imported.isEmpty else { return }
+        let key = "ct_progress_\(game.id)"
+        var store = defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(ProgressStore.self, from: $0) }
+            ?? ProgressStore(weaponLevels: [:], weaponPrestige: [:], amounts: [:], completed: [])
+        for (id, level) in imported.levels { store.weaponLevels[id] = max(store.weaponLevels[id] ?? 0, level) }
+        for (k, amount) in imported.amounts { store.amounts[k] = max(store.amounts[k] ?? 0, amount) }
+        store.completed = Array(Set(store.completed).union(imported.completed))
+        if let data = try? JSONEncoder().encode(store) { defaults.set(data, forKey: key) }
+    }
+}

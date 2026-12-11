@@ -109,10 +109,16 @@ def main(src, out_dir):
         for wid, w in weapons:
             block = w[old]
             camos = []
+            # Military camos are one running count in steps (the text has the
+            # running total), so they share a counter
+            running = 0
             for i, c in enumerate(block["MilitaryCamos"]):
+                running += int(c["AmountRequired"] or 1)
+                req = requirement(c)
+                req["amount"] = running
                 camos.append({"itemId": i, "name": text(title(c["CamoName"])), "tier": i + 1, "unlockLevel": None,
-                              "requirement": requirement(c), "children": [], "imageURL": c["CamoImageURL"],
-                              "group": "military"})
+                              "requirement": req, "children": [], "imageURL": c["CamoImageURL"],
+                              "group": "military", "counter": 0})
             base = len(camos)
             for i, c in enumerate(block["SpecialCamos"]):
                 camos.append({"itemId": base + i, "name": text(title(c["CamoName"])), "tier": base + i + 1,
