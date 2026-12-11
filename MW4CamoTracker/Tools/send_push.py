@@ -61,7 +61,9 @@ def main():
         tried_purge = False
         for i in range(60):
             try:
-                with urllib.request.urlopen(f"{CDN}{rel}?t={int(time.time())}", timeout=30) as r:
+                # Cloudflare refuses Python-urllib's own user agent (Browser Integrity Check and the scraper rule)
+                live_req = urllib.request.Request(f"{CDN}{rel}?t={int(time.time())}", headers={"user-agent": "camo-track-publish"})
+                with urllib.request.urlopen(live_req, timeout=30) as r:
                     live = json.load(r).get("notification") or {}
             except Exception as e:
                 live = {}

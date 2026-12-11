@@ -154,7 +154,11 @@ def fetch_cdn(name):
     None) when it isn't published, or (None, reason) when it can't be read."""
     url = CDN + f"{OUT.relative_to(ROOT).as_posix()}/{name}.json"
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"Cache-Control": "no-cache"}), timeout=20) as response:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={
+            "Cache-Control": "no-cache",
+            # Cloudflare's "Block scrapers" rule refuses Python-urllib and other script clients on /Data/
+            "User-Agent": "CamoTrackTools/1.0",
+        }), timeout=20) as response:
             return json.loads(response.read().decode("utf-8")), None
     except urllib.error.HTTPError as error:
         if error.code == 404:
