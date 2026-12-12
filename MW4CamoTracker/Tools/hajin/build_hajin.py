@@ -479,6 +479,7 @@ guide = [
    ("The Citadel East Wing Office Key", "B3", "Uncommon. Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. Where its door is and where to get the key aren't known yet"),
    ("Air Base Armory Card - Single Use", "B5", "Legendary. Opens the Chang-san Air Base armory once. In Operation Iron Citadel, take the Air Base Access Card - Multi Use to the Server Room terminal in Admin Complex No. 2 to turn it into this card. Whether it turns up anywhere else isn't known yet"),
    ("Staff Emergency Exfil Keycard", "X01", "Epic. Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its printer recipe, for the X01 and FOB printers, is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab"),
+   ("Black Keycard", None, "Codmunity lists it as a drop from The Chemist at the Haneul Nuclear Reactor. What it opens and its rarity aren't known yet; it may be another name for The Chemist's Secure Armory key"),
    ("Boathouse Key", None, "A mission key in Operation Fallen Ember: Colossus drops it in the warhead fight, and it opens the boathouse garage door for the boat escape. Its rarity and sell value aren't known yet"),
    # dmzcodex.com/items (2026-12-04)
    ("Fire Station Storage Key", None, "Uncommon. Opens the Fire Station Storage room upstairs in a fire station: a brown single door by the stairs with the yellow-and-red striped wall. The key names the Cheongun Village, NuriGO and Imjin fire stations, and players have opened the first two. Look one floor up from the entrance: one was on the meeting-room table in Cheongun, another on a restroom sink in NuriGO. Players found Biomaterials and Synthetics in its yellow chemical cabinets"),
@@ -495,7 +496,7 @@ guide = [
    ("Gilded Maritime Relic", "$7,000", "Epic. Safes, supply crates and chemical storage"),
    ("Ceramic Pup of Loyalty", "$6,000", "Epic. Safes, supply crates and chemical storage"),
    ("Foreign Intelligence Targets", "$5,000", "Epic. Five are needed for MIA Recovery Discount III"),
-   ("Cipher Code Ledger", "$5,000", "Epic"), ("W.M.D Manifest", "$5,000", "Epic"),
+   ("Cipher Code Ledger", "$5,000", "Epic"), ("W.M.D Manifest", "$5,000", "Epic. Reported in the safe at Compound Alpha during the Signal Breaker Dynamic Op. Five are needed for MIA Recovery Discount III"),
    ("Parachute", "$5,000", "Legendary"),
    ("Animal Trial Records: R-4", "$3,000", "Rare. Modern computers, server racks and safes"),
    ("R-4 Bio-Compound", "$3,000", "Rare. Modern computers, server racks and crashed UAV hatches"),
@@ -577,7 +578,7 @@ _vd.fob_pictures(items)
 _vd.key_sources(items, markers, CODEX["keys"])
 
 cats = [{"id": c[0], "name": c[1], "symbol": c[2], "color": c[3], "visible": c[5], **({"blurb": CAT_BLURB[c[0]]} if c[0] in CAT_BLURB else {})} for c in CATS]
-data = {"version": "0.9.68", "updated": "2026-12-09",
+data = {"version": "0.9.70", "updated": "2026-12-12",
         "map": {"image": "hajin_map", "credit": "Map: Activision Hajin DMZ Tac Map"},
         "threatLevels": ["Low", "Medium", "High", "Critical", "Extreme"],
         "categories": cats, "markers": markers, "guide": guide, "items": items, "traitTrees": trees, "traits": traits}

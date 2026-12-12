@@ -1,6 +1,6 @@
 {
- "version": "0.9.68",
- "updated": "2026-12-09",
+ "version": "0.9.70",
+ "updated": "2026-12-12",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -6891,6 +6891,11 @@
      "item": "staff-emergency-exfil-keycard"
     },
     {
+     "title": "Black Keycard",
+     "subtitle": "Codmunity lists it as a drop from The Chemist at the Haneul Nuclear Reactor. What it opens and its rarity aren't known yet; it may be another name for The Chemist's Secure Armory key",
+     "item": "black-keycard"
+    },
+    {
      "title": "Boathouse Key",
      "subtitle": "A mission key in Operation Fallen Ember: Colossus drops it in the warhead fight, and it opens the boathouse garage door for the boat escape. Its rarity and sell value aren't known yet",
      "item": "boathouse-key"
@@ -6985,7 +6990,7 @@
     {
      "title": "W.M.D Manifest",
      "value": "$5,000",
-     "subtitle": "Epic",
+     "subtitle": "Epic. Reported in the safe at Compound Alpha during the Signal Breaker Dynamic Op. Five are needed for MIA Recovery Discount III",
      "image": "https://camo-track.app/Images/DMZ/wmd-manifest.png?v=1",
      "item": "wmd-manifest"
     },
@@ -10147,6 +10152,14 @@
    "effect": "Needs Uncommon Ingredient Printing",
    "found": "Hospitals and chemical lockers",
    "value": 200
+  },
+  {
+   "id": "black-keycard",
+   "name": "Black Keycard",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "note": "Codmunity lists it as a drop from The Chemist at the Haneul Nuclear Reactor. What it opens and its rarity aren't known yet; it may be another name for The Chemist's Secure Armory key",
+   "value": 100
   },
   {
    "id": "blackmarket-weapons-locker",
