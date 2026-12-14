@@ -255,8 +255,11 @@ object LockScreen {
             store.putString(shownKey(t.game.id), "${state.mode}|${state.weaponId}")
             finishedSeen = false
         }
-        val picture = state.weaponImage?.let { picture(it) }
-        post(state, t.game.id, picture)
+        // The gun whole on a square (the system crops the large icon square),
+        // the camo it's on riding the bar, the next one at the bar's end
+        val picture = state.weaponImage?.let { picture(it, if (state.isMastery) Shape.SWATCH else Shape.WEAPON) }
+        val swatches = state.challenges.take(2).map { c -> c.image?.let { picture(it, Shape.SWATCH) } }
+        post(state, t.game.id, picture, swatches.getOrNull(0), swatches.getOrNull(1))
     }
 
     fun end() {
@@ -268,18 +271,49 @@ object LockScreen {
         if (::app.isInitialized) app.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
     }
 
-    private suspend fun picture(url: String): Bitmap? {
-        pictures[url]?.let { return it }
-        val request = ImageRequest.Builder(app).data(url).allowHardware(false).size(256).build()
-        val bitmap = withContext(Dispatchers.IO) {
+    private enum class Shape { WEAPON, SWATCH }
+
+    /**
+     * A picture made for its place: a gun centred whole on a clear square
+     * (sharp, and nothing cut off when the system crops it square), or a
+     * camo swatch cut to a circle for the bar.
+     */
+    private suspend fun picture(url: String, shape: Shape): Bitmap? {
+        val key = "$shape|$url"
+        pictures[key]?.let { return it }
+        val side = if (shape == Shape.WEAPON) 512 else 128
+        val request = ImageRequest.Builder(app).data(url).allowHardware(false).size(side).build()
+        val source = withContext(Dispatchers.IO) {
             (app.imageLoader.execute(request) as? SuccessResult)?.drawable?.toBitmap()
         } ?: return null
-        if (pictures.size > 20) pictures.clear()
-        pictures[url] = bitmap
-        return bitmap
+        val out = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
+        val canvas = android.graphics.Canvas(out)
+        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG or android.graphics.Paint.FILTER_BITMAP_FLAG)
+        when (shape) {
+            Shape.WEAPON -> {
+                // A little margin all round, the gun scaled to fit
+                val room = side * 0.92f
+                val scale = minOf(room / source.width, room / source.height)
+                val w = source.width * scale
+                val h = source.height * scale
+                canvas.drawBitmap(source, null, android.graphics.RectF((side - w) / 2, (side - h) / 2, (side + w) / 2, (side + h) / 2), paint)
+            }
+            Shape.SWATCH -> {
+                // Fill the circle, cropping the swatch's middle
+                canvas.drawCircle(side / 2f, side / 2f, side / 2f, paint)
+                paint.xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.SRC_IN)
+                val scale = maxOf(side.toFloat() / source.width, side.toFloat() / source.height)
+                val w = source.width * scale
+                val h = source.height * scale
+                canvas.drawBitmap(source, null, android.graphics.RectF((side - w) / 2, (side - h) / 2, (side + w) / 2, (side + h) / 2), paint)
+            }
+        }
+        if (pictures.size > 40) pictures.clear()
+        pictures[key] = out
+        return out
     }
 
-    private fun post(state: State, game: String, picture: Bitmap?) {
+    private fun post(state: State, game: String, picture: Bitmap?, swatch: Bitmap?, nextSwatch: Bitmap?) {
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(app, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         val open = Intent(app, MainActivity::class.java).apply {
@@ -294,17 +328,17 @@ object LockScreen {
         val title = when {
             state.finished -> state.finishedLabel
             first == null -> L("widget.live.done")
-            else -> (if (first.locked) "🔒 " else "") + first.name + if (first.total > 1) "  ${first.done}/${first.total}" else ""
+            else -> (if (first.locked) "🔒 " else "") + first.name + if (first.total > 1) " ${first.done}/${first.total}" else ""
         }
         val line = when {
             state.finished -> if (state.nextName.isNotEmpty()) L("ct.lock.next_is", state.nextName) else ""
             else -> first?.detail ?: ""
         }
-        val rest = state.challenges.drop(1).map { it.line() }
-        val sub = listOfNotNull(
-            "${state.weaponName} ${state.camosDone}/${state.camosTotal}",
-            state.mastery?.let { "${it.name} ${it.done}/${it.total}" },
-        ).joinToString(" · ")
+        // The next ones, then the mode's Mastery when it goes beside the weapon
+        val rest = state.challenges.drop(1).map { it.line() } + listOfNotNull(state.mastery?.line())
+        // The header: short enough not to be cut off
+        val sub = if (state.isMastery) "${state.camosDone}/${state.camosTotal}"
+            else "${state.weaponName} · ${state.camosDone}/${state.camosTotal} ${L("mw4.ui.section.camos")}"
 
         val builder = Notification.Builder(app, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
@@ -326,9 +360,12 @@ object LockScreen {
         if (Build.VERSION.SDK_INT >= 36) {
             if (counting) builder.setShortCriticalText("${first!!.done}/${first.total}")
             if (counting) {
-                builder.setStyle(Notification.ProgressStyle()
+                val style = Notification.ProgressStyle()
                     .setProgressSegments(listOf(Notification.ProgressStyle.Segment(first!!.total).setColor(state.accent)))
-                    .setProgress(first.done))
+                    .setProgress(first.done)
+                swatch?.let { style.setProgressTrackerIcon(android.graphics.drawable.Icon.createWithBitmap(it)) }
+                nextSwatch?.let { style.setProgressEndIcon(android.graphics.drawable.Icon.createWithBitmap(it)) }
+                builder.setStyle(style)
             } else {
                 builder.setStyle(Notification.BigTextStyle().bigText((listOf(line) + rest).filter { it.isNotEmpty() }.joinToString("\n")))
             }
