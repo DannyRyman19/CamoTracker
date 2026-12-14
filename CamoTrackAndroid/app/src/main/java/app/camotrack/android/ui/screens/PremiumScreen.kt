@@ -352,13 +352,13 @@ private fun LockScreenShowcase() {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(18.dp).background(accent, CircleShape))
                     Spacer(Modifier.width(6.dp))
-                    Text("Camo Track · ${state.weaponName} ${state.camosDone}/${state.camosTotal}",
+                    Text("Camo Track · ${state.weaponName} · ${state.camosDone}/${state.camosTotal} ${L("mw4.ui.section.camos")}",
                          color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp, maxLines = 1)
                 }
                 // As the notification has it: the challenge and its count, then what to do
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text((first?.name ?: state.weaponName) + (first?.takeIf { it.total > 1 }?.let { "  ${it.done}/${it.total}" } ?: ""),
+                        Text((first?.name ?: state.weaponName) + (first?.takeIf { it.total > 1 }?.let { " ${it.done}/${it.total}" } ?: ""),
                              color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1)
                         first?.detail?.takeIf { it.isNotEmpty() }?.let {
                             Text(it, color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp, maxLines = 2,
@@ -372,8 +372,19 @@ private fun LockScreenShowcase() {
                     }
                 }
                 if (first != null && first.total > 1) {
-                    Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.15f))) {
-                        Box(Modifier.fillMaxWidth((first.done.toFloat() / first.total).coerceIn(0f, 1f)).fillMaxHeight().clip(CircleShape).background(accent))
+                    // As Android 16 draws it: the camo's swatch rides the bar, the next one waits at its end
+                    val fraction = (first.done.toFloat() / first.total).coerceIn(0f, 1f)
+                    val next = state.challenges.getOrNull(1)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        BoxWithConstraints(Modifier.weight(1f).height(26.dp)) {
+                            val swatch = 26.dp
+                            val travel = maxWidth - swatch
+                            Box(Modifier.align(Alignment.CenterStart).fillMaxWidth().height(4.dp).clip(CircleShape).background(accent.copy(alpha = 0.3f)))
+                            Box(Modifier.align(Alignment.CenterStart).width(travel * fraction + swatch / 2).height(4.dp).clip(CircleShape).background(accent))
+                            Swatch(first.image, accent, Modifier.offset(x = travel * fraction).size(swatch))
+                        }
+                        Spacer(Modifier.width(6.dp))
+                        Swatch(next?.image, accent.copy(alpha = 0.5f), Modifier.size(26.dp))
                     }
                 }
                 if (first != null && !first.locked) {
@@ -393,3 +404,11 @@ private val sampleLockState = app.camotrack.android.services.LockScreen.State(
     ),
     link = "",
 )
+
+/** A camo's swatch in a circle, or a plain dot of [fallback] without a picture. */
+@Composable
+private fun Swatch(url: String?, fallback: Color, modifier: Modifier) {
+    if (url == null) Box(modifier.clip(CircleShape).background(fallback))
+    else coil.compose.AsyncImage(model = url, contentDescription = null,
+        contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = modifier.clip(CircleShape).background(fallback))
+}
