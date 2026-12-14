@@ -121,8 +121,13 @@ object AppState {
         app.camotrack.android.services.Ads.noteLaunch(store)
         // Pins and the like follow Premium as soon as it changes
         // and sync starts (or stops) with it
-        Premium.onChange = { owned -> current?.isPremium = owned; revision++; GoogleSync.syncAll() }
+        Premium.onChange = { owned ->
+            current?.isPremium = owned; revision++; GoogleSync.syncAll()
+            // Premium bought, restored or lapsed: the lock screen goes up or comes down
+            app.camotrack.android.services.LockScreen.refresh(immediately = true)
+        }
         app.camotrack.android.ui.hajin.Hajin.start(context)
+        app.camotrack.android.services.LockScreen.start(context, store)
         open(GameRegistry.saved(games, store))
         // The tab picked in Customise (iOS StartTab); DMZ only where the game has Hajin
         tab = when (store.getString(START_TAB)) {
@@ -219,6 +224,8 @@ object AppState {
                 StreamOverlay.refresh()
                 // The widgets too, once changes settle (written only when the snapshot changed)
                 WidgetSync.refresh()
+                // And the lock screen, a moment after
+                app.camotrack.android.services.LockScreen.refresh()
             }
         }
         StreamOverlay.makePayload = {
@@ -243,6 +250,9 @@ object AppState {
         stacks.getValue(Tab.WEAPONS).clear()
         // The pinned weapon widget shows the start mode
         WidgetSync.refresh()
+        // The lock screen follows the last weapon opened into the new mode
+        app.camotrack.android.services.LockScreen.modeSwitched(mode, tracker.game.id)
+        app.camotrack.android.services.LockScreen.refresh(immediately = true)
     }
 
     fun push(route: Route, on: Tab = tab) { stacks.getValue(on).add(route) }

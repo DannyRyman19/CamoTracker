@@ -21,6 +21,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import app.camotrack.android.AppState
+import app.camotrack.android.core.ChallengeItem
+import app.camotrack.android.core.CompletionistGate
 import app.camotrack.android.core.GameTracker
 import app.camotrack.android.core.MasteryCamo
 import app.camotrack.android.core.ObjectiveScope
@@ -110,6 +112,36 @@ fun percentText(fraction: Double): String {
 fun levelGateText(t: GameTracker, level: Int, weaponId: Int, kind: String): String {
     val gate = t.levelGate(level, weaponId)
     return if (gate.countsUnlocks) L("mw4.ui.camo_unlocks_$kind", gate.value) else L("mw4.ui.camo_level_$kind", gate.value)
+}
+
+/** Why a camo is still locked, if the app says why (Specials waiting for the Military camos, or a level gate). */
+fun GameTracker.camoLockedReason(mode: String, weaponId: Int, camo: ChallengeItem): String? =
+    if (camo.group == "special" && specialsWaitForMilitary(mode) && !allMilitaryComplete(mode, weaponId)) L("mw4.ui.special_locked")
+    else camo.unlockLevel?.let { levelGateText(this, it, weaponId, "locked") }
+
+/**
+ * Why a Completionist camo is still locked on this weapon, as the weapon
+ * screen and the lock screen say it: this weapon's own step before first,
+ * then the class- or mode-wide gate.
+ */
+fun GameTracker.completionistLockedReason(mode: String, weaponId: Int, step: Int): String {
+    val track = completionist(mode)
+    val before = if (step == 0) null else track.steps[step - 1].name
+    val ownDone = if (step == 0) allCamosComplete(weaponId, mode) else isCompletionistComplete(mode, weaponId, step - 1)
+    if (!ownDone) return before?.let { L("mw4.ui.completionist.locked_previous", it) } ?: L("mw4.ui.completionist.locked_camos")
+    return when (completionistGate(mode, step)) {
+        CompletionistGate.WEAPON -> L("mw4.ui.locked")
+        CompletionistGate.CATEGORY -> category(weaponId)?.let { category ->
+            val p = completionistCategoryGateProgress(category, mode, step)
+            val className = category.name.resolved()
+            before?.let { L("mw4.ui.completionist.locked_class", it, p.total, className, p.done) }
+                ?: L("mw4.ui.completionist.locked_class_camos", className)
+        } ?: L("mw4.ui.locked")
+        CompletionistGate.MODE -> {
+            val p = completionistModeGateProgress(mode, step)
+            L("mw4.ui.completionist.locked_mode", before ?: "", p.total, p.done)
+        }
+    }
 }
 
 /** "12 Nov", or "12 Nov 2025" outside this year, in the reader's own order. */

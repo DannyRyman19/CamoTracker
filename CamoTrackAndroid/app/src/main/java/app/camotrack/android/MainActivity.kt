@@ -85,6 +85,8 @@ class MainActivity : ComponentActivity() {
         app.camotrack.android.services.Push.sync(this, AppState.store)
         // Another device's progress may have landed while the app was away
         app.camotrack.android.services.GoogleSync.syncAll()
+        // A finished weapon's card on the lock screen has been seen: move on
+        app.camotrack.android.services.LockScreen.appOpened()
     }
 
     /** A notification's (or any) mw4camo:// link. */

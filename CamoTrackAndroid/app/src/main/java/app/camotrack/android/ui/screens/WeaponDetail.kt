@@ -118,6 +118,10 @@ fun WeaponDetailScreen(startMode: String, weapon: WeaponEntry) {
     }
     // Finishing the last camo moves on to what it opens, even after Camos was picked by hand
     val allDone = t.allCamosComplete(id, mode)
+    // The lock screen can follow the last weapon opened
+    LaunchedEffect(weapon.weaponId, mode) {
+        app.camotrack.android.services.LockScreen.viewed(weapon.weaponId, mode, t.game.id)
+    }
     LaunchedEffect(allDone) { if (allDone && pickedPart == Part.Camos) pickedPart = null }
 
     @Composable
@@ -254,9 +258,7 @@ private fun ModeSwitch(mode: String, modes: List<String>, onPick: (String) -> Un
 private fun CamoChallengeRow(mode: String, weapon: WeaponEntry, camo: ChallengeItem) {
     val t = tracker()
     val id = weapon.weaponId
-    val lockedReason = if (camo.group == "special" && t.specialsWaitForMilitary(mode) && !t.allMilitaryComplete(mode, id)) {
-        L("mw4.ui.special_locked")
-    } else camo.unlockLevel?.let { levelGateText(t, it, id, "locked") }
+    val lockedReason = t.camoLockedReason(mode, id, camo)
     // "Earned at 17 weapon unlocks." under a level-earned Military camo
     val detail = t.militaryLevel(mode, id, camo)?.let { level ->
         when {
@@ -290,22 +292,7 @@ private fun CompletionistStepRow(mode: String, weapon: WeaponEntry, step: Int) {
         requirement = t.completionistRequirement(mode, id, step), children = emptyList(),
     )
     val before = if (step == 0) null else track.steps[step - 1].name
-    val ownDone = if (step == 0) t.allCamosComplete(id, mode) else t.isCompletionistComplete(mode, id, step - 1)
-    val lockedReason = if (!ownDone) {
-        before?.let { L("mw4.ui.completionist.locked_previous", it) } ?: L("mw4.ui.completionist.locked_camos")
-    } else when (t.completionistGate(mode, step)) {
-        CompletionistGate.WEAPON -> L("mw4.ui.locked")
-        CompletionistGate.CATEGORY -> t.category(id)?.let { category ->
-            val p = t.completionistCategoryGateProgress(category, mode, step)
-            val className = category.name.resolved()
-            before?.let { L("mw4.ui.completionist.locked_class", it, p.total, className, p.done) }
-                ?: L("mw4.ui.completionist.locked_class_camos", className)
-        } ?: L("mw4.ui.locked")
-        CompletionistGate.MODE -> {
-            val p = t.completionistModeGateProgress(mode, step)
-            L("mw4.ui.completionist.locked_mode", before ?: "", p.total, p.done)
-        }
-    }
+    val lockedReason = t.completionistLockedReason(mode, id, step)
     // A camo the game hands out by itself says what earns it, open or not
     val rule = automaticStepRule(t, mode, id, step, before)
     ChallengeRow(

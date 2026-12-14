@@ -128,6 +128,10 @@ fun CustomiseScreen() {
                 Group { GoogleSyncRow(locked, accent) }
             }
 
+            headedSection(premiumHeader(locked, accent, openPremium)) {
+                Group { LockScreenRows(locked, accent) }
+            }
+
             headedSection(premiumHeader(locked, accent, openPremium), footer = L("mw4.ui.customise.footer")) {
                 Group {
                     layout.order.forEachIndexed { index, homeSection ->
@@ -424,6 +428,69 @@ private fun GoogleSyncRow(locked: Boolean, accent: Color) {
     }
     if (problem != null) {
         Text(problem, style = sys(13f), color = Ink.muted, modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
+    }
+}
+
+/**
+ * Challenges on the lock screen (iOS LockScreenChallengesRows): on or off,
+ * then what it follows, the goal, what happens at the goal and where
+ * Mastery shows. Switching on asks for notifications where Android needs it.
+ */
+@Composable
+private fun LockScreenRows(locked: Boolean, accent: Color) {
+    val context = LocalContext.current
+    val live = app.camotrack.android.services.LockScreen
+    var allowed by remember { mutableStateOf(live.allowed) }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        allowed = live.allowed
+        if (granted) live.refresh(immediately = true)
+    }
+    // Back from Android's settings: look again
+    val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(owner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) allowed = live.allowed
+        }
+        owner.lifecycle.addObserver(observer)
+        onDispose { owner.lifecycle.removeObserver(observer) }
+    }
+    ToggleRow(L("ct.live.title"), checked = live.isOn && !locked, accent = accent, enabled = !locked) { on ->
+        live.switchOn(on)
+        if (on && android.os.Build.VERSION.SDK_INT >= 33 && !live.allowed) ask.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+    }
+    if (locked || !live.isOn) return
+    val t = AppState.tracker
+    RowDivider()
+    PickerRow(L("ct.live.follows"), accent, live.source.id,
+        app.camotrack.android.services.LockScreen.Source.entries
+            .filter { it != app.camotrack.android.services.LockScreen.Source.MASTERY || t.game.hasMastery != false }
+            .map { it.id to it.title },
+    ) { id -> app.camotrack.android.services.LockScreen.Source.entries.firstOrNull { it.id == id }?.let(live::pickSource) }
+    if (live.source != app.camotrack.android.services.LockScreen.Source.MASTERY) {
+        // A weapon's own camos, each Completionist camo but the last, or everything
+        val steps = t.completionistCamos(AppState.mode).map { it.name }
+        val goals = listOf(app.camotrack.android.services.LockScreen.CAMOS_GOAL.toString() to L("ct.live.goal.camos")) +
+            steps.dropLast(1).mapIndexed { index, name -> index.toString() to name } +
+            (app.camotrack.android.services.LockScreen.EVERYTHING_GOAL.toString() to L("ct.live.goal.everything"))
+        RowDivider()
+        PickerRow(L("ct.live.goal"), accent, live.goal.toString(), goals) { it.toIntOrNull()?.let(live::pickGoal) }
+        RowDivider()
+        PickerRow(L("ct.live.switch"), accent, live.switching.id,
+            app.camotrack.android.services.LockScreen.Switching.entries.map { it.id to it.title },
+        ) { id -> app.camotrack.android.services.LockScreen.Switching.entries.firstOrNull { it.id == id }?.let(live::pickSwitching) }
+        if (t.game.hasMastery != false) {
+            RowDivider()
+            PickerRow(L("ct.live.mastery"), accent, live.masteryPlace.id,
+                app.camotrack.android.services.LockScreen.MasteryPlace.entries.map { it.id to it.title },
+            ) { id -> app.camotrack.android.services.LockScreen.MasteryPlace.entries.firstOrNull { it.id == id }?.let(live::pickMastery) }
+        }
+    }
+    if (!allowed) {
+        Text(L("ct.live.not_allowed"), style = sys(13f), color = Ink.muted,
+            modifier = Modifier.fillMaxWidth().clickable {
+                context.startActivity(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName))
+            }.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp))
     }
 }
 

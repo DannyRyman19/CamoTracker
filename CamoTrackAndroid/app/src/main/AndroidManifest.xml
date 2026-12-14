@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Android 16: the lock screen challenges as a Live Update -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- WorkManager adds this for long-running work; the refresh never runs as a
          foreground service, so it's left out (Play asks to justify it otherwise) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
@@ -148,6 +150,8 @@
             </intent-filter>
         </activity-alias>
         <!-- The home-screen widgets (widgets/Widgets.kt), and setting one up (its game, and Mode progress's mode) -->
+        <!-- The lock screen challenges' Done and Next buttons -->
+        <receiver android:name=".services.LockScreenReceiver" android:exported="false" />
         <receiver android:name=".widgets.PinnedWeaponReceiver" android:exported="true" android:label="@string/widget_pinned_name">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_pinned" />

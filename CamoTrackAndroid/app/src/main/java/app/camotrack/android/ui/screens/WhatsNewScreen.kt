@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Podcasts
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material.icons.outlined.Notifications
@@ -73,6 +74,7 @@ fun WhatsNewScreen(onClose: () -> Unit) {
 
 private fun icon(symbol: String): ImageVector = when (symbol) {
     "sync" -> Icons.Filled.Sync
+    "lock" -> Icons.Filled.Lock
     "overlay" -> Icons.Filled.Podcasts
     "bell" -> Icons.Filled.NotificationsActive
     "modes" -> Icons.Filled.Layers

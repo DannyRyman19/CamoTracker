@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.sp
 import app.camotrack.android.AppState
 import app.camotrack.android.i18n.L
 import app.camotrack.android.services.Premium
+import app.camotrack.android.services.lockScreenState
 import app.camotrack.android.ui.Ink
 import app.camotrack.android.ui.LocalPalette
 import app.camotrack.android.ui.ModeColors
@@ -98,6 +99,7 @@ fun PremiumScreen(embedded: Boolean = false) {
                     Text(L("mw4.ui.premium.subtitle"), color = Ink.muted, fontSize = 14.sp)
                 }
             }
+            LockScreenShowcase()
             IconsShowcase()
             PinsShowcase()
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -318,3 +320,76 @@ private fun PinsShowcase() {
         }
     }
 }
+
+/**
+ * "Challenges on your lock screen" (iOS LockScreenPromo): a slice of a lock
+ * screen, the clock then the notification as it would show, drawn with the
+ * player's own weapon (a made-up one until they have one).
+ */
+@Composable
+private fun LockScreenShowcase() {
+    val t = AppState.tracker
+    val revision = AppState.revision
+    val state = remember(revision) {
+        runCatching { t.lockScreenState(app.camotrack.android.services.LockScreen) }.getOrNull()?.takeIf { !it.isMastery }
+    } ?: sampleLockState
+    val accent = Color(state.accent)
+    val first = state.challenges.firstOrNull()
+    PromoCard(L("ct.premium.live.title"), L("ct.premium.live.body"), Icons.Filled.Lock, accent) {
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(listOf(accent.copy(alpha = 0.55f), Color(0xFF14121F), Color.Black))
+            ).padding(horizontal = 10.dp, vertical = 14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            val now = remember { java.time.LocalTime.now() }
+            Text(java.time.format.DateTimeFormatter.ofPattern(if (android.text.format.DateFormat.is24HourFormat(LocalContext.current)) "HH:mm" else "h:mm").format(now),
+                color = Color.White.copy(alpha = 0.92f), fontSize = 52.sp, fontWeight = FontWeight.Light)
+            Spacer(Modifier.height(12.dp))
+            // The notification, in the system's dark look
+            Column(Modifier.fillMaxWidth().background(Color(0xFF2A2830), RoundedCornerShape(20.dp)).padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(18.dp).background(accent, CircleShape))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Camo Track · ${state.weaponName} ${state.camosDone}/${state.camosTotal}",
+                         color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp, maxLines = 1)
+                }
+                // As the notification has it: the challenge and its count, then what to do
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text((first?.name ?: state.weaponName) + (first?.takeIf { it.total > 1 }?.let { "  ${it.done}/${it.total}" } ?: ""),
+                             color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1)
+                        first?.detail?.takeIf { it.isNotEmpty() }?.let {
+                            Text(it, color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp, maxLines = 2,
+                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                        }
+                    }
+                    if (state.weaponImage != null) {
+                        Spacer(Modifier.width(8.dp))
+                        coil.compose.AsyncImage(model = state.weaponImage, contentDescription = null,
+                            contentScale = androidx.compose.ui.layout.ContentScale.Fit, modifier = Modifier.width(72.dp).height(40.dp))
+                    }
+                }
+                if (first != null && first.total > 1) {
+                    Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.15f))) {
+                        Box(Modifier.fillMaxWidth((first.done.toFloat() / first.total).coerceIn(0f, 1f)).fillMaxHeight().clip(CircleShape).background(accent))
+                    }
+                }
+                if (first != null && !first.locked) {
+                    Text(L("widget.live.done_button"), color = accent, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                }
+            }
+        }
+    }
+}
+
+private val sampleLockState = app.camotrack.android.services.LockScreen.State(
+    weaponId = 0, weaponName = "JAK 12", category = "Shotguns", modeName = "Multiplayer", mode = "multiplayer",
+    accent = 0xFFE0457B.toInt(), camosDone = 9, camosTotal = 15, weaponImage = null,
+    challenges = listOf(
+        app.camotrack.android.services.LockScreen.Challenge("LowTac", "Get 40 Player Kills while Sliding", 26, 40),
+        app.camotrack.android.services.LockScreen.Challenge("Gold", "", 0, 1),
+    ),
+    link = "",
+)
