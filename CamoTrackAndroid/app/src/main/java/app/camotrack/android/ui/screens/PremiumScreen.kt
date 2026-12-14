@@ -104,6 +104,7 @@ fun PremiumScreen(embedded: Boolean = false) {
                 Perk(Icons.Filled.Block, "mw4.ui.premium.perk_ads", red)
                 Perk(Icons.Filled.CameraAlt, "mw4.ui.premium.perk_scans", red)
                 Perk(Icons.Filled.Tune, "mw4.ui.premium.perk_customise", red)
+                Perk(Icons.Filled.Sync, "mw4.ui.premium.perk_sync", red)
                 Perk(Icons.Filled.Lightbulb, "ct.premium.perk_suggestions", red)
                 Perk(Icons.Filled.Favorite, "mw4.ui.premium.perk_support", red)
             }
