@@ -327,7 +327,6 @@ object LockScreen {
             if (counting) builder.setShortCriticalText("${first!!.done}/${first.total}")
             if (counting) {
                 builder.setStyle(Notification.ProgressStyle()
-                    .setStyledByProgress(false)
                     .setProgressSegments(listOf(Notification.ProgressStyle.Segment(first!!.total).setColor(state.accent)))
                     .setProgress(first.done))
             } else {
