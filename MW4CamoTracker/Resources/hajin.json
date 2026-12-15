@@ -1,6 +1,6 @@
 {
- "version": "0.9.70",
- "updated": "2026-12-12",
+ "version": "0.9.71",
+ "updated": "2026-12-15",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -8828,11 +8828,20 @@
      "place": "Hajin",
      "objectives": [
       "Find Seasonal Contraband and extract with it",
-      "Use it at the 3D Printer for high-value gear"
+      "Use it at the 3D Printer's Special tab for high-value gear"
+     ],
+     "links": [
+      "self-revive-kit",
+      "revive-pistol",
+      "large-backpack",
+      "3-plate-armor-vest",
+      "advanced-uav",
+      "parachute"
      ],
      "rewards": [
       "From 11 December",
-      "What it prints isn't known yet"
+      "Reported costs in Seasonal Contraband, one item each: Self-Revive Kit 2, Revive Pistol 3, Large Backpack 5, 3-Plate Armor Vest 5, Advanced UAV 5, Parachute 8",
+      "Reported from early December; check your printer, as prices may have changed"
      ]
     }
    ],
