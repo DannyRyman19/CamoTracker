@@ -1,5 +1,5 @@
 {
- "version": "0.8.101",
+ "version": "0.8.102",
  "mode": "warzone",
  "weaponCamos": [
   {
@@ -10241,6 +10241,35 @@
          "nl": "Voltooi de Event Pass van War on Christmas om de JAK 12 te ontgrendelen.",
          "it": "Completa il Pass evento War on Christmas per sbloccare il JAK 12.",
          "pt": "Complete o Passe de Evento War on Christmas para desbloquear a JAK 12."
+        }
+       },
+       "children": []
+      },
+      {
+       "itemId": 42,
+       "name": {
+        "en": "Slay Drop",
+        "fr": "Slay Drop",
+        "es": "Slay Drop",
+        "de": "Slay Drop",
+        "nl": "Slay Drop",
+        "it": "Slay Drop",
+        "pt": "Slay Drop"
+       },
+       "imageURL": null,
+       "tier": null,
+       "unlockLevel": null,
+       "requirement": {
+        "amount": 3,
+        "unit": "times",
+        "description": {
+         "en": "Open 3 Slay Drop crates. They drop at random twice a match and are marked on the map. Casual playlists count.",
+         "fr": "Ouvrez 3 caisses Slay Drop. Elles tombent au hasard deux fois par partie et sont signalées sur la carte. Les modes Casual comptent.",
+         "es": "Abre 3 cajas Slay Drop. Caen al azar dos veces por partida y aparecen marcadas en el mapa. Las listas Casual cuentan.",
+         "de": "Öffne 3 Slay-Drop-Kisten. Sie landen zweimal pro Match an zufälligen Orten und sind auf der Karte markiert. Casual-Playlists zählen.",
+         "nl": "Open 3 Slay Drop-kisten. Ze vallen twee keer per potje op een willekeurige plek en staan op de kaart gemarkeerd. Casual-playlists tellen mee.",
+         "it": "Apri 3 casse Slay Drop. Cadono a caso due volte a partita e sono segnate sulla mappa. Le playlist Casual valgono.",
+         "pt": "Abra 3 caixas Slay Drop. Elas caem em locais aleatórios duas vezes por partida e aparecem marcadas no mapa. Playlists Casual contam."
         }
        },
        "children": []
