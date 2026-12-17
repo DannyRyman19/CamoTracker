@@ -1,5 +1,5 @@
 {
- "version": "0.8.52",
+ "version": "0.8.55",
  "mode": "dmz",
  "weaponCamos": [
   {
@@ -238,6 +238,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/han_86_red.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the HAN 86's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : HAN 86.",
+       "es": "Extrae 3 veces el manual de arma de HAN 86.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: HAN 86.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: HAN 86.",
+       "it": "Estrai 3 volte il manuale d'arma di HAN 86.",
+       "pt": "Extraia o manual de arma de HAN 86 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -477,6 +516,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/m4_green.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the M4's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : M4.",
+       "es": "Extrae 3 veces el manual de arma de M4.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: M4.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: M4.",
+       "it": "Estrai 3 volte il manuale d'arma di M4.",
+       "pt": "Extraia o manual de arma de M4 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -716,6 +794,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/hyeon_burst_kitty_kaos.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Hyeon Burst's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Hyeon Burst.",
+       "es": "Extrae 3 veces el manual de arma de Hyeon Burst.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Hyeon Burst.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Hyeon Burst.",
+       "it": "Estrai 3 volte il manuale d'arma di Hyeon Burst.",
+       "pt": "Extraia o manual de arma de Hyeon Burst 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -955,6 +1072,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/kastov_762_yellow.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Kastov 762's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Kastov 762.",
+       "es": "Extrae 3 veces el manual de arma de Kastov 762.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Kastov 762.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Kastov 762.",
+       "it": "Estrai 3 volte il manuale d'arma di Kastov 762.",
+       "pt": "Extraia o manual de arma de Kastov 762 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -1194,6 +1350,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/patriot_xmr_disperse.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Patriot XMR's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Patriot XMR.",
+       "es": "Extrae 3 veces el manual de arma de Patriot XMR.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Patriot XMR.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Patriot XMR.",
+       "it": "Estrai 3 volte il manuale d'arma di Patriot XMR.",
+       "pt": "Extraia o manual de arma de Patriot XMR 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -1433,6 +1628,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/iso_nightshade_brown.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the ISO Nightshade's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : ISO Nightshade.",
+       "es": "Extrae 3 veces el manual de arma de ISO Nightshade.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: ISO Nightshade.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: ISO Nightshade.",
+       "it": "Estrai 3 volte il manuale d'arma di ISO Nightshade.",
+       "pt": "Extraia o manual de arma de ISO Nightshade 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -1672,6 +1906,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/ppsh_41_currents.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the PPSh-41's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : PPSh-41.",
+       "es": "Extrae 3 veces el manual de arma de PPSh-41.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: PPSh-41.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: PPSh-41.",
+       "it": "Estrai 3 volte il manuale d'arma di PPSh-41.",
+       "pt": "Extraia o manual de arma de PPSh-41 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -1911,6 +2184,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/x_58_nyx_lime.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the X-58 Nyx's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : X-58 Nyx.",
+       "es": "Extrae 3 veces el manual de arma de X-58 Nyx.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: X-58 Nyx.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: X-58 Nyx.",
+       "it": "Estrai 3 volte il manuale d'arma di X-58 Nyx.",
+       "pt": "Extraia o manual de arma de X-58 Nyx 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -2150,6 +2462,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/rezi_12_white_pine.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Rezi 12's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Rezi 12.",
+       "es": "Extrae 3 veces el manual de arma de Rezi 12.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Rezi 12.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Rezi 12.",
+       "it": "Estrai 3 volte il manuale d'arma di Rezi 12.",
+       "pt": "Extraia o manual de arma de Rezi 12 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -2389,6 +2740,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/finn_lmg_thunderhead.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the FINN LMG's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : FINN LMG.",
+       "es": "Extrae 3 veces el manual de arma de FINN LMG.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: FINN LMG.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: FINN LMG.",
+       "it": "Estrai 3 volte il manuale d'arma di FINN LMG.",
+       "pt": "Extraia o manual de arma de FINN LMG 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -2628,6 +3018,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/type_73_foxtrail.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Type 73's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Type 73.",
+       "es": "Extrae 3 veces el manual de arma de Type 73.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Type 73.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Type 73.",
+       "it": "Estrai 3 volte il manuale d'arma di Type 73.",
+       "pt": "Extraia o manual de arma de Type 73 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -2867,6 +3296,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/mar_9_white.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the MAR-9's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : MAR-9.",
+       "es": "Extrae 3 veces el manual de arma de MAR-9.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: MAR-9.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: MAR-9.",
+       "it": "Estrai 3 volte il manuale d'arma di MAR-9.",
+       "pt": "Extraia o manual de arma de MAR-9 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -3106,6 +3574,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/oris_8_6_deep_space.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the ORIS 8.6's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : ORIS 8.6.",
+       "es": "Extrae 3 veces el manual de arma de ORIS 8.6.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: ORIS 8.6.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: ORIS 8.6.",
+       "it": "Estrai 3 volte il manuale d'arma di ORIS 8.6.",
+       "pt": "Extraia o manual de arma de ORIS 8.6 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -3345,6 +3852,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/kg_7_vulcan_tension.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the KG-7 Vulcan's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : KG-7 Vulcan.",
+       "es": "Extrae 3 veces el manual de arma de KG-7 Vulcan.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: KG-7 Vulcan.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: KG-7 Vulcan.",
+       "it": "Estrai 3 volte il manuale d'arma di KG-7 Vulcan.",
+       "pt": "Extraia o manual de arma de KG-7 Vulcan 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -3584,6 +4130,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/signal_50_sunburn.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Signal 50's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Signal 50.",
+       "es": "Extrae 3 veces el manual de arma de Signal 50.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Signal 50.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Signal 50.",
+       "it": "Estrai 3 volte il manuale d'arma di Signal 50.",
+       "pt": "Extraia o manual de arma de Signal 50 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -3823,6 +4408,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/krait_p68_smokescreen.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Krait P68's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Krait P68.",
+       "es": "Extrae 3 veces el manual de arma de Krait P68.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Krait P68.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Krait P68.",
+       "it": "Estrai 3 volte il manuale d'arma di Krait P68.",
+       "pt": "Extraia o manual de arma de Krait P68 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -4062,6 +4686,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/50_gs_red_tiger.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the .50 GS's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : .50 GS.",
+       "es": "Extrae 3 veces el manual de arma de .50 GS.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: .50 GS.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: .50 GS.",
+       "it": "Estrai 3 volte il manuale d'arma di .50 GS.",
+       "pt": "Extraia o manual de arma de .50 GS 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -4301,6 +4964,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/pila_digital_fall.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the PILA's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : PILA.",
+       "es": "Extrae 3 veces el manual de arma de PILA.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: PILA.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: PILA.",
+       "it": "Estrai 3 volte il manuale d'arma di PILA.",
+       "pt": "Extraia o manual de arma de PILA 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -4540,6 +5242,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/fss_carbon_edge_1095_deathbed.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the FSS Carbon Edge 1095's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : FSS Carbon Edge 1095.",
+       "es": "Extrae 3 veces el manual de arma de FSS Carbon Edge 1095.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: FSS Carbon Edge 1095.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: FSS Carbon Edge 1095.",
+       "it": "Estrai 3 volte il manuale d'arma di FSS Carbon Edge 1095.",
+       "pt": "Extraia o manual de arma de FSS Carbon Edge 1095 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -4779,6 +5520,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/axion_cyan.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Axion's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Axion.",
+       "es": "Extrae 3 veces el manual de arma de Axion.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Axion.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Axion.",
+       "it": "Estrai 3 volte il manuale d'arma di Axion.",
+       "pt": "Extraia o manual de arma de Axion 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -5018,6 +5798,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/oden_hot_rod.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Oden's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Oden.",
+       "es": "Extrae 3 veces el manual de arma de Oden.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Oden.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Oden.",
+       "it": "Estrai 3 volte il manuale d'arma di Oden.",
+       "pt": "Extraia o manual de arma de Oden 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -5257,6 +6076,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/cronen_squall_optical_reverb.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Cronen Squall's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Cronen Squall.",
+       "es": "Extrae 3 veces el manual de arma de Cronen Squall.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Cronen Squall.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Cronen Squall.",
+       "it": "Estrai 3 volte il manuale d'arma di Cronen Squall.",
+       "pt": "Extraia o manual de arma de Cronen Squall 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -5496,6 +6354,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/vel_46_gunmetal.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the VEL 46's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : VEL 46.",
+       "es": "Extrae 3 veces el manual de arma de VEL 46.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: VEL 46.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: VEL 46.",
+       "it": "Estrai 3 volte il manuale d'arma di VEL 46.",
+       "pt": "Extraia o manual de arma de VEL 46 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -5735,6 +6632,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/wz_55_striga_dark_tan.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the WZ.55 Striga's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : WZ.55 Striga.",
+       "es": "Extrae 3 veces el manual de arma de WZ.55 Striga.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: WZ.55 Striga.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: WZ.55 Striga.",
+       "it": "Estrai 3 volte il manuale d'arma di WZ.55 Striga.",
+       "pt": "Extraia o manual de arma de WZ.55 Striga 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -5974,6 +6910,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/warlord_magma_ire.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Warlord's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Warlord.",
+       "es": "Extrae 3 veces el manual de arma de Warlord.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Warlord.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Warlord.",
+       "it": "Estrai 3 volte il manuale d'arma di Warlord.",
+       "pt": "Extraia o manual de arma de Warlord 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -6213,6 +7188,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/apoc_338_tiger_swipe.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the APOC-338's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : APOC-338.",
+       "es": "Extrae 3 veces el manual de arma de APOC-338.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: APOC-338.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: APOC-338.",
+       "it": "Estrai 3 volte il manuale d'arma di APOC-338.",
+       "pt": "Extraia o manual de arma de APOC-338 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -6452,6 +7466,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/mosin_nagant_sticker_shock.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Mosin-Nagant's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Mosin-Nagant.",
+       "es": "Extrae 3 veces el manual de arma de Mosin-Nagant.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Mosin-Nagant.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Mosin-Nagant.",
+       "it": "Estrai 3 volte il manuale d'arma di Mosin-Nagant.",
+       "pt": "Extraia o manual de arma de Mosin-Nagant 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -6691,6 +7744,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/astaroth_57_dread_plague.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Astaroth .57's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Astaroth .57.",
+       "es": "Extrae 3 veces el manual de arma de Astaroth .57.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Astaroth .57.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Astaroth .57.",
+       "it": "Estrai 3 volte il manuale d'arma di Astaroth .57.",
+       "pt": "Extraia o manual de arma de Astaroth .57 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -6930,6 +8022,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/sang_9mm_space_time.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Sang 9mm's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Sang 9mm.",
+       "es": "Extrae 3 veces el manual de arma de Sang 9mm.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Sang 9mm.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Sang 9mm.",
+       "it": "Estrai 3 volte il manuale d'arma di Sang 9mm.",
+       "pt": "Extraia o manual de arma de Sang 9mm 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -7169,6 +8300,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/mojave_357_garland.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Mojave .357's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Mojave .357.",
+       "es": "Extrae 3 veces el manual de arma de Mojave .357.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Mojave .357.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Mojave .357.",
+       "it": "Estrai 3 volte il manuale d'arma di Mojave .357.",
+       "pt": "Extraia o manual de arma de Mojave .357 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -7408,6 +8578,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/rpg_8_bubblegum_ops.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the RPG-8's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : RPG-8.",
+       "es": "Extrae 3 veces el manual de arma de RPG-8.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: RPG-8.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: RPG-8.",
+       "it": "Estrai 3 volte il manuale d'arma di RPG-8.",
+       "pt": "Extraia o manual de arma de RPG-8 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -7647,6 +8856,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/jokr_blue_tiger.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the JOKR's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : JOKR.",
+       "es": "Extrae 3 veces el manual de arma de JOKR.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: JOKR.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: JOKR.",
+       "it": "Estrai 3 volte il manuale d'arma di JOKR.",
+       "pt": "Extraia o manual de arma de JOKR 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -7886,6 +9134,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/pm_40_anvil_urban_standard.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the PM-40 Anvil's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : PM-40 Anvil.",
+       "es": "Extrae 3 veces el manual de arma de PM-40 Anvil.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: PM-40 Anvil.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: PM-40 Anvil.",
+       "it": "Estrai 3 volte il manuale d'arma di PM-40 Anvil.",
+       "pt": "Extraia o manual de arma de PM-40 Anvil 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -8125,6 +9412,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/cronen_osprey_chained.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the Cronen Osprey's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : Cronen Osprey.",
+       "es": "Extrae 3 veces el manual de arma de Cronen Osprey.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: Cronen Osprey.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: Cronen Osprey.",
+       "it": "Estrai 3 volte il manuale d'arma di Cronen Osprey.",
+       "pt": "Extraia o manual de arma de Cronen Osprey 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -8364,6 +9690,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/csg_35_black_grip.png?v=wiki",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the CSG-35's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : CSG-35.",
+       "es": "Extrae 3 veces el manual de arma de CSG-35.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: CSG-35.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: CSG-35.",
+       "it": "Estrai 3 volte il manuale d'arma di CSG-35.",
+       "pt": "Extraia o manual de arma de CSG-35 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -8603,6 +9968,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/jak_12_lowtac.png",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the JAK 12's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : JAK 12.",
+       "es": "Extrae 3 veces el manual de arma de JAK 12.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: JAK 12.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: JAK 12.",
+       "it": "Estrai 3 volte il manuale d'arma di JAK 12.",
+       "pt": "Extraia o manual de arma de JAK 12 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   },
@@ -8842,6 +10246,45 @@
      "children": [],
      "imageURL": "https://camo-track.app/Images/Camos/MW4/zlr_talonhawk_reef_wash.png",
      "group": "special"
+    },
+    {
+     "itemId": 100,
+     "name": {
+      "en": "War Spoils",
+      "fr": "War Spoils",
+      "es": "War Spoils",
+      "de": "War Spoils",
+      "nl": "War Spoils",
+      "it": "War Spoils",
+      "pt": "War Spoils"
+     },
+     "imageURL": null,
+     "tier": null,
+     "unlockLevel": null,
+     "requirement": {
+      "amount": 3,
+      "unit": "times",
+      "description": {
+       "en": "Extract the ZLR Talonhawk's Weapon Manual 3 times.",
+       "fr": "Extrayez 3 fois le manuel d'arme : ZLR Talonhawk.",
+       "es": "Extrae 3 veces el manual de arma de ZLR Talonhawk.",
+       "de": "Extrahiere 3-mal das Waffenhandbuch für: ZLR Talonhawk.",
+       "nl": "Extraheer 3 keer de wapenhandleiding van: ZLR Talonhawk.",
+       "it": "Estrai 3 volte il manuale d'arma di ZLR Talonhawk.",
+       "pt": "Extraia o manual de arma de ZLR Talonhawk 3 vezes."
+      }
+     },
+     "children": [],
+     "section": {
+      "en": "Weapon Manuals",
+      "fr": "Manuels d'armes",
+      "es": "Manuales de armas",
+      "de": "Waffenhandbücher",
+      "nl": "Wapenhandleidingen",
+      "it": "Manuali delle armi",
+      "pt": "Manuais de armas"
+     },
+     "extra": true
     }
    ]
   }
@@ -10276,6 +11719,35 @@
          "nl": "Bereik Prestige Master-niveau 1000.",
          "it": "Raggiungi il livello 1000 di Maestro del prestigio.",
          "pt": "Alcance o nível 1000 de Mestre de Prestígio."
+        }
+       },
+       "children": []
+      },
+      {
+       "itemId": 3,
+       "name": {
+        "en": "Hajin",
+        "fr": "Hajin",
+        "es": "Hajin",
+        "de": "Hajin",
+        "nl": "Hajin",
+        "it": "Hajin",
+        "pt": "Hajin"
+       },
+       "imageURL": null,
+       "tier": null,
+       "unlockLevel": null,
+       "requirement": {
+        "amount": 100,
+        "unit": "times",
+        "description": {
+         "en": "Prestige your Operators 100 times in DMZ.",
+         "fr": "Faites passer vos opérateurs au prestige 100 fois dans DMZ.",
+         "es": "Sube de prestigio a tus operadores 100 veces en DMZ.",
+         "de": "Bringe deine Operator in DMZ 100-mal ins Prestige.",
+         "nl": "Breng je Operators 100 keer naar prestige in DMZ.",
+         "it": "Porta i tuoi operatori al prestigio 100 volte in DMZ.",
+         "pt": "Faça o prestígio dos seus Operadores 100 vezes no DMZ."
         }
        },
        "children": []
