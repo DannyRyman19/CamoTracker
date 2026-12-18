@@ -39,6 +39,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
@@ -458,23 +462,49 @@ data class Stat(
 
 /** A row of rings with counts under them, split by thin rules (iOS's StatSummaryCard). */
 @Composable
-fun StatSummaryCard(stats: List<Stat>, bordered: Boolean = true, horizontalPadding: Dp = 12.dp, verticalPadding: Dp = 14.dp) {
+fun StatSummaryCard(
+    stats: List<Stat>,
+    bordered: Boolean = true,
+    horizontalPadding: Dp = 12.dp,
+    verticalPadding: Dp = 14.dp,
+    /**
+     * More than four columns: the row scrolls sideways, a little under four to
+     * a screen so the next peeks in, opening with this column towards the
+     * right (the camo being worked on, past the ones already earned). iOS.
+     */
+    focus: Int? = null,
+) {
     val hasLock = stats.any { it.lockedHint != null }
+    val scrolls = focus != null && stats.size > 4
     // Capped at xxxLarge as on iPhone: four columns broke "PLATINUM" mid-word past it
     CapFontScale {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
     // Each word whole in its column, shrinking a little to fit (iOS's minimumScaleFactor): "DIVERGENCE" broke after "DIVERGENC"
-    val column = (maxWidth - horizontalPadding * 2 - 1.dp * (stats.size - 1)) / stats.size.coerceAtLeast(1)
+    val inner = maxWidth - horizontalPadding * 2
+    val column = if (scrolls) (inner - 3.dp) / 4.4f else (inner - 1.dp * (stats.size - 1)) / stats.size.coerceAtLeast(1)
+    val scroll = rememberScrollState()
+    if (scrolls) {
+        val density = LocalDensity.current
+        // The camo being worked on towards the right (78% across), the one after it peeking in beyond
+        LaunchedEffect(focus, inner) {
+            val col = with(density) { (column + 1.dp).toPx() }
+            val view = with(density) { inner.toPx() }
+            scroll.scrollTo((col * focus!! + col / 2 - view * 0.78f).toInt().coerceIn(0, scroll.maxValue.coerceAtLeast(0)))
+        }
+    }
     val labelStyle = fittedStyle(stats.flatMap { words(it.label.uppercase(appLocale)) }, sys(11f), column, minScale = 0.6f)
     val hintStyle = fittedStyle(stats.flatMap { words(it.lockedHint.orEmpty()) }, sys(10f, FontWeight.SemiBold), column, minScale = 0.6f)
-    Row(
+    Box(
         Modifier.fillMaxWidth()
             .then(if (bordered) Modifier.borderedCard() else Modifier)
             .padding(horizontal = horizontalPadding, vertical = verticalPadding),
+    ) {
+    Row(
+        if (scrolls) Modifier.fillMaxWidth().softHorizontalEdges(18.dp).horizontalScroll(scroll) else Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         stats.forEachIndexed { index, stat ->
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(if (scrolls) Modifier.width(column) else Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (stat.lockedHint != null) {
                     Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
                         Canvas(Modifier.fillMaxSize()) {
@@ -515,7 +545,21 @@ fun StatSummaryCard(stats: List<Stat>, bordered: Boolean = true, horizontalPaddi
     }
     }
     }
+    }
 }
+
+/** Fades the content out over [width] at each side: there's more to scroll either way. */
+private fun Modifier.softHorizontalEdges(width: Dp): Modifier = this
+    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+    .drawWithContent {
+        drawContent()
+        val w = width.toPx().coerceAtMost(size.width / 2)
+        drawRect(
+            Brush.horizontalGradient(0f to Color.Transparent, w / size.width to Color.Black,
+                1f - w / size.width to Color.Black, 1f to Color.Transparent),
+            blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
+        )
+    }
 
 // MARK: - Challenge row
 

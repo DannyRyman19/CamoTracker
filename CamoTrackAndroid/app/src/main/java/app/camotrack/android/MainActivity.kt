@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
         if (savedInstanceState == null) openLink(intent)
-        if (BuildConfig.DEBUG && intent?.getBooleanExtra("debug_seed", false) == true) DebugSeed.run()
+        if (BuildConfig.DEBUG && intent?.getBooleanExtra("debug_seed", false) == true) DebugSeed.run(ladder = intent?.getBooleanExtra("debug_ladder", false) == true)
         // `--ez debug_premium true`: Premium without a purchase, for trying what it unlocks
         if (BuildConfig.DEBUG && intent?.getBooleanExtra("debug_premium", false) == true) app.camotrack.android.services.Premium.fakeBuy()
         if (BuildConfig.DEBUG && intent?.getBooleanExtra("debug_sync_wipe", false) == true) app.camotrack.android.services.GoogleSync.debugWipeDrive()
@@ -174,7 +174,7 @@ private fun Screens() {
         // The DMZ stash photo reader, over the tabs once started
         app.camotrack.android.ui.hajin.scan.HajinScanHost()
         AdConsentQuestion()
-        IconUnlockNotice()
+        IconUnlocksBaseline()
         ShareSheetHost()
         ImportHost()
     }
@@ -285,6 +285,18 @@ private fun WeaponInterstitials() {
 @Composable
 private fun BoxScope.MilestoneOverlay() {
     val milestone = AppState.milestone
+    val context = LocalContext.current
+    // A camo icon earned goes on the celebration banner that earned it, beside
+    // Share (iOS). Several banners in one tap keep the icon on the last.
+    var bannerIcon by remember { mutableStateOf<app.camotrack.android.services.AppIconChoice?>(null) }
+    var bannerIconUsed by remember { mutableStateOf(false) }
+    LaunchedEffect(milestone) {
+        if (milestone == null) {
+            bannerIcon = null; bannerIconUsed = false
+        } else {
+            app.camotrack.android.services.AppIcons.newlyEarned(AppState.tracker, AppState.store)?.let { bannerIcon = it; bannerIconUsed = false }
+        }
+    }
     LaunchedEffect(milestone) {
         if (milestone != null) {
             kotlinx.coroutines.delay(6_000)
@@ -303,7 +315,23 @@ private fun BoxScope.MilestoneOverlay() {
         shown.value?.let { m ->
             // Its Share button (or a tap anywhere on it) opens the milestone's card
             val share = { Sharing.open(ShareRequest.Milestone(m)); AppState.milestone = null }
-            MilestoneBannerView(bannerText(m), onShare = share, modifier = Modifier.clickable(onClick = share))
+            MilestoneBannerView(
+                bannerText(m), onShare = share, modifier = Modifier.clickable(onClick = share),
+                icon = bannerIcon, iconInUse = bannerIconUsed,
+                onIcon = {
+                    val icon = bannerIcon
+                    if (icon != null) {
+                        if (icon.needsPremium && !app.camotrack.android.services.Premium.isPremium) {
+                            // Locked: the picker says how to get it
+                            AppState.milestone = null
+                            AppState.push(Route.AppIcons)
+                        } else {
+                            app.camotrack.android.services.AppIcons.pick(context, AppState.store, icon)
+                            bannerIconUsed = true
+                        }
+                    }
+                },
+            )
         }
     }
 }
@@ -325,46 +353,15 @@ private fun RowScope.TabItem(tab: Tab, icon: Int, label: String) {
 }
 
 /**
- * A camo icon just earned: said once, after its celebration has gone and
- * nothing else is showing (iOS IconUnlocks). The first look at launch only notes what's already earned.
+ * The first look at launch only notes the camo icons already earned, so an
+ * existing player isn't told about every one; each icon earned after that is
+ * offered on the celebration banner that earned it (iOS IconUnlocks).
  */
 @Composable
-private fun IconUnlockNotice() {
-    var unlocked by remember { mutableStateOf<app.camotrack.android.services.AppIconChoice?>(null) }
+private fun IconUnlocksBaseline() {
     LaunchedEffect(Unit) {
         if (!AppState.store.contains(app.camotrack.android.services.AppIcons.KNOWN_KEY)) {
             app.camotrack.android.services.AppIcons.newlyEarned(AppState.tracker, AppState.store)
         }
     }
-    // Looks again whenever what was in the way closes (the celebration, the
-    // share sheet, What's New) and when the app comes back, so an icon earned
-    // while something else was showing is still announced.
-    var resumes by remember { mutableStateOf(0) }
-    val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
-    androidx.compose.runtime.DisposableEffect(owner) {
-        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) resumes += 1
-        }
-        owner.lifecycle.addObserver(observer)
-        onDispose { owner.lifecycle.removeObserver(observer) }
-    }
-    val clear = AppState.milestone == null && !AppState.showsWhatsNew && Sharing.request == null
-    LaunchedEffect(clear, resumes) {
-        if (!clear || unlocked != null) return@LaunchedEffect
-        kotlinx.coroutines.delay(700)
-        if (AppState.milestone == null && !AppState.showsOnboarding && !AppState.showsWhatsNew && Sharing.request == null) {
-            unlocked = app.camotrack.android.services.AppIcons.newlyEarned(AppState.tracker, AppState.store)
-        }
-    }
-    val choice = unlocked ?: return
-    val t = AppState.tracker
-    val locked = choice.needsPremium && !app.camotrack.android.services.Premium.isPremium
-    AlertDialog(
-        onDismissRequest = { unlocked = null },
-        containerColor = LocalPalette.current.surface2,
-        title = { Text(L("ct.icon_unlock.title"), color = Ink.text) },
-        text = { Text(L(if (locked) "ct.icon_unlock.premium" else "ct.icon_unlock.body", choice.title(t)), color = Ink.muted) },
-        confirmButton = { TextButton(onClick = { unlocked = null; AppState.push(Route.AppIcons) }) { Text(L("ct.icon_unlock.choose")) } },
-        dismissButton = { TextButton(onClick = { unlocked = null }) { Text(L("ct.icon_unlock.later")) } },
-    )
 }

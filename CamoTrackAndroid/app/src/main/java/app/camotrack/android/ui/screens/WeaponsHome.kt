@@ -192,7 +192,7 @@ fun WeaponsHome(mode: String) {
                     }
                     for (section in layout.visible) when (section) {
                         HomeSection.SUMMARY -> item(key = "summary") {
-                            Box(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) { StatSummaryCard(summaryStats(tracker(), mode)) }
+                            Box(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) { StatSummaryCard(summaryStats(tracker(), mode), focus = summaryFocus(tracker(), mode)) }
                         }
                         HomeSection.LIVE -> {
                             val live = t.liveObjectives(mode)

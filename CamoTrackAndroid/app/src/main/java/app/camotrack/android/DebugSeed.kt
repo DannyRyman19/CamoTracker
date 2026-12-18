@@ -12,7 +12,12 @@ import kotlinx.coroutines.launch
 object DebugSeed {
     private const val MP = "multiplayer"
 
-    fun run() {
+    /**
+     * [ladder]: every Multiplayer weapon through Harmonic Break too, so the
+     * final camo is on all of them and the mode header shows the whole
+     * Mastery ladder (`--ez debug_ladder true` beside debug_seed).
+     */
+    fun run(ladder: Boolean = false) {
         if (!BuildConfig.DEBUG) return
         AppState.scope.launch {
             val t = AppState.tracker
@@ -69,6 +74,13 @@ object DebugSeed {
             }
             t.pin(13)
             t.pin(pinned)
+            if (ladder) {
+                weapons.forEach { finishCamos(it.weaponId) }
+                // Step by step across every weapon: each opens once the one before is on enough of them
+                for (step in 0 until t.completionist(MP).steps.size) {
+                    weapons.forEach { w -> if (t.isCompletionistAvailable(MP, w.weaponId, step)) finishStep(w.weaponId, step) }
+                }
+            }
 
             // DMZ: a level, cash, a stocked stash and a couple of things tracked
             val h = app.camotrack.android.ui.hajin.Hajin.store

@@ -74,6 +74,21 @@ fun categoryStats(t: GameTracker, category: WeaponCategory, mode: String): List<
     return stats
 }
 
+/**
+ * The summary's column to open on once it scrolls (past the final camo, with
+ * Mastery): the Mastery camo being worked on, or 100%+ once all three are in.
+ * Null while the row still fits as it is (iOS summaryFocus).
+ */
+fun summaryFocus(t: GameTracker, mode: String): Int? {
+    if (!t.game.hasAccountMastery) return null
+    val total = t.launchRoster(mode)
+    val hasFinal = t.finalEnabled(mode)
+    if (hasFinal && !(total > 0 && t.launchProgress(t.finalCamoCount(mode), mode).done >= total)) return null
+    val tier = (1..3).firstOrNull { !t.isMasteryAchieved(mode, it) } ?: 4
+    // Gold and the steps after it, the final camo, then the tiers
+    return t.completionist(mode).steps.size + (if (hasFinal) 1 else 0) + tier - 1
+}
+
 /** The home tab's summary: Gold, Platinum, Harmonic Break, then the final camo or the Mastery tier, then 100%+. */
 fun summaryStats(t: GameTracker, mode: String): List<Stat> {
     val total = t.launchRoster(mode)
@@ -84,10 +99,6 @@ fun summaryStats(t: GameTracker, mode: String): List<Stat> {
     val harmonicCount = capped(t.harmonicBreakCount(mode))
     val final = track.final
     val finalCount = capped(t.finalCamoCount(mode))
-    val tier = (1..3).firstOrNull { !t.isMasteryAchieved(mode, it) } ?: 3
-    val mastery = t.masteryCamos(mode)[tier - 1]
-    val masteryProgress = t.masteryProgress(mode, tier)
-    val masteryDone = t.isMasteryAchieved(mode, tier)
     val locks = Locks(t, mode)
     val gold = track.first
     val stats = mutableListOf(
@@ -105,9 +116,20 @@ fun summaryStats(t: GameTracker, mode: String): List<Stat> {
     val hasMastery = t.game.hasAccountMastery
     if (divergenceDone) {
         if (hasMastery) {
-            stats += Stat("${masteryProgress.done}/${masteryProgress.total}", mastery.name, if (masteryDone) mastery.colors else null,
-                fraction(masteryProgress.done, masteryProgress.total), mastery.tint, mastery.colors,
-                lockedHint = if (masteryProgress.done == 0) locks.mastery(tier) else null)
+            // The whole ladder, scrolled to the Mastery camo being worked on
+            // (see [summaryFocus]): Divergence stays, then each Mastery camo (iOS)
+            if (hasFinal) {
+                stats += Stat("$finalCount/$total", final.name, final.colors, fraction(finalCount, total), final.tint, final.colors)
+            }
+            t.masteryCamos(mode).take(3).forEachIndexed { index, camo ->
+                val each = index + 1
+                val progress = t.masteryProgress(mode, each)
+                val done = t.isMasteryAchieved(mode, each)
+                stats += Stat("${if (done) maxOf(progress.total, progress.done) else progress.done}/${progress.total}", camo.name,
+                    if (done) camo.colors else null,
+                    if (done) 1.0 else fraction(progress.done, progress.total), camo.tint, camo.colors,
+                    lockedHint = if (!done && progress.done == 0) locks.mastery(each) else null)
+            }
         }
     } else {
         stats += Stat("$finalCount/$total", final.name, null, fraction(finalCount, total), final.tint, final.colors,
