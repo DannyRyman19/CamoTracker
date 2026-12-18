@@ -1117,8 +1117,9 @@ MISSIONS = [
  ("Seasonal events", "Christmas Truce", "Contested Hajin, any helicopter exfil", ["Deploy into Contested (PvP) Hajin", "Two squads leave on the same helicopter", "At least one operator in each squad carries a Lieutenant Dog Tag"], None,
   ["lieutenant-dog-tag-case"],
   ["From 7 December", "Reward: the Printed weapon camo (Infinity Ward's event art)", "Request Truce on the ping wheel helps find the other squad"]),
- ("Seasonal events", "Seasonal Contraband", "Hajin", ["Find Seasonal Contraband and extract with it", "Use it at the 3D Printer for high-value gear"], None, [],
-  ["From 11 December", "What it prints isn't known yet"]),
+ ("Seasonal events", "Seasonal Contraband", "Hajin", ["Find Seasonal Contraband and extract with it", "Use it at the 3D Printer's Special tab for high-value gear"], None,
+  ["self-revive-kit", "revive-pistol", "large-backpack", "3-plate-armor-vest", "advanced-uav", "parachute"],
+  ["From 11 December", "Reported costs in Seasonal Contraband, one item each: Self-Revive Kit 2, Revive Pistol 3, Large Backpack 5, 3-Plate Armor Vest 5, Advanced UAV 5, Parachute 8", "Reported from early December; check your printer, as prices may have changed"]),
 ]
 OPS_NOTES = [
  ("Weekly Story Missions", "Finish a random Story Mission three times a week for the weekly rewards"),
