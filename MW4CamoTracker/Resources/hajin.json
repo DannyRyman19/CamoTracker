@@ -1,6 +1,6 @@
 {
- "version": "0.9.70",
- "updated": "2026-12-12",
+ "version": "0.9.72",
+ "updated": "2026-12-19",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -10473,7 +10473,8 @@
     }
    ],
    "effect": "Slows the target's movement and aim",
-   "image": "https://camo-track.app/Images/DMZ/concussion-grenade.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/concussion-grenade.png?v=1",
+   "value": 50
   },
   {
    "id": "consumable-box",
