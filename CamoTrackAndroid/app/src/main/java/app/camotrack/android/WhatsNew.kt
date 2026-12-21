@@ -26,6 +26,7 @@ object WhatsNew {
         "1.0.3" to listOf(Item("statslayout", "layout")),
         "1.0.4" to listOf(Item("lockscreen", "lock")),
         "1.0.5" to listOf(Item("ladder", "ladder"), Item("bannericon", "icon")),
+        "1.0.6" to listOf(Item("rate", "rate")),
     )
 
     const val SEEN_KEY = "ct_whats_new_seen"

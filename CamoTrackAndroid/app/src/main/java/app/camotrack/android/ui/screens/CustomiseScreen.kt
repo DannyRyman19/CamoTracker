@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.Circle
 import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.StarRate
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -232,6 +233,8 @@ fun CustomiseScreen() {
                     }
                     RowDivider()
                     LinkRow(Icons.Outlined.Email, L("mw4.ui.support"), accent, detail = SupportMail.ADDRESS) { SupportMail.open(context) }
+                    RowDivider()
+                    LinkRow(Icons.Outlined.StarRate, L("ct.rate.row"), accent) { app.camotrack.android.services.ReviewPrompt.openListing(context) }
                 }
             }
 

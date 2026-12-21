@@ -50,6 +50,7 @@ import app.camotrack.android.services.Interstitials
 import app.camotrack.android.ui.LocalPalette
 import app.camotrack.android.ui.sys
 import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onStop() {
@@ -66,6 +67,14 @@ class MainActivity : ComponentActivity() {
         )
         if (savedInstanceState == null) openLink(intent)
         if (BuildConfig.DEBUG && intent?.getBooleanExtra("debug_seed", false) == true) DebugSeed.run(ladder = intent?.getBooleanExtra("debug_ladder", false) == true)
+        // Raises a camo-list banner, so the rating ask that follows it can be
+        // checked (`--ez debug_review true`, after debug_seed has finished guns)
+        if (BuildConfig.DEBUG && intent?.getBooleanExtra("debug_review", false) == true) {
+            app.camotrack.android.services.ReviewPrompt.debugReset(AppState.store)
+            AppState.tracker.weapons(AppState.primaryMode).firstOrNull()?.let {
+                AppState.milestone = app.camotrack.android.core.Milestone.CamosComplete(AppState.primaryMode, null, it.weaponId)
+            }
+        }
         // `--ez debug_premium true`: Premium without a purchase, for trying what it unlocks
         if (BuildConfig.DEBUG && intent?.getBooleanExtra("debug_premium", false) == true) app.camotrack.android.services.Premium.fakeBuy()
         if (BuildConfig.DEBUG && intent?.getBooleanExtra("debug_sync_wipe", false) == true) app.camotrack.android.services.GoogleSync.debugWipeDrive()
@@ -297,10 +306,24 @@ private fun BoxScope.MilestoneOverlay() {
             app.camotrack.android.services.AppIcons.newlyEarned(AppState.tracker, AppState.store)?.let { bannerIcon = it; bannerIconUsed = false }
         }
     }
+    // Outlives the banner's own effect, which clearing the banner cancels
+    val reviewScope = rememberCoroutineScope()
     LaunchedEffect(milestone) {
         if (milestone != null) {
             kotlinx.coroutines.delay(6_000)
             if (AppState.milestone == milestone) AppState.milestone = null
+            else return@LaunchedEffect
+            // Finishing guns is the high point worth asking on (iOS): once the
+            // celebration has gone, and never over another screen
+            reviewScope.launch {
+                kotlinx.coroutines.delay(500)
+                val done = AppState.tracker.weaponsWithBaseCamosComplete
+                if (AppState.milestone == null && !AppState.showsOnboarding && !AppState.showsWhatsNew && Sharing.request == null &&
+                    app.camotrack.android.services.ReviewPrompt.shouldAsk(done, AppState.store)
+                ) {
+                    context.findActivity()?.let { app.camotrack.android.services.ReviewPrompt.ask(it, done, AppState.store) }
+                }
+            }
         }
     }
     AnimatedVisibility(

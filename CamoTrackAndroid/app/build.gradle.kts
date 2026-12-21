@@ -31,8 +31,8 @@ android {
         applicationId = "app.camotrack.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.0.5"
+        versionCode = 8
+        versionName = "1.0.6"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true; buildConfig = true }
@@ -94,6 +94,8 @@ dependencies {
     // The home-screen widgets
     implementation("androidx.glance:glance-appwidget:1.1.1")
     implementation("com.android.billingclient:billing-ktx:8.3.0")
+    // In-app rating sheet (ReviewPrompt)
+    implementation("com.google.android.play:review-ktx:2.0.2")
     // The QR code on share cards
     implementation("com.google.zxing:core:3.5.3")
     // The DMZ stash photo reader (hajin.scan): its two models, and on-device text
