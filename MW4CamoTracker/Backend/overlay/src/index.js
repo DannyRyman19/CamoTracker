@@ -6,7 +6,9 @@
 //   GET    /api/overlay/<id>   the figures, read by the overlay page
 //   GET    /overlay/<id>       the page a streamer adds to OBS
 //   GET    /go/<code>          the overlay's QR code: counts the scan, then
-//                              sends the viewer to the App Store
+//                              sends the viewer to their phone's store (get.js)
+//   GET    /get                the share cards' QR code and link: the right store
+//                              for the phone that opens it (get.js)
 //   POST   /api/transfer       web progress, held a day for a phone to collect
 //   GET    /move/<code>        ...and the page that hands it to the app (transfer.js)
 //   GET    /api/transfer/<code>  ...or the progress itself, for the app
@@ -14,7 +16,8 @@
 //
 
 import qrcode from "qrcode-generator";
-import { OVERLAY, isToken, bearer, cleanOverlay, hashKey, hashIp, scanCode, isScanCode, qrSvg, APP_LINK } from "./overlay.js";
+import { OVERLAY, isToken, bearer, cleanOverlay, hashKey, hashIp, scanCode, isScanCode, qrSvg, SCAN_CAMPAIGN } from "./overlay.js";
+import { get, redirectFor } from "./get.js";
 import { overlayPage, DEMO } from "./overlay-page.js";
 import { transfer } from "./transfer.js";
 import { links } from "./links.js";
@@ -103,15 +106,15 @@ async function rememberScanCode(env, id, channel, now) {
 }
 
 // A viewer scanned an overlay's QR code: one more for today, then on to the
-// App Store. The demo's code isn't counted.
-async function go(env, code) {
+// store for their phone. The demo's code isn't counted.
+async function go(request, env, url, code) {
   if (code !== DEMO) {
     const day = new Date().toISOString().slice(0, 10);
     await env.DB.prepare(
       "INSERT INTO scans (code, day, n) VALUES (?, ?, 1) ON CONFLICT(code, day) DO UPDATE SET n = n + 1",
     ).bind(code, day).run();
   }
-  return new Response(null, { status: 302, headers: { location: APP_LINK, "cache-control": "no-store" } });
+  return redirectFor(request, env, url, SCAN_CAMPAIGN);
 }
 
 export default {
@@ -121,6 +124,9 @@ export default {
     const appLinks = links(request, env, url);
     if (appLinks) return appLinks;
 
+    const getApp = get(request, env, url);
+    if (getApp) return getApp;
+
     const moved = await transfer(request, env, url, json, hashIp, (link) => qrSvg(link, qrcode));
     if (moved) return moved;
 
@@ -128,7 +134,7 @@ export default {
     if (feed && isToken(feed[1])) return overlay(request, env, feed[1]);
 
     const scan = /^\/go\/([^/]+)$/.exec(url.pathname);
-    if (scan && (isScanCode(scan[1]) || scan[1] === DEMO) && request.method === "GET") return go(env, scan[1]);
+    if (scan && (isScanCode(scan[1]) || scan[1] === DEMO) && request.method === "GET") return go(request, env, url, scan[1]);
 
     const page = /^\/overlay\/([^/]+)$/.exec(url.pathname);
     if (page && (isToken(page[1]) || page[1] === DEMO) && request.method === "GET") {

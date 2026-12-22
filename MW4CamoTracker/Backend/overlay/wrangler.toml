@@ -10,6 +10,7 @@ preview_urls = false
 routes = [
   { pattern = "camo-track.app/overlay/*", zone_name = "camo-track.app" },
   { pattern = "camo-track.app/go/*", zone_name = "camo-track.app" },
+  { pattern = "camo-track.app/get", zone_name = "camo-track.app" },
   { pattern = "camo-track.app/api/overlay/*", zone_name = "camo-track.app" },
   { pattern = "camo-track.app/api/transfer", zone_name = "camo-track.app" },
   { pattern = "camo-track.app/api/transfer/*", zone_name = "camo-track.app" },
@@ -20,6 +21,9 @@ routes = [
 
 [vars]
 PUBLIC_ORIGIN = "https://camo-track.app"
+# "true" once the Android app is live on Google Play: /get and the overlay's
+# QR code then send Android phones to its Play listing, not the /android page.
+ANDROID_LIVE = "false"
 # The Android app's signing key (Play app signing: every Play install), for
 # assetlinks.json: Play Console > Test and release > App integrity
 ANDROID_CERT_SHA256 = "51:12:EF:DA:A0:1C:87:91:A0:F9:2A:53:0F:B8:05:56:DA:79:10:98:79:92:9C:05:06:96:4B:1C:FC:94:4D:D9"

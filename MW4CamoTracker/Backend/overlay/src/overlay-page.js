@@ -2,7 +2,7 @@
 // One self-contained document on a transparent background that polls the
 // overlay's figures, with a QR code (`qr`, SVG markup made by index.js) to
 // this overlay's /go/<code> link: the Worker counts the scan and sends the
-// viewer on to the App Store. Everything from the feed goes in with
+// viewer on to their phone's store. Everything from the feed goes in with
 // textContent, and pictures only from camo-track.app (checked in overlay.js).
 //
 // Options, as query parameters:
