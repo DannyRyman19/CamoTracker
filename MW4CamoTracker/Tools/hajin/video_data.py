@@ -103,11 +103,18 @@ RECIPES = [
  ("Gear", "Survivor Box", "X01 printer", "Ultra", "1 SR-16 Bio Agent Sample, 2 Ballistic Fabric, 3 High-Tenacity Fibers", "Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead (dmzcodex lists it too)"),
  # the X01 printer's Staff Emergency Exfil Keycard, cost from dmzcodex.com (2026-12-03; FOB cost 2026-12-04), not read in game yet
  ("Gear", "Staff Emergency Exfil Keycard", "X01 printer", "Epic", "2 CPU, 4 Printed Circuit Board, 8 Control Unit", "Season 1. Printed at the X01 3D Printer in Production Assembly once you have its recipe from X01 Orders page 4. The same recipe works at the FOB 3D Printer, where it costs 80 Electronics, 6 Printed Circuit Board and 10 Control Unit. Costs from dmzcodex, not confirmed in game yet"),
+ # supply boxes at the FOB printer: same costs on dmzhub.gg and dmzcodex.com (2026-12-22), not read in game yet
+ ("Gear", "Consumable Box", "X01 Orders", "Epic", "120 Synthetics, 2 High-Tenacity Fibers, 4 Biomaterials", "Season 1. The recipe is an X01 Orders page 2 reward. Cost from guides, not confirmed in game yet"),
+ ("Gear", "Medical Box", "X01 Orders", "Legendary", "100 Metals, 1 Stabilized Reagents, 4 Binding Catalyst", "Season 1. The recipe is an X01 Orders page 2 reward. Cost from guides, not confirmed in game yet"),
+ ("Gear", "Hazmat Box", "X01 Orders", "Legendary", "120 Synthetics, 1 Alloyed Plating, 4 Nylon Cloth", "Season 1. The recipe is an X01 Orders page 3 reward. Cost from guides, not confirmed in game yet"),
+ ("Gear", "Utility Box", F, "Ultra", "1 Nano-Structured Alloy, 2 Comms Module, 6 Printed Circuit Board", "Season 1. Cost from guides, not confirmed in game yet"),
  ("Ingredients", "Biomaterials", "Upgrade", "Uncommon", "20 Synthetics, 20 Chemicals", "Needs Uncommon Ingredient Printing"),
  ("Ingredients", "Detonators", "Upgrade", "Uncommon", "20 Chemicals, 20 Electronics", "Needs Uncommon Ingredient Printing"),
  ("Ingredients", "Electronic Sensors", "Upgrade", "Uncommon", "20 Synthetics, 20 Electronics", "Needs Uncommon Ingredient Printing"),
  ("Ingredients", "Reactive Metals", "Upgrade", "Uncommon", "20 Chemicals, 20 Metals", "Needs Uncommon Ingredient Printing"),
  ("Ingredients", "Rigid Synthetics", "Upgrade", "Uncommon", "20 Synthetics, 20 Metals", "Needs Uncommon Ingredient Printing"),
+ # same cost on dmzhub.gg and dmzcodex.com (2026-12-22); it wasn't in the list we read in game
+ ("Ingredients", "Control Unit", "Upgrade", "Uncommon", "20 Electronics, 20 Metals", "Reported to need Uncommon Ingredient Printing. Cost from guides, not confirmed in game yet"),
  ("Ingredients", "Alloyed Plating", "Upgrade", "Epic", "100 Metals, 3 Structural Alloy", "Needs Epic Ingredient Printing"),
  ("Ingredients", "Ballistic Fabric", "Upgrade", "Epic", "100 Synthetics, 3 High-Tenacity Fibers", "Needs Epic Ingredient Printing"),
  ("Ingredients", "Comms Module", "Upgrade", "Epic", "100 Electronics, 3 CPU", "Needs Epic Ingredient Printing"),
@@ -116,6 +123,11 @@ RECIPES = [
  ("Ingredients", "Stabilized Reagents", "Upgrade", "Epic", "100 Chemicals, 3 Binding Catalyst", "Needs Epic Ingredient Printing"),
  ("Ingredients", "Turned Components", "Upgrade", "Epic", "100 Metals, 3 Stock Rod", "Needs Epic Ingredient Printing"),
  ("Ingredients", "Volatile Explosives", "Upgrade", "Epic", "100 Chemicals, 3 Nitro Compounds", "Needs Epic Ingredient Printing"),
+ # the X01 printer's Legendary ingredients: same costs on dmzhub.gg and dmzcodex.com (2026-12-22), not read in game yet
+ ("Ingredients", "Experimental Compounds", "X01 printer", "Legendary", "2 Volatile Explosives, 5 Binding Catalyst", "Printed at the X01 3D Printer in Production Assembly; not reported at the FOB printer. Cost from guides, not confirmed in game yet"),
+ ("Ingredients", "Military Composites", "X01 printer", "Legendary", "2 Nylon Laminate, 5 Nylon Cloth", "Printed at the X01 3D Printer in Production Assembly; not reported at the FOB printer. Cost from guides, not confirmed in game yet"),
+ ("Ingredients", "Nano-Structured Alloy", "X01 printer", "Legendary", "2 Turned Components, 5 Structural Alloy", "Printed at the X01 3D Printer in Production Assembly; not reported at the FOB printer. Cost from guides, not confirmed in game yet"),
+ ("Ingredients", "Prototype RF Module", "X01 printer", "Legendary", "2 Power Regulator, 5 CPU", "Printed at the X01 3D Printer in Production Assembly; not reported at the FOB printer. Cost from guides, not confirmed in game yet"),
 ]
 UPGRADES = [
  ("Stash Item Upgrade I", "$10,000", "10 Rigid Synthetics, 10 Electronic Sensors. +18 Stash item slots"),
@@ -237,6 +249,22 @@ FOUND = {
  "Volatile Explosives": _LAB, "Nitro Compounds": _LAB, "Binding Catalyst": _HOSPITAL, "Stabilized Reagents": _HOSPITAL,
  "Experimental Compounds": "Now and then on Commanders", "Prototype RF Module": "Deathstalkers",
  "Military Composites": "Colossus", "Nano-Structured Alloy": "Tanks",
+ # gear, from the "where to find" notes on dmzhub.gg item pages (2026-12-22)
+ "Argonaut Armor": "The Core Room of X01's Deep Vault, once its computer is used to unlock it (reported)",
+ "Bombing Run": "Weapon lockers and crates, supply drops, safes and some bosses (reported)",
+ "Disposable Parachute": "Now and then in military containers, and on Colossus and Lieutenants (reported)",
+ "Door Breacher Charge": "Now and then in DRC lockers and Irradiated Containers (reported)",
+ "Durable Gas Mask": "Soldiers in hazmat suits, most often at the Haneul Nuclear Reactor, and fire station storage rooms (reported)",
+ "Gas Mask": "Industrial lockers, fire stations and soldiers in hazmat suits (reported)",
+ "Gold Skull": "Rarely, in safes (reported)",
+ "Medkit": "Medical containers and medical areas (reported)",
+ "Parachute": "Free when you infil by Cargo Plane. A rare drop from Colossus, and rare in weapon lockers (reported)",
+ "Riot Shield": "Military areas, footlockers, supply crates and care packages (reported)",
+ "Self-Revive Kit": "Rarely, in medical containers (reported)",
+ "Smelling Salts": "Medical cabinets, bags and boxes, most often in the hospital (reported)",
+ "Specter Fabric Sample": "Anywhere in X01, and sometimes on The Captain (reported)",
+ "Tempered Armor Vest": "Very rare: DRC lockers and Irradiated Containers (reported)",
+ "Weak Night Vision Goggles": "The tents beside NuriGO Mall (reported)",
 }
 
 # Named places in FOUND text that have a Tac Map marker (phrase, marker name)
@@ -345,7 +373,7 @@ def build_items(guide, markers):
         it = get(name)
         it.setdefault("kind", g if g != "Ingredients" else "Ingredient")
         if rarity: it["rarity"] = rarity
-        if unlock: it["unlock"] = {"Find": "Find the recipe in Hajin and extract with it", "Orders": "Complete DMZ Orders",
+        if unlock: it["unlock"] = {"Find": "Find the recipe in Hajin and extract with it", "Orders": "Complete DMZ Orders", "X01 Orders": "Complete DMZ Orders in the X01 chapter",
                                    "Order": "Complete the Counterfeit DMZ Order", "Upgrade": None}.get(unlock, f"Reach DMZ level {unlock[3:]}" if unlock.startswith("Lv ") else unlock)
         if not it.get("unlock"): it.pop("unlock", None)
         if unlock == F: it["blueprint"] = True   # found in Hajin: the app's blueprint checklist
@@ -366,7 +394,7 @@ def build_items(guide, markers):
         if m: it["value"] = int(m.group(1).replace(",", ""))
         known = {n.lower() for n in [x[1] for x in RECIPES] + [x[0] for x in UPGRADES]}
         def lists_uses(s): return all(part.strip().lower() in known for part in s.split(","))
-        notes = [s for s in _re.split(r"\.\s*", sub)
+        notes = [s for s in _re.split(r"\.(?:\s+|$)", sub)
                  if s and not s.startswith("Sells for") and not s.startswith("Printable") and not lists_uses(s)]
         # "Level 51 gives 2" now shows in the item's Unlocks panel
         notes = [s for s in notes if not _re.match(r"^Level \d+ gives \d+$", s)]
@@ -452,7 +480,7 @@ EXTRA_ITEMS = [
  {"id": "tank-battery", "name": "Tank Battery", "kind": "Gear", "rarity": "Legendary", "value": 100, "note": "Used to repair heavy military tanks. Found at Chang-san Air Base; the exact spot isn't known yet"},
  {"id": "night-vision-goggles", "name": "Night Vision Goggles", "kind": "Gear", "value": None, "note": "On sale at the Vendor for $7,000 on day one, and a reward from Shopping Hacks. Useful in the dark casino and the underground mall"},
  # dmzcodex.com/items (2026-12-02)
- {"id": "prototype-k9-core-v2", "name": "Prototype K9-Core V2", "kind": "Other", "rarity": "Epic", "note": "Players report it in a NuriGO Mall stash. What it's for isn't known yet, and reports put its sell value anywhere from $5,000 to $10,000. Not the same as the K9 Battery Core"},
+ {"id": "prototype-k9-core-v2", "name": "Prototype K9-Core V2", "kind": "Other", "rarity": "Epic", "note": "Reported in one place only: a small gated room off the robotics lab under NuriGO Mall, at the back right corner and then left. Eight undamaged K9 Battery Cores power the gate. What it's for isn't known yet, and reports put its sell value anywhere from $5,000 to $10,000. Not the same as the K9 Battery Core"},
  {"id": "helicopter-key", "name": "Helicopter Key", "kind": "Other", "note": "A mission item in one version of the Sky Heist op: kill the marked pilot, take his key and use it to start the op's heavy helicopter. Whether it works on any other helicopter isn't known"},
  # dmzcodex.com/items (2026-12-03)
  {"id": "alternator", "name": "Alternator", "kind": "Gear", "rarity": "Uncommon", "value": 100, "found": "Gas stations and garages (reported, not a sure spawn)", "note": "A repair item for vehicles: one of the four radar truck parts, fitted at the front of the truck. Not the same as the Legendary Tank Alternator, which repairs the tank"},
@@ -468,10 +496,10 @@ EXTRA_ITEMS = [
  {"id": "operator-rescue-beacon", "name": "Operator Rescue Beacon", "kind": "Gear", "note": "Recovers an MIA operator without paying DMZ Cash. Two come with the Vault Edition, and some DMZ Order pages give one"},
  {"id": "recipe", "name": "Recipe", "kind": "Gear", "note": "A recipe found in Hajin. Extract with it to add it to your 3D Printer; it's used up when you do"},
  {"id": "steel-dog-tag", "name": "Steel Dog Tag", "kind": "Valuable", "rarity": "Common", "note": "Looted from a downed operator. The tag's metal shows how far that operator has ranked up; store extracted tags in the Dog Tag Case"},
- {"id": "bronze-dog-tag", "name": "Bronze Dog Tag", "kind": "Valuable", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
- {"id": "silver-dog-tag", "name": "Silver Dog Tag", "kind": "Valuable", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
- {"id": "gold-dog-tag", "name": "Gold Dog Tag", "kind": "Valuable", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
- {"id": "damascus-dog-tag", "name": "Damascus Dog Tag", "kind": "Valuable", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
+ {"id": "bronze-dog-tag", "name": "Bronze Dog Tag", "kind": "Valuable", "rarity": "Uncommon", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
+ {"id": "silver-dog-tag", "name": "Silver Dog Tag", "kind": "Valuable", "rarity": "Rare", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
+ {"id": "gold-dog-tag", "name": "Gold Dog Tag", "kind": "Valuable", "rarity": "Epic", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
+ {"id": "damascus-dog-tag", "name": "Damascus Dog Tag", "kind": "Valuable", "rarity": "Legendary", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
  {"id": "onyx-dog-tag", "name": "Onyx Dog Tag", "kind": "Valuable", "rarity": "Ultra", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
  {"id": "counterfeit-cash", "name": "Counterfeit Cash", "kind": "Other", "note": "A DMZ Order item: in Execute Intel, hack a UAV Tower in Deadtown and loot it from the soldiers it pings"},
  {"id": "k9-battery-core", "name": "K9 Battery Core", "kind": "Other", "rarity": "Rare", "note": "A mission item from Operation Shopping Hacks in NuriGO Mall: collect four working ones. Robot dogs drop them too: four in the terminal in the Citadel East Wing open the room with The Citadel Main Control Room key. Rarity as reported; its sell value isn't known yet"},
@@ -487,11 +515,13 @@ EXTRA_ITEMS = [
  {"id": "r-4-bio-compound", "name": "R-4 Bio-Compound", "kind": "Valuable", "rarity": "Rare", "value": 3000, "found": "Modern computers, server racks and crashed UAV hatches", "note": "Sells for $3,000"},
  {"id": "medal-of-unquestioning-service", "name": "Medal of Unquestioning Service", "kind": "Valuable", "rarity": "Rare", "value": 2500, "found": "Safes, supply crates and weapons lockers", "note": "Sells for $2,500"},
  {"id": "consumable-box", "name": "Consumable Box", "kind": "Gear", "rarity": "Epic", "value": 1000, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys enhancement items for the squad. The exact contents aren't listed yet"},
- {"id": "medical-box", "name": "Medical Box", "kind": "Gear", "rarity": "Legendary", "value": 2500, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys medical supplies for you and your teammates. The exact contents aren't listed yet"},
+ {"id": "medical-box", "name": "Medical Box", "kind": "Gear", "rarity": "Legendary", "value": 2500, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Deploys medical supplies for you and your teammates: a Medkit and Pain Killers each (reported)"},
  {"id": "hazmat-box", "name": "Hazmat Box", "kind": "Gear", "rarity": "Legendary", "value": 2500, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys radiation protection items for the squad. The exact contents aren't listed yet"},
  {"id": "survivor-box", "name": "Survivor Box", "kind": "Gear", "rarity": "Ultra", "value": 3000, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys survival items for you and your teammates; the exact contents aren't listed yet. A recipe for it can be found too"},
  {"id": "utility-box", "name": "Utility Box", "kind": "Gear", "rarity": "Ultra", "value": 3000, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys ammo, equipment and armor plates for you and your teammates; the exact contents aren't listed yet. A recipe for it can be found too"},
  {"id": "counter-uav", "name": "Counter UAV", "kind": "Fire Support", "rarity": "Rare", "value": 300, "found": "A rare find in Lieutenant crates", "note": "Its recipe can be found in Hajin. What it costs to print isn't known yet"},
+ # dmzhub.gg and dmzcodex.com/items (2026-12-22)
+ {"id": "rexs-goggles", "name": "Rex's Goggles", "kind": "Valuable", "rarity": "Uncommon", "found": "Reported in grid B6, near Chang-san Air Base", "note": "New in Season 1. A collectible: headgear that belonged to Rex, who is still missing. Its sell value isn't known yet"},
 ]
 
 def link_rows(guide, items, weapons):
@@ -544,7 +574,7 @@ TRAIT_TREES = [
 EXTRA_TRAITS = [
  ("possum", "Possum", "Warfighter", "Once per match, self-revive from death into Last Stand with full health. It only fires once the squad that killed you is far enough away; Season 1 widened that radius 2.5 times and raised its failsafe timer from 4 to 5 minutes"),
  ("adaptive-restock", "Adaptive Restock", "Warfighter", "Enemies drop one extra item"),
- ("viper-sense", "Viper Sense", "Warfighter", "Warns you when enemy operators are nearby"),
+ ("viper-sense", "Viper Sense", "Warfighter", "Hides you from thermal optics and AI targeting, such as the Deathstalker and Wheelson"),
  ("quick-fix", "Quick Fix", "Warfighter", "Shorter health regen delay after you kill an enemy operator or hostile"),
  ("equipment-professional", "Equipment Professional", "Warfighter", "Lethals and Tacticals slowly recharge after use, up to the slot's max"),
  ("combat-resistance", "Combat Resistance", "Warfighter", "Less damage from explosives and weaker enemy tactical effects"),
@@ -960,7 +990,12 @@ SELL_VALUES = {"argonaut-armor": 7500, "biomaterials": 200, "cpu": 500, "infantr
                "riot-shield": 100, "screamer-mine": 50, "sedative-inhaler": 100, "self-revive-kit": 2500,
                "small-backpack": 500, "smelling-salts": 100, "smoke-grenade": 50, "snapshot-grenade": 50,
                "spotter-scope": 100, "sr-16-bio-agent-sample": 4500, "stim": 200, "tank-water-pump": 100,
-               "throwing-knife": 100, "trip-wire": 200, "uav": 1000}
+               "throwing-knife": 100, "trip-wire": 200, "uav": 1000,
+               # "Value" on dmzhub.gg item pages (2026-12-22), for items we had no price for
+               "artillery-beacon": 2500, "bomb-glider": 1000, "bombing-run": 1000, "combat-drone": 1000, "crossfire": 7500,
+               "ddos": 300, "impact-warhead": 2500, "inflatable-decoy": 100, "portable-radar": 100, "railgun-sentry": 2500,
+               "razor-wire-trap": 100, "rebreather": 100, "sam-airburst-turret": 300, "seeker-drone": 100, "smoke-wall": 100,
+               "tempered-armor-vest": 15000, "trophy-system": 300}
 
 def sell_values(items):
     for it in items:

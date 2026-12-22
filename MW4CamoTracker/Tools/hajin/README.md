@@ -18,6 +18,8 @@ xcodebuild test -scheme MW4CamoTrackerTests -destination 'platform=iOS Simulator
   traits and the trait trees, extra items, missions and orders, sell values.
 - `markers.json`: the official Activision Tac Map markers. Refresh with
   `curl -s 'https://map-vnext-server.infra-ext.activision.com/mapdata/all?mapPath=/content/atvi/callofduty/guides/web/en/modernwarfare4/dmz-maps/hajin' -o Tools/hajin/markers.json`
+  The feed can list a season's places before it opens; `HOLD_SEASONS` and
+  `HOLD_NAMES` in `build_hajin.py` keep those off the map until it's live.
 - `imgmap.json`: item name to picture URL.
 - Item pictures added 2026-11-12 (the Season 1 valuables, the five loot
   boxes, Specter Fabric Sample, SR-16 Bio Agent Sample, Counterfeit Cash,
