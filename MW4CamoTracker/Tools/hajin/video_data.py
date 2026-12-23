@@ -945,6 +945,8 @@ SELL_VALUES = {"argonaut-armor": 7500, "biomaterials": 200, "cpu": 500, "infantr
                "stabilized-reagents": 1500, "structural-alloy": 500,
                # listed on dmzcodex.com item pages (2026-10-23)
                "turned-components": 1500, "volatile-explosives": 1500,
+               # dmzcodex.com/items/stun-grenade/ (2026-12-19): its name for our Concussion Grenade (same Lv 4 unlock, cost and effect)
+               "concussion-grenade": 50,
                # lieutenant dog tags: $25,000 each on the extraction summary (2026-10-28)
                "bales-dog-tag": 25000, "iskras-dog-tag": 25000, "jin-taes-dog-tag": 25000, "rozes-dog-tag": 25000,
                "scavengers-dog-tag": 25000, "the-doctors-dog-tag": 25000, "goranis-dog-tag": 25000,
