@@ -1,6 +1,6 @@
 {
- "version": "0.9.70",
- "updated": "2026-12-12",
+ "version": "0.9.76",
+ "updated": "2026-12-23",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -254,7 +254,7 @@
  ],
  "markers": [
   {
-   "id": "m6007",
+   "id": "m6917",
    "cat": "area",
    "name": "14th Political Prison",
    "x": 0.1872,
@@ -277,7 +277,7 @@
    ]
   },
   {
-   "id": "m6008",
+   "id": "m6918",
    "cat": "area",
    "name": "Chang-san Air Base",
    "x": 0.103,
@@ -299,7 +299,7 @@
    ]
   },
   {
-   "id": "m6009",
+   "id": "m6919",
    "cat": "area",
    "name": "Deadtown",
    "x": 0.1842,
@@ -318,7 +318,7 @@
    "threat": 2
   },
   {
-   "id": "m6010",
+   "id": "m6920",
    "cat": "area",
    "name": "Imjin Farmland",
    "x": 0.3177,
@@ -341,7 +341,7 @@
    ]
   },
   {
-   "id": "m6011",
+   "id": "m6921",
    "cat": "area",
    "name": "Cheongun Village",
    "x": 0.5098,
@@ -364,7 +364,7 @@
    ]
   },
   {
-   "id": "m6012",
+   "id": "m6922",
    "cat": "area",
    "name": "Haneul Nuclear Reactor",
    "x": 0.8,
@@ -383,7 +383,7 @@
    ]
   },
   {
-   "id": "m6013",
+   "id": "m6923",
    "cat": "area",
    "name": "Mirae General Hospital",
    "x": 0.5752,
@@ -392,7 +392,7 @@
    "note": "Hajin's main hospital, next to a train station with The Grid and the mall to the east. Triage tents and barracks outside, close-quarters fights through the wards inside. Snipers like the woods of Mujin Pass to the south. Also a Fortress."
   },
   {
-   "id": "m6014",
+   "id": "m6924",
    "cat": "area",
    "name": "NuriGo Mall",
    "x": 0.709,
@@ -416,7 +416,7 @@
    ]
   },
   {
-   "id": "m6015",
+   "id": "m6925",
    "cat": "area",
    "name": "Cheonwang Peak Array",
    "x": 0.4846,
@@ -425,7 +425,7 @@
    "note": "Hajin's biggest telecom array on a flat summit, now an enemy base. Boulder trails to the west, gentler woods north toward Mujin Pass. The roof has a helipad and long views."
   },
   {
-   "id": "m6016",
+   "id": "m6926",
    "cat": "area",
    "name": "The Grid",
    "x": 0.6477,
@@ -462,7 +462,7 @@
    ]
   },
   {
-   "id": "m6017",
+   "id": "m6927",
    "cat": "area",
    "name": "Songdo Wharf",
    "x": 0.7962,
@@ -484,7 +484,7 @@
    ]
   },
   {
-   "id": "m6018",
+   "id": "m6928",
    "cat": "area",
    "name": "Wolves Stadium",
    "x": 0.6023,
@@ -505,7 +505,7 @@
    ]
   },
   {
-   "id": "m6019",
+   "id": "m6929",
    "cat": "area",
    "name": "Hajin River Heights",
    "x": 0.6726,
@@ -527,28 +527,28 @@
    ]
   },
   {
-   "id": "m6020",
+   "id": "m6930",
    "cat": "place",
    "name": "Jayon Warehouses",
    "x": 0.112,
    "y": 0.162
   },
   {
-   "id": "m6021",
+   "id": "m6931",
    "cat": "place",
    "name": "Russian Border Crossing (West)",
    "x": 0.2147,
    "y": 0.1887
   },
   {
-   "id": "m6023",
+   "id": "m6933",
    "cat": "place",
    "name": "Russian Border Crossing (East)",
    "x": 0.6895,
    "y": 0.4395
   },
   {
-   "id": "m6024",
+   "id": "m6934",
    "cat": "place",
    "name": "Hanrim Village",
    "x": 0.2534,
@@ -556,168 +556,168 @@
    "note": "Lieutenant Gorani, a ghillie-suited sniper, hunts from the woods above this village."
   },
   {
-   "id": "m6025",
+   "id": "m6935",
    "cat": "place",
    "name": "Revolution Dam",
    "x": 0.3447,
    "y": 0.2737
   },
   {
-   "id": "m6026",
+   "id": "m6936",
    "cat": "place",
    "name": "Tong-il Village",
    "x": 0.3556,
    "y": 0.3906
   },
   {
-   "id": "m6027",
+   "id": "m6937",
    "cat": "place",
    "name": "Pyonghwa Village",
    "x": 0.2876,
    "y": 0.4974
   },
   {
-   "id": "m6028",
+   "id": "m6938",
    "cat": "place",
    "name": "Namjin Riverside",
    "x": 0.3966,
    "y": 0.9244
   },
   {
-   "id": "m6029",
+   "id": "m6939",
    "cat": "place",
    "name": "South Island",
    "x": 0.7271,
    "y": 0.8778
   },
   {
-   "id": "m6030",
+   "id": "m6940",
    "cat": "place",
    "name": "Cheongun Outskirts",
    "x": 0.4421,
    "y": 0.4395
   },
   {
-   "id": "m6031",
+   "id": "m6941",
    "cat": "place",
    "name": "Imjin Suburb",
    "x": 0.3677,
    "y": 0.6177
   },
   {
-   "id": "m6032",
+   "id": "m6942",
    "cat": "place",
    "name": "Mujin Pass",
    "x": 0.4789,
    "y": 0.6045
   },
   {
-   "id": "m6033",
+   "id": "m6943",
    "cat": "place",
    "name": "Daesong Ridge",
    "x": 0.4771,
    "y": 0.7451
   },
   {
-   "id": "m6034",
+   "id": "m6944",
    "cat": "place",
    "name": "Oamsik Turtle Islands",
    "x": 0.8474,
    "y": 0.5872
   },
   {
-   "id": "m6035",
+   "id": "m6945",
    "cat": "place",
    "name": "NuriGO West",
    "x": 0.6489,
    "y": 0.6139
   },
   {
-   "id": "m6036",
+   "id": "m6946",
    "cat": "place",
    "name": "Shoreline Station",
    "x": 0.8038,
    "y": 0.6203
   },
   {
-   "id": "m6037",
+   "id": "m6947",
    "cat": "place",
    "name": "NuriGO East",
    "x": 0.7526,
    "y": 0.6395
   },
   {
-   "id": "m6038",
+   "id": "m6948",
    "cat": "place",
    "name": "DBN Headquarters",
    "x": 0.6752,
    "y": 0.6575
   },
   {
-   "id": "m6039",
+   "id": "m6949",
    "cat": "place",
    "name": "Hanex Bank",
    "x": 0.6872,
    "y": 0.6793
   },
   {
-   "id": "m6040",
+   "id": "m6950",
    "cat": "place",
    "name": "Construction Zone",
    "x": 0.7447,
    "y": 0.7195
   },
   {
-   "id": "m6041",
+   "id": "m6951",
    "cat": "place",
    "name": "Songdo Pier",
    "x": 0.8808,
    "y": 0.7568
   },
   {
-   "id": "m6042",
+   "id": "m6952",
    "cat": "compound",
    "name": "Compound Foxtrot",
    "x": 0.1342,
    "y": 0.4733
   },
   {
-   "id": "m6043",
+   "id": "m6953",
    "cat": "compound",
    "name": "Compound Alpha",
    "x": 0.4365,
    "y": 0.7989
   },
   {
-   "id": "m6044",
+   "id": "m6954",
    "cat": "compound",
    "name": "Compound Bravo",
    "x": 0.515,
    "y": 0.8579
   },
   {
-   "id": "m6045",
+   "id": "m6955",
    "cat": "compound",
    "name": "Compound Charlie",
    "x": 0.3492,
    "y": 0.5135
   },
   {
-   "id": "m6046",
+   "id": "m6956",
    "cat": "compound",
    "name": "Compound Delta",
    "x": 0.7654,
    "y": 0.5391
   },
   {
-   "id": "m6047",
+   "id": "m6957",
    "cat": "compound",
    "name": "Compound Echo",
    "x": 0.6744,
    "y": 0.7951
   },
   {
-   "id": "m6048",
+   "id": "m6958",
    "cat": "fortress",
    "name": "The Citadel",
    "x": 0.1692,
@@ -726,7 +726,7 @@
    "note": "A Y-shaped Fortress inside the prison yard: gantries, cell blocks and a furnace, with high-value targets throughout. Easy to get cut off, so learn the layout. Critical threat."
   },
   {
-   "id": "m6049",
+   "id": "m6959",
    "cat": "fortress",
    "name": "Heavenly Luck Casino",
    "x": 0.553,
@@ -735,7 +735,7 @@
    "note": "A multi-floor casino with an underground car park. No power, so the gambling halls are dark mazes: bring NVGs. High threat."
   },
   {
-   "id": "m6050",
+   "id": "m6960",
    "cat": "fortress",
    "name": "Mirae General Hospital",
    "x": 0.5771,
@@ -744,7 +744,7 @@
    "note": "The hospital itself is a Fortress: expect close-quarters fights through the wards and lobby."
   },
   {
-   "id": "m6051",
+   "id": "m6961",
    "cat": "fortress",
    "name": "Admin Complex No. 2",
    "x": 0.1105,
@@ -753,7 +753,7 @@
    "note": "The command Fortress at Chang-san Air Base. Extreme threat."
   },
   {
-   "id": "m6052",
+   "id": "m6962",
    "cat": "fortress",
    "name": "Re-Education Center",
    "x": 0.1538,
@@ -761,7 +761,7 @@
    "note": "Two central buildings in Deadtown where enemy numbers build up. The town around them has a Clinic and a Gas Station at each end."
   },
   {
-   "id": "m6053",
+   "id": "m6963",
    "cat": "fortress",
    "name": "Rice Mill",
    "x": 0.3496,
@@ -769,7 +769,7 @@
    "note": "A Fortress on high ground over the farmland. Use the warehouses as cover on the way in, watch for enemy vehicles in the open, and switch to close-range weapons inside."
   },
   {
-   "id": "m6054",
+   "id": "m6964",
    "cat": "fortress",
    "name": "NuriGO Mall",
    "x": 0.7158,
@@ -777,630 +777,630 @@
    "note": "The underground mall beneath the NuriGO courtyard: a sprawling, unlit shopping level. Bring NVGs. The Warden's key opens a sealed door down here."
   },
   {
-   "id": "m6055",
+   "id": "m6965",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.3075,
    "y": 0.2778
   },
   {
-   "id": "m6056",
+   "id": "m6966",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.3109,
    "y": 0.456
   },
   {
-   "id": "m6057",
+   "id": "m6967",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.25,
    "y": 0.5244
   },
   {
-   "id": "m6058",
+   "id": "m6968",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.1789,
    "y": 0.6763
   },
   {
-   "id": "m6059",
+   "id": "m6969",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.1169,
    "y": 0.7692
   },
   {
-   "id": "m6060",
+   "id": "m6970",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.3365,
    "y": 0.8868
   },
   {
-   "id": "m6061",
+   "id": "m6971",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.4462,
    "y": 0.9421
   },
   {
-   "id": "m6062",
+   "id": "m6972",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.4549,
    "y": 0.4842
   },
   {
-   "id": "m6063",
+   "id": "m6973",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.6252,
    "y": 0.4692
   },
   {
-   "id": "m6064",
+   "id": "m6974",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.706,
    "y": 0.509
   },
   {
-   "id": "m6065",
+   "id": "m6975",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.3684,
    "y": 0.6252
   },
   {
-   "id": "m6066",
+   "id": "m6976",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.5383,
    "y": 0.6398
   },
   {
-   "id": "m6067",
+   "id": "m6977",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.6395,
    "y": 0.6113
   },
   {
-   "id": "m6068",
+   "id": "m6978",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.741,
    "y": 0.5936
   },
   {
-   "id": "m6069",
+   "id": "m6979",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.4985,
    "y": 0.7846
   },
   {
-   "id": "m6070",
+   "id": "m6980",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.5861,
    "y": 0.8023
   },
   {
-   "id": "m6071",
+   "id": "m6981",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.7387,
    "y": 0.7406
   },
   {
-   "id": "m6072",
+   "id": "m6982",
    "cat": "gas",
    "name": "Gas Station",
    "x": 0.8338,
    "y": 0.6872
   },
   {
-   "id": "m6073",
+   "id": "m6983",
    "cat": "marine",
    "name": "Marine Gas Station",
    "x": 0.2248,
    "y": 0.212
   },
   {
-   "id": "m6074",
+   "id": "m6984",
    "cat": "marine",
    "name": "Marine Gas Station",
    "x": 0.556,
    "y": 0.3906
   },
   {
-   "id": "m6075",
+   "id": "m6985",
    "cat": "marine",
    "name": "Marine Gas Station",
    "x": 0.8756,
    "y": 0.4714
   },
   {
-   "id": "m6076",
+   "id": "m6986",
    "cat": "marine",
    "name": "Marine Gas Station",
    "x": 0.885,
    "y": 0.7372
   },
   {
-   "id": "m6077",
+   "id": "m6987",
    "cat": "marine",
    "name": "Marine Gas Station",
    "x": 0.6289,
    "y": 0.8722
   },
   {
-   "id": "m6078",
+   "id": "m6988",
    "cat": "marine",
    "name": "Marine Gas Station",
    "x": 0.6538,
    "y": 0.9647
   },
   {
-   "id": "m6079",
+   "id": "m6989",
    "cat": "fire",
    "name": "Fire Station",
    "x": 0.2079,
    "y": 0.2293
   },
   {
-   "id": "m6080",
+   "id": "m6990",
    "cat": "fire",
    "name": "Fire Station",
    "x": 0.244,
    "y": 0.5102
   },
   {
-   "id": "m6081",
+   "id": "m6991",
    "cat": "fire",
    "name": "Fire Station",
    "x": 0.2049,
    "y": 0.6489
   },
   {
-   "id": "m6082",
+   "id": "m6992",
    "cat": "fire",
    "name": "Fire Station",
    "x": 0.4808,
    "y": 0.4868
   },
   {
-   "id": "m6083",
+   "id": "m6993",
    "cat": "fire",
    "name": "Fire Station",
    "x": 0.7485,
    "y": 0.6425
   },
   {
-   "id": "m6084",
+   "id": "m6994",
    "cat": "fire",
    "name": "Fire Station",
    "x": 0.3203,
    "y": 0.8835
   },
   {
-   "id": "m6085",
+   "id": "m6995",
    "cat": "police",
    "name": "Police Station",
    "x": 0.3357,
    "y": 0.2944
   },
   {
-   "id": "m6086",
+   "id": "m6996",
    "cat": "police",
    "name": "Police Station",
    "x": 0.2541,
    "y": 0.4955
   },
   {
-   "id": "m6087",
+   "id": "m6997",
    "cat": "police",
    "name": "Police Station",
    "x": 0.5023,
    "y": 0.4421
   },
   {
-   "id": "m6088",
+   "id": "m6998",
    "cat": "police",
    "name": "Police Station",
    "x": 0.7244,
    "y": 0.5947
   },
   {
-   "id": "m6089",
+   "id": "m6999",
    "cat": "police",
    "name": "Police Station",
    "x": 0.6368,
    "y": 0.7767
   },
   {
-   "id": "m6090",
+   "id": "m7000",
    "cat": "clinic",
    "name": "Clinic",
    "x": 0.3383,
    "y": 0.3827
   },
   {
-   "id": "m6091",
+   "id": "m7001",
    "cat": "clinic",
    "name": "Clinic",
    "x": 0.2744,
    "y": 0.4718
   },
   {
-   "id": "m6092",
+   "id": "m7002",
    "cat": "clinic",
    "name": "Clinic",
    "x": 0.1222,
    "y": 0.5707
   },
   {
-   "id": "m6093",
+   "id": "m7003",
    "cat": "clinic",
    "name": "Clinic",
    "x": 0.1222,
    "y": 0.5707
   },
   {
-   "id": "m6094",
+   "id": "m7004",
    "cat": "clinic",
    "name": "Clinic",
    "x": 0.5026,
    "y": 0.4883
   },
   {
-   "id": "m6095",
+   "id": "m7005",
    "cat": "clinic",
    "name": "Clinic",
    "x": 0.382,
    "y": 0.5383
   },
   {
-   "id": "m6096",
+   "id": "m7006",
    "cat": "clinic",
    "name": "Clinic",
    "x": 0.4177,
    "y": 0.7297
   },
   {
-   "id": "m6097",
+   "id": "m7007",
    "cat": "clinic",
    "name": "Clinic",
    "x": 0.5669,
    "y": 0.7714
   },
   {
-   "id": "m6098",
+   "id": "m7008",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.1722,
    "y": 0.3639
   },
   {
-   "id": "m6099",
+   "id": "m7009",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.1297,
    "y": 0.4737
   },
   {
-   "id": "m6100",
+   "id": "m7010",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.1357,
    "y": 0.5564
   },
   {
-   "id": "m6101",
+   "id": "m7011",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.0827,
    "y": 0.6256
   },
   {
-   "id": "m6102",
+   "id": "m7012",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.162,
    "y": 0.7372
   },
   {
-   "id": "m6103",
+   "id": "m7013",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.3556,
    "y": 0.5083
   },
   {
-   "id": "m6104",
+   "id": "m7014",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.3748,
    "y": 0.5737
   },
   {
-   "id": "m6105",
+   "id": "m7015",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.5053,
    "y": 0.4639
   },
   {
-   "id": "m6106",
+   "id": "m7016",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.5301,
    "y": 0.4496
   },
   {
-   "id": "m6107",
+   "id": "m7017",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.5455,
    "y": 0.4447
   },
   {
-   "id": "m6108",
+   "id": "m7018",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.5504,
    "y": 0.491
   },
   {
-   "id": "m6109",
+   "id": "m7019",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.559,
    "y": 0.5594
   },
   {
-   "id": "m6110",
+   "id": "m7020",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.8263,
    "y": 0.4169
   },
   {
-   "id": "m6111",
+   "id": "m7021",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.7898,
    "y": 0.4312
   },
   {
-   "id": "m6112",
+   "id": "m7022",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.7703,
    "y": 0.5346
   },
   {
-   "id": "m6113",
+   "id": "m7023",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.715,
    "y": 0.6109
   },
   {
-   "id": "m6114",
+   "id": "m7024",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.7199,
    "y": 0.6789
   },
   {
-   "id": "m6115",
+   "id": "m7025",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.6729,
    "y": 0.7023
   },
   {
-   "id": "m6116",
+   "id": "m7026",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.6406,
    "y": 0.7244
   },
   {
-   "id": "m6117",
+   "id": "m7027",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.7357,
    "y": 0.7583
   },
   {
-   "id": "m6118",
+   "id": "m7028",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.8278,
    "y": 0.7444
   },
   {
-   "id": "m6119",
+   "id": "m7029",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.6068,
    "y": 0.7835
   },
   {
-   "id": "m6120",
+   "id": "m7030",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.6831,
    "y": 0.8459
   },
   {
-   "id": "m6121",
+   "id": "m7031",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.3267,
    "y": 0.7184
   },
   {
-   "id": "m6122",
+   "id": "m7032",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.444,
    "y": 0.7898
   },
   {
-   "id": "m6123",
+   "id": "m7033",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.5199,
    "y": 0.8519
   },
   {
-   "id": "m6124",
+   "id": "m7034",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.2921,
    "y": 0.8173
   },
   {
-   "id": "m6125",
+   "id": "m7035",
    "cat": "cache",
    "name": "Ammo Armor Cache",
    "x": 0.3598,
    "y": 0.8207
   },
   {
-   "id": "m6126",
+   "id": "m7036",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.1508,
    "y": 0.3504
   },
   {
-   "id": "m6127",
+   "id": "m7037",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.082,
    "y": 0.5466
   },
   {
-   "id": "m6128",
+   "id": "m7038",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.1756,
    "y": 0.7026
   },
   {
-   "id": "m6129",
+   "id": "m7039",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.3372,
    "y": 0.7079
   },
   {
-   "id": "m6130",
+   "id": "m7040",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.347,
    "y": 0.8643
   },
   {
-   "id": "m6131",
+   "id": "m7041",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.4842,
    "y": 0.4523
   },
   {
-   "id": "m6132",
+   "id": "m7042",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.6098,
    "y": 0.4511
   },
   {
-   "id": "m6133",
+   "id": "m7043",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.7335,
    "y": 0.4477
   },
   {
-   "id": "m6134",
+   "id": "m7044",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.5966,
    "y": 0.5767
   },
   {
-   "id": "m6135",
+   "id": "m7045",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.7278,
    "y": 0.5902
   },
   {
-   "id": "m6136",
+   "id": "m7046",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.4812,
    "y": 0.6793
   },
   {
-   "id": "m6137",
+   "id": "m7047",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.5853,
    "y": 0.806
   },
   {
-   "id": "m6138",
+   "id": "m7048",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.712,
    "y": 0.8226
   },
   {
-   "id": "m6139",
+   "id": "m7049",
    "cat": "uav",
    "name": "UAV Tower",
    "x": 0.8154,
    "y": 0.7466
   },
   {
-   "id": "m6140",
+   "id": "m7050",
    "cat": "lieutenant",
    "name": "Lieutenant Tower",
    "x": 0.359,
    "y": 0.3553
   },
   {
-   "id": "m6141",
+   "id": "m7051",
    "cat": "lieutenant",
    "name": "Lieutenant Tower",
    "x": 0.138,
    "y": 0.7872
   },
   {
-   "id": "m6142",
+   "id": "m7052",
    "cat": "lieutenant",
    "name": "Lieutenant Tower",
    "x": 0.6759,
    "y": 0.4846
   },
   {
-   "id": "m6143",
+   "id": "m7053",
    "cat": "lieutenant",
    "name": "Lieutenant Tower",
    "x": 0.5669,
    "y": 0.7282
   },
   {
-   "id": "m6144",
+   "id": "m7054",
    "cat": "lieutenant",
    "name": "Lieutenant Tower",
    "x": 0.7639,
@@ -1500,7 +1500,7 @@
    "name": "Gas Station Electrical Room",
    "x": 0.7367,
    "y": 0.7431,
-   "note": "Rare key, grid H6. Opens the gas station's electrical room: a grey metal door beside a noticeboard."
+   "note": "Rare key, grid H7. Opens the gas station's electrical room: a grey metal door beside a noticeboard."
   },
   {
    "id": "k-shopping-drc",
@@ -1508,7 +1508,7 @@
    "name": "Shopping DRC Locker",
    "x": 0.7192,
    "y": 0.6162,
-   "note": "Ultra key, grid H5. Reported to open the DRC Locker in the DRC Labs under the mall, in the secured lower car park."
+   "note": "Ultra key, grid H6. Reported to open the DRC Locker in the DRC Labs under the mall, in the secured lower car park."
   },
   {
    "id": "k-mechanics-shack",
@@ -5319,6 +5319,34 @@
      "item": "staff-emergency-exfil-keycard"
     },
     {
+     "title": "Consumable Box",
+     "subtitle": "Epic. 120 Synthetics, 2 High-Tenacity Fibers, 4 Biomaterials. Season 1. The recipe is an X01 Orders page 2 reward. Cost from guides, not confirmed in game yet",
+     "group": "Gear",
+     "value": "X01 Orders",
+     "item": "consumable-box"
+    },
+    {
+     "title": "Medical Box",
+     "subtitle": "Legendary. 100 Metals, 1 Stabilized Reagents, 4 Binding Catalyst. Season 1. The recipe is an X01 Orders page 2 reward. Cost from guides, not confirmed in game yet",
+     "group": "Gear",
+     "value": "X01 Orders",
+     "item": "medical-box"
+    },
+    {
+     "title": "Hazmat Box",
+     "subtitle": "Legendary. 120 Synthetics, 1 Alloyed Plating, 4 Nylon Cloth. Season 1. The recipe is an X01 Orders page 3 reward. Cost from guides, not confirmed in game yet",
+     "group": "Gear",
+     "value": "X01 Orders",
+     "item": "hazmat-box"
+    },
+    {
+     "title": "Utility Box",
+     "subtitle": "Ultra. 1 Nano-Structured Alloy, 2 Comms Module, 6 Printed Circuit Board. Season 1. Cost from guides, not confirmed in game yet",
+     "group": "Gear",
+     "value": "Find",
+     "item": "utility-box"
+    },
+    {
      "title": "Biomaterials",
      "subtitle": "Uncommon. 20 Synthetics, 20 Chemicals. Needs Uncommon Ingredient Printing",
      "group": "Ingredients",
@@ -5356,6 +5384,13 @@
      "value": "Upgrade",
      "image": "https://camo-track.app/Images/DMZ/rigid-synthetics.png?v=1",
      "item": "rigid-synthetics"
+    },
+    {
+     "title": "Control Unit",
+     "subtitle": "Uncommon. 20 Electronics, 20 Metals. Reported to need Uncommon Ingredient Printing. Cost from guides, not confirmed in game yet",
+     "group": "Ingredients",
+     "value": "Upgrade",
+     "item": "control-unit"
     },
     {
      "title": "Alloyed Plating",
@@ -5415,6 +5450,35 @@
      "group": "Ingredients",
      "value": "Upgrade",
      "item": "volatile-explosives"
+    },
+    {
+     "title": "Experimental Compounds",
+     "subtitle": "Legendary. 2 Volatile Explosives, 5 Binding Catalyst. Printed at the X01 3D Printer in Production Assembly; not reported at the FOB printer. Cost from guides, not confirmed in game yet",
+     "group": "Ingredients",
+     "value": "X01 printer",
+     "item": "experimental-compounds"
+    },
+    {
+     "title": "Military Composites",
+     "subtitle": "Legendary. 2 Nylon Laminate, 5 Nylon Cloth. Printed at the X01 3D Printer in Production Assembly; not reported at the FOB printer. Cost from guides, not confirmed in game yet",
+     "group": "Ingredients",
+     "value": "X01 printer",
+     "image": "https://camo-track.app/Images/DMZ/military-composites.png?v=1",
+     "item": "military-composites"
+    },
+    {
+     "title": "Nano-Structured Alloy",
+     "subtitle": "Legendary. 2 Turned Components, 5 Structural Alloy. Printed at the X01 3D Printer in Production Assembly; not reported at the FOB printer. Cost from guides, not confirmed in game yet",
+     "group": "Ingredients",
+     "value": "X01 printer",
+     "item": "nano-structured-alloy"
+    },
+    {
+     "title": "Prototype RF Module",
+     "subtitle": "Legendary. 2 Power Regulator, 5 CPU. Printed at the X01 3D Printer in Production Assembly; not reported at the FOB printer. Cost from guides, not confirmed in game yet",
+     "group": "Ingredients",
+     "value": "X01 printer",
+     "item": "prototype-rf-module"
     }
    ]
   },
@@ -6251,8 +6315,10 @@
     },
     {
      "title": "Scavenger",
-     "subtitle": "Drops the Scavenger's Dog Tag (Legendary). Their dog tag sells for $25,000",
+     "subtitle": "Drops the Scavenger's Dog Tag (Legendary), which sells for $25,000. Turns up anywhere in Hajin in an LTV with armored guards, and is reported to drop other Lieutenants' keys, such as Iskra's Control Room and Kang's Arms Incinerator",
      "links": [
+      "kangs-arms-incinerator",
+      "iskras-control-room",
       "scavengers-dog-tag"
      ],
      "group": "Lieutenants",
@@ -6505,13 +6571,13 @@
     },
     {
      "title": "Gas Station Electrical Room",
-     "value": "H6",
+     "value": "H7",
      "subtitle": "Rare. The gas station's electrical room at the Construction Zone, a grey metal door beside a noticeboard",
      "item": "gas-station-electrical-room"
     },
     {
      "title": "Shopping DRC Locker",
-     "value": "H5",
+     "value": "H6",
      "subtitle": "Ultra. Reported to open the DRC Locker in the DRC Labs under NuriGO Mall, in the secured lower car park",
      "item": "shopping-drc-locker"
     },
@@ -6602,8 +6668,14 @@
     {
      "title": "Hospital Chemical Lab Key",
      "value": "F5",
-     "subtitle": "Rare. The chemical lab in the basement morgue of Mirae General Hospital. The chemical lockers inside need their own keys",
+     "subtitle": "Rare. The chemical lab in the basement morgue of Mirae General Hospital. The three chemical lockers inside need their own keys. Reported as loose loot in the hospital, such as the conference room on the top floor",
      "item": "hospital-chemical-lab-key"
+    },
+    {
+     "title": "Hospital Chemical Lockers",
+     "value": "F5",
+     "subtitle": "Rare. Opens one of the three chemical lockers inside the chemical lab in the basement morgue of Mirae General Hospital. Get into the lab with the Hospital Chemical Lab Key first, then match the key to the locker. Where to find it isn't known yet",
+     "item": "hospital-chemical-lockers"
     },
     {
      "title": "Bank Branch Vault Access",
@@ -6636,8 +6708,8 @@
     },
     {
      "title": "Hazard Storehouse",
-     "value": "I7",
-     "subtitle": "Rare. The material storage warehouse south of the cooling towers, Haneul Nuclear Reactor",
+     "value": "I5",
+     "subtitle": "Rare. The material storage warehouse south of the cooling towers, Haneul Nuclear Reactor: look for the white STORAGE shed with a light-blue door",
      "item": "hazard-storehouse"
     },
     {
@@ -6667,7 +6739,7 @@
     {
      "title": "Mill Explosives Lab",
      "value": "D8",
-     "subtitle": "Uncommon. The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six). The exact doorway isn't known yet",
+     "subtitle": "Uncommon. The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six), and is also reported upstairs in a two-storey building at the mill, in a room locked from inside: climb the pipe from the awning to the roof and drop in through the window. The exact doorway of the lab isn't known yet",
      "item": "mill-explosives-lab"
     },
     {
@@ -6691,7 +6763,7 @@
     {
      "title": "Field Depot",
      "value": "B5",
-     "subtitle": "Rare. The Field Depot, a locked room players have reported. Found on bodies and in jackets and military duffles",
+     "subtitle": "Rare. The gear maintenance room on the first floor of the military supply warehouse northeast of the clinic, Chang-san Air Base; the door is reported behind an Ammo Armor Cache. Found on bodies and in jackets and military duffles",
      "item": "field-depot"
     },
     {
@@ -6785,7 +6857,7 @@
     {
      "title": "Kang's Arms Incinerator",
      "value": "B3",
-     "subtitle": "Legendary. Reported to open the fortified incinerator room in the Citadel's northwestern wing, 14th Political Prison. B3 is a search square, not an exact door. Where to get the key isn't known yet",
+     "subtitle": "Legendary. Reported to open the fortified incinerator room in the Citadel's northwestern wing, 14th Political Prison. B3 is a search square, not an exact door. The Scavenger is reported to drop it now and then",
      "item": "kangs-arms-incinerator"
     },
     {
@@ -6856,14 +6928,14 @@
     },
     {
      "title": "Archive Closet",
-     "value": "X01",
-     "subtitle": "Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Players report it as Epic with H5 on the card. Where to find the card isn't known yet",
+     "value": "X01 H5",
+     "subtitle": "Epic. Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Where to find the card isn't known yet",
      "item": "archive-closet"
     },
     {
      "title": "Netshin Security Office",
      "value": "G6",
-     "subtitle": "Rare. A security office in the Netshin Tech Complex, The Grid; not the same room as the Netshin IT Room. G6 is a search square: the exact door and where the key turns up aren't known yet",
+     "subtitle": "Rare. A security office in the Netshin Tech Complex, The Grid; not the same room as the Netshin IT Room. It's on an upper floor, but G6 is a search square: the exact door isn't known yet. The key is reported in rooms 702 and 703 of Hotel Lucera, in several spots",
      "item": "netshin-security-office"
     },
     {
@@ -6875,7 +6947,7 @@
     {
      "title": "The Citadel East Wing Office Key",
      "value": "B3",
-     "subtitle": "Uncommon. Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. Where its door is and where to get the key aren't known yet",
+     "subtitle": "Uncommon. Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. dmzhub's map pins the door in C3, on the edge of the square. Where to get the key isn't known yet",
      "item": "the-citadel-east-wing-office-key"
     },
     {
@@ -7171,7 +7243,7 @@
     {
      "title": "Neutral or Contested lobby",
      "value": "Season 1 Reloaded",
-     "subtitle": "Hajin only, from 2 December. Pick it before you deploy. In a Neutral lobby there are no fights between operators: everyone else is marked friendly, and Story Missions run there. A Contested lobby keeps PvP and pays 20% more Player and Weapon XP, rarer container loot and more Lieutenant weapon and key drops, plus Danger Pay bonus cash each match. X01 is always PvP, even when you go down from a Neutral lobby"
+     "subtitle": "Hajin only, from 2 December. Pick it before you deploy. In a Neutral lobby there are no fights between operators: everyone else is marked friendly, and Story Missions run there. A Contested lobby keeps PvP and pays 20% more Player and Weapon XP, rarer container loot and more Lieutenant weapon and key drops, plus Danger Pay bonus cash each match. On 16 December PvP playlists got more XP, and on 18 December Contested Hajin got more Operator XP and a reported 30% more Danger Pay. X01 is always PvP, even when you go down from a Neutral lobby"
     },
     {
      "title": "X01 (Season 1)",
@@ -7413,7 +7485,7 @@
      "title": "Hostile Force",
      "group": "DMZ Orders: Pages 2-3, Counterfeit",
      "check": "op-hostile-force",
-     "pageReward": "the Recon Drone recipe",
+     "pageReward": "$20,000, the Recon Drone recipe and an Explosives Equipment Kit",
      "place": "Any Police Station",
      "objectives": [
       "Enter a Police Station",
@@ -7428,7 +7500,7 @@
      "title": "Robbery",
      "group": "DMZ Orders: Pages 2-3, Counterfeit",
      "check": "op-robbery",
-     "pageReward": "the Recon Drone recipe",
+     "pageReward": "$20,000, the Recon Drone recipe and an Explosives Equipment Kit",
      "place": "Compounds and locked rooms",
      "objectives": [
       "Open a safe",
@@ -7445,7 +7517,7 @@
      "tips": [
       "Kill the 5 the tower pings, then clear the rest of them for the Counterfeit Cash"
      ],
-     "pageReward": "the Recon Drone recipe",
+     "pageReward": "$20,000, the Recon Drone recipe and an Explosives Equipment Kit",
      "place": "Deadtown",
      "objectives": [
       "Hack a UAV Tower in Deadtown",
@@ -8246,6 +8318,7 @@
        "qty": 5
       }
      ],
+     "pageReward": "$20,000, 2 Printed Circuit Board and a Recon Equipment Kit (reported, not confirmed yet)",
      "objectives": [
       "Print or extract 2 Ballistic Fabric",
       "Extract 5 Nylon Cloth",
@@ -8256,6 +8329,7 @@
      "title": "Temp Job",
      "group": "DMZ Orders: Page 23",
      "check": "op-temp-job",
+     "pageReward": "$20,000, 2 Printed Circuit Board and a Recon Equipment Kit (reported, not confirmed yet)",
      "objectives": [
       "Complete 40 Side Ops"
      ]
@@ -8267,6 +8341,7 @@
      "tips": [
       "Stay out of The Grid"
      ],
+     "pageReward": "$20,000, 2 Printed Circuit Board and a Recon Equipment Kit (reported, not confirmed yet)",
      "objectives": [
       "Complete 4 Dynamic Ops in one deployment"
      ]
@@ -8797,11 +8872,18 @@
      ],
      "links": [
       "survivor-box",
-      "35-plate-armor-vest"
+      "35-plate-armor-vest",
+      "deep-vault-406-keycard",
+      "door-breacher-charge",
+      "gilded-guardian-of-allegiance"
      ],
      "rewards": [
       "Runs 15 December to 5 January",
-      "Hand-ins trade for high-value items: Call of Duty names Gilded Guardians of Allegiance, Survivor Boxes, Deep Vault 406 Keycards, Large Weapon Backpacks, Door Breacher Charges and 3.5-Plate Armor Vests. Finishing every request earns the Advanced SERE Kit"
+      "Hand-ins trade for high-value items: Call of Duty names Gilded Guardians of Allegiance, Survivor Boxes, Deep Vault 406 Keycards, Large Weapon Backpacks, Door Breacher Charges and 3.5-Plate Armor Vests. Finishing every request earns the Advanced SERE Kit",
+      "Open Events, pick the request, bring what it lists out of X01, then hold Trade. Each trade is one exchange",
+      "Shown in game: 2 3.5-Plate Armor Vests for 2 Weapons Grade Isotope, 6 Structural Alloy and 10 Reactive Metals. A Deep Vault 406 Keycard for 10 R-4 Bio-Compound, 6 CPU and 6 Electronic Sensors",
+      "Reported by players, check your request: 2 Large Weapon Backpacks for 5 Gilded Maritime Relic, 6 Nylon Cloth and 8 Rigid Synthetics. 2 Door Breacher Charges for 5 Ceramic Pup of Loyalty, 6 Stock Rod and 8 Detonators. 2 Survivor Boxes for 10 Animal Trial Records: R-4, 6 Binding Catalyst and 8 Biomaterials. 2 Gilded Guardians of Allegiance for 10 Medal of Unquestioning Service, 6 High-Tenacity Fibers and 8 Reactive Metals",
+      "Reported search areas in X01: Production Assembly for the vests, Data Center for the 406 card and Medical Wing for Survivor Boxes on level 1; Control Room for Large Weapon Backpacks, Cargo Bay for Door Breacher Charges and Admin Offices for the Gilded Guardians on level 2"
      ]
     },
     {
@@ -8828,11 +8910,20 @@
      "place": "Hajin",
      "objectives": [
       "Find Seasonal Contraband and extract with it",
-      "Use it at the 3D Printer for high-value gear"
+      "Use it at the 3D Printer's Special tab for high-value gear"
+     ],
+     "links": [
+      "self-revive-kit",
+      "revive-pistol",
+      "large-backpack",
+      "3-plate-armor-vest",
+      "advanced-uav",
+      "parachute"
      ],
      "rewards": [
       "From 11 December",
-      "What it prints isn't known yet"
+      "Reported costs in Seasonal Contraband, one item each: Self-Revive Kit 2, Revive Pistol 3, Large Backpack 5, 3-Plate Armor Vest 5, Advanced UAV 5, Parachute 8",
+      "Reported from early December; check your printer, as prices may have changed"
      ]
     }
    ],
@@ -8928,7 +9019,7 @@
     },
     {
      "title": "Viper Sense",
-     "subtitle": "Warns you when enemy operators are nearby",
+     "subtitle": "Hides you from thermal optics and AI targeting, such as the Deathstalker and Wheelson",
      "group": "Warfighter: fixed",
      "value": "Row 6",
      "image": "https://camo-track.app/Images/DMZ/traits/viper-sense.png?v=2"
@@ -9701,7 +9792,7 @@
    "effect": "Needs Epic Ingredient Printing",
    "found": "Mainly the Chang-san Air Base hangar, repair bay and Bubun Yard",
    "foundPlaces": [
-    "m6008"
+    "m6918"
    ],
    "image": "https://camo-track.app/Images/DMZ/alloyed-plating.png?v=1",
    "value": 1500
@@ -9751,9 +9842,11 @@
    "name": "Archive Closet",
    "kind": "Key",
    "symbol": "key.fill",
-   "note": "Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Players report it as Epic with H5 on the card. Where to find the card isn't known yet",
-   "grid": "X01",
-   "value": 100
+   "rarity": "Epic",
+   "note": "Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Where to find the card isn't known yet",
+   "grid": "X01 H5",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/vault-armory.png?v=1"
   },
   {
    "id": "argonaut-armor",
@@ -9777,6 +9870,7 @@
     }
    ],
    "effect": "New in Season 1. Heavy Argonaut armor for massive protection",
+   "found": "The Core Room of X01's Deep Vault, once its computer is used to unlock it (reported)",
    "image": "https://camo-track.app/Images/DMZ/argonaut-armor.png?v=2",
    "value": 7500
   },
@@ -9830,7 +9924,8 @@
     }
    ],
    "effect": "Heat-seeking missiles that track the beacon",
-   "image": "https://camo-track.app/Images/DMZ/artillery-beacon.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/artillery-beacon.png?v=1",
+   "value": 2500
   },
   {
    "id": "bales-dog-tag",
@@ -9860,8 +9955,8 @@
    "effect": "Needs Epic Ingredient Printing",
    "found": "Mainly the Chang-san Air Base armory and barracks, and the Songdo Wharf La Grande Vie rooftop",
    "foundPlaces": [
-    "m6008",
-    "m6017"
+    "m6918",
+    "m6927"
    ],
    "value": 1500
   },
@@ -10145,7 +10240,7 @@
    "kind": "Ingredient",
    "found": "Mainly Mirae General Hospital and medical tents",
    "foundPlaces": [
-    "m6013"
+    "m6923"
    ],
    "value": 500
   },
@@ -10219,7 +10314,8 @@
     }
    ],
    "effect": "Hand-held glider with an explosive payload",
-   "image": "https://camo-track.app/Images/DMZ/bomb-glider.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/bomb-glider.png?v=1",
+   "value": 1000
   },
   {
    "id": "bombing-run",
@@ -10243,12 +10339,15 @@
     }
    ],
    "effect": "An aerial bombing run on a target location",
-   "image": "https://camo-track.app/Images/DMZ/bombing-run.png?v=1"
+   "found": "Weapon lockers and crates, supply drops, safes and some bosses (reported)",
+   "image": "https://camo-track.app/Images/DMZ/bombing-run.png?v=1",
+   "value": 1000
   },
   {
    "id": "bronze-dog-tag",
    "name": "Bronze Dog Tag",
    "kind": "Valuable",
+   "rarity": "Uncommon",
    "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case",
    "image": "https://camo-track.app/Images/DMZ/bronze-dog-tag.png?v=1"
   },
@@ -10278,8 +10377,8 @@
    "kind": "Ingredient",
    "found": "Mainly the Netshin Tech Complex server rooms, Cheonwang Peak Array server rooms and the Deadtown hillside facade buildings",
    "foundPlaces": [
-    "m6015",
-    "m6009"
+    "m6925",
+    "m6919"
    ],
    "image": "https://camo-track.app/Images/DMZ/cpu.png?v=1",
    "value": 500
@@ -10416,7 +10515,8 @@
     }
    ],
    "effect": "Remote-controlled anti-personnel drone",
-   "image": "https://camo-track.app/Images/DMZ/combat-drone.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/combat-drone.png?v=1",
+   "value": 1000
   },
   {
    "id": "commandant-office",
@@ -10450,8 +10550,8 @@
    "note": "Stash Weapon Upgrade, Uncommon Ingredient Printing",
    "found": "Mainly the Netshin Tech Complex server rooms, Cheonwang Peak Array server rooms and the Deadtown hillside facade buildings",
    "foundPlaces": [
-    "m6015",
-    "m6009"
+    "m6925",
+    "m6919"
    ],
    "image": "https://camo-track.app/Images/DMZ/comms-module.png?v=1",
    "value": 1500
@@ -10473,13 +10573,30 @@
     }
    ],
    "effect": "Slows the target's movement and aim",
-   "image": "https://camo-track.app/Images/DMZ/concussion-grenade.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/concussion-grenade.png?v=1",
+   "value": 50
   },
   {
    "id": "consumable-box",
    "name": "Consumable Box",
    "kind": "Gear",
    "rarity": "Epic",
+   "unlock": "Complete DMZ Orders in the X01 chapter",
+   "cost": [
+    {
+     "item": "synthetics",
+     "qty": 120
+    },
+    {
+     "item": "high-tenacity-fibers",
+     "qty": 2
+    },
+    {
+     "item": "biomaterials",
+     "qty": 4
+    }
+   ],
+   "effect": "Season 1. The recipe is an X01 Orders page 2 reward. Cost from guides, not confirmed in game yet",
    "value": 1000,
    "found": "A rare find in weapons lockers and Lieutenant crates",
    "note": "Its card says it deploys enhancement items for the squad. The exact contents aren't listed yet",
@@ -10488,8 +10605,19 @@
   {
    "id": "control-unit",
    "name": "Control Unit",
-   "rarity": "Uncommon",
    "kind": "Ingredient",
+   "rarity": "Uncommon",
+   "cost": [
+    {
+     "item": "electronics",
+     "qty": 20
+    },
+    {
+     "item": "metals",
+     "qty": 20
+    }
+   ],
+   "effect": "Reported to need Uncommon Ingredient Printing. Cost from guides, not confirmed in game yet",
    "found": "Computers and tech bags",
    "image": "https://camo-track.app/Images/DMZ/control-unit.png?v=1",
    "value": 200
@@ -10524,7 +10652,7 @@
    "image": "https://camo-track.app/Images/DMZ/counting-room-vault.png?v=1",
    "found": "A reward from Operation Silent Ledger. Rice Mill industrial locker. Haksan School Armory military locker (reported)",
    "foundPlaces": [
-    "m6053"
+    "m6963"
    ]
   },
   {
@@ -10549,7 +10677,8 @@
     }
    ],
    "effect": "Airstrikes from two directions at once",
-   "image": "https://camo-track.app/Images/DMZ/crossfire.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/crossfire.png?v=1",
+   "value": 7500
   },
   {
    "id": "ddos",
@@ -10568,12 +10697,14 @@
     }
    ],
    "effect": "Knocks out electronics and sensors nearby for a short time",
-   "image": "https://camo-track.app/Images/DMZ/ddos.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/ddos.png?v=1",
+   "value": 300
   },
   {
    "id": "damascus-dog-tag",
    "name": "Damascus Dog Tag",
    "kind": "Valuable",
+   "rarity": "Legendary",
    "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case",
    "image": "https://camo-track.app/Images/DMZ/damascus-dog-tag.png?v=1"
   },
@@ -10696,6 +10827,7 @@
     }
    ],
    "effect": "A parachute with limited uses",
+   "found": "Now and then in military containers, and on Colossus and Lieutenants (reported)",
    "image": "https://camo-track.app/Images/DMZ/disposable-parachute.png?v=1"
   },
   {
@@ -10812,7 +10944,8 @@
      "qty": 3
     }
    ],
-   "effect": "Single-use charge that breaches a locked key door. Players report it won't open keycard doors"
+   "effect": "Single-use charge that breaches a locked key door. Players report it won't open keycard doors",
+   "found": "Now and then in DRC lockers and Irradiated Containers (reported)"
   },
   {
    "id": "downtown-branch-lobby-main",
@@ -10876,6 +11009,10 @@
     }
    ],
    "effect": "Protects you from radiation",
+   "found": "Soldiers in hazmat suits, most often at the Haneul Nuclear Reactor, and fire station storage rooms (reported)",
+   "foundPlaces": [
+    "m6922"
+   ],
    "image": "https://camo-track.app/Images/DMZ/durable-gas-mask.png?v=1",
    "value": 1000
   },
@@ -10961,8 +11098,8 @@
    "rarity": "Rare",
    "found": "Heavenly Luck Casino storage and counting-room containers, and a footlocker and bag in the Mirae Electrical Room at Mirae General Hospital (parking level B2). Both rooms need their keys",
    "foundPlaces": [
-    "m6049",
-    "m6013"
+    "m6959",
+    "m6923"
    ],
    "image": "https://camo-track.app/Images/DMZ/encrypted-archive.png?v=1"
   },
@@ -11040,8 +11177,20 @@
   {
    "id": "experimental-compounds",
    "name": "Experimental Compounds",
-   "rarity": "Legendary",
    "kind": "Ingredient",
+   "rarity": "Legendary",
+   "unlock": "X01 printer",
+   "cost": [
+    {
+     "item": "volatile-explosives",
+     "qty": 2
+    },
+    {
+     "item": "binding-catalyst",
+     "qty": 5
+    }
+   ],
+   "effect": "Printed at the X01 3D Printer in Production Assembly; not reported at the FOB printer. Cost from guides, not confirmed in game yet",
    "found": "Now and then on Commanders",
    "image": "https://camo-track.app/Images/DMZ/experimental-compounds.png?v=1",
    "value": 3500
@@ -11052,7 +11201,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "The Field Depot, a locked room players have reported. Found on bodies and in jackets and military duffles",
+   "note": "The gear maintenance room on the first floor of the military supply warehouse northeast of the clinic, Chang-san Air Base; the door is reported behind an Ammo Armor Cache. Found on bodies and in jackets and military duffles",
    "grid": "B5",
    "marker": "k-field-depot",
    "value": 100,
@@ -11180,6 +11329,7 @@
     }
    ],
    "effect": "Protects you from radiation",
+   "found": "Industrial lockers, fire stations and soldiers in hazmat suits (reported)",
    "image": "https://camo-track.app/Images/DMZ/gas-mask.png?v=1",
    "value": 300
   },
@@ -11190,7 +11340,7 @@
    "symbol": "key.fill",
    "rarity": "Rare",
    "note": "The gas station's electrical room at the Construction Zone, a grey metal door beside a noticeboard",
-   "grid": "H6",
+   "grid": "H7",
    "marker": "k-gas-electrical",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1",
@@ -11237,6 +11387,7 @@
    "id": "gold-dog-tag",
    "name": "Gold Dog Tag",
    "kind": "Valuable",
+   "rarity": "Epic",
    "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case",
    "image": "https://camo-track.app/Images/DMZ/gold-dog-tag.png?v=1"
   },
@@ -11246,6 +11397,7 @@
    "kind": "Valuable",
    "value": 25000,
    "rarity": "Ultra",
+   "found": "Rarely, in safes (reported)",
    "image": "https://camo-track.app/Images/DMZ/gold-skull.png?v=1"
   },
   {
@@ -11386,13 +11538,13 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "The material storage warehouse south of the cooling towers, Haneul Nuclear Reactor",
-   "grid": "I7",
+   "note": "The material storage warehouse south of the cooling towers, Haneul Nuclear Reactor: look for the white STORAGE shed with a light-blue door",
+   "grid": "I5",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1",
    "found": "Defeated operator at Cheongun Outskirts exfil (reported)",
    "foundPlaces": [
-    "m6030"
+    "m6940"
    ]
   },
   {
@@ -11400,6 +11552,22 @@
    "name": "Hazmat Box",
    "kind": "Gear",
    "rarity": "Legendary",
+   "unlock": "Complete DMZ Orders in the X01 chapter",
+   "cost": [
+    {
+     "item": "synthetics",
+     "qty": 120
+    },
+    {
+     "item": "alloyed-plating",
+     "qty": 1
+    },
+    {
+     "item": "nylon-cloth",
+     "qty": 4
+    }
+   ],
+   "effect": "Season 1. The recipe is an X01 Orders page 3 reward. Cost from guides, not confirmed in game yet",
    "value": 2500,
    "found": "A rare find in weapons lockers and Lieutenant crates",
    "note": "Its card says it deploys radiation protection items for the squad. The exact contents aren't listed yet",
@@ -11447,8 +11615,8 @@
    "kind": "Ingredient",
    "found": "Mainly the Chang-san Air Base armory and barracks, and the Songdo Wharf La Grande Vie rooftop",
    "foundPlaces": [
-    "m6008",
-    "m6017"
+    "m6918",
+    "m6927"
    ],
    "image": "https://camo-track.app/Images/DMZ/high-tenacity-fibers.png?v=1",
    "value": 500
@@ -11472,7 +11640,18 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "The chemical lab in the basement morgue of Mirae General Hospital. The chemical lockers inside need their own keys",
+   "note": "The chemical lab in the basement morgue of Mirae General Hospital. The three chemical lockers inside need their own keys. Reported as loose loot in the hospital, such as the conference room on the top floor",
+   "grid": "F5",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
+  },
+  {
+   "id": "hospital-chemical-lockers",
+   "name": "Hospital Chemical Lockers",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Rare",
+   "note": "Opens one of the three chemical lockers inside the chemical lab in the basement morgue of Mirae General Hospital. Get into the lab with the Hospital Chemical Lab Key first, then match the key to the locker. Where to find it isn't known yet",
    "grid": "F5",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
@@ -11522,7 +11701,8 @@
     }
    ],
    "effect": "A payload that drills through several floors",
-   "image": "https://camo-track.app/Images/DMZ/impact-warhead.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/impact-warhead.png?v=1",
+   "value": 2500
   },
   {
    "id": "infantry-invasion-plans",
@@ -11550,7 +11730,8 @@
     }
    ],
    "effect": "Proximity decoy mine that pops up a target to distract",
-   "image": "https://camo-track.app/Images/DMZ/inflatable-decoy.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/inflatable-decoy.png?v=1",
+   "value": 100
   },
   {
    "id": "irradiated-container",
@@ -11631,7 +11812,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Legendary",
-   "note": "Reported to open the fortified incinerator room in the Citadel's northwestern wing, 14th Political Prison. B3 is a search square, not an exact door. Where to get the key isn't known yet",
+   "note": "Reported to open the fortified incinerator room in the Citadel's northwestern wing, 14th Political Prison. B3 is a search square, not an exact door. The Scavenger is reported to drop it now and then",
    "grid": "B3",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1"
@@ -11862,9 +12043,25 @@
    "name": "Medical Box",
    "kind": "Gear",
    "rarity": "Legendary",
+   "unlock": "Complete DMZ Orders in the X01 chapter",
+   "cost": [
+    {
+     "item": "metals",
+     "qty": 100
+    },
+    {
+     "item": "stabilized-reagents",
+     "qty": 1
+    },
+    {
+     "item": "binding-catalyst",
+     "qty": 4
+    }
+   ],
+   "effect": "Season 1. The recipe is an X01 Orders page 2 reward. Cost from guides, not confirmed in game yet",
    "value": 2500,
    "found": "A rare find in weapons lockers and Lieutenant crates",
-   "note": "Its card says it deploys medical supplies for you and your teammates. The exact contents aren't listed yet",
+   "note": "Deploys medical supplies for you and your teammates: a Medkit and Pain Killers each (reported)",
    "image": "https://camo-track.app/Images/DMZ/medical-box.png?v=1"
   },
   {
@@ -11983,7 +12180,8 @@
     }
    ],
    "effect": "Permanently restores the health you've lost to a wound",
-   "value": 2000
+   "value": 2000,
+   "found": "Medical containers and medical areas (reported)"
   },
   {
    "id": "metals",
@@ -11995,8 +12193,20 @@
    "id": "military-composites",
    "name": "Military Composites",
    "image": "https://camo-track.app/Images/DMZ/military-composites.png?v=1",
-   "rarity": "Legendary",
    "kind": "Ingredient",
+   "rarity": "Legendary",
+   "unlock": "X01 printer",
+   "cost": [
+    {
+     "item": "nylon-laminate",
+     "qty": 2
+    },
+    {
+     "item": "nylon-cloth",
+     "qty": 5
+    }
+   ],
+   "effect": "Printed at the X01 3D Printer in Production Assembly; not reported at the FOB printer. Cost from guides, not confirmed in game yet",
    "found": "Colossus",
    "value": 3500
   },
@@ -12013,7 +12223,7 @@
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1",
    "found": "The Citadel East Wing",
    "foundPlaces": [
-    "m6048"
+    "m6958"
    ]
   },
   {
@@ -12022,13 +12232,13 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six). The exact doorway isn't known yet",
+   "note": "The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six), and is also reported upstairs in a two-storey building at the mill, in a room locked from inside: climb the pipe from the awning to the roof and drop in through the window. The exact doorway of the lab isn't known yet",
    "grid": "D8",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1",
    "found": "Rice Mill control-room desk",
    "foundPlaces": [
-    "m6053"
+    "m6963"
    ]
   },
   {
@@ -12066,8 +12276,20 @@
   {
    "id": "nano-structured-alloy",
    "name": "Nano-Structured Alloy",
-   "rarity": "Legendary",
    "kind": "Ingredient",
+   "rarity": "Legendary",
+   "unlock": "X01 printer",
+   "cost": [
+    {
+     "item": "turned-components",
+     "qty": 2
+    },
+    {
+     "item": "structural-alloy",
+     "qty": 5
+    }
+   ],
+   "effect": "Printed at the X01 3D Printer in Production Assembly; not reported at the FOB printer. Cost from guides, not confirmed in game yet",
    "found": "Tanks",
    "image": "https://camo-track.app/Images/DMZ/nano-structured-alloy.png?v=1"
   },
@@ -12090,7 +12312,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "A security office in the Netshin Tech Complex, The Grid; not the same room as the Netshin IT Room. G6 is a search square: the exact door and where the key turns up aren't known yet",
+   "note": "A security office in the Netshin Tech Complex, The Grid; not the same room as the Netshin IT Room. It's on an upper floor, but G6 is a search square: the exact door isn't known yet. The key is reported in rooms 702 and 703 of Hotel Lucera, in several spots",
    "grid": "G6",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
@@ -12127,9 +12349,9 @@
    "kind": "Ingredient",
    "found": "Mainly the NuriGO Mall DRC lab, the Citadel Prison Yard chemical buildings and the Imjin Farmland storage tents",
    "foundPlaces": [
-    "m6014",
-    "m6048",
-    "m6010"
+    "m6924",
+    "m6958",
+    "m6920"
    ],
    "image": "https://camo-track.app/Images/DMZ/nitro-compounds.png?v=1",
    "value": 500
@@ -12158,9 +12380,9 @@
    "kind": "Ingredient",
    "found": "Mainly the Citadel main building wings, the Deadtown underground holding area and the Heavenly Luck Casino's Mujin Nightclub",
    "foundPlaces": [
-    "m6048",
-    "m6009",
-    "m6049"
+    "m6958",
+    "m6919",
+    "m6959"
    ],
    "image": "https://camo-track.app/Images/DMZ/nylon-cloth.png?v=1",
    "value": 500
@@ -12185,9 +12407,9 @@
    "note": "Military holdings and upmarket civilian buildings",
    "found": "Mainly the Citadel main building wings, the Deadtown underground holding area and the Heavenly Luck Casino's Mujin Nightclub",
    "foundPlaces": [
-    "m6048",
-    "m6009",
-    "m6049"
+    "m6958",
+    "m6919",
+    "m6959"
    ],
    "value": 1500
   },
@@ -12262,7 +12484,8 @@
     }
    ],
    "effect": "Reusable",
-   "value": 5000
+   "value": 5000,
+   "found": "Free when you infil by Cargo Plane. A rare drop from Colossus, and rare in weapon lockers (reported)"
   },
   {
    "id": "police-station-armory",
@@ -12316,7 +12539,8 @@
     }
    ],
    "effect": "Pings nearby enemies every so often",
-   "image": "https://camo-track.app/Images/DMZ/portable-radar.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/portable-radar.png?v=1",
+   "value": 100
   },
   {
    "id": "power-regulator",
@@ -12337,7 +12561,7 @@
    "effect": "Needs Epic Ingredient Printing",
    "found": "Mainly the Haneul Nuclear Reactor and electrical substations",
    "foundPlaces": [
-    "m6012"
+    "m6922"
    ],
    "value": 1500
   },
@@ -12348,7 +12572,7 @@
    "kind": "Ingredient",
    "found": "Mainly the Haneul Nuclear Reactor and electrical substations",
    "foundPlaces": [
-    "m6012"
+    "m6922"
    ],
    "image": "https://camo-track.app/Images/DMZ/printed-circuit-board.png?v=1",
    "value": 500
@@ -12371,14 +12595,26 @@
    "name": "Prototype K9-Core V2",
    "kind": "Other",
    "rarity": "Epic",
-   "note": "Players report it in a NuriGO Mall stash. What it's for isn't known yet, and reports put its sell value anywhere from $5,000 to $10,000. Not the same as the K9 Battery Core",
+   "note": "Reported in one place only: a small gated room off the robotics lab under NuriGO Mall, at the back right corner and then left. Eight undamaged K9 Battery Cores power the gate. What it's for isn't known yet, and reports put its sell value anywhere from $5,000 to $10,000. Not the same as the K9 Battery Core",
    "symbol": "cube.fill"
   },
   {
    "id": "prototype-rf-module",
    "name": "Prototype RF Module",
-   "rarity": "Legendary",
    "kind": "Ingredient",
+   "rarity": "Legendary",
+   "unlock": "X01 printer",
+   "cost": [
+    {
+     "item": "power-regulator",
+     "qty": 2
+    },
+    {
+     "item": "cpu",
+     "qty": 5
+    }
+   ],
+   "effect": "Printed at the X01 3D Printer in Production Assembly; not reported at the FOB printer. Cost from guides, not confirmed in game yet",
    "note": "Vendor Item Upgrade",
    "found": "Deathstalkers",
    "image": "https://camo-track.app/Images/DMZ/prototype-rf-module.png?v=1"
@@ -12473,7 +12709,8 @@
     }
    ],
    "effect": "Hypersonic flechette cannon that works as a sentry",
-   "image": "https://camo-track.app/Images/DMZ/railgun-sentry.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/railgun-sentry.png?v=1",
+   "value": 2500
   },
   {
    "id": "razor-wire-trap",
@@ -12493,7 +12730,8 @@
     }
    ],
    "effect": "A mine that tangles enemies in razor wire",
-   "image": "https://camo-track.app/Images/DMZ/razor-wire-trap.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/razor-wire-trap.png?v=1",
+   "value": 100
   },
   {
    "id": "re-education-center-annex",
@@ -12581,7 +12819,8 @@
     }
    ],
    "effect": "An oxygen tank for breathing underwater",
-   "image": "https://camo-track.app/Images/DMZ/rebreather.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/rebreather.png?v=1",
+   "value": 100
   },
   {
    "id": "recipe",
@@ -12651,6 +12890,15 @@
    "value": 2500
   },
   {
+   "id": "rexs-goggles",
+   "name": "Rex's Goggles",
+   "kind": "Valuable",
+   "rarity": "Uncommon",
+   "found": "Reported in grid B6, near Chang-san Air Base",
+   "note": "New in Season 1. A collectible: headgear that belonged to Rex, who is still missing. Its sell value isn't known yet",
+   "symbol": "diamond.fill"
+  },
+  {
    "id": "rigid-synthetics",
    "name": "Rigid Synthetics",
    "image": "https://camo-track.app/Images/DMZ/rigid-synthetics.png?v=1",
@@ -12688,6 +12936,7 @@
     }
    ],
    "effect": "A placeable shield to hold a position",
+   "found": "Military areas, footlockers, supply crates and care packages (reported)",
    "image": "https://camo-track.app/Images/DMZ/riot-shield.png?v=1",
    "value": 100
   },
@@ -12731,7 +12980,8 @@
     }
    ],
    "effect": "Portable turret that shoots down aerial threats",
-   "image": "https://camo-track.app/Images/DMZ/sam-airburst-turret.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/sam-airburst-turret.png?v=1",
+   "value": 300
   },
   {
    "id": "sr-16-bio-agent-sample",
@@ -12842,7 +13092,8 @@
     }
    ],
    "effect": "Deploy a drone that seeks out nearby enemies and snapshots them",
-   "image": "https://camo-track.app/Images/DMZ/seeker-drone.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/seeker-drone.png?v=1",
+   "value": 100
   },
   {
    "id": "self-revive-kit",
@@ -12866,6 +13117,7 @@
     }
    ],
    "effect": "Revive yourself when you're downed",
+   "found": "Rarely, in medical containers (reported)",
    "value": 2500
   },
   {
@@ -12926,19 +13178,20 @@
    "symbol": "key.fill",
    "rarity": "Ultra",
    "note": "Reported to open the DRC Locker in the DRC Labs under NuriGO Mall, in the secured lower car park",
-   "grid": "H5",
+   "grid": "H6",
    "marker": "k-shopping-drc",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/air-base-drc-weapons-locker.png?v=1",
    "found": "A safe in the Cheonwang Peak Array server building. Random loot elsewhere (reported)",
    "foundPlaces": [
-    "m6015"
+    "m6925"
    ]
   },
   {
    "id": "silver-dog-tag",
    "name": "Silver Dog Tag",
    "kind": "Valuable",
+   "rarity": "Rare",
    "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case",
    "image": "https://camo-track.app/Images/DMZ/silver-dog-tag.png?v=1"
   },
@@ -13016,6 +13269,7 @@
     }
    ],
    "effect": "Unlimited stamina, better movement and faster reloads for 60 seconds",
+   "found": "Medical cabinets, bags and boxes, most often in the hospital (reported)",
    "value": 100
   },
   {
@@ -13056,7 +13310,8 @@
     }
    ],
    "effect": "A fast rocket that leaves a smoke trail to cover a move",
-   "image": "https://camo-track.app/Images/DMZ/smoke-wall.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/smoke-wall.png?v=1",
+   "value": 100
   },
   {
    "id": "snapshot-grenade",
@@ -13105,7 +13360,8 @@
    "name": "Specter Fabric Sample",
    "rarity": "Legendary",
    "kind": "Ingredient",
-   "note": "3. 5-Plate Armor Vest, Argonaut Armor (Season 1). Found rarely in X01, and a reward for X01 orders page 3",
+   "note": "3.5-Plate Armor Vest, Argonaut Armor (Season 1). Found rarely in X01, and a reward for X01 orders page 3",
+   "found": "Anywhere in X01, and sometimes on The Captain (reported)",
    "image": "https://camo-track.app/Images/DMZ/specter-fabric-sample.png?v=1"
   },
   {
@@ -13146,7 +13402,7 @@
    "effect": "Needs Epic Ingredient Printing",
    "found": "Mainly Mirae General Hospital and medical tents",
    "foundPlaces": [
-    "m6013"
+    "m6923"
    ],
    "image": "https://camo-track.app/Images/DMZ/stabilized-reagents.png?v=1",
    "value": 1500
@@ -13386,8 +13642,8 @@
    "value": 500,
    "found": "Mainly the Imjin Farmland rice mill, the Hajin City construction zone and Namjjog Station",
    "foundPlaces": [
-    "m6053",
-    "m6040"
+    "m6963",
+    "m6950"
    ]
   },
   {
@@ -13397,7 +13653,7 @@
    "kind": "Ingredient",
    "found": "Mainly the Chang-san Air Base hangar, repair bay and Bubun Yard",
    "foundPlaces": [
-    "m6008"
+    "m6918"
    ],
    "image": "https://camo-track.app/Images/DMZ/structural-alloy.png?v=1",
    "value": 500
@@ -13515,7 +13771,9 @@
      "qty": 10
     }
    ],
-   "effect": "Heavy carrier that takes enhanced plates"
+   "effect": "Heavy carrier that takes enhanced plates",
+   "found": "Very rare: DRC lockers and Irradiated Containers (reported)",
+   "value": 15000
   },
   {
    "id": "the-chemists-dog-tag",
@@ -13537,7 +13795,7 @@
    "image": "https://camo-track.app/Images/DMZ/the-chemists-secure-armory.png?v=1",
    "found": "Dropped by The Chemist at Haneul Nuclear Reactor (reported)",
    "foundPlaces": [
-    "m6012"
+    "m6922"
    ]
   },
   {
@@ -13557,7 +13815,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. Where its door is and where to get the key aren't known yet",
+   "note": "Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. dmzhub's map pins the door in C3, on the edge of the square. Where to get the key isn't known yet",
    "grid": "B3",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1"
@@ -13611,7 +13869,7 @@
    "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1",
    "found": "Prison guards at 14th Political Prison (reported)",
    "foundPlaces": [
-    "m6007"
+    "m6917"
    ]
   },
   {
@@ -13738,7 +13996,8 @@
     }
    ],
    "effect": "Destroys up to three incoming projectiles or pieces of equipment",
-   "image": "https://camo-track.app/Images/DMZ/trophy-system.png?v=1"
+   "image": "https://camo-track.app/Images/DMZ/trophy-system.png?v=1",
+   "value": 300
   },
   {
    "id": "turned-components",
@@ -13758,8 +14017,8 @@
    "effect": "Needs Epic Ingredient Printing",
    "found": "Mainly the Imjin Farmland rice mill, the Hajin City construction zone and Namjjog Station",
    "foundPlaces": [
-    "m6053",
-    "m6040"
+    "m6963",
+    "m6950"
    ],
    "image": "https://camo-track.app/Images/DMZ/turned-components.png?v=1",
    "value": 1500
@@ -13830,6 +14089,23 @@
    "name": "Utility Box",
    "kind": "Gear",
    "rarity": "Ultra",
+   "unlock": "Find the recipe in Hajin and extract with it",
+   "blueprint": true,
+   "cost": [
+    {
+     "item": "nano-structured-alloy",
+     "qty": 1
+    },
+    {
+     "item": "comms-module",
+     "qty": 2
+    },
+    {
+     "item": "printed-circuit-board",
+     "qty": 6
+    }
+   ],
+   "effect": "Season 1. Cost from guides, not confirmed in game yet",
    "value": 3000,
    "found": "A rare find in weapons lockers and Lieutenant crates",
    "note": "Its card says it deploys ammo, equipment and armor plates for you and your teammates; the exact contents aren't listed yet. A recipe for it can be found too",
@@ -13861,7 +14137,7 @@
    "image": "https://camo-track.app/Images/DMZ/vault-armory.png?v=1",
    "found": "Songdo Wharf duffel (reported)",
    "foundPlaces": [
-    "m6017"
+    "m6927"
    ]
   },
   {
@@ -13936,9 +14212,9 @@
    "effect": "Needs Epic Ingredient Printing",
    "found": "Mainly the NuriGO Mall DRC lab, the Citadel Prison Yard chemical buildings and the Imjin Farmland storage tents",
    "foundPlaces": [
-    "m6014",
-    "m6048",
-    "m6010"
+    "m6924",
+    "m6958",
+    "m6920"
    ],
    "image": "https://camo-track.app/Images/DMZ/volatile-explosives.png?v=1",
    "value": 1500
@@ -13969,6 +14245,10 @@
     }
    ],
    "effect": "Night vision you can toggle on and off",
+   "found": "The tents beside NuriGO Mall (reported)",
+   "foundPlaces": [
+    "m6924"
+   ],
    "image": "https://camo-track.app/Images/DMZ/weak-night-vision-goggles.png?v=1"
   },
   {
@@ -14504,7 +14784,7 @@
    "id": "viper-sense",
    "tree": "Warfighter",
    "name": "Viper Sense",
-   "effect": "Warns you when enemy operators are nearby",
+   "effect": "Hides you from thermal optics and AI targeting, such as the Deathstalker and Wheelson",
    "icon": "https://camo-track.app/Images/DMZ/traits/viper-sense.png?v=2"
   }
  ]
