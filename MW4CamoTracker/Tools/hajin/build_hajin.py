@@ -121,8 +121,8 @@ KEY_ROOMS = [
     ("k-mirae-electrical", "Mirae Electrical Room", "Mirae General Hospital", "dmz_fortress_miraeGeneralHospital", "Rare key, grid F5. Opens the electrical room in the hospital's northwestern basement car park.", (-34, -26)),
     ("k-reactor-02", "Reactor 02 Control Room", "Haneul Nuclear Reactor", "poiLabel", "Rare key, grid H4. Opens the control room inside the Reactor 02 building.", (-34, 30)),
     ("k-doctor-office", "The Doctor's Command Office", "Mirae General Hospital", "dmz_fortress_miraeGeneralHospital", "Legendary key, grid F5. Opens a converted conference room in the hospital's upper-floor offices, behind wooden double doors.", (34, -26)),
-    ("k-gas-electrical", "Gas Station Electrical Room", "Construction Zone", "poiLabelSecondary", "Rare key, grid H6. Opens the gas station's electrical room: a grey metal door beside a noticeboard.", (30, 26)),
-    ("k-shopping-drc", "Shopping DRC Locker", "NuriGO Mall", "dmz_fortress_nurigoMall", "Ultra key, grid H5. Reported to open the DRC Locker in the DRC Labs under the mall, in the secured lower car park.", (34, 26)),
+    ("k-gas-electrical", "Gas Station Electrical Room", "Construction Zone", "poiLabelSecondary", "Rare key, grid H7. Opens the gas station's electrical room: a grey metal door beside a noticeboard.", (30, 26)),
+    ("k-shopping-drc", "Shopping DRC Locker", "NuriGO Mall", "dmz_fortress_nurigoMall", "Ultra key, grid H6. Reported to open the DRC Locker in the DRC Labs under the mall, in the secured lower car park.", (34, 26)),
     ("k-mechanics-shack", "Mechanic's Shack", "Cheongun Village", "poiLabel", "Rare key, grid F5. Opens the standalone shack south of the clinic.", (-30, 30)),
     ("k-militia-depot", "Militia Arms Depot", "Hajin River Heights", "poiLabel", "Rare key, grid G7. Opens the lower-floor armory in Gangbyeon Apartment B.", (30, 30)),
     ("k-airbase-drc", "Air Base DRC Weapons Locker", "Admin Complex No. 2", "dmz_fortress_adminComplexNo2", "Ultra key, grid B6. Opens the DRC Weapons Locker in the secure armory deep in the Chang-san Air Base bunker."),
@@ -135,7 +135,13 @@ def cat_of(c):
         if any(c == s or (s.endswith("_") and c.startswith(s)) for s in srcs): return cid
     raise SystemExit("unknown category " + c)
 
-feats = json.load(open(MARKERS))["features"]
+# The Tac Map feed lists places before the season that opens them. Leave those
+# out until the season is live: then take its tag, and the names that go with
+# it (fortresses the feed doesn't tag), out of these two sets and rebuild.
+HOLD_SEASONS = {"season-2"}
+HOLD_NAMES = {"Opera House", "Sawmill", "Selo", "Stantsiya 12"}  # Season 2's Russian side
+feats = [f for f in json.load(open(MARKERS))["features"]
+         if f["properties"].get("seasonTags") not in HOLD_SEASONS and f["properties"]["name"].strip() not in HOLD_NAMES]
 markers, counts = [], {}
 for f in feats:
     p = f["properties"]; x, y = f["geometry"]["coordinates"]
@@ -379,7 +385,7 @@ guide = [
    ("Jang-ui", "Lieutenant", "Camp in the NuriGO Mall shopping district"),
    ("The Doctor", "Lieutenant", "Drops The Doctor's Dog Tag (Legendary), and sometimes The Doctor's Command Office key. Their dog tag sells for $25,000"),
    ("Jin-Tae", "Lieutenant", "The target in Operation Critical Extraction. Drops Jin-Tae's Dog Tag (Legendary) and Radiation Blockers. Their dog tag sells for $25,000"),
-   ("Scavenger", "Lieutenant", "Drops the Scavenger's Dog Tag (Legendary). Their dog tag sells for $25,000"),
+   ("Scavenger", "Lieutenant", "Drops the Scavenger's Dog Tag (Legendary), which sells for $25,000. Turns up anywhere in Hajin in an LTV with armored guards, and is reported to drop other Lieutenants' keys, such as Iskra's Control Room and Kang's Arms Incinerator"),
    ("Iskra", "Lieutenant", "Her Control Room is in the broadcast building at Cheonwang Peak Array. Drops Iskra's Dog Tag (Legendary). Their dog tag sells for $25,000"),
    ("Roze", "Lieutenant", "Drops Roze's Dog Tag (Legendary)"),
    ("The Chemist", "Lieutenant", "Based around the Haneul Nuclear Reactor. Drops The Chemist's Dog Tag (Legendary, reported). The Chemist's Secure Armory key opens a bunker by the reactor boathouse"),
@@ -405,8 +411,8 @@ guide = [
    ("Reactor 02 Control Room", "H4", "Rare. The control room inside the Reactor 02 building, Haneul Nuclear Reactor"),
    ("The Doctor's Command Office", "F5", "Legendary. A converted conference room in the upper-floor offices of Mirae General Hospital, behind wooden double doors. The Doctor sometimes drops it"),
    ("Gun Store Weapons Locker", None, "Rare. Opens one of the three green lockers in a gun store basement, and is used up. The gun stores are in western Cheongun Village (E4, west of the Police Station toward the casino) and northern Songdo Wharf (I6); look for the winking cartoon mascot holding a gun on the sign. Comes in the Explosives and Trap Equipment Kits (DMZ levels 16 and 42)"),
-   ("Gas Station Electrical Room", "H6", "Rare. The gas station's electrical room at the Construction Zone, a grey metal door beside a noticeboard"),
-   ("Shopping DRC Locker", "H5", "Ultra. Reported to open the DRC Locker in the DRC Labs under NuriGO Mall, in the secured lower car park"),
+   ("Gas Station Electrical Room", "H7", "Rare. The gas station's electrical room at the Construction Zone, a grey metal door beside a noticeboard"),
+   ("Shopping DRC Locker", "H6", "Ultra. Reported to open the DRC Locker in the DRC Labs under NuriGO Mall, in the secured lower car park"),
    ("Mechanic's Shack", "F5", "Rare. The standalone shack south of the clinic, Cheongun Village"),
    ("Militia Arms Depot", "G7", "Rare. The lower-floor armory in Gangbyeon Apartment B, Hajin River Heights. Players have found it in a duffel bag in the Citadel East Wing"),
    # doors from the dexerto, game8, dmztracker and patchcrazy guides (2026-11-13); the pins were already on the map
@@ -422,23 +428,25 @@ guide = [
    ("Traindepot Storage Room", "E5", "Rare. Basement of the train station by the fire station, Cheongun Village"),
    ("The Chemist's Secure Armory", "I4", "Legendary. A secured bunker by the Haneul Nuclear Reactor boathouse"),
    ("The Citadel South Wing", "B3", "Uncommon. The outside door into the Citadel's South Wing, the Y-shaped building in the 14th Political Prison. Random loot. The keypad to the inner cells is separate and needs its code, not another key. A player found the key on a prison guard"),
-   ("Hospital Chemical Lab Key", "F5", "Rare. The chemical lab in the basement morgue of Mirae General Hospital. The chemical lockers inside need their own keys"),
+   ("Hospital Chemical Lab Key", "F5", "Rare. The chemical lab in the basement morgue of Mirae General Hospital. The three chemical lockers inside need their own keys. Reported as loose loot in the hospital, such as the conference room on the top floor"),
+   # dmzhub.gg and dmzcodex.com item pages (2026-12-22)
+   ("Hospital Chemical Lockers", "F5", "Rare. Opens one of the three chemical lockers inside the chemical lab in the basement morgue of Mirae General Hospital. Get into the lab with the Hospital Chemical Lab Key first, then match the key to the locker. Where to find it isn't known yet"),
    ("Bank Branch Vault Access", None, "Rare. The cash vaults of South Korean bank branches"),
    ("Hanex Guard Station", "G6", "Epic. The guard station on an upper floor near the Hanex Bank vault, The Grid"),
    ("Lucera Suite 703 Bedroom", "H7", "Epic. The upper-floor executive suite in Hotel Lucera, The Grid"),
    ("Jang-ui's Converted Power Room", "H6", "Legendary. The enclosed generator room on the bottom floor of NuriGO Mall, next to the Robo Dog agility course"),
    ("Old Barber Shop", "I7", "Rare. The barber shop next to the crab shack on the south side of Songdo Wharf"),
-   ("Hazard Storehouse", "I7", "Rare. The material storage warehouse south of the cooling towers, Haneul Nuclear Reactor"),
+   ("Hazard Storehouse", "I5", "Rare. The material storage warehouse south of the cooling towers, Haneul Nuclear Reactor: look for the white STORAGE shed with a light-blue door"),
    ("Coin Mining Den", "G6", "Rare. The e-coin mining lab in an upper apartment east of the westernmost gas station, NuriGO West: a grey office door beside a red fire alarm. Reported as a reward from Operation Shopping Hacks"),
    ("Supreme Leader's Bunker Access Card", "B6", "Legendary. The Supreme Leader's Bunker deep in the Chang-san Air Base bunker; Bale cloned its credentials onto a new card. Reported as a reward from Operation Iron Citadel"),
    ("Roze's High-Rise Armory", "G6", "Legendary. The upstairs offices of the Netshin Tech Complex, The Grid. Reported as a reward from Operation Grid Assault"),
    ("Hoesik Supply Room", "D8", "Epic. The locked room upstairs in the southernmost two-storey office building at the Rice Mill, Imjin Farmland, not the main mill building: a brown single door beside a pale-blue wall; guides don't agree which floor. Random loot, and used up when you open the door"),
-   ("Mill Explosives Lab", "D8", "Uncommon. The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six). The exact doorway isn't known yet"),
+   ("Mill Explosives Lab", "D8", "Uncommon. The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six), and is also reported upstairs in a two-storey building at the mill, in a room locked from inside: climb the pipe from the awning to the roof and drop in through the window. The exact doorway of the lab isn't known yet"),
    # in the game's loot tables (dmz.tips atlas, 2026-11-12); doors not found yet
    ("The Citadel Side Access", "B3", "Uncommon. Found on bodies and in jackets and military duffles. Reported to open the Citadel's side and roof doors, security grilles with Korean text above them, 14th Political Prison. One guide still lists the door as unconfirmed"),
    ("Downtown Branch Lobby Main", "G6", "Uncommon. Found on bodies and in jackets and military duffles. Players report it opens the glass doors up the front steps of the Hanex Bank branch in The Grid, across the street from NuriGO West"),
    ("The Grid Side Access", "G6", "Uncommon. Players report it opens the door on the west side of The Grid, past the security blockade, straight into the Netshin Tech Complex. Found on bodies and in jackets and military duffles"),
-   ("Field Depot", "B5", "Rare. The Field Depot, a locked room players have reported. Found on bodies and in jackets and military duffles"),
+   ("Field Depot", "B5", "Rare. The gear maintenance room on the first floor of the military supply warehouse northeast of the clinic, Chang-san Air Base; the door is reported behind an Ammo Armor Cache. Found on bodies and in jackets and military duffles"),
    ("Prison Encampment Storage", "C3", "Rare. The ordnance storage on the southeast side of the prison camp, 14th Political Prison"),
    ("Utility Maintenance Storage", "H4", "Rare. The maintenance room under the transformer area next to Reactor 01, Haneul Nuclear Reactor"),
    ("Gangbyeon Apartment B", "G7", "Uncommon. Opens Gangbyeon Apartment B in the Hajin River Heights compound. One guide reports the key turning up in Gangbyeon Apartment A next door"),
@@ -456,7 +464,7 @@ guide = [
    # X01 (2026-11-21, dmzcodex.com, dmzmap.com, codcentral.net, thebasedotaku.com)
    ("Small Test Chamber Keycard", "X01 F4", "Epic. Made by encoding an Encodable Blank Keycard as Engineering Access at the Data Center's Keycard Encoder Station (X01 I5); the Supply Depot station doesn't offer it. Opens a room in the Tech Lab, in front of the security checkpoints: a safe and two weapon lockers reported. Used up when the door opens. One player saw Engineering Access show X0 afterwards, so it may be one per deployment"),
    ("The Citadel Secondary Control Room", "B3", "Uncommon. The Citadel's secondary control room and its security station. Players find it after the South Wing controls"),
-   ("Kang's Arms Incinerator", "B3", "Legendary. Reported to open the fortified incinerator room in the Citadel's northwestern wing, 14th Political Prison. B3 is a search square, not an exact door. Where to get the key isn't known yet"),
+   ("Kang's Arms Incinerator", "B3", "Legendary. Reported to open the fortified incinerator room in the Citadel's northwestern wing, 14th Political Prison. B3 is a search square, not an exact door. The Scavenger is reported to drop it now and then"),
    ("South Block Armory", "B3", "Legendary. An armory in the Citadel. Players have found the key on the main control room's counter"),
    # X01 (Season 1) keys players report (dmzmap, codcentral, gamerant, 2026-11-13); X01 has its own grid
    ("Chol-Min's Stash Room", "X01 E7", "Legendary. Season 1, in X01: the stash room on the Motor Pool's upper level (floor 2), west of the tanks The Wrench hides in. Players report a Legendary Swaegolja LMG inside. The Wrench drops the key, though some say Knuckle does"),
@@ -472,11 +480,11 @@ guide = [
    ("X01 Vault DRC Locker", "X01 C2", "Ultra. New in Season 1. The DRC Weapons Locker in the Deep Vault's Core Room, X01. The Hajin DRC keys and the numbered Deep Vault keycards don't open it. Where it drops isn't confirmed: one player reports it from Blix and another from a jacket"),
    # dmzcodex.com/items (2026-12-02); X01 has its own grid
    ("Superintendent's Office", "X01 F4", "Epic. Season 1, in X01. Opens the office across the raised platform in the Main Warehouse: climb the crate and low wall, follow the railing past the blue barrels and look for the green card reader. One opening gave Human Trial Records: R-18 from a shelf. Where to find the card isn't known yet"),
-   ("Archive Closet", "X01", "Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Players report it as Epic with H5 on the card. Where to find the card isn't known yet"),
+   ("Archive Closet", "X01 H5", "Epic. Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Where to find the card isn't known yet"),
    # dmzcodex.com/items (2026-12-03)
-   ("Netshin Security Office", "G6", "Rare. A security office in the Netshin Tech Complex, The Grid; not the same room as the Netshin IT Room. G6 is a search square: the exact door and where the key turns up aren't known yet"),
+   ("Netshin Security Office", "G6", "Rare. A security office in the Netshin Tech Complex, The Grid; not the same room as the Netshin IT Room. It's on an upper floor, but G6 is a search square: the exact door isn't known yet. The key is reported in rooms 702 and 703 of Hotel Lucera, in several spots"),
    ("The Citadel East Wing", "B3", "Uncommon. Opens the East Wing of the Citadel, 14th Political Prison. B3 is a search square, not an exact door. Where to get the key isn't known yet"),
-   ("The Citadel East Wing Office Key", "B3", "Uncommon. Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. Where its door is and where to get the key aren't known yet"),
+   ("The Citadel East Wing Office Key", "B3", "Uncommon. Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. dmzhub's map pins the door in C3, on the edge of the square. Where to get the key isn't known yet"),
    ("Air Base Armory Card - Single Use", "B5", "Legendary. Opens the Chang-san Air Base armory once. In Operation Iron Citadel, take the Air Base Access Card - Multi Use to the Server Room terminal in Admin Complex No. 2 to turn it into this card. Whether it turns up anywhere else isn't known yet"),
    ("Staff Emergency Exfil Keycard", "X01", "Epic. Season 1, in X01. Opens the Emergency Egress Shafts marked on the X01 Tac Map, a way out besides the lifts. Its printer recipe, for the X01 and FOB printers, is an X01 Orders page 4 reward; one was also found on a loot run in the flooded Bio Lab"),
    ("Black Keycard", None, "Codmunity lists it as a drop from The Chemist at the Haneul Nuclear Reactor. What it opens and its rarity aren't known yet; it may be another name for The Chemist's Secure Armory key"),
