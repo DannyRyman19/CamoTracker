@@ -7485,7 +7485,7 @@
      "title": "Hostile Force",
      "group": "DMZ Orders: Pages 2-3, Counterfeit",
      "check": "op-hostile-force",
-     "pageReward": "the Recon Drone recipe",
+     "pageReward": "$20,000, the Recon Drone recipe and an Explosives Equipment Kit",
      "place": "Any Police Station",
      "objectives": [
       "Enter a Police Station",
@@ -7500,7 +7500,7 @@
      "title": "Robbery",
      "group": "DMZ Orders: Pages 2-3, Counterfeit",
      "check": "op-robbery",
-     "pageReward": "the Recon Drone recipe",
+     "pageReward": "$20,000, the Recon Drone recipe and an Explosives Equipment Kit",
      "place": "Compounds and locked rooms",
      "objectives": [
       "Open a safe",
@@ -7517,7 +7517,7 @@
      "tips": [
       "Kill the 5 the tower pings, then clear the rest of them for the Counterfeit Cash"
      ],
-     "pageReward": "the Recon Drone recipe",
+     "pageReward": "$20,000, the Recon Drone recipe and an Explosives Equipment Kit",
      "place": "Deadtown",
      "objectives": [
       "Hack a UAV Tower in Deadtown",
@@ -8318,6 +8318,7 @@
        "qty": 5
       }
      ],
+     "pageReward": "$20,000, 2 Printed Circuit Board and a Recon Equipment Kit (reported, not confirmed yet)",
      "objectives": [
       "Print or extract 2 Ballistic Fabric",
       "Extract 5 Nylon Cloth",
@@ -8328,6 +8329,7 @@
      "title": "Temp Job",
      "group": "DMZ Orders: Page 23",
      "check": "op-temp-job",
+     "pageReward": "$20,000, 2 Printed Circuit Board and a Recon Equipment Kit (reported, not confirmed yet)",
      "objectives": [
       "Complete 40 Side Ops"
      ]
@@ -8339,6 +8341,7 @@
      "tips": [
       "Stay out of The Grid"
      ],
+     "pageReward": "$20,000, 2 Printed Circuit Board and a Recon Equipment Kit (reported, not confirmed yet)",
      "objectives": [
       "Complete 4 Dynamic Ops in one deployment"
      ]
