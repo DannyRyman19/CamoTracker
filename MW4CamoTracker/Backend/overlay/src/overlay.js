@@ -154,9 +154,6 @@ export async function scanCode(id) {
 
 export const isScanCode = (value) => typeof value === "string" && SCAN_CODE.test(value);
 
-/** The App Store link a scan lands on: Camo Track's stream-overlay campaign. */
-export const APP_LINK = "https://apps.apple.com/app/id6775247927?pt=121683099&mt=8&ct=stream-overlay";
-
 /**
  * A QR code for `url` as SVG markup, one square per dark module on a light
  * square with a two-module border. Error correction M: a code on a screen is
@@ -172,7 +169,7 @@ export function qrSvg(url, qrcode) {
   for (let y = 0; y < n; y++) {
     for (let x = 0; x < n; x++) if (qr.isDark(y, x)) path += `M${x + 2} ${y + 2}h1v1h-1z`;
   }
-  return `<svg class="qr" role="img" aria-label="QR code to Camo Track on the App Store" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h${size}v${size}h-${size}z"/><path fill="#0c0a07" d="${path}"/></svg>`;
+  return `<svg class="qr" role="img" aria-label="QR code to get Camo Track" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h${size}v${size}h-${size}z"/><path fill="#0c0a07" d="${path}"/></svg>`;
 }
 
 /** SHA-256 of the IP plus a secret salt: enough to spot bulk creation, not an address. */

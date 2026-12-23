@@ -2,10 +2,11 @@ import CoreImage.CIFilterBuiltins
 import SwiftUI
 
 /// Progress and milestone cards to share: a picture of where the player is,
-/// with the App Store link on it as a QR code and in the message beside it,
+/// with the app's link on it as a QR code and in the message beside it,
 /// so every share is also a way in for whoever sees it.
 enum ShareCard {
-    static let appStoreURL = URL(string: "https://apps.apple.com/app/id6775247927")!
+    /// Sends each phone to its own store (Backend/overlay/src/store.js).
+    static let appURL = URL(string: "https://camo-track.app/go/app")!
     /// 4:5, the shape Instagram, X and Messages all show whole.
     static let size = CGSize(width: 360, height: 450)
 
@@ -21,13 +22,13 @@ enum ShareCard {
 
     /// The message that goes with the picture, ending in the link.
     static func message(_ line: String) -> String {
-        line + "\n" + String(format: "mw4.ui.share.tracked_with".localized(), appStoreURL.absoluteString)
+        line + "\n" + String(format: "mw4.ui.share.tracked_with".localized(), appURL.absoluteString)
     }
 
-    /// The App Store link as a QR code, square and sharp at any size.
+    /// The app's link as a QR code, square and sharp at any size.
     static let qrCode: UIImage? = {
         let filter = CIFilter.qrCodeGenerator()
-        filter.message = Data(appStoreURL.absoluteString.utf8)
+        filter.message = Data(appURL.absoluteString.utf8)
         filter.correctionLevel = "M"
         guard let output = filter.outputImage?.transformed(by: CGAffineTransform(scaleX: 12, y: 12)),
               let cg = CIContext().createCGImage(output, from: output.extent) else { return nil }

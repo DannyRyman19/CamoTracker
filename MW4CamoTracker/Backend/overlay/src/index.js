@@ -6,7 +6,8 @@
 //   GET    /api/overlay/<id>   the figures, read by the overlay page
 //   GET    /overlay/<id>       the page a streamer adds to OBS
 //   GET    /go/<code>          the overlay's QR code: counts the scan, then
-//                              sends the viewer to the App Store
+//                              sends the viewer to their phone's store
+//   GET    /go/app             the share cards' link: the same, uncounted (store.js)
 //   POST   /api/transfer       web progress, held a day for a phone to collect
 //   GET    /move/<code>        ...and the page that hands it to the app (transfer.js)
 //   GET    /api/transfer/<code>  ...or the progress itself, for the app
@@ -14,10 +15,11 @@
 //
 
 import qrcode from "qrcode-generator";
-import { OVERLAY, isToken, bearer, cleanOverlay, hashKey, hashIp, scanCode, isScanCode, qrSvg, APP_LINK } from "./overlay.js";
+import { OVERLAY, isToken, bearer, cleanOverlay, hashKey, hashIp, scanCode, isScanCode, qrSvg } from "./overlay.js";
 import { overlayPage, DEMO } from "./overlay-page.js";
 import { transfer } from "./transfer.js";
 import { links } from "./links.js";
+import { toStore } from "./store.js";
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), {
@@ -103,15 +105,15 @@ async function rememberScanCode(env, id, channel, now) {
 }
 
 // A viewer scanned an overlay's QR code: one more for today, then on to the
-// App Store. The demo's code isn't counted.
-async function go(env, code) {
+// their phone's store. The demo's code isn't counted.
+async function go(request, env, code) {
   if (code !== DEMO) {
     const day = new Date().toISOString().slice(0, 10);
     await env.DB.prepare(
       "INSERT INTO scans (code, day, n) VALUES (?, ?, 1) ON CONFLICT(code, day) DO UPDATE SET n = n + 1",
     ).bind(code, day).run();
   }
-  return new Response(null, { status: 302, headers: { location: APP_LINK, "cache-control": "no-store" } });
+  return toStore(request.headers.get("user-agent"), "stream-overlay", env.ANDROID_LINK);
 }
 
 export default {
@@ -127,8 +129,12 @@ export default {
     const feed = /^\/api\/overlay\/([^/]+)$/.exec(url.pathname);
     if (feed && isToken(feed[1])) return overlay(request, env, feed[1]);
 
+    if (url.pathname === "/go/app" && (request.method === "GET" || request.method === "HEAD")) {
+      return toStore(request.headers.get("user-agent"), "share-card", env.ANDROID_LINK);
+    }
+
     const scan = /^\/go\/([^/]+)$/.exec(url.pathname);
-    if (scan && (isScanCode(scan[1]) || scan[1] === DEMO) && request.method === "GET") return go(env, scan[1]);
+    if (scan && (isScanCode(scan[1]) || scan[1] === DEMO) && request.method === "GET") return go(request, env, scan[1]);
 
     const page = /^\/overlay\/([^/]+)$/.exec(url.pathname);
     if (page && (isToken(page[1]) || page[1] === DEMO) && request.method === "GET") {

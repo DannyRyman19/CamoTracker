@@ -100,19 +100,20 @@ object Sharing {
 
 /**
  * Progress and milestone cards to share (iOS ShareCard.swift): a picture of
- * where the player is, with the store link as a QR code and in the message
+ * where the player is, with the app's link as a QR code and in the message
  * beside it, so every share is also a way in.
  */
 object ShareCard {
-    const val STORE_URL = "https://play.google.com/store/apps/details?id=app.camotrack.android"
+    /** Sends each phone to its own store (MW4CamoTracker/Backend/overlay/src/store.js). */
+    const val APP_URL = "https://camo-track.app/go/app"
 
     /** The message that goes with the picture, ending in the link. */
-    fun message(line: String): String = line + "\n" + L("mw4.ui.share.tracked_with", STORE_URL)
+    fun message(line: String): String = line + "\n" + L("mw4.ui.share.tracked_with", APP_URL)
 
-    /** The store link as a QR code, one pixel per module (drawn without smoothing). */
+    /** The app's link as a QR code, one pixel per module (drawn without smoothing). */
     val qrCode: ImageBitmap? by lazy {
         runCatching {
-            val matrix = QRCodeWriter().encode(STORE_URL, BarcodeFormat.QR_CODE, 0, 0,
+            val matrix = QRCodeWriter().encode(APP_URL, BarcodeFormat.QR_CODE, 0, 0,
                 mapOf(EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M, EncodeHintType.MARGIN to 0))
             val bitmap = Bitmap.createBitmap(matrix.width, matrix.height, Bitmap.Config.ARGB_8888)
             for (x in 0 until matrix.width) for (y in 0 until matrix.height) {
