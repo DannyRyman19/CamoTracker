@@ -1,6 +1,6 @@
 {
- "version": "0.9.76",
- "updated": "2026-12-23",
+ "version": "0.9.77",
+ "updated": "2026-12-24",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -9899,6 +9899,7 @@
    "name": "Armor Plate",
    "kind": "Gear",
    "rarity": "Common",
+   "found": "Soldiers, most often armored ones, plus military bags and lockers. Blue armor boxes hold 3 or more (reported)",
    "note": "Extra protection in combat; stacks to 6. Your armor slot fills with plates when you infil, and Ammo Armor Caches refill them (with a cooldown)",
    "image": "https://camo-track.app/Images/DMZ/armor-plate.png?v=1"
   },
@@ -10787,6 +10788,7 @@
    "name": "Degraded Execution Footage",
    "rarity": "Rare",
    "kind": "Valuable",
+   "found": "Computers, and civilian and military areas (reported)",
    "image": "https://camo-track.app/Images/DMZ/degraded-execution-footage.png?v=1",
    "value": 2000
   },
@@ -11381,7 +11383,8 @@
    "image": "https://camo-track.app/Images/DMZ/gold-bar.png?v=1",
    "kind": "Valuable",
    "value": 25000,
-   "rarity": "Ultra"
+   "rarity": "Ultra",
+   "found": "A one-time reward from Operation Silent Ledger. Rarely, in safes (reported)"
   },
   {
    "id": "gold-dog-tag",
@@ -11569,7 +11572,7 @@
    ],
    "effect": "Season 1. The recipe is an X01 Orders page 3 reward. Cost from guides, not confirmed in game yet",
    "value": 2500,
-   "found": "A rare find in weapons lockers and Lieutenant crates",
+   "found": "In X01. A rare find in weapons lockers and Lieutenant crates",
    "note": "Its card says it deploys radiation protection items for the squad. The exact contents aren't listed yet",
    "image": "https://camo-track.app/Images/DMZ/hazmat-box.png?v=1"
   },
@@ -11578,6 +11581,7 @@
    "name": "Hazmat Suit",
    "kind": "Gear",
    "rarity": "Legendary",
+   "found": "Around the Haneul Nuclear Reactor: the medical tents between the reactor buildings, the control rooms and the underground tunnel. Also in the wreck of a helicopter that was carrying soldiers in hazmat suits (reported)",
    "note": "Protective suit that shields you from radiation. Discarded when you extract",
    "image": "https://camo-track.app/Images/DMZ/hazmat-suit.png?v=1"
   },
@@ -13640,7 +13644,7 @@
    "rarity": "Rare",
    "kind": "Ingredient",
    "value": 500,
-   "found": "Mainly the Imjin Farmland rice mill, the Hajin City construction zone and Namjjog Station",
+   "found": "Mainly the Imjin Farmland rice mill, the Hajin City construction zone and Namjjog Station. Also X01's Motor Pool and other construction sites (reported)",
    "foundPlaces": [
     "m6963",
     "m6950"
@@ -14210,11 +14214,12 @@
     }
    ],
    "effect": "Needs Epic Ingredient Printing",
-   "found": "Mainly the NuriGO Mall DRC lab, the Citadel Prison Yard chemical buildings and the Imjin Farmland storage tents",
+   "found": "Mainly the NuriGO Mall DRC lab, the Citadel Prison Yard chemical buildings and the Imjin Farmland storage tents. Also Mirae General Hospital, medical tents and X01's Cargo Bay (reported)",
    "foundPlaces": [
     "m6924",
     "m6958",
-    "m6920"
+    "m6920",
+    "m6923"
    ],
    "image": "https://camo-track.app/Images/DMZ/volatile-explosives.png?v=1",
    "value": 1500

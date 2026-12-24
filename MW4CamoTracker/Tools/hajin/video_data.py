@@ -245,8 +245,8 @@ FOUND = {
  "Detonators": "Military and industrial areas", "Reactive Metals": "Industrial areas and toolboxes",
  "CPU": _TECH, "Comms Module": _TECH, "Power Regulator": _REACTOR, "Printed Circuit Board": _REACTOR,
  "Nylon Cloth": _CLOTH, "Nylon Laminate": _CLOTH, "Structural Alloy": _AIRBASE, "Alloyed Plating": _AIRBASE,
- "High-Tenacity Fibers": _ARMORY, "Ballistic Fabric": _ARMORY, "Stock Rod": _MILL, "Turned Components": _MILL,
- "Volatile Explosives": _LAB, "Nitro Compounds": _LAB, "Binding Catalyst": _HOSPITAL, "Stabilized Reagents": _HOSPITAL,
+ "High-Tenacity Fibers": _ARMORY, "Ballistic Fabric": _ARMORY, "Stock Rod": _MILL + ". Also X01's Motor Pool and other construction sites (reported)", "Turned Components": _MILL,
+ "Volatile Explosives": _LAB + ". Also Mirae General Hospital, medical tents and X01's Cargo Bay (reported)", "Nitro Compounds": _LAB, "Binding Catalyst": _HOSPITAL, "Stabilized Reagents": _HOSPITAL,
  "Experimental Compounds": "Now and then on Commanders", "Prototype RF Module": "Deathstalkers",
  "Military Composites": "Colossus", "Nano-Structured Alloy": "Tanks",
  # gear, from the "where to find" notes on dmzhub.gg item pages (2026-12-22)
@@ -265,6 +265,9 @@ FOUND = {
  "Specter Fabric Sample": "Anywhere in X01, and sometimes on The Captain (reported)",
  "Tempered Armor Vest": "Very rare: DRC lockers and Irradiated Containers (reported)",
  "Weak Night Vision Goggles": "The tents beside NuriGO Mall (reported)",
+ # same source, 2026-12-24
+ "Degraded Execution Footage": "Computers, and civilian and military areas (reported)",
+ "Gold Bar": "A one-time reward from Operation Silent Ledger. Rarely, in safes (reported)",
 }
 
 # Named places in FOUND text that have a Tac Map marker (phrase, marker name)
@@ -464,9 +467,9 @@ EXTRA_ITEMS = [
  {"id": "the-chemists-dog-tag", "name": "The Chemist's Dog Tag", "kind": "Valuable", "rarity": "Legendary", "note": "Dropped by The Chemist (reported). Extract his Lieutenant case for Boss Board progress. Carrying the case shows your position to other squads"},
  {"id": "the-doctors-dog-tag", "name": "The Doctor's Dog Tag", "kind": "Valuable", "rarity": "Legendary", "note": "Dropped by The Doctor. Extract it for Boss Board progress. Sells for $25,000"},
  {"id": "goranis-dog-tag", "name": "Gorani's Dog Tag", "kind": "Valuable", "rarity": "Legendary", "note": "Dropped by Lieutenant Gorani. Sells for $25,000"},
- {"id": "hazmat-suit", "name": "Hazmat Suit", "kind": "Gear", "rarity": "Legendary", "note": "Protective suit that shields you from radiation. Discarded when you extract"},
+ {"id": "hazmat-suit", "name": "Hazmat Suit", "kind": "Gear", "rarity": "Legendary", "found": "Around the Haneul Nuclear Reactor: the medical tents between the reactor buildings, the control rooms and the underground tunnel. Also in the wreck of a helicopter that was carrying soldiers in hazmat suits (reported)", "note": "Protective suit that shields you from radiation. Discarded when you extract"},
  {"id": "irradiated-container", "name": "Irradiated Container", "kind": "Gear", "rarity": "Ultra", "found": "Chemical Storage lockers", "note": "A sealed loot box you can't open in the field. Carry it to the decontamination machine at Reactor 02, Haneul Nuclear Reactor, run the cycle and loot it like any loot box; players report Legendary gear inside, but nothing is guaranteed. Bank Upgrade XII wants 3"},
- {"id": "armor-plate", "name": "Armor Plate", "kind": "Gear", "rarity": "Common", "note": "Extra protection in combat; stacks to 6. Your armor slot fills with plates when you infil, and Ammo Armor Caches refill them (with a cooldown)"},
+ {"id": "armor-plate", "name": "Armor Plate", "kind": "Gear", "rarity": "Common", "found": "Soldiers, most often armored ones, plus military bags and lockers. Blue armor boxes hold 3 or more (reported)", "note": "Extra protection in combat; stacks to 6. Your armor slot fills with plates when you infil, and Ammo Armor Caches refill them (with a cooldown)"},
  {"id": "gas-can", "name": "Gas Can", "kind": "Gear", "rarity": "Common", "note": "Attach it to a vehicle to refuel it. Refill it at Gas Stations and Marine Gas Stations"},
  {"id": "weapon-manual", "name": "Weapon Manual", "kind": "Gear", "note": "Extract one to unlock its weapon for repeat buys at the Gunsmith, plus $5,000. Search military containers and safes"},
  {"id": "encrypted-drive", "name": "Encrypted Drive", "kind": "Gear", "note": "The objective item in the Dead Man's Cache op: collect it from the enemy comms server in Cheongun Outskirts"},
@@ -516,7 +519,7 @@ EXTRA_ITEMS = [
  {"id": "medal-of-unquestioning-service", "name": "Medal of Unquestioning Service", "kind": "Valuable", "rarity": "Rare", "value": 2500, "found": "Safes, supply crates and weapons lockers", "note": "Sells for $2,500"},
  {"id": "consumable-box", "name": "Consumable Box", "kind": "Gear", "rarity": "Epic", "value": 1000, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys enhancement items for the squad. The exact contents aren't listed yet"},
  {"id": "medical-box", "name": "Medical Box", "kind": "Gear", "rarity": "Legendary", "value": 2500, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Deploys medical supplies for you and your teammates: a Medkit and Pain Killers each (reported)"},
- {"id": "hazmat-box", "name": "Hazmat Box", "kind": "Gear", "rarity": "Legendary", "value": 2500, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys radiation protection items for the squad. The exact contents aren't listed yet"},
+ {"id": "hazmat-box", "name": "Hazmat Box", "kind": "Gear", "rarity": "Legendary", "value": 2500, "found": "In X01. A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys radiation protection items for the squad. The exact contents aren't listed yet"},
  {"id": "survivor-box", "name": "Survivor Box", "kind": "Gear", "rarity": "Ultra", "value": 3000, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys survival items for you and your teammates; the exact contents aren't listed yet. A recipe for it can be found too"},
  {"id": "utility-box", "name": "Utility Box", "kind": "Gear", "rarity": "Ultra", "value": 3000, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys ammo, equipment and armor plates for you and your teammates; the exact contents aren't listed yet. A recipe for it can be found too"},
  {"id": "counter-uav", "name": "Counter UAV", "kind": "Fire Support", "rarity": "Rare", "value": 300, "found": "A rare find in Lieutenant crates", "note": "Its recipe can be found in Hajin. What it costs to print isn't known yet"},
