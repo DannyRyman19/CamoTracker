@@ -1,6 +1,6 @@
 {
- "version": "0.9.77",
- "updated": "2026-12-24",
+ "version": "0.9.78",
+ "updated": "2026-12-25",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -6271,7 +6271,7 @@
    "rows": [
     {
      "title": "Gorani",
-     "subtitle": "Ghillie-suited sniper in the woods above Hanrim Village. Drops Gorani's Dog Tag (Legendary), which sells for $25,000. Uses an M4.",
+     "subtitle": "Ghillie-suited sniper in the woods above Hanrim Village. Drops Gorani's Dog Tag (Legendary), which sells for $25,000. Uses an M4; players also report decoys, and a MAR-9 whose laser gives his position away.",
      "links": [
       "goranis-dog-tag"
      ],
@@ -6289,13 +6289,13 @@
     },
     {
      "title": "Jang-ui",
-     "subtitle": "Camp in the NuriGO Mall shopping district",
+     "subtitle": "Camp in the NuriGO Mall shopping district. Also reported in the Netshin Tech Complex server room, The Grid, behind Railgun Sentries and Proximity Mines. Carries a Hyeon Burst (reported)",
      "group": "Lieutenants",
      "check": "boss-jang-ui"
     },
     {
      "title": "The Doctor",
-     "subtitle": "Drops The Doctor's Dog Tag (Legendary), and sometimes The Doctor's Command Office key. Their dog tag sells for $25,000",
+     "subtitle": "Found at Mirae General Hospital. Drops The Doctor's Dog Tag (Legendary), and sometimes The Doctor's Command Office key. Their dog tag sells for $25,000",
      "links": [
       "the-doctors-command-office",
       "the-doctors-dog-tag"
@@ -6305,7 +6305,7 @@
     },
     {
      "title": "Jin-Tae",
-     "subtitle": "The target in Operation Critical Extraction. Drops Jin-Tae's Dog Tag (Legendary) and Radiation Blockers. Their dog tag sells for $25,000",
+     "subtitle": "Found at the Heavenly Luck Casino. The target in Operation Critical Extraction. Drops Jin-Tae's Dog Tag (Legendary) and Radiation Blockers. Their dog tag sells for $25,000",
      "links": [
       "radiation-blockers",
       "jin-taes-dog-tag"
@@ -6326,7 +6326,7 @@
     },
     {
      "title": "Iskra",
-     "subtitle": "Her Control Room is in the broadcast building at Cheonwang Peak Array. Drops Iskra's Dog Tag (Legendary). Their dog tag sells for $25,000",
+     "subtitle": "Her Control Room is in the broadcast building at Cheonwang Peak Array. Reported to carry a Warlord shotgun, so keep your distance; shoot or defuse the sensors nearby, which let off smoke and alert guards. Drops Iskra's Dog Tag (Legendary). Their dog tag sells for $25,000",
      "links": [
       "iskras-dog-tag"
      ],
@@ -6335,7 +6335,7 @@
     },
     {
      "title": "Roze",
-     "subtitle": "Holds a dark parking garage with a scoped rifle",
+     "subtitle": "Holds a dark parking garage with a scoped rifle. Also reported at the very top of DBN Headquarters, The Grid",
      "links": [
       "rozes-dog-tag"
      ],
@@ -6344,7 +6344,7 @@
     },
     {
      "title": "The Chemist",
-     "subtitle": "Based around the Haneul Nuclear Reactor. Drops The Chemist's Dog Tag (Legendary, reported). The Chemist's Secure Armory key opens a bunker by the reactor boathouse",
+     "subtitle": "Based around the Haneul Nuclear Reactor, with a Kastov 762 (reported). Drops The Chemist's Dog Tag (Legendary, reported). The Chemist's Secure Armory key opens a bunker by the reactor boathouse",
      "links": [
       "the-chemists-secure-armory",
       "the-chemists-dog-tag"
@@ -6379,7 +6379,7 @@
     },
     {
      "title": "Blix",
-     "subtitle": "New in Season 1. Only in X01's Deep Vault, and not every match. Players report he drops his dog tag, a Rezi 12 and a backpack",
+     "subtitle": "New in Season 1. Only in X01's Deep Vault, and not every match: reported to appear just outside the vault once the core is breached. Players report he drops his dog tag, a Rezi 12 and a backpack",
      "group": "Lieutenants",
      "check": "boss-blix"
     },
@@ -6395,7 +6395,7 @@
     },
     {
      "title": "Deathstalker",
-     "subtitle": "A huge autonomous drone with twin machine-gun turrets. A captured SAM site can shoot it. Drops a Prototype RF Module, and the first kill pays $50,000",
+     "subtitle": "A huge autonomous drone with twin machine-gun turrets. A captured SAM site can shoot it, and anti-materiel sniper rifles and LMGs work well (reported). It can't target operators running Viper Sense. Drops a Prototype RF Module, and the first kill pays $50,000",
      "links": [
       "prototype-rf-module"
      ],
@@ -6404,9 +6404,10 @@
     },
     {
      "title": "NK Battle Tank",
-     "subtitle": "Roams the roads and highways across Hajin. Drops Nano-Structured Alloy, and the first kill pays $50,000",
+     "subtitle": "Roams the roads and highways across Hajin. A DDOS nearby shuts off its reactive armor; explosives work best after that (reported). Drops Nano-Structured Alloy, and the first kill pays $50,000",
      "links": [
-      "nano-structured-alloy"
+      "nano-structured-alloy",
+      "ddos"
      ],
      "group": "Commanders",
      "check": "boss-nk-battle-tank"
@@ -6721,7 +6722,7 @@
     {
      "title": "Supreme Leader's Bunker Access Card",
      "value": "B6",
-     "subtitle": "Legendary. The Supreme Leader's Bunker deep in the Chang-san Air Base bunker; Bale cloned its credentials onto a new card. Reported as a reward from Operation Iron Citadel",
+     "subtitle": "Legendary. The Supreme Leader's Bunker deep in the Chang-san Air Base bunker; Bale cloned its credentials onto a new card. Reported as a reward from Operation Iron Citadel, and as a drop from Bale",
      "item": "supreme-leaders-bunker-access-card"
     },
     {
@@ -8838,7 +8839,7 @@
       "argonaut-armor"
      ],
      "rewards": [
-      "Started 24 November; one wiki says it runs to 2 December",
+      "Started 24 November; one wiki says it ended on 2 December",
       "Reported rewards: 1 helmet 2 Large Backpacks, 3 helmets 2 Self-Revive Kits, 5 helmets 2 Tempered Armor Vests, 7 helmets Argonaut Armor, 10 helmets the Advanced SERE Kit"
      ]
     },
@@ -8858,7 +8859,7 @@
       "medium-secure-backpack"
      ],
      "rewards": [
-      "Runs 3 to 15 December",
+      "Ran 3 to 15 December; it has ended",
       "Rewards: 1 core 2 Fulton Drop Markers, 3 cores 2 Medkits, 5 cores 2 3-Plate Ballistic Gel Vests, 7 cores 2 Medium Secure Backpacks, 10 cores the Advanced SERE Kit"
      ]
     },
@@ -9735,7 +9736,7 @@
    "id": "agentic-targeting-core",
    "name": "Agentic Targeting Core",
    "kind": "Other",
-   "note": "The event item for Threat Briefing: Deathstalker. Shoot down the Deathstalker Commander, search the wreck for the core and extract with it. Its rarity and sell value aren't known yet",
+   "note": "The event item for Threat Briefing: Deathstalker. Shoot down the Deathstalker Commander, search the wreck for the core and extract with it. The event ran 3 to 15 December. Its rarity and sell value aren't known yet",
    "symbol": "cube.fill"
   },
   {
@@ -9790,7 +9791,7 @@
     }
    ],
    "effect": "Needs Epic Ingredient Printing",
-   "found": "Mainly the Chang-san Air Base hangar, repair bay and Bubun Yard",
+   "found": "Mainly the Chang-san Air Base hangar, repair bay and Bubun Yard. Also X01's Main Warehouse (reported)",
    "foundPlaces": [
     "m6918"
    ],
@@ -10239,7 +10240,7 @@
    "image": "https://camo-track.app/Images/DMZ/binding-catalyst.png?v=1",
    "rarity": "Rare",
    "kind": "Ingredient",
-   "found": "Mainly Mirae General Hospital and medical tents",
+   "found": "Mainly Mirae General Hospital and medical tents. Also X01's Cargo Bay (reported)",
    "foundPlaces": [
     "m6923"
    ],
@@ -10376,7 +10377,7 @@
    "name": "CPU",
    "rarity": "Rare",
    "kind": "Ingredient",
-   "found": "Mainly the Netshin Tech Complex server rooms, Cheonwang Peak Array server rooms and the Deadtown hillside facade buildings",
+   "found": "Mainly the Netshin Tech Complex server rooms, Cheonwang Peak Array server rooms and the Deadtown hillside facade buildings. Also X01's Data Center (reported)",
    "foundPlaces": [
     "m6925",
     "m6919"
@@ -10549,7 +10550,7 @@
    ],
    "effect": "Needs Epic Ingredient Printing",
    "note": "Stash Weapon Upgrade, Uncommon Ingredient Printing",
-   "found": "Mainly the Netshin Tech Complex server rooms, Cheonwang Peak Array server rooms and the Deadtown hillside facade buildings",
+   "found": "Mainly the Netshin Tech Complex server rooms, Cheonwang Peak Array server rooms and the Deadtown hillside facade buildings. Also X01's Data Center (reported)",
    "foundPlaces": [
     "m6925",
     "m6919"
@@ -12351,7 +12352,7 @@
    "name": "Nitro Compounds",
    "rarity": "Rare",
    "kind": "Ingredient",
-   "found": "Mainly the NuriGO Mall DRC lab, the Citadel Prison Yard chemical buildings and the Imjin Farmland storage tents",
+   "found": "Mainly the NuriGO Mall DRC lab, the Citadel Prison Yard chemical buildings and the Imjin Farmland storage tents. Also X01's Bio Lab (reported)",
    "foundPlaces": [
     "m6924",
     "m6958",
@@ -12563,7 +12564,7 @@
     }
    ],
    "effect": "Needs Epic Ingredient Printing",
-   "found": "Mainly the Haneul Nuclear Reactor and electrical substations",
+   "found": "Mainly the Haneul Nuclear Reactor and electrical substations. Also X01's Tech Lab (reported)",
    "foundPlaces": [
     "m6922"
    ],
@@ -12574,7 +12575,7 @@
    "name": "Printed Circuit Board",
    "rarity": "Rare",
    "kind": "Ingredient",
-   "found": "Mainly the Haneul Nuclear Reactor and electrical substations",
+   "found": "Mainly the Haneul Nuclear Reactor and electrical substations. Also X01's Tech Lab (reported)",
    "foundPlaces": [
     "m6922"
    ],
@@ -13655,7 +13656,7 @@
    "name": "Structural Alloy",
    "rarity": "Rare",
    "kind": "Ingredient",
-   "found": "Mainly the Chang-san Air Base hangar, repair bay and Bubun Yard",
+   "found": "Mainly the Chang-san Air Base hangar, repair bay and Bubun Yard. Also X01's Main Warehouse (reported)",
    "foundPlaces": [
     "m6918"
    ],
@@ -13686,11 +13687,11 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Legendary",
-   "note": "The Supreme Leader's Bunker deep in the Chang-san Air Base bunker; Bale cloned its credentials onto a new card. Reported as a reward from Operation Iron Citadel",
+   "note": "The Supreme Leader's Bunker deep in the Chang-san Air Base bunker; Bale cloned its credentials onto a new card. Reported as a reward from Operation Iron Citadel, and as a drop from Bale",
    "grid": "B6",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/iskras-control-room.png?v=1",
-   "found": "A reward from Operation Iron Citadel"
+   "found": "A reward from Operation Iron Citadel. Also dropped by Bale, in his backpack (reported)"
   },
   {
    "id": "survivor-box",
