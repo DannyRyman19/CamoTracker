@@ -1,6 +1,6 @@
 {
- "version": "0.9.77",
- "updated": "2026-12-24",
+ "version": "0.9.79",
+ "updated": "2026-12-26",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -5221,7 +5221,7 @@
     },
     {
      "title": "Impact Warhead",
-     "subtitle": "Legendary. 2 Turned Components, 3 Nitro Compounds, 5 Detonators. A payload that drills through several floors",
+     "subtitle": "Legendary. 2 Turned Components, 3 Nitro Compounds, 5 Detonators. A payload that drills through several floors. Very strong against the NK Battle Tank (reported)",
      "group": "Fire Support",
      "value": "Find",
      "item": "impact-warhead"
@@ -5284,7 +5284,7 @@
     },
     {
      "title": "Disposable Parachute",
-     "subtitle": "Rare. 30 Chemicals, 3 Rigid Synthetics. A parachute with limited uses",
+     "subtitle": "Rare. 30 Chemicals, 3 Rigid Synthetics. A parachute with three uses. You can't combine two to add up their uses (reported)",
      "group": "Gear",
      "value": "Lv 55",
      "item": "disposable-parachute"
@@ -10549,7 +10549,7 @@
    ],
    "effect": "Needs Epic Ingredient Printing",
    "note": "Stash Weapon Upgrade, Uncommon Ingredient Printing",
-   "found": "Mainly the Netshin Tech Complex server rooms, Cheonwang Peak Array server rooms and the Deadtown hillside facade buildings",
+   "found": "Mainly the Netshin Tech Complex server rooms, Cheonwang Peak Array server rooms and the Deadtown hillside facade buildings. Rarely, in any computer or server rack (reported)",
    "foundPlaces": [
     "m6925",
     "m6919"
@@ -10600,7 +10600,7 @@
    "effect": "Season 1. The recipe is an X01 Orders page 2 reward. Cost from guides, not confirmed in game yet",
    "value": 1000,
    "found": "A rare find in weapons lockers and Lieutenant crates",
-   "note": "Its card says it deploys enhancement items for the squad. The exact contents aren't listed yet",
+   "note": "Deploys enhancement items for you and your teammates: a Sedative Inhaler and Smelling Salts each (reported)",
    "image": "https://camo-track.app/Images/DMZ/consumable-box.png?v=1"
   },
   {
@@ -10828,8 +10828,8 @@
      "qty": 3
     }
    ],
-   "effect": "A parachute with limited uses",
-   "found": "Now and then in military containers, and on Colossus and Lieutenants (reported)",
+   "effect": "A parachute with three uses. You can't combine two to add up their uses (reported)",
+   "found": "Fire station lockers. Now and then in military containers, and on Colossus and Lieutenants (reported)",
    "image": "https://camo-track.app/Images/DMZ/disposable-parachute.png?v=1"
   },
   {
@@ -11573,7 +11573,7 @@
    "effect": "Season 1. The recipe is an X01 Orders page 3 reward. Cost from guides, not confirmed in game yet",
    "value": 2500,
    "found": "In X01. A rare find in weapons lockers and Lieutenant crates",
-   "note": "Its card says it deploys radiation protection items for the squad. The exact contents aren't listed yet",
+   "note": "Deploys radiation protection for you and your teammates: a Durable Gas Mask and a Radiation Blocker each (reported)",
    "image": "https://camo-track.app/Images/DMZ/hazmat-box.png?v=1"
   },
   {
@@ -11704,7 +11704,7 @@
      "qty": 5
     }
    ],
-   "effect": "A payload that drills through several floors",
+   "effect": "A payload that drills through several floors. Very strong against the NK Battle Tank (reported)",
    "image": "https://camo-track.app/Images/DMZ/impact-warhead.png?v=1",
    "value": 2500
   },
@@ -12030,7 +12030,7 @@
    "marker": "k-mechanics-shack",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1",
-   "found": "Train military lockers (reported)"
+   "found": "Train military lockers. One player note also puts it low on your left as Operation Silent Ledger starts (reported)"
   },
   {
    "id": "medal-of-unquestioning-service",
@@ -13715,7 +13715,7 @@
    "effect": "Season 1. Printed at the X01 3D Printer in Production Assembly (E5). Cost from guides, not confirmed in game; the recipe found in Hajin takes 1 SR-16 Bio Agent Sample, 3 Stabilized Reagents and 6 Nitro Compounds at the FOB instead (dmzcodex lists it too)",
    "value": 3000,
    "found": "A rare find in weapons lockers and Lieutenant crates",
-   "note": "Its card says it deploys survival items for you and your teammates; the exact contents aren't listed yet. A recipe for it can be found too",
+   "note": "Deploys survival items for you and your teammates: a self-revive and Pain Killers each (reported). A recipe for it can be found too",
    "image": "https://camo-track.app/Images/DMZ/survivor-box.png?v=1"
   },
   {

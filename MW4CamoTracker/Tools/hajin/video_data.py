@@ -86,7 +86,7 @@ RECIPES = [
  ("Fire Support", "Bomb Glider", F, "Epic", "30 Chemicals, 2 Stock Rod, 5 Control Unit", "Hand-held glider with an explosive payload"),
  ("Fire Support", "Artillery Beacon", F, "Legendary", "2 Volatile Explosives, 3 Nitro Compounds, 5 Detonators", "Heat-seeking missiles that track the beacon"),
  ("Fire Support", "Advanced UAV", F, "Legendary", "2 Comms Module, 3 Nitro Compounds, 5 Electronic Sensors", "An orbital UAV that can't be shot down; shows which way enemies face. Disabled inside X01 since the 10 November update"),
- ("Fire Support", "Impact Warhead", F, "Legendary", "2 Turned Components, 3 Nitro Compounds, 5 Detonators", "A payload that drills through several floors"),
+ ("Fire Support", "Impact Warhead", F, "Legendary", "2 Turned Components, 3 Nitro Compounds, 5 Detonators", "A payload that drills through several floors. Very strong against the NK Battle Tank (reported)"),
  ("Fire Support", "Railgun Sentry", F, "Legendary", "2 Power Regulator, 3 Nitro Compounds, 5 Control Unit", "Hypersonic flechette cannon that works as a sentry"),
  ("Fire Support", "Argonaut Armor", F, "Ultra", "1 Specter Fabric Sample, 2 Alloyed Plating, 5 High-Tenacity Fibers", "New in Season 1. Heavy Argonaut armor for massive protection"),
  ("Fire Support", "Crossfire", F, "Ultra", "2 Prototype RF Module, 3 Volatile Explosives, 5 Electronic Sensors", "Airstrikes from two directions at once"),
@@ -95,7 +95,7 @@ RECIPES = [
  ("Gear", "Weak Night Vision Goggles", F, "Uncommon", "25 Metals, 5 Control Unit", "Night vision you can toggle on and off"),
  ("Gear", "Night Vision Goggles", F, "Rare", "50 Metals, 3 Printed Circuit Board, 10 Control Unit", "Night vision you can toggle on and off"),
  ("Gear", "Elite Night Vision Goggles", F, "Legendary", "2 Power Regulator, 3 CPU, 5 Electronic Sensors", "Night vision you can toggle on and off"),
- ("Gear", "Disposable Parachute", "Lv 55", "Rare", "30 Chemicals, 3 Rigid Synthetics", "A parachute with limited uses"),
+ ("Gear", "Disposable Parachute", "Lv 55", "Rare", "30 Chemicals, 3 Rigid Synthetics", "A parachute with three uses. You can't combine two to add up their uses (reported)"),
  ("Gear", "Parachute", F, "Legendary", "2 Turned Components, 5 Nylon Cloth, 10 Rigid Synthetics", "Reusable"),
  # the X01 printer's keycard blank, cost from the xboxplay.games and games.gg guides (2026-11-20), not read in game yet
  ("Gear", "Encodable Blank Keycard", "X01 printer", None, "8 Control Unit, 6 Printed Circuit Board", "Season 1. Printed only at the X01 3D Printer in Production Assembly, or looted in X01, then encoded at a Keycard Encoder Station in the Supply Depot or the Data Center. Cost from guides, not confirmed in game yet"),
@@ -252,7 +252,7 @@ FOUND = {
  # gear, from the "where to find" notes on dmzhub.gg item pages (2026-12-22)
  "Argonaut Armor": "The Core Room of X01's Deep Vault, once its computer is used to unlock it (reported)",
  "Bombing Run": "Weapon lockers and crates, supply drops, safes and some bosses (reported)",
- "Disposable Parachute": "Now and then in military containers, and on Colossus and Lieutenants (reported)",
+ "Disposable Parachute": "Fire station lockers. Now and then in military containers, and on Colossus and Lieutenants (reported)",
  "Door Breacher Charge": "Now and then in DRC lockers and Irradiated Containers (reported)",
  "Durable Gas Mask": "Soldiers in hazmat suits, most often at the Haneul Nuclear Reactor, and fire station storage rooms (reported)",
  "Gas Mask": "Industrial lockers, fire stations and soldiers in hazmat suits (reported)",
@@ -269,6 +269,8 @@ FOUND = {
  "Degraded Execution Footage": "Computers, and civilian and military areas (reported)",
  "Gold Bar": "A one-time reward from Operation Silent Ledger. Rarely, in safes (reported)",
 }
+# same source, 2026-12-26
+FOUND["Comms Module"] += ". Rarely, in any computer or server rack (reported)"
 
 # Named places in FOUND text that have a Tac Map marker (phrase, marker name)
 FOUND_PLACES = [
@@ -517,10 +519,10 @@ EXTRA_ITEMS = [
  {"id": "animal-trial-records-r-4", "name": "Animal Trial Records: R-4", "kind": "Valuable", "rarity": "Rare", "value": 3000, "found": "Modern computers, server racks and safes", "note": "Sells for $3,000"},
  {"id": "r-4-bio-compound", "name": "R-4 Bio-Compound", "kind": "Valuable", "rarity": "Rare", "value": 3000, "found": "Modern computers, server racks and crashed UAV hatches", "note": "Sells for $3,000"},
  {"id": "medal-of-unquestioning-service", "name": "Medal of Unquestioning Service", "kind": "Valuable", "rarity": "Rare", "value": 2500, "found": "Safes, supply crates and weapons lockers", "note": "Sells for $2,500"},
- {"id": "consumable-box", "name": "Consumable Box", "kind": "Gear", "rarity": "Epic", "value": 1000, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys enhancement items for the squad. The exact contents aren't listed yet"},
+ {"id": "consumable-box", "name": "Consumable Box", "kind": "Gear", "rarity": "Epic", "value": 1000, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Deploys enhancement items for you and your teammates: a Sedative Inhaler and Smelling Salts each (reported)"},
  {"id": "medical-box", "name": "Medical Box", "kind": "Gear", "rarity": "Legendary", "value": 2500, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Deploys medical supplies for you and your teammates: a Medkit and Pain Killers each (reported)"},
- {"id": "hazmat-box", "name": "Hazmat Box", "kind": "Gear", "rarity": "Legendary", "value": 2500, "found": "In X01. A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys radiation protection items for the squad. The exact contents aren't listed yet"},
- {"id": "survivor-box", "name": "Survivor Box", "kind": "Gear", "rarity": "Ultra", "value": 3000, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys survival items for you and your teammates; the exact contents aren't listed yet. A recipe for it can be found too"},
+ {"id": "hazmat-box", "name": "Hazmat Box", "kind": "Gear", "rarity": "Legendary", "value": 2500, "found": "In X01. A rare find in weapons lockers and Lieutenant crates", "note": "Deploys radiation protection for you and your teammates: a Durable Gas Mask and a Radiation Blocker each (reported)"},
+ {"id": "survivor-box", "name": "Survivor Box", "kind": "Gear", "rarity": "Ultra", "value": 3000, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Deploys survival items for you and your teammates: a self-revive and Pain Killers each (reported). A recipe for it can be found too"},
  {"id": "utility-box", "name": "Utility Box", "kind": "Gear", "rarity": "Ultra", "value": 3000, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys ammo, equipment and armor plates for you and your teammates; the exact contents aren't listed yet. A recipe for it can be found too"},
  {"id": "counter-uav", "name": "Counter UAV", "kind": "Fire Support", "rarity": "Rare", "value": 300, "found": "A rare find in Lieutenant crates", "note": "Its recipe can be found in Hajin. What it costs to print isn't known yet"},
  # dmzhub.gg and dmzcodex.com/items (2026-12-22)
@@ -1319,7 +1321,8 @@ KEY_ALIASES = {"supremeleaderaccesscard": "supreme-leaders-bunker-access-card"}
 KEY_FOUND = {"jin-taes-private-lounge": "Dropped by Jin-Tae (reported)",
              "jang-uis-converted-power-room": "Dropped by Jang-ui at the Netshin Tech Complex (reported)",
              "shopping-drc-locker": "A safe in the Cheonwang Peak Array server building. Random loot elsewhere (reported)",
-             "air-base-access-card-multi-use": "Found during Operation Iron Citadel"}
+             "air-base-access-card-multi-use": "Found during Operation Iron Citadel",
+             "mechanics-shack": "Train military lockers. One player note also puts it low on your left as Operation Silent Ledger starts (reported)"}
 
 def key_sources(items, markers, codex_keys):
     norm = lambda s: _re.sub(r"[^a-z0-9]", "", s.lower().replace("black market", "blackmarket").removesuffix(" key"))
