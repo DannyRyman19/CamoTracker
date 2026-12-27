@@ -530,6 +530,7 @@ guide = [
    ("Cargo Plane", "$100,000", "Pick your exact drop point. Unlocked by Operation Fallen Ember"),
    ("Neutral or Contested lobby", "Season 1 Reloaded", "Hajin only, from 2 December. Pick it before you deploy. In a Neutral lobby there are no fights between operators: everyone else is marked friendly, and Story Missions run there. A Contested lobby keeps PvP and pays 20% more Player and Weapon XP, rarer container loot and more Lieutenant weapon and key drops, plus Danger Pay bonus cash each match. On 16 December PvP playlists got more XP, and on 18 December Contested Hajin got more Operator XP and a reported 30% more Danger Pay. X01 is always PvP, even when you go down from a Neutral lobby"),
    ("X01 (Season 1)", "Elevator", "An underground GRANIT Arms facility in Hajin's far north-west, just north of the 14th Political Prison (the Iron Citadel spawn is closest). Open the gate on the east side with the wall switch, use the keypad, and the squad readies up in the elevator. No keycard needed. Inside: Cargo Bay, Control Room, Power Generators, Admin Offices, Main Warehouse and Motor Pool. One exfil plus the Final Exfil; toxic gas spreads after 20 minutes"),
+   ("X01: Cargo Bay keypad room", "Code changes", "Up the stairs at the north end of the Cargo Bay, on the west wall. The four-digit code is new every match and written in red ink in one of three places: above the toilets in the bathrooms at the south end of the Cargo Bay, on the main whiteboard in the Control Room, or inside the cupboard on the south wall of the Supply Depot's upstairs west office. If it's in none of them, it isn't there that match. Inside are a few random loot boxes (reported)"),
   ])},
  {"id": "ops", "title": "Missions & payouts", "symbol": "target",
   "rows": rows([
@@ -549,6 +550,9 @@ guide = [
    ("Dying", None, "Your gear stays in Hajin. A squadmate can rescue you as MIA; the rescue costs more the more Traits you have. Traits are kept"),
    ("Failed exfil", None, "You still get the XP"),
    ("Radiation", None, "The Reactor needs radiation gear and a gas mask. Radiation Blockers help in irradiated areas"),
+   ("X01: exfil lift", None, "Find the active lift on the Tac Map, use the control beside it and hold the room until it arrives. Get in and stay in: it leaves about 25 seconds after boarding starts, and calling it doesn't extract you by itself (reported)"),
+   ("X01: Emergency Egress Shafts", "Staff keycard", "Near the Cargo Bay and in the Medical Wing. The Medical Wing one is a narrow metal door with black and yellow stripes low down. A Staff Emergency Exfil Keycard opens it, and expect to use the card up. Go inside and wait for the countdown to finish (reported)"),
+   ("X01: Power Generators gate", "Remote Module", "Get the Remote Module from Wheelson and use it on the lower console on the west side of the Power Generators. Turn off the power at the terminal upstairs, go back down and hold the wheel to raise the gate. Letting go drops it, so send the squad through first. Whether you can do it reliably alone isn't known yet (reported)"),
   ])},
  {"id": "prestige", "title": "Operator Prestige", "symbol": "star.fill",
   "intro": "An operator can Prestige once it has 18 Trait Points (spent or not) and isn't MIA. You pay the cash and hand in the gear below, equipped on the operator, and all of it is used up along with every trait you picked. In return the operator gets a random permanent trait. It can hold up to three, and from Prestige 4 you're offered a new one to swap in or turn down. Move anything you want to keep into your Stash first; Secure Slots don't protect it.",
@@ -586,7 +590,7 @@ _vd.fob_pictures(items)
 _vd.key_sources(items, markers, CODEX["keys"])
 
 cats = [{"id": c[0], "name": c[1], "symbol": c[2], "color": c[3], "visible": c[5], **({"blurb": CAT_BLURB[c[0]]} if c[0] in CAT_BLURB else {})} for c in CATS]
-data = {"version": "0.9.77", "updated": "2026-12-24",
+data = {"version": "0.9.80", "updated": "2026-12-27",
         "map": {"image": "hajin_map", "credit": "Map: Activision Hajin DMZ Tac Map"},
         "threatLevels": ["Low", "Medium", "High", "Critical", "Extreme"],
         "categories": cats, "markers": markers, "guide": guide, "items": items, "traitTrees": trees, "traits": traits}

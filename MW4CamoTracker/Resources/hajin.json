@@ -1,6 +1,6 @@
 {
- "version": "0.9.77",
- "updated": "2026-12-24",
+ "version": "0.9.80",
+ "updated": "2026-12-27",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -7173,6 +7173,113 @@
      ]
     },
     {
+     "title": "Basic Triage Kit",
+     "subtitle": "Uncommon. Bandage, Medkit, Pain Killers and Radiation Blockers (reported)",
+     "value": "Lv 11",
+     "links": [
+      "radiation-blockers",
+      "pain-killers",
+      "bandage",
+      "medkit"
+     ]
+    },
+    {
+     "title": "Advanced Triage Kit",
+     "subtitle": "Legendary. A self-revive, a Medkit and a Revive Pistol. Comes with the Season 1 BlackCell upgrade (reported)",
+     "value": "BlackCell",
+     "links": [
+      "revive-pistol",
+      "medkit"
+     ]
+    },
+    {
+     "title": "Basic Armor Kit",
+     "subtitle": "Uncommon. Armor Box x2 and 2-Plate Armor Vest x2. Also at level 21 (reported)",
+     "value": "Lv 6",
+     "links": [
+      "2-plate-armor-vest",
+      "armor-box"
+     ]
+    },
+    {
+     "title": "Ballistic Gel Armor Kit",
+     "subtitle": "Epic. A 2-Plate Ballistic Gel Vest and an Armor Box (reported)",
+     "links": [
+      "2-plate-ballistic-gel-vest",
+      "armor-box"
+     ]
+    },
+    {
+     "title": "Basic Restock Kit",
+     "subtitle": "Uncommon. Medium Backpack x2, Armor Box x2 and Ammo Box x2. Comes from DMZ levels, Orders and BlackCell daily rewards (reported)",
+     "links": [
+      "medium-backpack",
+      "armor-box",
+      "ammo-box"
+     ]
+    },
+    {
+     "title": "Secure Restock Kit",
+     "subtitle": "Epic. A mix of Secure Backpacks and field upgrades; the exact contents aren't known yet"
+    },
+    {
+     "title": "Explosives Equipment Kit",
+     "subtitle": "Uncommon. C4, Semtex, Frag Grenade, Proximity Mine and a Gun Store Weapons Locker key. Also from Orders (reported)",
+     "value": "Lv 16",
+     "links": [
+      "gun-store-weapons-locker",
+      "proximity-mine",
+      "frag-grenade",
+      "semtex",
+      "c4"
+     ]
+    },
+    {
+     "title": "Recon Equipment Kit",
+     "subtitle": "Uncommon. A Seeker Drone, a Recon Drone, a Heartbeat Sensor, a Snapshot Grenade and a Blackmarket Weapons Locker key. Also at level 46 and from Orders (reported)",
+     "value": "Lv 19",
+     "links": [
+      "blackmarket-weapons-locker",
+      "heartbeat-sensor",
+      "snapshot-grenade",
+      "seeker-drone",
+      "recon-drone"
+     ]
+    },
+    {
+     "title": "Trap Equipment Kit",
+     "subtitle": "Uncommon. Razor Wire Trap, Trip Wire, Proximity Mine, Claymore and a Gun Store Weapons Locker key (reported)",
+     "value": "Lv 42",
+     "links": [
+      "gun-store-weapons-locker",
+      "razor-wire-trap",
+      "proximity-mine",
+      "trip-wire",
+      "claymore"
+     ]
+    },
+    {
+     "title": "SERE Kit",
+     "subtitle": "Epic. A Medkit, a Self-Revive Kit, a Weapon Insurance Contract and an Operator Rescue Beacon. Comes from Orders (reported)",
+     "links": [
+      "weapon-insurance-contract",
+      "operator-rescue-beacon",
+      "self-revive-kit",
+      "medkit"
+     ]
+    },
+    {
+     "title": "Advanced SERE Kit",
+     "subtitle": "Legendary. Self-Revive Kit, Medkit, Operator Rescue Beacon and Weapon Insurance Contract. Also a reward for finishing some events (reported)",
+     "value": "Lv 70",
+     "links": [
+      "weapon-insurance-contract",
+      "operator-rescue-beacon",
+      "self-revive-kit",
+      "medkit"
+     ]
+    },
+    {
      "title": "Vault Edition Deployment Kit",
      "subtitle": "2 Weapon Insurance Contracts, 2 Operator Rescue Beacons, 2 Fulton Drop Markers, 2 Medium Backpacks, 2 two-plate carriers",
      "value": "Vault"
@@ -7249,6 +7356,11 @@
      "title": "X01 (Season 1)",
      "value": "Elevator",
      "subtitle": "An underground GRANIT Arms facility in Hajin's far north-west, just north of the 14th Political Prison (the Iron Citadel spawn is closest). Open the gate on the east side with the wall switch, use the keypad, and the squad readies up in the elevator. No keycard needed. Inside: Cargo Bay, Control Room, Power Generators, Admin Offices, Main Warehouse and Motor Pool. One exfil plus the Final Exfil; toxic gas spreads after 20 minutes"
+    },
+    {
+     "title": "X01: Cargo Bay keypad room",
+     "value": "Code changes",
+     "subtitle": "Up the stairs at the north end of the Cargo Bay, on the west wall. The four-digit code is new every match and written in red ink in one of three places: above the toilets in the bathrooms at the south end of the Cargo Bay, on the main whiteboard in the Control Room, or inside the cupboard on the south wall of the Supply Depot's upstairs west office. If it's in none of them, it isn't there that match. Inside are a few random loot boxes (reported)"
     }
    ]
   },
@@ -8966,6 +9078,26 @@
       "radiation-blockers",
       "radiation-gear",
       "gas-mask"
+     ]
+    },
+    {
+     "title": "X01: exfil lift",
+     "subtitle": "Find the active lift on the Tac Map, use the control beside it and hold the room until it arrives. Get in and stay in: it leaves about 25 seconds after boarding starts, and calling it doesn't extract you by itself (reported)"
+    },
+    {
+     "title": "X01: Emergency Egress Shafts",
+     "value": "Staff keycard",
+     "subtitle": "Near the Cargo Bay and in the Medical Wing. The Medical Wing one is a narrow metal door with black and yellow stripes low down. A Staff Emergency Exfil Keycard opens it, and expect to use the card up. Go inside and wait for the countdown to finish (reported)",
+     "links": [
+      "staff-emergency-exfil-keycard"
+     ]
+    },
+    {
+     "title": "X01: Power Generators gate",
+     "value": "Remote Module",
+     "subtitle": "Get the Remote Module from Wheelson and use it on the lower console on the west side of the Power Generators. Turn off the power at the terminal upstairs, go back down and hold the wheel to raise the gate. Letting go drops it, so send the squad through first. Whether you can do it reliably alone isn't known yet (reported)",
+     "links": [
+      "remote-module"
      ]
     }
    ]
