@@ -829,7 +829,7 @@ KITS = [
  ("Basic Triage Kit", "Lv 11", "Uncommon. Bandage, Medkit, Pain Killers and Radiation Blockers (reported)"),
  ("Advanced Triage Kit", "BlackCell", "Legendary. A self-revive, a Medkit and a Revive Pistol. Comes with the Season 1 BlackCell upgrade (reported)"),
  ("Basic Armor Kit", "Lv 6", "Uncommon. Armor Box x2 and 2-Plate Armor Vest x2. Also at level 21 (reported)"),
- ("Ballistic Gel Armor Kit", None, "Epic. A 2-Plate Ballistic Gel Vest and an Armor Box (reported)"),
+ ("Ballistic Gel Armor Kit", "Lv 54", "Epic. A 2-Plate Ballistic Gel Vest and an Armor Box (reported)"),
  ("Basic Restock Kit", None, "Uncommon. Medium Backpack x2, Armor Box x2 and Ammo Box x2. Comes from DMZ levels, Orders and BlackCell daily rewards (reported)"),
  ("Secure Restock Kit", None, "Epic. A mix of Secure Backpacks and field upgrades; the exact contents aren't known yet"),
  ("Explosives Equipment Kit", "Lv 16", "Uncommon. C4, Semtex, Frag Grenade, Proximity Mine and a Gun Store Weapons Locker key. Also from Orders (reported)"),

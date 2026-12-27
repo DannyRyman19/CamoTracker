@@ -317,7 +317,7 @@ LEVELS = [
  (38, "Control Unit x2"), (39, "Biomaterials x2"), (40, "Station upgrade (players report a 25% Bounty payout)"), (41, "Thermite recipe"), (42, "Trap Equipment Kit"),
  (43, "Structural Alloy x2 (Rare)"), (44, "CPU x2 (Rare)"), (45, "+18 Stash slots"), (46, "Recon Equipment Kit"),
  (47, "Nitro Compounds x2 (Rare)"), (48, "Self-Revive Kit recipe"), (49, "Binding Catalyst x2 (Rare)"), (50, "50% Bounty payout"),
- (51, "Stock Rod x2 (Rare)"), (52, "Inflatable Decoy recipe"), (53, "High-Tenacity Fibers x2 (Rare)"), (54, "Epic consumable"),
+ (51, "Stock Rod x2 (Rare)"), (52, "Inflatable Decoy recipe"), (53, "High-Tenacity Fibers x2 (Rare)"), (54, "Epic consumable (reported to be a Ballistic Gel Armor Kit)"),
  (55, "Disposable Parachute recipe"), (56, "Printed Circuit Board x2 (Rare)"), (57, "Nylon Cloth x2 (Rare)"),
  (58, "Care Package (Rare Fire Support)"), (59, "Combat Drone (Epic Fire Support)"), (60, "+6 Weapon Stash slots"),
  (61, "Medium Weapon Backpack (Epic)"), (62, "Door Breacher Charge (Ultra consumable)"), (63, "2-Plate Helmet Armor Vest (Epic)"),
