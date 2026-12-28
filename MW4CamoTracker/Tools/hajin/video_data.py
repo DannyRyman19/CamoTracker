@@ -505,7 +505,7 @@ EXTRA_ITEMS = [
  {"id": "damascus-dog-tag", "name": "Damascus Dog Tag", "kind": "Valuable", "rarity": "Legendary", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
  {"id": "onyx-dog-tag", "name": "Onyx Dog Tag", "kind": "Valuable", "rarity": "Ultra", "note": "An operator Dog Tag tier, reached by ranking up an active operator. Loot them from downed operators and keep them in the Dog Tag Case"},
  {"id": "counterfeit-cash", "name": "Counterfeit Cash", "kind": "Other", "note": "A DMZ Order item: in Execute Intel, hack a UAV Tower in Deadtown and loot it from the soldiers it pings"},
- {"id": "k9-battery-core", "name": "K9 Battery Core", "kind": "Other", "rarity": "Rare", "note": "A mission item from Operation Shopping Hacks in NuriGO Mall: collect four working ones. Robot dogs drop them too: four in the terminal in the Citadel East Wing open the room with The Citadel Main Control Room key. Rarity as reported; its sell value isn't known yet"},
+ {"id": "k9-battery-core", "name": "K9 Battery Core", "kind": "Other", "rarity": "Rare", "note": "A mission item from Operation Shopping Hacks in NuriGO Mall: collect four working ones. Robot dogs drop them too: four in the terminal in the Citadel East Wing open the room with The Citadel Main Control Room key. Rarity as reported; one guide shows it worth $50"},
  {"id": "drone-motherboard", "name": "Drone Motherboard", "kind": "Other", "note": "A DMZ Order item: in Death from Above, take it from a drone you destroy"},
  {"id": "encrypted-voice-logs", "name": "Encrypted Voice Logs", "kind": "Other", "note": "A mission item: hack the communications broadcast system at Cheonwang Peak Array"},
  # in the game's loot tables, with sell values and the containers that can hold them (dmz.tips atlas, 2026-11-12)
@@ -825,6 +825,8 @@ KITS = [
  ("Operator Rescue Beacon", None, "Recover an MIA operator without paying DMZ Cash. Two come with the Vault Edition"),
  ("Fulton Drop Marker", "$2,500", "A balloon that sends gear out of Hajin without an exfil"),
  ("Triage Kit", "Lv 27", "Bandages, Medkits, Self-Revives, Pain Killers and an Epic consumable"),
+ # dmzcodex.com/items/secure-restock-kit/ (2026-12-28)
+ ("Secure Restock Kit", "Battle Pass", "Epic. Medium Secure Backpack x2, Armor Box x2 and Ammo Box x2. From tier 78 of the paid Season 1 Battle Pass (reported)"),
  ("Vault Edition Deployment Kit", "Vault", "2 Weapon Insurance Contracts, 2 Operator Rescue Beacons, 2 Fulton Drop Markers, 2 Medium Backpacks, 2 two-plate carriers"),
  ("Opening kits", None, "Kits come from levels, Orders, missions and events. Open them at the Survival Kits station in your FOB; unopened kits stack without limit"),
 ]
