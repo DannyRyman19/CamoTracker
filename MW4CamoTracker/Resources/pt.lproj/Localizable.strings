@@ -550,7 +550,7 @@
 /* Share cards */
 "mw4.ui.share.button" = "Compartilhar";
 "mw4.ui.share.title" = "Compartilhe seu progresso";
-"mw4.ui.share.tracked_with" = "Acompanhado com o Camo Track: %@";
+"mw4.ui.share.tracked_with" = "Acompanhado com o Camo Track, no iPhone e no Android: %@";
 "mw4.ui.share.progress_line" = "Já fiz %d%% do meu grind de camuflagens no MW4.";
 "mw4.ui.share.milestone_weapon" = "%1$@ na %2$@!";
 "mw4.ui.share.weapon" = "Compartilhar %@";
@@ -559,7 +559,7 @@
 "ct.ui.took" = "em %@";
 "ct.ui.by_date" = "até %@";
 "mw4.ui.share.footer_title" = "Acompanhe suas camuflagens";
-"mw4.ui.share.footer_subtitle" = "camo-track.app";
+"mw4.ui.share.footer_subtitle" = "iPhone e Android · camo-track.app";
 "mw4.ui.start_tab" = "Abrir em";
 
 /* Games */

@@ -549,7 +549,7 @@
 /* Share cards */
 "mw4.ui.share.button" = "Partager";
 "mw4.ui.share.title" = "Partager ta progression";
-"mw4.ui.share.tracked_with" = "Suivi avec Camo Track : %@";
+"mw4.ui.share.tracked_with" = "Suivi avec Camo Track, sur iPhone et Android : %@";
 "mw4.ui.share.progress_line" = "J'en suis à %d %% de mon grind de camos sur MW4.";
 "mw4.ui.share.milestone_weapon" = "%1$@ sur la %2$@ !";
 "mw4.ui.share.weapon" = "Partager %@";
@@ -558,7 +558,7 @@
 "ct.ui.took" = "en %@";
 "ct.ui.by_date" = "avant le %@";
 "mw4.ui.share.footer_title" = "Suis tes camos";
-"mw4.ui.share.footer_subtitle" = "camo-track.app";
+"mw4.ui.share.footer_subtitle" = "iPhone et Android · camo-track.app";
 "mw4.ui.start_tab" = "Ouvrir sur";
 
 /* Games */
