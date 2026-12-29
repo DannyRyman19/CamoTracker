@@ -243,10 +243,10 @@ FOUND = {
  "Control Unit": "Computers and tech bags", "Electronic Sensors": "Tech bags and commercial areas",
  "Rigid Synthetics": "Residential areas and civilian duffel bags", "Biomaterials": "Hospitals and chemical lockers",
  "Detonators": "Military and industrial areas", "Reactive Metals": "Industrial areas and toolboxes",
- "CPU": _TECH, "Comms Module": _TECH, "Power Regulator": _REACTOR, "Printed Circuit Board": _REACTOR,
- "Nylon Cloth": _CLOTH, "Nylon Laminate": _CLOTH, "Structural Alloy": _AIRBASE, "Alloyed Plating": _AIRBASE,
+ "CPU": _TECH + ". Also X01's Data Center (reported)", "Comms Module": _TECH + ". Also X01's Data Center (reported)", "Power Regulator": _REACTOR + ". Also X01's Tech Lab (reported)", "Printed Circuit Board": _REACTOR + ". Also X01's Tech Lab (reported)",
+ "Nylon Cloth": _CLOTH, "Nylon Laminate": _CLOTH, "Structural Alloy": _AIRBASE + ". Also X01's Main Warehouse (reported)", "Alloyed Plating": _AIRBASE + ". Also X01's Main Warehouse (reported)",
  "High-Tenacity Fibers": _ARMORY, "Ballistic Fabric": _ARMORY, "Stock Rod": _MILL + ". Also X01's Motor Pool and other construction sites (reported)", "Turned Components": _MILL,
- "Volatile Explosives": _LAB + ". Also Mirae General Hospital, medical tents and X01's Cargo Bay (reported)", "Nitro Compounds": _LAB, "Binding Catalyst": _HOSPITAL, "Stabilized Reagents": _HOSPITAL,
+ "Volatile Explosives": _LAB + ". Also Mirae General Hospital, medical tents and X01's Cargo Bay (reported)", "Nitro Compounds": _LAB + ". Also X01's Bio Lab (reported)", "Binding Catalyst": _HOSPITAL + ". Also X01's Cargo Bay (reported)", "Stabilized Reagents": _HOSPITAL,
  "Experimental Compounds": "Now and then on Commanders", "Prototype RF Module": "Deathstalkers",
  "Military Composites": "Colossus", "Nano-Structured Alloy": "Tanks",
  # gear, from the "where to find" notes on dmzhub.gg item pages (2026-12-22)
@@ -488,7 +488,7 @@ EXTRA_ITEMS = [
  # dmzcodex.com/items (2026-12-03)
  {"id": "alternator", "name": "Alternator", "kind": "Gear", "rarity": "Uncommon", "value": 100, "found": "Gas stations and garages (reported, not a sure spawn)", "note": "A repair item for vehicles: one of the four radar truck parts, fitted at the front of the truck. Not the same as the Legendary Tank Alternator, which repairs the tank"},
  {"id": "reactive-armor-fragment", "name": "Reactive Armor Fragment", "kind": "Other", "rarity": "Ultra", "note": "The event item for Threat Briefing: Battle Tank. Destroy a Battle Tank, loot it from the wreck's hatch (one per deployment) and extract with it. Its sell value isn't known yet"},
- {"id": "agentic-targeting-core", "name": "Agentic Targeting Core", "kind": "Other", "note": "The event item for Threat Briefing: Deathstalker. Shoot down the Deathstalker Commander, search the wreck for the core and extract with it. Its rarity and sell value aren't known yet"},
+ {"id": "agentic-targeting-core", "name": "Agentic Targeting Core", "kind": "Other", "note": "The event item for Threat Briefing: Deathstalker. Shoot down the Deathstalker Commander, search the wreck for the core and extract with it. The event ran 3 to 15 December. Its rarity and sell value aren't known yet"},
  {"id": "remote-module", "name": "Remote Module", "kind": "Other", "note": "A mission item from Wheelson in the X01 Logistics Tunnel. Use it on the local console to shut down the Power Generators, then crank open the emergency gate; let go of the wheel and the gate closes"},
  {"id": "super-user-data-access-keycard", "name": "Super User Data Access Keycard", "kind": "Other", "note": "A mission item for X01 Orders page 5, Water Wading: pick it up in the flooded barracks under the Supply Depot and extract with it. Not the same as the Staff Emergency Exfil Keycard"},
  # dmzcodex.com/items (2026-10-27)
@@ -856,8 +856,8 @@ def sweep_oct20(guide, markers, items):
     sec["ops"]["rows"] = [dict({"title": t, "subtitle": s, "group": g}, **({"value": v} if v else {})) for g, t, v, s in OPS]
     for r in sec["bosses"]["rows"]:
         extra = {"Bale": " Carries the Dreadnought, a Legendary LMG worth about $16,000.",
-                 "Gorani": " Uses an M4.",
-                 "Roze": "Holds a dark parking garage with a scoped rifle",
+                 "Gorani": " Uses an M4; players also report decoys, and a MAR-9 whose laser gives his position away.",
+                 "Roze": "Holds a dark parking garage with a scoped rifle. Also reported at the very top of DBN Headquarters, The Grid",
                  "Colossus": " The minigun fires depleted uranium rounds."}.get(r["title"])
         if extra:
             r["subtitle"] = extra if r["title"] == "Roze" else r.get("subtitle", "") + extra
@@ -1146,11 +1146,11 @@ MISSIONS = [
   ["Ran 6 to 12 November; guides say it comes back and keeps your progress", "Reported rewards: 1 fragment 2 3-Plate Armor Vests, 3 fragments 2 Self-Revive Kits, 5 fragments 2 Parachutes, 7 fragments 2 Large Secure Backpacks, 10 fragments the Advanced SERE Kit"]),
  ("Threat Briefings", "Threat Briefing: The Captain", "X01", ["Kill The Captain", "Loot the Prototype Helmet sections he drops", "Extract with them; they pay out for the whole squad"], None,
   ["large-backpack", "self-revive-kit", "tempered-armor-vest", "argonaut-armor"],
-  ["Started 24 November; one wiki says it runs to 2 December", "Reported rewards: 1 helmet 2 Large Backpacks, 3 helmets 2 Self-Revive Kits, 5 helmets 2 Tempered Armor Vests, 7 helmets Argonaut Armor, 10 helmets the Advanced SERE Kit"]),
+  ["Started 24 November; one wiki says it ended on 2 December", "Reported rewards: 1 helmet 2 Large Backpacks, 3 helmets 2 Self-Revive Kits, 5 helmets 2 Tempered Armor Vests, 7 helmets Argonaut Armor, 10 helmets the Advanced SERE Kit"]),
  # Season 1 Reloaded events (2 December 2026), checked against the Call of Duty blog post of 1 December
  ("Threat Briefings", "Threat Briefing: Deathstalker", "Hajin", ["Shoot down the Deathstalker Commander; launchers or heavy weapons work best", "Search the wreck for the Agentic Targeting Core", "Extract with it, over as many deployments as it takes"], None,
   ["fulton-drop-marker", "medkit", "3-plate-ballistic-gel-vest", "medium-secure-backpack"],
-  ["Runs 3 to 15 December", "Rewards: 1 core 2 Fulton Drop Markers, 3 cores 2 Medkits, 5 cores 2 3-Plate Ballistic Gel Vests, 7 cores 2 Medium Secure Backpacks, 10 cores the Advanced SERE Kit"]),
+  ["Ran 3 to 15 December; it has ended", "Rewards: 1 core 2 Fulton Drop Markers, 3 cores 2 Medkits, 5 cores 2 3-Plate Ballistic Gel Vests, 7 cores 2 Medium Secure Backpacks, 10 cores the Advanced SERE Kit"]),
  ("Seasonal events", "Resupply Run: X01", "X01", ["Collect the resources each supply request asks for in X01", "Hand them in"], None,
   ["survivor-box", "35-plate-armor-vest", "deep-vault-406-keycard", "door-breacher-charge", "gilded-guardian-of-allegiance"],
   ["Runs 15 December to 5 January", "Hand-ins trade for high-value items: Call of Duty names Gilded Guardians of Allegiance, Survivor Boxes, Deep Vault 406 Keycards, Large Weapon Backpacks, Door Breacher Charges and 3.5-Plate Armor Vests. Finishing every request earns the Advanced SERE Kit",
@@ -1316,7 +1316,8 @@ def structured_ops(guide):
 # ---- Where keys turn up, from the sources players report (dmzcodex.com/map)
 KEY_ALIASES = {"supremeleaderaccesscard": "supreme-leaders-bunker-access-card"}
 # where the listed source reads badly as a sentence
-KEY_FOUND = {"jin-taes-private-lounge": "Dropped by Jin-Tae (reported)",
+KEY_FOUND = {"supreme-leaders-bunker-access-card": "A reward from Operation Iron Citadel. Also dropped by Bale, in his backpack (reported)",
+             "jin-taes-private-lounge": "Dropped by Jin-Tae (reported)",
              "jang-uis-converted-power-room": "Dropped by Jang-ui at the Netshin Tech Complex (reported)",
              "shopping-drc-locker": "A safe in the Cheonwang Peak Array server building. Random loot elsewhere (reported)",
              "air-base-access-card-multi-use": "Found during Operation Iron Citadel"}
