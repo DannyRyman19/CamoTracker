@@ -827,6 +827,18 @@ KITS = [
  ("Operator Rescue Beacon", None, "Recover an MIA operator without paying DMZ Cash. Two come with the Vault Edition"),
  ("Fulton Drop Marker", "$2,500", "A balloon that sends gear out of Hajin without an exfil"),
  ("Triage Kit", "Lv 27", "Bandages, Medkits, Self-Revives, Pain Killers and an Epic consumable"),
+ # what each kit holds, from dmzhub.gg item pages (2026-12-27)
+ ("Basic Triage Kit", "Lv 11", "Uncommon. Bandage, Medkit, Pain Killers and Radiation Blockers (reported)"),
+ ("Advanced Triage Kit", "BlackCell", "Legendary. A self-revive, a Medkit and a Revive Pistol. Comes with the Season 1 BlackCell upgrade (reported)"),
+ ("Basic Armor Kit", "Lv 6", "Uncommon. Armor Box x2 and 2-Plate Armor Vest x2. Also at level 21 (reported)"),
+ ("Ballistic Gel Armor Kit", "Lv 54", "Epic. A 2-Plate Ballistic Gel Vest and an Armor Box (reported)"),
+ ("Basic Restock Kit", None, "Uncommon. Medium Backpack x2, Armor Box x2 and Ammo Box x2. Comes from DMZ levels, Orders and BlackCell daily rewards (reported)"),
+ ("Secure Restock Kit", None, "Epic. A mix of Secure Backpacks and field upgrades; the exact contents aren't known yet"),
+ ("Explosives Equipment Kit", "Lv 16", "Uncommon. C4, Semtex, Frag Grenade, Proximity Mine and a Gun Store Weapons Locker key. Also from Orders (reported)"),
+ ("Recon Equipment Kit", "Lv 19", "Uncommon. A Seeker Drone, a Recon Drone, a Heartbeat Sensor, a Snapshot Grenade and a Blackmarket Weapons Locker key. Also at level 46 and from Orders (reported)"),
+ ("Trap Equipment Kit", "Lv 42", "Uncommon. Razor Wire Trap, Trip Wire, Proximity Mine, Claymore and a Gun Store Weapons Locker key (reported)"),
+ ("SERE Kit", None, "Epic. A Medkit, a Self-Revive Kit, a Weapon Insurance Contract and an Operator Rescue Beacon. Comes from Orders (reported)"),
+ ("Advanced SERE Kit", "Lv 70", "Legendary. Self-Revive Kit, Medkit, Operator Rescue Beacon and Weapon Insurance Contract. Also a reward for finishing some events (reported)"),
  ("Vault Edition Deployment Kit", "Vault", "2 Weapon Insurance Contracts, 2 Operator Rescue Beacons, 2 Fulton Drop Markers, 2 Medium Backpacks, 2 two-plate carriers"),
  ("Opening kits", None, "Kits come from levels, Orders, missions and events. Open them at the Survival Kits station in your FOB; unopened kits stack without limit"),
 ]
