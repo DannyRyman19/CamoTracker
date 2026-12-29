@@ -1,6 +1,6 @@
 {
- "version": "0.9.77",
- "updated": "2026-12-24",
+ "version": "0.9.82",
+ "updated": "2026-12-29",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -6679,7 +6679,7 @@
     },
     {
      "title": "Bank Branch Vault Access",
-     "subtitle": "Rare. The cash vaults of South Korean bank branches",
+     "subtitle": "Rare. The cash vaults of South Korean bank branches, such as the ones in Cheongun Village and by Wolves Stadium. The card is somewhere inside the bank. Put a Car Battery in the bank's power panel, use the card on the first door, then find the note with three digits of the vault's four-digit code and try each last digit at the keypad (reported). The big Hanex Bank tower in The Grid works differently: see Design Center Director's Office",
      "item": "bank-branch-vault-access"
     },
     {
@@ -6739,7 +6739,7 @@
     {
      "title": "Mill Explosives Lab",
      "value": "D8",
-     "subtitle": "Uncommon. The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six), and is also reported upstairs in a two-storey building at the mill, in a room locked from inside: climb the pipe from the awning to the roof and drop in through the window. The exact doorway of the lab isn't known yet",
+     "subtitle": "Uncommon. The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six), and is also reported upstairs in a two-storey building at the mill, in a room locked from inside: climb the pipe from the awning to the roof and drop in through the window. Guides don't agree on the lab's door. The most detailed one puts it on the top floor of the main mill building, a light grey metal door along the corridor from the control room, and says it opens without the key and that three green lockers and a rifle case are inside. Others say it's underground, across a flooded section",
      "item": "mill-explosives-lab"
     },
     {
@@ -6935,8 +6935,14 @@
     {
      "title": "Netshin Security Office",
      "value": "G6",
-     "subtitle": "Rare. A security office in the Netshin Tech Complex, The Grid; not the same room as the Netshin IT Room. It's on an upper floor, but G6 is a search square: the exact door isn't known yet. The key is reported in rooms 702 and 703 of Hotel Lucera, in several spots",
+     "subtitle": "Rare. A security office in the Netshin Tech Complex, The Grid; not the same room as the Netshin IT Room. It's reported on floor 14, on the server-room side: turn left, left again, and it's the first door on the right. The key is reported in rooms 702 and 703 of Hotel Lucera, or the conference room up there. A note inside has the code for one of the two Hanex Bank vaults: see Design Center Director's Office",
      "item": "netshin-security-office"
+    },
+    {
+     "title": "Design Center Director's Office",
+     "value": "G7",
+     "subtitle": "Rare. The director's office at the top of the Hanwoori Design Complex, The Grid; not the Hanwoori Art Records Room. G7 is the building's square. The key is reported on desks in Minsok Art School, though not every match. A note inside has the code for one of the two vaults upstairs in the Hanex Bank tower, and the Netshin Security Office has the other. Each vault holds a note with three digits: enter both, 1/2 then 2/2, at the laptop on the DBN Headquarters roof to call in a free care package. The codes change every match (reported)",
+     "item": "design-center-directors-office"
     },
     {
      "title": "The Citadel East Wing",
@@ -6947,7 +6953,7 @@
     {
      "title": "The Citadel East Wing Office Key",
      "value": "B3",
-     "subtitle": "Uncommon. Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. dmzhub's map pins the door in C3, on the edge of the square. Where to get the key isn't known yet",
+     "subtitle": "Uncommon. Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. dmzhub's map pins the door in C3, on the edge of the square. One guide's way in: a small concrete building outside, down its stairs and along the corridors to a door with a large barred window. Where to get the key isn't known yet",
      "item": "the-citadel-east-wing-office-key"
     },
     {
@@ -9996,7 +10002,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "The cash vaults of South Korean bank branches",
+   "note": "The cash vaults of South Korean bank branches, such as the ones in Cheongun Village and by Wolves Stadium. The card is somewhere inside the bank. Put a Car Battery in the bank's power panel, use the card on the first door, then find the note with three digits of the vault's four-digit code and try each last digit at the keypad (reported). The big Hanex Bank tower in The Grid works differently: see Design Center Director's Office",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/bank-branch-vault-access.png?v=1",
    "found": "Bank interior"
@@ -10791,6 +10797,17 @@
    "found": "Computers, and civilian and military areas (reported)",
    "image": "https://camo-track.app/Images/DMZ/degraded-execution-footage.png?v=1",
    "value": 2000
+  },
+  {
+   "id": "design-center-directors-office",
+   "name": "Design Center Director's Office",
+   "kind": "Key",
+   "symbol": "key.fill",
+   "rarity": "Rare",
+   "note": "The director's office at the top of the Hanwoori Design Complex, The Grid; not the Hanwoori Art Records Room. G7 is the building's square. The key is reported on desks in Minsok Art School, though not every match. A note inside has the code for one of the two vaults upstairs in the Hanex Bank tower, and the Netshin Security Office has the other. Each vault holds a note with three digits: enter both, 1/2 then 2/2, at the laptop on the DBN Headquarters roof to call in a free care package. The codes change every match (reported)",
+   "grid": "G7",
+   "value": 100,
+   "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
   },
   {
    "id": "detonators",
@@ -12236,7 +12253,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six), and is also reported upstairs in a two-storey building at the mill, in a room locked from inside: climb the pipe from the awning to the roof and drop in through the window. The exact doorway of the lab isn't known yet",
+   "note": "The Explosives Lab in the Rice Mill, Imjin Farmland. The key has been seen on the control-room desk (Comms Station Six), and is also reported upstairs in a two-storey building at the mill, in a room locked from inside: climb the pipe from the awning to the roof and drop in through the window. Guides don't agree on the lab's door. The most detailed one puts it on the top floor of the main mill building, a light grey metal door along the corridor from the control room, and says it opens without the key and that three green lockers and a rifle case are inside. Others say it's underground, across a flooded section",
    "grid": "D8",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1",
@@ -12316,7 +12333,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "A security office in the Netshin Tech Complex, The Grid; not the same room as the Netshin IT Room. It's on an upper floor, but G6 is a search square: the exact door isn't known yet. The key is reported in rooms 702 and 703 of Hotel Lucera, in several spots",
+   "note": "A security office in the Netshin Tech Complex, The Grid; not the same room as the Netshin IT Room. It's reported on floor 14, on the server-room side: turn left, left again, and it's the first door on the right. The key is reported in rooms 702 and 703 of Hotel Lucera, or the conference room up there. A note inside has the code for one of the two Hanex Bank vaults: see Design Center Director's Office",
    "grid": "G6",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
@@ -13819,7 +13836,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Uncommon",
-   "note": "Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. dmzhub's map pins the door in C3, on the edge of the square. Where to get the key isn't known yet",
+   "note": "Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. dmzhub's map pins the door in C3, on the edge of the square. One guide's way in: a small concrete building outside, down its stairs and along the corridors to a door with a large barred window. Where to get the key isn't known yet",
    "grid": "B3",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/the-citadel-south-wing.png?v=1"
