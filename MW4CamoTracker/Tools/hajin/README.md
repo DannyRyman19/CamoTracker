@@ -20,6 +20,12 @@ xcodebuild test -scheme MW4CamoTrackerTests -destination 'platform=iOS Simulator
   `curl -s 'https://map-vnext-server.infra-ext.activision.com/mapdata/all?mapPath=/content/atvi/callofduty/guides/web/en/modernwarfare4/dmz-maps/hajin' -o Tools/hajin/markers.json`
   The feed can list a season's places before it opens; `HOLD_SEASONS` and
   `HOLD_NAMES` in `build_hajin.py` keep those off the map until it's live.
+- **A new map picture** (Season 2's Russian side) goes out over the air, with
+  no app update, from iOS 1.0.13 and Android 1.0.7: run `make_map.py` on the
+  full official picture, set `MAP_IMAGE_URL` in `build_hajin.py`, empty
+  `HOLD_SEASONS` and `HOLD_NAMES`, rebuild, then commit the picture, push and
+  run `Tools/images-worker/deploy.sh` before the data goes live. Check a few
+  pins against the new picture first: the crop has to line up.
 - `imgmap.json`: item name to picture URL.
 - Item pictures added 2026-11-12 (the Season 1 valuables, the five loot
   boxes, Specter Fabric Sample, SR-16 Bio Agent Sample, Counterfeit Cash,

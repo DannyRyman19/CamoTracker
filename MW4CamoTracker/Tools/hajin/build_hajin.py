@@ -8,6 +8,9 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 MARKERS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(_HERE, "markers.json")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(_HERE, "..", "..", "Resources", "hajin.json")
 CROP = (750, 740, 2660)  # x0, y0, side in the 4096 px official map
+# A newer map picture over the air (iOS 1.0.13 and Android 1.0.7 on; older
+# versions keep the bundled one). Make it with make_map.py; None = bundled
+MAP_IMAGE_URL = None
 
 CATS = [
     # id, name, SF Symbol, hex colour, source categories, shown by default
@@ -592,7 +595,7 @@ _vd.key_sources(items, markers, CODEX["keys"])
 
 cats = [{"id": c[0], "name": c[1], "symbol": c[2], "color": c[3], "visible": c[5], **({"blurb": CAT_BLURB[c[0]]} if c[0] in CAT_BLURB else {})} for c in CATS]
 data = {"version": "0.9.82", "updated": "2026-12-29",
-        "map": {"image": "hajin_map", "credit": "Map: Activision Hajin DMZ Tac Map"},
+        "map": {"image": "hajin_map", **({"imageURL": MAP_IMAGE_URL} if MAP_IMAGE_URL else {}), "credit": "Map: Activision Hajin DMZ Tac Map"},
         "threatLevels": ["Low", "Medium", "High", "Critical", "Extreme"],
         "categories": cats, "markers": markers, "guide": guide, "items": items, "traitTrees": trees, "traits": traits}
 json.dump(data, open(OUT, "w"), ensure_ascii=False, indent=1)

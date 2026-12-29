@@ -196,7 +196,12 @@ struct HajinGuide: Codable {
     }
 
     struct MapInfo: Codable {
+        /// The picture bundled with the app
         let image: String
+        /// A newer picture over the air (a season that redraws the map), the
+        /// same crop as the bundled one so every pin still lands. Each new
+        /// picture needs a new URL: the phone keeps what it downloads.
+        var imageURL: String? = nil
         let credit: String?
     }
 

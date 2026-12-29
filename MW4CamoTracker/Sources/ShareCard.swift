@@ -272,8 +272,10 @@ private struct CardHeader: View {
     }
 }
 
-/// The QR code and where it goes, along the foot of a card.
+/// The QR code, both stores' badges and the site, along the foot of a card.
 private struct CardFooter: View {
+    private static let badgeHeight: CGFloat = 23
+
     var body: some View {
         HStack(spacing: 10) {
             if let qr = ShareCard.qrCode {
@@ -284,15 +286,32 @@ private struct CardFooter: View {
                     .padding(3)
                     .background(RoundedRectangle(cornerRadius: 4).fill(Color.white))
             }
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 5) {
                 Text("mw4.ui.share.footer_title".localized())
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(Color.appInk)
-                Text("mw4.ui.share.footer_subtitle".localized())
-                    .font(.system(size: 10.5))
-                    .foregroundStyle(Color.appInkMuted)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                HStack(spacing: 7) {
+                    // The stores' own artwork, unaltered. Google's file has
+                    // its clear space built in (a 564 x 168 badge in 646 x
+                    // 250), so it's drawn larger to match and set back in
+                    Image("Badge-AppStore")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: Self.badgeHeight)
+                    Image("Badge-GooglePlay")
+                        .resizable()
+                        .frame(width: Self.badgeHeight * 646 / 168, height: Self.badgeHeight * 250 / 168)
+                        .padding(-Self.badgeHeight * 41 / 168)
+                    Spacer(minLength: 0)
+                    Text("mw4.ui.share.footer_subtitle".localized())
+                        .font(.system(size: 10.5))
+                        .foregroundStyle(Color.appInkMuted)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
             }
-            Spacer()
         }
     }
 }

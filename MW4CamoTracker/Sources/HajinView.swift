@@ -182,7 +182,7 @@ private struct MapHeroCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HajinMapThumbnail(name: guide.map.image)
+            HajinMapThumbnail(map: guide.map)
                 .frame(height: 170)
                 .clipped()
                 .overlay(alignment: .bottomLeading) {
@@ -223,10 +223,34 @@ private struct MapHeroCard: View {
     }
 }
 
+/// The Tac Map picture: the over-the-air one when the guide names one, else
+/// the one in the app.
+enum HajinMapArt {
+    /// The over-the-air picture, or nil to use the bundled one: none named,
+    /// offline, slower than `wait` (it keeps downloading for next time), or
+    /// not square like the map every pin is placed on.
+    static func remote(_ map: HajinGuide.MapInfo, wait: Duration = .seconds(5)) async -> UIImage? {
+        guard let url = map.imageURL.flatMap(URL.init(string:)) else { return nil }
+        let (first, answer) = AsyncStream.makeStream(of: UIImage?.self)
+        Task { answer.yield(await ImageStore.shared.image(for: url)); answer.finish() }
+        let timer = Task { try await Task.sleep(for: wait); answer.yield(nil); answer.finish() }
+        defer { timer.cancel() }
+        for await image in first {
+            guard let image, image.size.width > 0, image.size.width == image.size.height else { return nil }
+            return image
+        }
+        return nil
+    }
+
+    static func bundled(_ map: HajinGuide.MapInfo) -> URL? {
+        Bundle.main.url(forResource: map.image, withExtension: "jpg")
+    }
+}
+
 /// A small, pre-shrunk copy of the map for the card, so the list never
 /// decodes the full 2660 px image.
 private struct HajinMapThumbnail: View {
-    let name: String
+    let map: HajinGuide.MapInfo
     @State private var image: UIImage?
 
     var body: some View {
@@ -236,10 +260,14 @@ private struct HajinMapThumbnail: View {
                 Image(uiImage: image).resizable().scaledToFill()
             }
         }
-        .task {
-            guard image == nil else { return }
+        .task(id: map.imageURL) {
+            if let remote = await HajinMapArt.remote(map) {
+                image = await remote.byPreparingThumbnail(ofSize: CGSize(width: 1100, height: 1100))
+                return
+            }
+            let map = map
             image = await Task.detached(priority: .userInitiated) { () -> UIImage? in
-                guard let url = Bundle.main.url(forResource: name, withExtension: "jpg"),
+                guard let url = HajinMapArt.bundled(map),
                       let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
                 let options: [CFString: Any] = [
                     kCGImageSourceCreateThumbnailFromImageAlways: true,
@@ -915,10 +943,10 @@ struct HajinMapPane: View {
         .animation(.snappy(duration: 0.25), value: selection)
         .clipped()
         .task {
-            guard image == nil, let name = store.guide?.map.image else { return }
+            guard image == nil, let map = store.guide?.map else { return }
+            let remote = await HajinMapArt.remote(map)
             image = await Task.detached(priority: .userInitiated) { () -> UIImage? in
-                guard let url = Bundle.main.url(forResource: name, withExtension: "jpg"),
-                      let raw = UIImage(contentsOfFile: url.path) else { return nil }
+                guard let raw = remote ?? HajinMapArt.bundled(map).flatMap({ UIImage(contentsOfFile: $0.path) }) else { return nil }
                 // Decode now, off the main thread, so the first pan doesn't stutter
                 return raw.preparingForDisplay() ?? raw
             }.value

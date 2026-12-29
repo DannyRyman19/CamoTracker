@@ -56,6 +56,30 @@ struct HajinGuideTests {
         #expect(Bundle.main.url(forResource: guide.map.image, withExtension: "jpg") != nil)
     }
 
+    /// The map picture can come over the air; without one, or when it can't
+    /// be had, the bundled map is used.
+    @Test func theMapPictureCanComeOverTheAir() async throws {
+        func map(_ json: String) throws -> HajinGuide.MapInfo { try JSONDecoder().decode(HajinGuide.MapInfo.self, from: Data(json.utf8)) }
+        func picture(_ width: Int, _ height: Int) throws -> String {
+            let format = UIGraphicsImageRendererFormat(); format.scale = 1
+            let data = UIGraphicsImageRenderer(size: CGSize(width: width, height: height), format: format).jpegData(withCompressionQuality: 0.5) { $0.fill(CGRect(x: 0, y: 0, width: width, height: height)) }
+            return "data:image/jpeg;base64," + data.base64EncodedString()
+        }
+        let old = try map(#"{"image": "hajin_map", "credit": "x"}"#)
+        #expect(old.imageURL == nil)
+        #expect(await HajinMapArt.remote(old) == nil)
+        #expect(HajinMapArt.bundled(old) != nil)
+        #expect(await HajinMapArt.remote(try map(#"{"image": "hajin_map", "imageURL": "http://127.0.0.1:9/none.jpg"}"#)) == nil)
+        // ImageStore only takes a web answer, so serve the pictures from its protocol
+        MapStub.pictures = ["/square.jpg": try picture(64, 64), "/wide.jpg": try picture(64, 32)]
+        URLProtocol.registerClass(MapStub.self)
+        defer { URLProtocol.unregisterClass(MapStub.self) }
+        let run = UUID().uuidString
+        #expect(await HajinMapArt.remote(try map(#"{"image": "hajin_map", "imageURL": "https://map.stub/square.jpg?\#(run)"}"#))?.size.width == 64)
+        // Every pin is placed on a square map
+        #expect(await HajinMapArt.remote(try map(#"{"image": "hajin_map", "imageURL": "https://map.stub/wide.jpg?\#(run)"}"#)) == nil)
+    }
+
     /// Every SF Symbol the guide names must exist, or its tile shows blank.
     @Test func everySymbolExists() throws {
         let guide = try #require(DataService().loadSeedGuide(name: "hajin"))
@@ -177,4 +201,20 @@ struct HajinGuideTests {
         store.setCash(price)
         #expect(store.canPrint(upgrade))
     }
+}
+
+/// Answers https://map.stub/ with the pictures set, as the web would.
+private final class MapStub: URLProtocol {
+    nonisolated(unsafe) static var pictures: [String: String] = [:]
+    override class func canInit(with request: URLRequest) -> Bool { request.url?.host == "map.stub" }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        guard let url = request.url, let text = Self.pictures[url.path]?.components(separatedBy: ",").last,
+              let data = Data(base64Encoded: text),
+              let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil) else { return }
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: data)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
 }
