@@ -207,7 +207,13 @@ data class HajinGuide(
     )
 
     @Serializable
-    data class MapInfo(val image: String, val credit: String? = null)
+    data class MapInfo(
+        /** The picture bundled with the app. */
+        val image: String,
+        val credit: String? = null,
+        /** A newer picture over the air, the same crop so every pin still lands; each needs a new URL. */
+        val imageURL: String? = null,
+    )
 
     private val itemById: Map<String, Item> by lazy { (items ?: emptyList()).associateBy { it.id } }
     private val markerById: Map<String, Marker> by lazy { markers.associateBy { it.id } }

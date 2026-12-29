@@ -33,7 +33,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
@@ -59,9 +58,7 @@ import app.camotrack.android.core.hajin.HajinGuide
 import app.camotrack.android.core.hajin.HajinPin
 import app.camotrack.android.i18n.L
 import app.camotrack.android.ui.*
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
@@ -153,15 +150,9 @@ fun HajinMapScreen(startAt: String?) {
     val view = remember { Viewport() }
     var pendingFocus by remember { mutableStateOf<HajinGuide.Marker?>(startAt?.let { guide.marker(it) }) }
 
-    LaunchedEffect(guide.map.image) {
-        image = withContext(Dispatchers.IO) {
-            runCatching {
-                context.assets.open("${guide.map.image}.jpg").use { input ->
-                    // Decoded once, off the main thread, straight to the GPU so the first pan doesn't stutter
-                    BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.HARDWARE })
-                }?.asImageBitmap()
-            }.getOrNull()
-        }
+    LaunchedEffect(Unit) {
+        // Decoded once, off the main thread, straight to the GPU so the first pan doesn't stutter
+        image = MapArt.load(context, guide.map) { BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.HARDWARE } }
     }
 
     fun fly(marker: HajinGuide.Marker) {

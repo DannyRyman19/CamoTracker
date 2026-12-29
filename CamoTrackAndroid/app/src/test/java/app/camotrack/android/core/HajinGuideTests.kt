@@ -22,6 +22,18 @@ class HajinGuideTests {
     private val guide: HajinGuide by lazy { service().loadSeed()!! }
     private fun store(kv: KeyValueStore = InMemoryKeyValueStore()) = HajinStore(kv, guide)
 
+    @Test fun shareCardLinesCountWhatIsTicked() {
+        val s = store()
+        assertEquals(5, s.statLines.size)
+        assertTrue(s.statLines.all { it.done == 0 && it.total > 0 })
+        s.setLevel(35)
+        s.toggle(guide.section("bosses")!!.rows.firstNotNullOf { it.check })
+        val lines = s.statLines.associateBy { it.titleKey }
+        assertEquals(0.5, lines.getValue("mw4.ui.hajin.dmz_level").fraction, 0.0)
+        assertEquals(1, lines.getValue("mw4.ui.stats.dmz_bosses").done)
+        assertEquals(0, lines.getValue("mw4.ui.stats.dmz_ops").done)
+    }
+
     @Test fun bundledGuideIsWellFormed() {
         val categories = guide.categories.map { it.id }.toSet()
         assertEquals("marker ids must be unique", guide.markers.size, guide.markers.map { it.id }.toSet().size)

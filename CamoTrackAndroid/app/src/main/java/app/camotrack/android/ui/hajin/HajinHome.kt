@@ -27,7 +27,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -46,8 +45,6 @@ import app.camotrack.android.core.hajin.HajinStore
 import app.camotrack.android.i18n.L
 import app.camotrack.android.services.Premium
 import app.camotrack.android.ui.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 /** The Hajin tab's two halves: the player's own plan, and the reference guide. */
 private const val PAGE_KEY = "mw4_hajin_page"
@@ -180,7 +177,7 @@ private fun MapHeroCard(guide: HajinGuide) {
             .clickable { openHajin(Route.HajinMap()) },
     ) {
         Box(Modifier.fillMaxWidth().height(170.dp).background(LocalPalette.current.surface2)) {
-            MapThumbnail(guide.map.image)
+            MapThumbnail(guide.map)
             Box(Modifier.matchParentSize().background(Brush.verticalGradient(0.5f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.75f))))
             Column(Modifier.align(Alignment.BottomStart).padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(L("mw4.ui.hajin.tac_map"), style = sys(20f, FontWeight.ExtraBold), color = Color.White)
@@ -208,23 +205,18 @@ private fun HeroStat(count: Int, icon: ImageVector, tint: Color) {
 
 /** A small, pre-shrunk copy of the map for the card, so the list never decodes the full 2660 px image. */
 @Composable
-private fun BoxScope.MapThumbnail(name: String) {
+private fun BoxScope.MapThumbnail(map: HajinGuide.MapInfo) {
     val context = LocalContext.current
-    var image by remember { mutableStateOf<ImageBitmap?>(thumbnailCache) }
-    LaunchedEffect(name) {
-        if (image != null) return@LaunchedEffect
-        image = withContext(Dispatchers.IO) {
-            runCatching {
-                context.assets.open("$name.jpg").use { input ->
-                    BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inSampleSize = 2; inPreferredConfig = Bitmap.Config.RGB_565 })
-                }?.asImageBitmap()
-            }.getOrNull()
-        }?.also { thumbnailCache = it }
+    var image by remember { mutableStateOf(thumbnailCache?.takeIf { it.first == map }?.second) }
+    LaunchedEffect(map) {
+        thumbnailCache?.takeIf { it.first == map }?.let { image = it.second; return@LaunchedEffect }
+        image = MapArt.load(context, map) { BitmapFactory.Options().apply { inSampleSize = 2; inPreferredConfig = Bitmap.Config.RGB_565 } }
+            ?.also { thumbnailCache = map to it }
     }
     image?.let { Image(it, null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize()) }
 }
 
-private var thumbnailCache: ImageBitmap? = null
+private var thumbnailCache: Pair<HajinGuide.MapInfo, ImageBitmap>? = null
 
 /** The guide's sections as a two-column grid of tiles; an odd one out at the end takes the full width. */
 @Composable

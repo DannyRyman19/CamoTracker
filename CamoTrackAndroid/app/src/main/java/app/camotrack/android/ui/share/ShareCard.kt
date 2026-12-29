@@ -58,6 +58,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import app.camotrack.android.core.hajin.HajinStore
+import app.camotrack.android.ui.hajin.Hajin
+import app.camotrack.android.ui.hajin.money
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.graphics.drawable.toBitmap
@@ -70,6 +73,7 @@ import app.camotrack.android.core.UnlockDate
 import app.camotrack.android.core.WeaponEntry
 import app.camotrack.android.i18n.L
 import app.camotrack.android.ui.*
+import androidx.compose.ui.res.painterResource
 import coil.imageLoader
 import coil.request.ImageRequest
 import coil.request.SuccessResult
@@ -161,6 +165,7 @@ object ShareCard {
     data class Progress(
         val overall: Double, val tracks: List<Track>, val modes: List<Mode>,
         val global: Camo?, val gameCamos: List<Camo>, val hasMastery: Boolean,
+        val dmz: List<HajinStore.StatLine>, val cash: Int,
     )
 
     fun progress(t: GameTracker): Progress {
@@ -195,7 +200,8 @@ object ShareCard {
             val p = t.globalMasteryProgress
             Camo(capstone.name.resolved(), colors.ifEmpty { GoldColors }, p.done, p.total)
         } else null
-        return Progress(overall, tracks, modes, global, gameCamos, t.game.hasAccountMastery)
+        val hajin = if (t.game.hasHajin && "dmz" in visible) Hajin.store.takeIf { it.guide != null } else null
+        return Progress(overall, tracks, modes, global, gameCamos, t.game.hasAccountMastery, hajin?.statLines ?: emptyList(), hajin?.cash ?: 0)
     }
 
     fun progressMessage(t: GameTracker, data: Progress): String =
@@ -425,7 +431,7 @@ private fun CardHeader(icon: ImageBitmap?, mode: String? = null) {
     }
 }
 
-/** The QR code and where it goes, along the foot. */
+/** The QR code, both stores' badges and the site, along the foot (iOS CardFooter). */
 @Composable
 private fun CardFooter() {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -434,9 +440,21 @@ private fun CardFooter() {
                 Image(qr, null, Modifier.size(44.dp), filterQuality = FilterQuality.None)
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(L("mw4.ui.share.footer_title"), style = sys(12f, FontWeight.SemiBold), color = Ink.text)
-            Text(L("mw4.ui.share.footer_subtitle"), style = sys(10.5f), color = Ink.muted)
+        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Text(L("mw4.ui.share.footer_title"), style = sys(12f, FontWeight.SemiBold), color = Ink.text, maxLines = 1)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                // The stores' own artwork, unaltered. Google's file has its
+                // clear space built in (a 564 x 168 badge in 646 x 250), so
+                // it's drawn larger to match, over the gaps around it
+                val badge = 23.dp
+                Image(painterResource(R.drawable.badge_app_store), null, Modifier.height(badge).aspectRatio(119.66f / 40f))
+                Spacer(Modifier.width(7.dp))
+                Box(Modifier.size(badge * 564 / 168, badge), contentAlignment = Alignment.Center) {
+                    Image(painterResource(R.drawable.badge_google_play), null, Modifier.requiredSize(badge * 646 / 168, badge * 250 / 168))
+                }
+                Spacer(Modifier.weight(1f))
+                Text(L("mw4.ui.share.footer_subtitle"), style = sys(10f), color = Ink.muted, maxLines = 1)
+            }
         }
     }
 }
@@ -573,8 +591,38 @@ private fun ProgressCardView(data: ShareCard.Progress, icon: ImageBitmap?) {
                 }
             }
         }
+        if (data.dmz.isNotEmpty()) {
+            Spacer(Modifier.height(if (tight) 8.dp else 14.dp))
+            DMZBlock(data.dmz, data.cash)
+        }
         Spacer(Modifier.weight(1f))
         CardFooter()
+    }
+}
+
+/** What's ticked on the DMZ tab, a bar a line (iOS ProgressCardView's DMZ part). */
+@Composable
+private fun DMZBlock(lines: List<HajinStore.StatLine>, cash: Int) {
+    val accent = modeAccent("dmz")
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(LocalPalette.current.surface).padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(modeIcon("dmz"), null, tint = accent, modifier = Modifier.size(12.dp))
+            Text(L("mw4.ui.stats.dmz"), style = sys(12f, FontWeight.Bold), color = accent, modifier = Modifier.weight(1f))
+            if (cash > 0) Text(money(cash), style = sys(11f, FontWeight.SemiBold, mono = true), color = Ink.muted)
+        }
+        for (line in lines) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(L(line.titleKey), style = sys(11f), color = Ink.text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(150.dp))
+                Box(Modifier.weight(1f).height(5.dp).clip(RoundedCornerShape(3.dp)).background(LocalPalette.current.surface2)) {
+                    Box(Modifier.fillMaxWidth(line.fraction.toFloat().coerceIn(0f, 1f)).fillMaxHeight().background(accent))
+                }
+                Text("${line.done}/${line.total}", style = sys(10.5f, FontWeight.Bold, mono = true), color = Ink.muted,
+                    textAlign = TextAlign.End, maxLines = 1, modifier = Modifier.width(46.dp))
+            }
+        }
     }
 }
 

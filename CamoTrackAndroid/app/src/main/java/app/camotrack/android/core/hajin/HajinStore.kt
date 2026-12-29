@@ -368,6 +368,30 @@ class HajinStore(
             return (prints.count { hasBlueprint(it.id) } + rows.count { hasManual(it) }) to (prints.size + rows.size)
         }
 
+    // MARK: Share card
+
+    /** One line of DMZ progress: the text's key, done and total. */
+    data class StatLine(val titleKey: String, val done: Int, val total: Int) {
+        val fraction: Double get() = if (total > 0) done.toDouble() / total else 0.0
+    }
+
+    /** DMZ level, FOB upgrades printed, blueprints and Manuals found, bosses taken down and missions done (iOS statLines). */
+    val statLines: List<StatLine>
+        get() {
+            val upgrades = (guide?.items ?: emptyList()).filter { it.kind == "FOB Upgrade" }
+            fun checks(section: String) = (guide?.section(section)?.rows ?: emptyList()).mapNotNull { it.check }
+            val bosses = checks("bosses")
+            val ops = checks("ops")
+            val (found, finds) = findProgress
+            return listOf(
+                StatLine("mw4.ui.hajin.dmz_level", dmzLevel, MAX_LEVEL),
+                StatLine("mw4.ui.stats.dmz_upgrades", upgrades.count { "upgrade-${it.id}" in checked }, upgrades.size),
+                StatLine("mw4.ui.stats.dmz_finds", found, finds),
+                StatLine("mw4.ui.stats.dmz_bosses", bosses.count { it in checked }, bosses.size),
+                StatLine("mw4.ui.stats.dmz_ops", ops.count { it in checked }, ops.size),
+            ).filter { it.total > 0 }
+        }
+
     // MARK: Operator Prestige
 
     data class Operator(val name: String, val level: Int)
