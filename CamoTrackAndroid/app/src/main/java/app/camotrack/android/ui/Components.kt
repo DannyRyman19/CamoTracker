@@ -600,7 +600,9 @@ fun ChallengeRow(
     // At the largest text sizes the −/+ go under the challenge, so a long
     // name keeps the row's width (as on iPhone): beside it, the name and
     // challenge were squeezed to a few letters a line
-    val stacksCounter = isAccessibilityFontSize()
+    // and so on a narrow row (a tablet's 300dp Mastery column), where the −/+
+    // beside it left the name a letter wide
+    val largeText = isAccessibilityFontSize()
     val counter: @Composable () -> Unit = {
         if (showsCounter && requirement != null) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -615,6 +617,8 @@ fun ChallengeRow(
         }
     }
 
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val stacksCounter = largeText || maxWidth < NarrowRowWidth
     Row(
         Modifier.fillMaxWidth()
             .clickable(enabled = isAvailable && !hasCounter, interactionSource = remember { MutableInteractionSource() }, indication = null) { onToggle() }
@@ -672,6 +676,7 @@ fun ChallengeRow(
             if (stacksCounter) counter()
         }
         if (!stacksCounter) counter()
+    }
     }
     if (askingAmount && requirement != null) {
         NumberDialog(
@@ -911,6 +916,13 @@ fun <T> FilterSortMenu(
         }
     }
 }
+
+/**
+ * Below this a challenge row puts its −/+ under the challenge: beside it, the
+ * check, picture and counter leave the name only a few dp. A phone's rows are
+ * 300dp or more; a tablet's Mastery column gives about 240.
+ */
+val NarrowRowWidth = 280.dp
 
 // MARK: - Readable width
 
