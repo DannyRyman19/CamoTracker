@@ -2,7 +2,6 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
 }
@@ -61,7 +60,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
 }
 
 // The iPhone app's bundled data (games.json and every game's seed files), copied
@@ -70,10 +68,11 @@ val copySeeds by tasks.registering(Copy::class) {
     from("../../MW4CamoTracker/Resources") { include("*.json") }
     into(layout.buildDirectory.dir("generated/seeds/seeds"))
 }
-android.sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/seeds"))
+// AGP 9 refuses a Provider here (android.sourceset.disallowProvider), so the folder is passed as a File
+android.sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/seeds").get().asFile)
 tasks.named("preBuild") { dependsOn(copySeeds) }
 // The unit tests read the same files, so they test the data the app ships (not a copy that goes stale)
-android.sourceSets["test"].resources.srcDir(layout.buildDirectory.dir("generated/seeds/seeds"))
+android.sourceSets["test"].resources.srcDir(layout.buildDirectory.dir("generated/seeds/seeds").get().asFile)
 tasks.matching { it.name.startsWith("process") && it.name.endsWith("UnitTestJavaRes") }.configureEach { dependsOn(copySeeds) }
 
 dependencies {
