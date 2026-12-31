@@ -1033,6 +1033,13 @@ struct CustomiseHomeSheet: View {
                         .foregroundStyle(accent)
                         .accessibilityIdentifier("customise.widgets")
                     }
+                    // Any time the player wants, unlike the automatic prompt
+                    // (ReviewPrompt), which Apple caps at 3 a year
+                    Link(destination: Self.writeReviewURL) {
+                        Label("ct.rate.row".localized(), systemImage: "star.fill")
+                    }
+                    .foregroundStyle(accent)
+                    .accessibilityIdentifier("customise.rate")
                 }
 
                 Section {
@@ -1109,6 +1116,9 @@ struct CustomiseHomeSheet: View {
         .premiumNotice($premiumNotice)
         .manageSubscriptionsSheet(isPresented: $showsManage)
     }
+
+    /// Camo Track's App Store page, opened straight to writing a review.
+    static let writeReviewURL = URL(string: "https://apps.apple.com/app/id6775247927?action=write-review")!
 
     /// Manage Subscription (the yearly plan only: Lifetime never renews)
     /// and Restore purchases as one row of small links, one under the
