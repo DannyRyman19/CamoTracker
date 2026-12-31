@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glyphs.mapCategory finds the Tac Map drawings by name (getIdentifier), which
+     the resource shrinker can't see. AGP 9's R8 resource shrinking is stricter,
+     so they are kept here by name. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/glyph_map_*" />

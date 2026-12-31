@@ -12,3 +12,11 @@
 -keep class com.ironsource.** { *; }
 -dontwarn com.ironsource.**
 -dontwarn com.unity3d.**
+
+# Play's edge-to-edge check looks for a call to androidx.activity.EdgeToEdge.enable
+# (Kotlin's enableEdgeToEdge) in the shipped code. R8 renamed it (c.p.a in 1.0.6),
+# so Play warned "Edge-to-edge may not display for all users" though both
+# activities call it. Keep its name so the check can see it.
+-keep class androidx.activity.EdgeToEdge {
+    public static void enable(...);
+}
