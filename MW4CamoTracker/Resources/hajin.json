@@ -1,6 +1,6 @@
 {
- "version": "0.9.82",
- "updated": "2026-12-29",
+ "version": "0.9.83",
+ "updated": "2026-12-31",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -233,7 +233,7 @@
    "symbol": "cylinder.fill",
    "color": "#8E8C99",
    "visible": false,
-   "blurb": "A missile silo."
+   "blurb": "A missile silo bunker. The pin is the round lid; the way in is about 40 meters away: steps down to pale grey double doors that open without a key. Search the open shelves for intel papers. A ladder and hatch bring you out near the lid (reported)."
   },
   {
    "id": "chem",
@@ -732,7 +732,7 @@
    "x": 0.553,
    "y": 0.4451,
    "threat": 3,
-   "note": "A multi-floor casino with an underground car park. No power, so the gambling halls are dark mazes: bring NVGs. High threat."
+   "note": "A multi-floor casino with an underground car park. No power, so the gambling halls are dark mazes: bring NVGs. The security room by the counting room takes a four-digit code that changes every match: look through its hallway window for the small red display on the desk (reported). High threat."
   },
   {
    "id": "m6960",
@@ -1628,7 +1628,7 @@
    "name": "Silo Control Room",
    "x": 0.0624,
    "y": 0.7278,
-   "note": "A locked room players have reported, grid A7. Which key opens it isn't known yet. Roughly here: the exact door isn't pinned yet."
+   "note": "The control room deep in the silo bunker, grid A7. No key is known for it: one Door Breacher Charge opens it (reported). Nothing to loot inside, just a view of the missile. Roughly here: the exact door isn't pinned yet."
   },
   {
    "id": "k-commandant-office",
@@ -1764,7 +1764,7 @@
    "name": "Silo Control Room",
    "x": 0.2617,
    "y": 0.403,
-   "note": "A locked room players have reported, grid C4. Which key opens it isn't known yet."
+   "note": "The control room deep in the silo bunker, grid C4. No key is known for it: one Door Breacher Charge opens it (reported). Nothing to loot inside, just a view of the missile."
   },
   {
    "id": "k-silo-control-room-3",
@@ -1772,7 +1772,7 @@
    "name": "Silo Control Room",
    "x": 0.0233,
    "y": 0.5594,
-   "note": "A locked room players have reported, grid A5. Which key opens it isn't known yet."
+   "note": "The control room deep in the silo bunker, grid A5. No key is known for it: one Door Breacher Charge opens it (reported). Nothing to loot inside, just a view of the missile."
   },
   {
    "id": "k-the-citadel-secondary-control-room",
@@ -5980,21 +5980,21 @@
     },
     {
      "title": "MIA Recovery Discount II",
-     "subtitle": "5 Nuclear Program Files, 5 Degraded Execution Footage, 10 Binding Catalyst, 10 Nitro Compounds. Rescuing an MIA operator costs another 5% less, 10% with Discount I",
+     "subtitle": "5 Nuclear Program Files, 5 Degraded Execution Footage, 10 Binding Catalyst, 10 Nitro Compounds. Rescuing an MIA operator costs another 5% less, 10% with Discount I. No cash needed (reported)",
      "item": "mia-recovery-discount-ii",
      "check": "upgrade-mia-recovery-discount-ii",
      "group": "Operators"
     },
     {
      "title": "MIA Recovery Discount III",
-     "subtitle": "5 W.M.D Manifest, 5 Foreign Intelligence Targets, 10 Power Regulator, 10 Comms Module. Rescuing an MIA operator costs another 5% less",
+     "subtitle": "5 W.M.D Manifest, 5 Foreign Intelligence Targets, 10 Power Regulator, 10 Comms Module. Rescuing an MIA operator costs another 5% less. No cash needed (reported)",
      "item": "mia-recovery-discount-iii",
      "check": "upgrade-mia-recovery-discount-iii",
      "group": "Operators"
     },
     {
      "title": "MIA Recovery Discount IV",
-     "subtitle": "5 Sanctioned Assassination List, 30 Ballistic Fabric, 30 Nylon Laminate, 10 Prototype RF Module. Rescuing an MIA operator costs another 5% less",
+     "subtitle": "5 Sanctioned Assassination List, 30 Ballistic Fabric, 30 Nylon Laminate, 10 Prototype RF Module. Rescuing an MIA operator costs another 5% less. No cash needed (reported)",
      "item": "mia-recovery-discount-iv",
      "check": "upgrade-mia-recovery-discount-iv",
      "group": "Operators"
@@ -6404,7 +6404,7 @@
     },
     {
      "title": "NK Battle Tank",
-     "subtitle": "Roams the roads and highways across Hajin. A DDOS nearby shuts off its reactive armor; explosives work best after that (reported). Drops Nano-Structured Alloy, and the first kill pays $50,000",
+     "subtitle": "Roams the roads and highways across Hajin. A DDOS nearby shuts off its reactive armor; explosives work best after that (reported). Drops Nano-Structured Alloy: search the wreck's hatch, engine and turret, as it can be in any of the three (reported). The first kill pays $50,000",
      "links": [
       "nano-structured-alloy",
       "ddos"
@@ -6520,7 +6520,7 @@
     {
      "title": "Counting Room Vault",
      "value": "F4",
-     "subtitle": "Epic. The counting-room vault on the Heavenly Luck Casino's main floor, Cheongun Village. Players report a backpack inside. Look behind the Cashier shopfront for a dark wooden door with a keypad and fingerprint reader; it takes the key, not a code (reported)",
+     "subtitle": "Epic. The counting-room vault on the Heavenly Luck Casino's main floor, Cheongun Village. Players report a backpack inside. Look behind the Cashier shopfront for a dark wooden door with a keypad and fingerprint reader; it takes the key, not a code (reported). Reported as a reward from Operation Silent Ledger",
      "item": "counting-room-vault"
     },
     {
@@ -6567,7 +6567,7 @@
     },
     {
      "title": "Gun Store Weapons Locker",
-     "subtitle": "Rare. Opens one of the three green lockers in a gun store basement, and is used up. The gun stores are in western Cheongun Village (E4, west of the Police Station toward the casino) and northern Songdo Wharf (I6); look for the winking cartoon mascot holding a gun on the sign. Comes in the Explosives and Trap Equipment Kits (DMZ levels 16 and 42)",
+     "subtitle": "Rare. Opens one of the three green lockers in a gun store basement, and is used up. The gun stores are in western Cheongun Village (E4, west of the Police Station toward the casino) and northern Songdo Wharf (I6); look for the winking cartoon mascot holding a gun on the sign. The grey locker beside them in Songdo Wharf opens without a key (reported). Comes in the Explosives and Trap Equipment Kits (DMZ levels 16 and 42)",
      "item": "gun-store-weapons-locker"
     },
     {
@@ -6597,7 +6597,7 @@
     {
      "title": "Blackmarket Weapons Locker",
      "value": "C2",
-     "subtitle": "Rare. A locker in the Black Market stockroom of the Hanrim Village shop, through the green double doors behind the counter; a second Black Market is in the basement in southern Deadtown, B7. Each room has two lockers and a key opens one. Comes in the Recon Equipment Kit (DMZ level 46)",
+     "subtitle": "Rare. A locker in the Black Market stockroom of the Hanrim Village shop, through the green double doors behind the counter; a second Black Market is in the basement in southern Deadtown, B7. Each room has two lockers and a key opens one. The grey locker in Deadtown's opens without a key (reported). Comes in the Recon Equipment Kit (DMZ level 46)",
      "item": "blackmarket-weapons-locker"
     },
     {
@@ -6680,7 +6680,7 @@
     },
     {
      "title": "Bank Branch Vault Access",
-     "subtitle": "Rare. The cash vaults of South Korean bank branches, such as the ones in Cheongun Village and by Wolves Stadium. The card is somewhere inside the bank. Put a Car Battery in the bank's power panel, use the card on the first door, then find the note with three digits of the vault's four-digit code and try each last digit at the keypad (reported). The big Hanex Bank tower in The Grid works differently: see Design Center Director's Office",
+     "subtitle": "Rare. The cash vaults of South Korean bank branches, such as the ones in Cheongun Village and by Wolves Stadium. The card is somewhere inside the bank. Put a Car Battery in the bank's power panel, use the card on the first door, then find the note with three digits of the vault's four-digit code and try each last digit at the keypad (reported). Bring your own battery, as banks have had fewer since Season 1. The panel is on the parking level in Cheongun Village, The Grid and Songdo Wharf, and behind the reception or teller area at the two banks by Wolves Stadium (reported). The big Hanex Bank tower in The Grid works differently: see Design Center Director's Office",
      "item": "bank-branch-vault-access"
     },
     {
@@ -6942,7 +6942,7 @@
     {
      "title": "Design Center Director's Office",
      "value": "G7",
-     "subtitle": "Rare. The director's office at the top of the Hanwoori Design Complex, The Grid; not the Hanwoori Art Records Room. G7 is the building's square. The key is reported on desks in Minsok Art School, though not every match. A note inside has the code for one of the two vaults upstairs in the Hanex Bank tower, and the Netshin Security Office has the other. Each vault holds a note with three digits: enter both, 1/2 then 2/2, at the laptop on the DBN Headquarters roof to call in a free care package. The codes change every match (reported)",
+     "subtitle": "Rare. The director's office at the top of the Hanwoori Design Complex, The Grid; not the Hanwoori Art Records Room. G7 is the building's square. The key is reported in Minsok Art School, on the roof or on desks on the floor below, though not every match. Take the elevator up to the office. A note inside has the code for one of the two vaults upstairs in the Hanex Bank tower, and the Netshin Security Office has the other. Each vault holds a note with three digits: enter both, 1/2 then 2/2, at the laptop on the DBN Headquarters roof to call in a free care package. The codes change every match (reported)",
      "item": "design-center-directors-office"
     },
     {
@@ -7056,7 +7056,7 @@
     {
      "title": "Foreign Intelligence Targets",
      "value": "$5,000",
-     "subtitle": "Epic. Five are needed for MIA Recovery Discount III",
+     "subtitle": "Epic. Reported in a computer at Compound Foxtrot (B4), though not every match. Five are needed for MIA Recovery Discount III",
      "item": "foreign-intelligence-targets"
     },
     {
@@ -7069,7 +7069,7 @@
     {
      "title": "W.M.D Manifest",
      "value": "$5,000",
-     "subtitle": "Epic. Reported in the safe at Compound Alpha during the Signal Breaker Dynamic Op. Five are needed for MIA Recovery Discount III",
+     "subtitle": "Epic. Reported in the safe at Compound Alpha during the Signal Breaker Dynamic Op, and in a military bag at Compound Foxtrot (B4), though not every match. Five are needed for MIA Recovery Discount III",
      "image": "https://camo-track.app/Images/DMZ/wmd-manifest.png?v=1",
      "item": "wmd-manifest"
     },
@@ -7494,7 +7494,8 @@
      ],
      "cash": 25000,
      "links": [
-      "gold-bar"
+      "gold-bar",
+      "counting-room-vault"
      ],
      "rewards": [
       "Polaris Dagor A1"
@@ -7795,6 +7796,10 @@
       "ddos",
       "decoy-grenade",
       "night-vision-goggles"
+     ],
+     "rewards": [
+      "Lieutenant Towers count as radio towers. The two lone masts west of Mirae General Hospital (E5) and at Mujin Pass (F6) are close together (reported)",
+      "At La Grande Vie, take the lift to floor 13 and the stairs to the roof, then stand on the raised dark platform at the foot of the mast (reported)"
      ]
     },
     {
@@ -8935,7 +8940,7 @@
      "place": "Hajin roads and highways",
      "objectives": [
       "Destroy a Battle Tank",
-      "Loot the Reactive Armor Fragment from the wreck's hatch, one per deployment",
+      "Loot the Reactive Armor Fragment from the wreck's hatch, engine or turret, one per deployment",
       "Extract with it"
      ],
      "links": [
@@ -9050,6 +9055,7 @@
      "rewards": [
       "From 11 December",
       "Reported costs in Seasonal Contraband, one item each: Self-Revive Kit 2, Revive Pistol 3, Large Backpack 5, 3-Plate Armor Vest 5, Advanced UAV 5, Parachute 8",
+      "Or sell one for $2,500 (reported)",
       "Reported from early December; check your printer, as prices may have changed"
      ]
     }
@@ -10143,7 +10149,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "The cash vaults of South Korean bank branches, such as the ones in Cheongun Village and by Wolves Stadium. The card is somewhere inside the bank. Put a Car Battery in the bank's power panel, use the card on the first door, then find the note with three digits of the vault's four-digit code and try each last digit at the keypad (reported). The big Hanex Bank tower in The Grid works differently: see Design Center Director's Office",
+   "note": "The cash vaults of South Korean bank branches, such as the ones in Cheongun Village and by Wolves Stadium. The card is somewhere inside the bank. Put a Car Battery in the bank's power panel, use the card on the first door, then find the note with three digits of the vault's four-digit code and try each last digit at the keypad (reported). Bring your own battery, as banks have had fewer since Season 1. The panel is on the parking level in Cheongun Village, The Grid and Songdo Wharf, and behind the reception or teller area at the two banks by Wolves Stadium (reported). The big Hanex Bank tower in The Grid works differently: see Design Center Director's Office",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/bank-branch-vault-access.png?v=1",
    "found": "Bank interior"
@@ -10426,7 +10432,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "A locker in the Black Market stockroom of the Hanrim Village shop, through the green double doors behind the counter; a second Black Market is in the basement in southern Deadtown, B7. Each room has two lockers and a key opens one. Comes in the Recon Equipment Kit (DMZ level 46)",
+   "note": "A locker in the Black Market stockroom of the Hanrim Village shop, through the green double doors behind the counter; a second Black Market is in the basement in southern Deadtown, B7. Each room has two lockers and a key opens one. The grey locker in Deadtown's opens without a key (reported). Comes in the Recon Equipment Kit (DMZ level 46)",
    "grid": "C2",
    "marker": "k-blackmarket-weapons-locker-2",
    "value": 100,
@@ -10793,7 +10799,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Epic",
-   "note": "The counting-room vault on the Heavenly Luck Casino's main floor, Cheongun Village. Players report a backpack inside. Look behind the Cashier shopfront for a dark wooden door with a keypad and fingerprint reader; it takes the key, not a code (reported)",
+   "note": "The counting-room vault on the Heavenly Luck Casino's main floor, Cheongun Village. Players report a backpack inside. Look behind the Cashier shopfront for a dark wooden door with a keypad and fingerprint reader; it takes the key, not a code (reported). Reported as a reward from Operation Silent Ledger",
    "grid": "F4",
    "marker": "k-counting-room",
    "value": 100,
@@ -10945,7 +10951,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "The director's office at the top of the Hanwoori Design Complex, The Grid; not the Hanwoori Art Records Room. G7 is the building's square. The key is reported on desks in Minsok Art School, though not every match. A note inside has the code for one of the two vaults upstairs in the Hanex Bank tower, and the Netshin Security Office has the other. Each vault holds a note with three digits: enter both, 1/2 then 2/2, at the laptop on the DBN Headquarters roof to call in a free care package. The codes change every match (reported)",
+   "note": "The director's office at the top of the Hanwoori Design Complex, The Grid; not the Hanwoori Art Records Room. G7 is the building's square. The key is reported in Minsok Art School, on the roof or on desks on the floor below, though not every match. Take the elevator up to the office. A note inside has the code for one of the two vaults upstairs in the Hanex Bank tower, and the Netshin Security Office has the other. Each vault holds a note with three digits: enter both, 1/2 then 2/2, at the laptop on the DBN Headquarters roof to call in a free care package. The codes change every match (reported)",
    "grid": "G7",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
@@ -11589,7 +11595,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "Opens one of the three green lockers in a gun store basement, and is used up. The gun stores are in western Cheongun Village (E4, west of the Police Station toward the casino) and northern Songdo Wharf (I6); look for the winking cartoon mascot holding a gun on the sign. Comes in the Explosives and Trap Equipment Kits (DMZ levels 16 and 42)",
+   "note": "Opens one of the three green lockers in a gun store basement, and is used up. The gun stores are in western Cheongun Village (E4, west of the Police Station toward the casino) and northern Songdo Wharf (I6); look for the winking cartoon mascot holding a gun on the sign. The grey locker beside them in Songdo Wharf opens without a key (reported). Comes in the Explosives and Trap Equipment Kits (DMZ levels 16 and 42)",
    "marker": "k-gun-store-weapons-locker-2",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1"
@@ -11739,8 +11745,8 @@
    "name": "Hazmat Suit",
    "kind": "Gear",
    "rarity": "Legendary",
-   "found": "Around the Haneul Nuclear Reactor: the medical tents between the reactor buildings, the control rooms and the underground tunnel. Also in the wreck of a helicopter that was carrying soldiers in hazmat suits (reported)",
-   "note": "Protective suit that shields you from radiation. Discarded when you extract",
+   "found": "Around the Haneul Nuclear Reactor: the medical tents between the reactor buildings, the control rooms and the underground tunnel. Three hang in the locked Reactor 02 Control Room, one by a whiteboard in Reactor 01 during Operation Fallen Ember, and three on a red wall in X01's Deep Vault. Also in the wreck of a helicopter that was carrying soldiers in hazmat suits (reported)",
+   "note": "Protective suit that shields you from radiation. It wears out after about 10 to 15 minutes in radiation (reported). Discarded when you extract",
    "image": "https://camo-track.app/Images/DMZ/hazmat-suit.png?v=1"
   },
   {
@@ -12118,7 +12124,7 @@
      "qty": 10
     }
    ],
-   "effect": "Rescuing an MIA operator costs another 5% less, 10% with Discount I",
+   "effect": "Rescuing an MIA operator costs another 5% less, 10% with Discount I. No cash needed (reported)",
    "family": "MIA Recovery Discount",
    "tier": 2,
    "image": "https://camo-track.app/Images/DMZ/fob/operators.png?v=1"
@@ -12145,7 +12151,7 @@
      "qty": 10
     }
    ],
-   "effect": "Rescuing an MIA operator costs another 5% less",
+   "effect": "Rescuing an MIA operator costs another 5% less. No cash needed (reported)",
    "family": "MIA Recovery Discount",
    "tier": 3,
    "image": "https://camo-track.app/Images/DMZ/fob/operators.png?v=1"
@@ -12172,7 +12178,7 @@
      "qty": 10
     }
    ],
-   "effect": "Rescuing an MIA operator costs another 5% less",
+   "effect": "Rescuing an MIA operator costs another 5% less. No cash needed (reported)",
    "family": "MIA Recovery Discount",
    "tier": 4,
    "image": "https://camo-track.app/Images/DMZ/fob/operators.png?v=1"
@@ -12807,6 +12813,7 @@
    "kind": "Valuable",
    "value": 50000,
    "rarity": "Ultra",
+   "found": "In X01, a different spot each match: the wall caches and kitchen of the flooded barracks under the Supply Depot (cut the power first), the bookshelf in the small office beside the Control Room, or the Deep Vault (reported)",
    "note": "New in Season 1, found in X01. Extract it and sell it in the FOB for $50,000",
    "image": "https://camo-track.app/Images/DMZ/r-18-grade-3-bio-toxin.png?v=1"
   },
@@ -12913,7 +12920,7 @@
    "name": "Reactive Armor Fragment",
    "kind": "Other",
    "rarity": "Ultra",
-   "note": "The event item for Threat Briefing: Battle Tank. Destroy a Battle Tank, loot it from the wreck's hatch (one per deployment) and extract with it. Its sell value isn't known yet",
+   "note": "The event item for Threat Briefing: Battle Tank. Destroy a Battle Tank, loot it from the wreck's hatch, engine or turret (one per deployment) and extract with it. Its sell value isn't known yet",
    "symbol": "cube.fill"
   },
   {
@@ -13056,8 +13063,8 @@
    "name": "Rex's Goggles",
    "kind": "Valuable",
    "rarity": "Uncommon",
-   "found": "Reported in grid B6, near Chang-san Air Base",
-   "note": "New in Season 1. A collectible: headgear that belonged to Rex, who is still missing. Its sell value isn't known yet",
+   "found": "Grid B6, just north of Deadtown: cross the road from the gas station and look in the black garbage bags under a utility pole (reported)",
+   "note": "New in Season 1. A collectible: headgear that belonged to Rex, who is still missing. The card shows $1,000, but the Stash has no option to sell them (reported)",
    "symbol": "diamond.fill"
   },
   {

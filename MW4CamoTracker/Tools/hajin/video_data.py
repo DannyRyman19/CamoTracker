@@ -135,8 +135,8 @@ UPGRADES = [
  ("Stash Item Upgrade III", "$100,000", "20 Binding Catalyst, 20 Stock Rod, 10 Alloyed Plating. +18 Stash item slots"),
  ("Stash Weapon Upgrade I", "$50,000", "20 Reactive Metals, 10 Stock Rod, 5 Comms Module. +6 Stash weapon slots"),
  ("MIA Recovery Discount I", None, "5 Regional Combat Notes, 10 Control Unit, 10 Rigid Synthetics. Rescuing an MIA operator costs 5% less"),
- ("MIA Recovery Discount II", None, "5 Nuclear Program Files, 5 Degraded Execution Footage, 10 Binding Catalyst, 10 Nitro Compounds. Rescuing an MIA operator costs another 5% less, 10% with Discount I"),
- ("MIA Recovery Discount III", None, "5 W.M.D Manifest, 5 Foreign Intelligence Targets, 10 Power Regulator, 10 Comms Module. Rescuing an MIA operator costs another 5% less"),
+ ("MIA Recovery Discount II", None, "5 Nuclear Program Files, 5 Degraded Execution Footage, 10 Binding Catalyst, 10 Nitro Compounds. Rescuing an MIA operator costs another 5% less, 10% with Discount I. No cash needed (reported)"),
+ ("MIA Recovery Discount III", None, "5 W.M.D Manifest, 5 Foreign Intelligence Targets, 10 Power Regulator, 10 Comms Module. Rescuing an MIA operator costs another 5% less. No cash needed (reported)"),
  ("Bank Upgrade I", "$20,000", "Cash only. Your Bank holds up to $250,000"),
  ("Bank Upgrade II", "$50,000", "Cash only. Your Bank holds up to $500,000"),
  ("Bank Upgrade III", "$100,000", "5 Infantry Invasion Plans. Your Bank holds up to $1 million"),
@@ -165,7 +165,7 @@ UPGRADES = [
  ("Stash Weapon Upgrade III", None, "5 Gold Bar, 30 Stabilized Reagents, 30 Volatile Explosives, 10 Nano-Structured Alloy. +6 Stash weapon slots"),
  ("Dog Tag Case Upgrade III", "$100,000", "10 Printed Circuit Board, 10 Structural Alloy, 5 Power Regulator. +20 dog tags"),
  ("Dog Tag Case Upgrade IV", "$200,000", "20 CPU, 10 Stabilized Reagents, 5 Experimental Compounds. +20 dog tags"),
- ("MIA Recovery Discount IV", None, "5 Sanctioned Assassination List, 30 Ballistic Fabric, 30 Nylon Laminate, 10 Prototype RF Module. Rescuing an MIA operator costs another 5% less"),
+ ("MIA Recovery Discount IV", None, "5 Sanctioned Assassination List, 30 Ballistic Fabric, 30 Nylon Laminate, 10 Prototype RF Module. Rescuing an MIA operator costs another 5% less. No cash needed (reported)"),
  # dmzcodex.com upgrade pages (2026-10-27), not confirmed in game yet
  ("Gunsmith Upgrade II", "$100,000", "20 Nitro Compounds, 10 Comms Module, 10 Military Composites. Another 5% off at the Gunsmith (reported)"),
  ("Vendor Item Upgrade II", None, "20 Control Unit, 10 High-Tenacity Fibers, 10 Nylon Cloth, 2 Nano-Structured Alloy. More to buy at the Vendor (reported)"),
@@ -459,7 +459,7 @@ def build_items(guide, markers):
 
 # ---- Drops, rewards and weapons
 EXTRA_ITEMS = [
- {"id": "r-18-grade-3-bio-toxin", "name": "R-18: Grade 3 Bio-Toxin", "kind": "Valuable", "rarity": "Ultra", "note": "New in Season 1, found in X01. Extract it and sell it in the FOB for $50,000"},
+ {"id": "r-18-grade-3-bio-toxin", "name": "R-18: Grade 3 Bio-Toxin", "kind": "Valuable", "rarity": "Ultra", "found": "In X01, a different spot each match: the wall caches and kitchen of the flooded barracks under the Supply Depot (cut the power first), the bookshelf in the small office beside the Control Room, or the Deep Vault (reported)", "note": "New in Season 1, found in X01. Extract it and sell it in the FOB for $50,000"},
  {"id": "gilded-guardian-of-allegiance", "name": "Gilded Guardian of Allegiance", "kind": "Valuable", "rarity": "Ultra", "note": "New in Season 1, found in X01. Extract it and sell it in the FOB for $30,000"},
  {"id": "bales-dog-tag", "name": "Bale's Dog Tag", "kind": "Valuable", "rarity": "Legendary", "note": "Dropped by Lieutenant Bale. Carrying it marks you for nearby squads until you extract. Sells for $25,000"},
  {"id": "scavengers-dog-tag", "name": "Scavenger's Dog Tag", "kind": "Valuable", "rarity": "Legendary", "note": "Dropped by Lieutenant Scavenger. Sells for $25,000"},
@@ -469,7 +469,7 @@ EXTRA_ITEMS = [
  {"id": "the-chemists-dog-tag", "name": "The Chemist's Dog Tag", "kind": "Valuable", "rarity": "Legendary", "note": "Dropped by The Chemist (reported). Extract his Lieutenant case for Boss Board progress. Carrying the case shows your position to other squads"},
  {"id": "the-doctors-dog-tag", "name": "The Doctor's Dog Tag", "kind": "Valuable", "rarity": "Legendary", "note": "Dropped by The Doctor. Extract it for Boss Board progress. Sells for $25,000"},
  {"id": "goranis-dog-tag", "name": "Gorani's Dog Tag", "kind": "Valuable", "rarity": "Legendary", "note": "Dropped by Lieutenant Gorani. Sells for $25,000"},
- {"id": "hazmat-suit", "name": "Hazmat Suit", "kind": "Gear", "rarity": "Legendary", "found": "Around the Haneul Nuclear Reactor: the medical tents between the reactor buildings, the control rooms and the underground tunnel. Also in the wreck of a helicopter that was carrying soldiers in hazmat suits (reported)", "note": "Protective suit that shields you from radiation. Discarded when you extract"},
+ {"id": "hazmat-suit", "name": "Hazmat Suit", "kind": "Gear", "rarity": "Legendary", "found": "Around the Haneul Nuclear Reactor: the medical tents between the reactor buildings, the control rooms and the underground tunnel. Three hang in the locked Reactor 02 Control Room, one by a whiteboard in Reactor 01 during Operation Fallen Ember, and three on a red wall in X01's Deep Vault. Also in the wreck of a helicopter that was carrying soldiers in hazmat suits (reported)", "note": "Protective suit that shields you from radiation. It wears out after about 10 to 15 minutes in radiation (reported). Discarded when you extract"},
  {"id": "irradiated-container", "name": "Irradiated Container", "kind": "Gear", "rarity": "Ultra", "found": "Chemical Storage lockers", "note": "A sealed loot box you can't open in the field. Carry it to the decontamination machine at Reactor 02, Haneul Nuclear Reactor, run the cycle and loot it like any loot box; players report Legendary gear inside, but nothing is guaranteed. Bank Upgrade XII wants 3"},
  {"id": "armor-plate", "name": "Armor Plate", "kind": "Gear", "rarity": "Common", "found": "Soldiers, most often armored ones, plus military bags and lockers. Blue armor boxes hold 3 or more (reported)", "note": "Extra protection in combat; stacks to 6. Your armor slot fills with plates when you infil, and Ammo Armor Caches refill them (with a cooldown)"},
  {"id": "gas-can", "name": "Gas Can", "kind": "Gear", "rarity": "Common", "note": "Attach it to a vehicle to refuel it. Refill it at Gas Stations and Marine Gas Stations"},
@@ -489,7 +489,7 @@ EXTRA_ITEMS = [
  {"id": "helicopter-key", "name": "Helicopter Key", "kind": "Other", "note": "A mission item in one version of the Sky Heist op: kill the marked pilot, take his key and use it to start the op's heavy helicopter. Whether it works on any other helicopter isn't known"},
  # dmzcodex.com/items (2026-12-03)
  {"id": "alternator", "name": "Alternator", "kind": "Gear", "rarity": "Uncommon", "value": 100, "found": "Gas stations and garages (reported, not a sure spawn)", "note": "A repair item for vehicles: one of the four radar truck parts, fitted at the front of the truck. Not the same as the Legendary Tank Alternator, which repairs the tank"},
- {"id": "reactive-armor-fragment", "name": "Reactive Armor Fragment", "kind": "Other", "rarity": "Ultra", "note": "The event item for Threat Briefing: Battle Tank. Destroy a Battle Tank, loot it from the wreck's hatch (one per deployment) and extract with it. Its sell value isn't known yet"},
+ {"id": "reactive-armor-fragment", "name": "Reactive Armor Fragment", "kind": "Other", "rarity": "Ultra", "note": "The event item for Threat Briefing: Battle Tank. Destroy a Battle Tank, loot it from the wreck's hatch, engine or turret (one per deployment) and extract with it. Its sell value isn't known yet"},
  {"id": "agentic-targeting-core", "name": "Agentic Targeting Core", "kind": "Other", "note": "The event item for Threat Briefing: Deathstalker. Shoot down the Deathstalker Commander, search the wreck for the core and extract with it. The event ran 3 to 15 December. Its rarity and sell value aren't known yet"},
  {"id": "remote-module", "name": "Remote Module", "kind": "Other", "note": "A mission item from Wheelson in the X01 Logistics Tunnel. Use it on the local console to shut down the Power Generators, then crank open the emergency gate; let go of the wheel and the gate closes"},
  {"id": "super-user-data-access-keycard", "name": "Super User Data Access Keycard", "kind": "Other", "note": "A mission item for X01 Orders page 5, Water Wading: pick it up in the flooded barracks under the Supply Depot and extract with it. Not the same as the Staff Emergency Exfil Keycard"},
@@ -526,7 +526,7 @@ EXTRA_ITEMS = [
  {"id": "utility-box", "name": "Utility Box", "kind": "Gear", "rarity": "Ultra", "value": 3000, "found": "A rare find in weapons lockers and Lieutenant crates", "note": "Its card says it deploys ammo, equipment and armor plates for you and your teammates; the exact contents aren't listed yet. A recipe for it can be found too"},
  {"id": "counter-uav", "name": "Counter UAV", "kind": "Fire Support", "rarity": "Rare", "value": 300, "found": "A rare find in Lieutenant crates", "note": "Its recipe can be found in Hajin. What it costs to print isn't known yet"},
  # dmzhub.gg and dmzcodex.com/items (2026-12-22)
- {"id": "rexs-goggles", "name": "Rex's Goggles", "kind": "Valuable", "rarity": "Uncommon", "found": "Reported in grid B6, near Chang-san Air Base", "note": "New in Season 1. A collectible: headgear that belonged to Rex, who is still missing. Its sell value isn't known yet"},
+ {"id": "rexs-goggles", "name": "Rex's Goggles", "kind": "Valuable", "rarity": "Uncommon", "found": "Grid B6, just north of Deadtown: cross the road from the gas station and look in the black garbage bags under a utility pole (reported)", "note": "New in Season 1. A collectible: headgear that belonged to Rex, who is still missing. The card shows $1,000, but the Stash has no option to sell them (reported)"},
 ]
 
 def link_rows(guide, items, weapons):
@@ -1043,7 +1043,7 @@ def key_pictures(items):
 MISSIONS = [
  # group, title, place, objectives, cash, item ids, other rewards
  ("Story Missions", "Operation Critical Extraction", "Mirae General Hospital", ["Locate the HVT (Jin-Tae)", "Eliminate any resistance", "Extract the HVT"], 25000, ["defibrillator"], []),
- ("Story Missions", "Operation Silent Ledger", "Heavenly Luck Casino, Cheongun Village", ["Enter the casino", "Breach the vault", "Secure the printing plates"], 25000, ["gold-bar"], ["Polaris Dagor A1"]),
+ ("Story Missions", "Operation Silent Ledger", "Heavenly Luck Casino, Cheongun Village", ["Enter the casino", "Breach the vault", "Secure the printing plates"], 25000, ["gold-bar", "counting-room-vault"], ["Polaris Dagor A1"]),
  ("Story Missions", "Operation Shopping Hacks", "NuriGO Mall, Jang-ui's encampment", ["Hack the network", "Program the protocol", "Secure any evidence"], 25000, ["night-vision-goggles", "coin-mining-den"], []),
  ("Story Missions", "Operation Iron Citadel", "Chang-san Air Base", ["Approach the air base and find an Airbase Access Card", "Upgrade the card at the marked server", "Find the armory doors inside the bunker", "Recover the three keycode parts and open the armory", "Collect the armory manifest", "Plant explosives in the armory", "Plant explosives on three strike aircraft", "Capture the SAM site", "Exfil with the armory manifest"], 25000, ["supreme-leaders-bunker-access-card"], ["Unlocks the LTV infil ($25,000)"]),
  ("Story Missions", "Operation Grid Assault", "The Grid", ["Find the drone control at DBN Headquarters", "Recover the first and second code segments", "Compile the code", "Upload the code", "Broadcast the kill code"], 25000, ["rozes-high-rise-armory"], ["Unlocks the Helicopter infil ($50,000)"]),
@@ -1078,7 +1078,7 @@ MISSIONS = [
  ("DMZ Orders: Human Intel", "Payment Due", None, ["Collect a Dynamic Op Phone", "Earn $11,500 from Dynamic Ops"], None, [], ['Page reward: $20,000, 3 UAVs, an Operator Rescue Beacon and a Weapon Insurance Contract (reported, not confirmed yet)']),
  ("DMZ Orders: Underground", "Eye in the Sky", "Any SAM site", ["Take control of a SAM site", "Have the SAM destroy a cargo helicopter", "Loot the crate the helicopter drops"], None, ["ddos", "decoy-grenade", "night-vision-goggles"], ['Page reward: DDOS, Decoy Grenade and Night Vision Goggle recipes, and $20,000']),
  ("DMZ Orders: Underground", "Watch for Bumps", None, ["Steal an enemy vehicle", "Refuel and repair a vehicle at a gas station", "Run over 7 enemies in a vehicle"], None, ["ddos", "decoy-grenade", "night-vision-goggles"], ['Page reward: DDOS, Decoy Grenade and Night Vision Goggle recipes, and $20,000']),
- ("DMZ Orders: Underground", "Triangulation", "Radio towers, La Grande Vie in Songdo Wharf", ["Place a transmitter on top of 2 radio towers", "Place a transmitter on top of La Grande Vie in Songdo Wharf"], None, ["ddos", "decoy-grenade", "night-vision-goggles"], ['Page reward: DDOS, Decoy Grenade and Night Vision Goggle recipes, and $20,000']),
+ ("DMZ Orders: Underground", "Triangulation", "Radio towers, La Grande Vie in Songdo Wharf", ["Place a transmitter on top of 2 radio towers", "Place a transmitter on top of La Grande Vie in Songdo Wharf"], None, ["ddos", "decoy-grenade", "night-vision-goggles"], ['Page reward: DDOS, Decoy Grenade and Night Vision Goggle recipes, and $20,000', "Lieutenant Towers count as radio towers. The two lone masts west of Mirae General Hospital (E5) and at Mujin Pass (F6) are close together (reported)", "At La Grande Vie, take the lift to floor 13 and the stairs to the roof, then stand on the raised dark platform at the foot of the mast (reported)"]),
  ("DMZ Orders: Underground", "Dead Battery", None, ["Print a DDOS field upgrade", "Disable 3 enemy vehicles or drones with it"], None, ["ddos"], ['Page reward: $20,000 and a Basic Restock Kit']),
  ("DMZ Orders: Underground", "Death from Above", None, ["Distract a drone with a Decoy Grenade", "Destroy 3 drones", "Collect a Drone Motherboard from a destroyed drone"], None, ["decoy-grenade"], ['Page reward: $20,000 and a Basic Restock Kit']),
  ("DMZ Orders: The Grid", "I'm Over Here", None, ["Distract a drone with an Inflatable Decoy", "Destroy 8 Combat Drones", "Destroy 3 Heavy Combat Drones"], None, ["inflatable-decoy", "combat-drone"], ["Page reward: $20,000, a 3-Plate Armor Vest (whether the vest or its recipe isn't settled) and a Triage Kit"]),
@@ -1155,7 +1155,7 @@ MISSIONS = [
  ("Side Ops", "Crack Safe", None, ["Find the marked safe", "Open it"], None, [], ["Guides say $2,000 since the 30 October update"]),
  ("Side Ops", "Clear the Military Compound", "Any marked Compound", ["Clear the Compound of enemies"], None, [], ["Guides say $2,000 since the 30 October update"]),
  # limited-time events, from the codcentral, fanboydestroy, gamerfuzion and dmzmap guides and the Call of Duty wiki (2026-11-25)
- ("Threat Briefings", "Threat Briefing: Battle Tank", "Hajin roads and highways", ["Destroy a Battle Tank", "Loot the Reactive Armor Fragment from the wreck's hatch, one per deployment", "Extract with it"], None,
+ ("Threat Briefings", "Threat Briefing: Battle Tank", "Hajin roads and highways", ["Destroy a Battle Tank", "Loot the Reactive Armor Fragment from the wreck's hatch, engine or turret, one per deployment", "Extract with it"], None,
   ["3-plate-armor-vest", "self-revive-kit", "parachute", "large-secure-backpack"],
   ["Ran 6 to 12 November; guides say it comes back and keeps your progress", "Reported rewards: 1 fragment 2 3-Plate Armor Vests, 3 fragments 2 Self-Revive Kits, 5 fragments 2 Parachutes, 7 fragments 2 Large Secure Backpacks, 10 fragments the Advanced SERE Kit"]),
  ("Threat Briefings", "Threat Briefing: The Captain", "X01", ["Kill The Captain", "Loot the Prototype Helmet sections he drops", "Extract with them; they pay out for the whole squad"], None,
@@ -1177,7 +1177,7 @@ MISSIONS = [
   ["From 7 December", "Reward: the Printed weapon camo (Infinity Ward's event art)", "Request Truce on the ping wheel helps find the other squad"]),
  ("Seasonal events", "Seasonal Contraband", "Hajin", ["Find Seasonal Contraband and extract with it", "Use it at the 3D Printer's Special tab for high-value gear"], None,
   ["self-revive-kit", "revive-pistol", "large-backpack", "3-plate-armor-vest", "advanced-uav", "parachute"],
-  ["From 11 December", "Reported costs in Seasonal Contraband, one item each: Self-Revive Kit 2, Revive Pistol 3, Large Backpack 5, 3-Plate Armor Vest 5, Advanced UAV 5, Parachute 8", "Reported from early December; check your printer, as prices may have changed"]),
+  ["From 11 December", "Reported costs in Seasonal Contraband, one item each: Self-Revive Kit 2, Revive Pistol 3, Large Backpack 5, 3-Plate Armor Vest 5, Advanced UAV 5, Parachute 8", "Or sell one for $2,500 (reported)", "Reported from early December; check your printer, as prices may have changed"]),
 ]
 OPS_NOTES = [
  ("Weekly Story Missions", "Finish a random Story Mission three times a week for the weekly rewards"),
