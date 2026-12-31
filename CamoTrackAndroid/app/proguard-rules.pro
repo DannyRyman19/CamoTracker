@@ -20,3 +20,10 @@
 -keep class androidx.activity.EdgeToEdge {
     public static void enable(...);
 }
+
+# Firebase and ML Kit create their ComponentRegistrars by reflection (no-arg
+# constructor). AGP 9's strict full mode (android.r8.strictFullModeForKeepRules)
+# no longer keeps that constructor from the libraries' own `-keep class` rules,
+# so 9 of the 15 registrars were dropped ("Invalid component registrar"),
+# including ML Kit's text recognition behind "Read my stash".
+-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }
