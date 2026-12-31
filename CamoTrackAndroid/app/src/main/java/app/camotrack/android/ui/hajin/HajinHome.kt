@@ -131,10 +131,11 @@ private fun HajinWide() {
         val guide = store.guide ?: return@Box
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val rule = Ink.muted.copy(alpha = 0.15f)
+            val mapWidth = maxWidth - GuidePanelWidth - 1.dp
             if (maxWidth > maxHeight) {
                 Row(Modifier.fillMaxSize()) {
                     Box(Modifier.weight(1f).fillMaxHeight()) {
-                        CompositionLocalProvider(LocalPaneWidth provides (maxWidth - GuidePanelWidth - 1.dp)) { HajinMapScreen(null, inline = true) }
+                        CompositionLocalProvider(LocalPaneWidth provides mapWidth) { HajinMapScreen(null, inline = true) }
                     }
                     Box(Modifier.width(1.dp).fillMaxHeight().background(rule))
                     Box(Modifier.width(GuidePanelWidth).fillMaxHeight().statusBarsPadding()) {
