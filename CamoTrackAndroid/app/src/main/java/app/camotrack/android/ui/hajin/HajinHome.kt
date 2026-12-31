@@ -50,35 +50,103 @@ import app.camotrack.android.ui.*
 private const val PAGE_KEY = "mw4_hajin_page"
 
 /**
- * The Hajin tab (iOS HajinView, phone layout): My DMZ or the guide, with a
- * search across the whole guide; DMZ Level and Cash in the title bar.
+ * The Hajin tab (iOS HajinView): My DMZ or the guide, with a search across
+ * the whole guide; DMZ Level and Cash in the title bar. A tablet (700dp or
+ * wider) shows the Tac Map as the page with the guide beside it.
  */
 @Composable
 fun HajinHome() {
     val store = hajin()
     LaunchedEffect(Unit) { Hajin.refresh() }
-    var query by rememberSaveable { mutableStateOf("") }
-    var page by Prefs.string(PAGE_KEY, "mine")
+    if (paneWidth() >= 700.dp) {
+        HajinWide()
+        return
+    }
     Column(Modifier.fillMaxSize().appBackground(HajinColors.accent)) {
         TopBar(L("mw4.ui.hajin.title"), onBack = null) { NumbersChip() }
         val guide = store.guide ?: return@Column
-        // Kept while a pushed screen is up, so Back returns to the same place
-        LazyColumn(Modifier.fillMaxSize(), state = homeList, contentPadding = PaddingValues(start = readableInset(), end = readableInset(), bottom = 16.dp)) {
-            item(key = "search") { HajinSearchField(query, L("mw4.ui.hajin.search_guide")) { query = it } }
-            if (query.isEmpty()) {
-                item(key = "picker") {
-                    SegmentTabs(page, listOf("mine" to L("mw4.ui.hajin.page_mine"), "guide" to L("mw4.ui.hajin.page_guide")), HajinColors.accent,
-                        { page = it }, Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
-                }
-                if (page == "mine") {
-                    minePage()
-                } else {
-                    item(key = "hero") { MapHeroCard(guide) }
-                    item(key = "tiles") { GuideTiles(guide.guide.filter { it.id !in HajinGuide.trackedSections }) }
-                    item(key = "footer") { GuideFooter(guide) }
+        HajinGuideList(guide, wide = false)
+    }
+}
+
+/**
+ * The guide's list: search, My DMZ or the guide, or the search's results.
+ * `wide`: the panel beside the tablet's map, so the map card is left out,
+ * Level and Cash sit beside the search, and a place found flies the map to
+ * it rather than opening the map on its own.
+ */
+@Composable
+private fun HajinGuideList(guide: HajinGuide, wide: Boolean) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var page by Prefs.string(PAGE_KEY, "mine")
+    val openPlace: (HajinGuide.Marker) -> Unit =
+        if (wide) { marker -> HajinMapFocus.marker = marker } else { marker -> openHajin(Route.HajinMap(marker.id)) }
+    // Kept while a pushed screen is up, so Back returns to the same place
+    LazyColumn(Modifier.fillMaxSize(), state = homeList, contentPadding = PaddingValues(start = readableInset(), end = readableInset(), bottom = 16.dp)) {
+        item(key = "search") {
+            if (wide) {
+                Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) { HajinSearchField(query, L("mw4.ui.hajin.search_guide")) { query = it } }
+                    NumbersChip()
                 }
             } else {
-                searchResults(guide, query)
+                HajinSearchField(query, L("mw4.ui.hajin.search_guide")) { query = it }
+            }
+        }
+        if (query.isEmpty()) {
+            item(key = "picker") {
+                SegmentTabs(page, listOf("mine" to L("mw4.ui.hajin.page_mine"), "guide" to L("mw4.ui.hajin.page_guide")), HajinColors.accent,
+                    { page = it }, Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
+            }
+            if (page == "mine") {
+                minePage()
+            } else {
+                if (!wide) item(key = "hero") { MapHeroCard(guide) }
+                item(key = "tiles") { GuideTiles(guide.guide.filter { it.id !in HajinGuide.trackedSections }) }
+                item(key = "footer") { GuideFooter(guide) }
+            }
+        } else {
+            searchResults(guide, query, openPlace)
+        }
+    }
+}
+
+/** A place picked in the guide beside a tablet's map: the map flies to it. */
+object HajinMapFocus {
+    var marker by mutableStateOf<HajinGuide.Marker?>(null)
+}
+
+/** The guide's panel beside the map, as on iPad. */
+private val GuidePanelWidth = 380.dp
+
+/**
+ * A tablet (iOS HajinWideLayout): the Tac Map is the page. Held sideways the
+ * guide is a 380dp panel beside it; upright it sits under the map, which
+ * keeps 60% of the height.
+ */
+@Composable
+private fun HajinWide() {
+    val store = hajin()
+    Box(Modifier.fillMaxSize().appBackground(HajinColors.accent)) {
+        val guide = store.guide ?: return@Box
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val rule = Ink.muted.copy(alpha = 0.15f)
+            if (maxWidth > maxHeight) {
+                Row(Modifier.fillMaxSize()) {
+                    Box(Modifier.weight(1f).fillMaxHeight()) {
+                        CompositionLocalProvider(LocalPaneWidth provides (maxWidth - GuidePanelWidth - 1.dp)) { HajinMapScreen(null, inline = true) }
+                    }
+                    Box(Modifier.width(1.dp).fillMaxHeight().background(rule))
+                    Box(Modifier.width(GuidePanelWidth).fillMaxHeight().statusBarsPadding()) {
+                        CompositionLocalProvider(LocalPaneWidth provides GuidePanelWidth) { HajinGuideList(guide, wide = true) }
+                    }
+                }
+            } else {
+                Column(Modifier.fillMaxSize()) {
+                    Box(Modifier.weight(0.6f).fillMaxWidth()) { HajinMapScreen(null, inline = true) }
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(rule))
+                    Box(Modifier.weight(0.4f).fillMaxWidth()) { HajinGuideList(guide, wide = true) }
+                }
             }
         }
     }
@@ -121,7 +189,7 @@ private fun GuideFooter(guide: HajinGuide) {
 // MARK: - Search
 
 /** Every row and marker whose text matches, grouped by where it lives; a place opens the map on it. */
-private fun LazyListScope.searchResults(guide: HajinGuide, query: String) {
+private fun LazyListScope.searchResults(guide: HajinGuide, query: String, openPlace: (HajinGuide.Marker) -> Unit) {
     val needle = query.lowercase()
     val places = guide.markers.filter { it.name.resolved.lowercase().contains(needle) || it.note?.resolved?.lowercase()?.contains(needle) == true }
         .groupBy { it.name.resolved }.mapNotNull { it.value.firstOrNull() }.sortedBy { it.name.resolved }
@@ -129,7 +197,7 @@ private fun LazyListScope.searchResults(guide: HajinGuide, query: String) {
     if (places.isNotEmpty()) {
         item(key = "h-map") { HajinHeading(L("mw4.ui.hajin.map")) }
         items(places, key = { "m-${it.id}" }) { marker ->
-            Box(Modifier.hajinCardButton { openHajin(Route.HajinMap(marker.id)) }) { MarkerRow(marker, guide.category(marker.cat)) }
+            Box(Modifier.hajinCardButton { openPlace(marker) }) { MarkerRow(marker, guide.category(marker.cat)) }
         }
     }
     for ((section, rows) in sections) {

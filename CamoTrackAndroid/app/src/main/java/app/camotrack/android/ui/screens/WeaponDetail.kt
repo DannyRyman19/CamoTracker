@@ -127,8 +127,31 @@ fun WeaponDetailScreen(startMode: String, weapon: WeaponEntry) {
     @Composable
     fun camoRow(camo: ChallengeItem) = CamoChallengeRow(mode, weapon, camo)
 
+    // A tablet (iOS's iPad layout): the art beside the name and level in one
+    // wide card, then the camos and Mastery as tiles, two or three a row once
+    // a tile has the 400dp or so its sentence and stepper need
+    val pane = paneWidth()
+    val wide = pane >= 600.dp
+    val tileColumns = if (pane >= 1250.dp) 3 else if (pane >= 800.dp) 2 else 1
+    // 3 when the tiles split into threes and there's room, else 2 (a tile
+    // left over stretches across its row)
+    fun fitColumns(count: Int): Int = when {
+        tileColumns <= 1 || count <= 1 -> 1
+        count % 3 == 0 && pane >= 1000.dp -> 3
+        else -> 2
+    }
+
+    fun LazyListScope.tiles(key: String, count: Int, columns: Int, tile: @Composable (Int) -> Unit) {
+        val rows = (count + columns - 1) / columns
+        items(rows, key = { "$key-r$it" }) { row ->
+            val first = row * columns
+            TileRow(minOf(columns, count - first)) { tile(first + it) }
+        }
+    }
+
     fun LazyListScope.rowsOf(key: String, items: List<ChallengeItem>) {
-        items(items, key = { "$key-${it.itemId}" }) { camo -> SurfaceRow { camoRow(camo) } }
+        if (wide) tiles(key, items.size, fitColumns(items.size)) { camoRow(items[it]) }
+        else items(items, key = { "$key-${it.itemId}" }) { camo -> SurfaceRow { camoRow(camo) } }
     }
 
     fun LazyListScope.militarySection() {
@@ -152,21 +175,40 @@ fun WeaponDetailScreen(startMode: String, weapon: WeaponEntry) {
                 )
             }
         }
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = readableInset(), end = readableInset(), bottom = 24.dp)) {
+        // A tablet fills the width; a phone-width column centres on anything narrower
+        val inset = if (wide) 0.dp else readableInset()
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = inset, end = inset, bottom = 24.dp)) {
             item(key = "header") {
                 Column(
-                    Modifier.padding(horizontal = 12.dp, vertical = 6.dp).fillMaxWidth().borderedCard().padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    Modifier.padding(horizontal = 12.dp, vertical = 6.dp).fillMaxWidth().borderedCard().padding(if (wide) 16.dp else 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(if (wide) 14.dp else 12.dp),
                 ) {
-                    WeaponHeroImage(weapon.imageURL, category = t.category(weapon.weaponId))
-                    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        t.category(id)?.let { Text(it.name.resolved(), style = displayStyle(15.sp), color = Ink.text) }
-                        AcquiredByLabel(weapon)
+                    val title: @Composable () -> Unit = {
+                        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            t.category(id)?.let { Text(it.name.resolved(), style = displayStyle(15.sp), color = Ink.text) }
+                            AcquiredByLabel(weapon)
+                        }
                     }
-                    if (!t.quickTick) {
-                        CardDivider()
-                        CompactLevelRow(mode, weapon)
+                    if (wide) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                            WeaponHeroImage(weapon.imageURL, height = 210.dp, category = t.category(weapon.weaponId), modifier = Modifier.weight(1f))
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                                title()
+                                if (!t.quickTick) {
+                                    CardDivider()
+                                    CompactLevelRow(mode, weapon)
+                                }
+                            }
+                        }
+                    } else {
+                        WeaponHeroImage(weapon.imageURL, category = t.category(weapon.weaponId))
+                        title()
+                        if (!t.quickTick) {
+                            CardDivider()
+                            CompactLevelRow(mode, weapon)
+                        }
                     }
+                    // Full width under the art, so the open list isn't squeezed beside it
                     PrestigeCamosBlock(mode, weapon)
                 }
             }
@@ -200,13 +242,56 @@ fun WeaponDetailScreen(startMode: String, weapon: WeaponEntry) {
                 }
                 Part.Completionist -> {
                     item(key = "spacer-c") { Spacer(Modifier.height(8.dp)) }
-                    items(t.stepCount(mode), key = { "step$it" }) { step -> SurfaceRow { CompletionistStepRow(mode, weapon, step) } }
-                    if (t.finalEnabled(mode)) item(key = "final") { SurfaceRow { FinalCamoRow(mode, weapon) } }
+                    val final = t.finalEnabled(mode)
+                    val steps = t.stepCount(mode)
+                    if (wide) {
+                        val count = steps + if (final) 1 else 0
+                        tiles("steps", count, fitColumns(count)) { index ->
+                            if (index < steps) CompletionistStepRow(mode, weapon, index) else FinalCamoRow(mode, weapon)
+                        }
+                    } else {
+                        items(steps, key = { "step$it" }) { step -> SurfaceRow { CompletionistStepRow(mode, weapon, step) } }
+                        if (final) item(key = "final") { SurfaceRow { FinalCamoRow(mode, weapon) } }
+                    }
                 }
                 Part.Mastery -> {
                     item(key = "spacer-m") { Spacer(Modifier.height(8.dp)) }
-                    items(3, key = { "tier$it" }) { index -> SurfaceRow { MasteryRow(mode, weapon, index + 1) } }
+                    if (wide) tiles("tiers", 3, fitColumns(3)) { index -> MasteryRow(mode, weapon, index + 1) }
+                    else items(3, key = { "tier$it" }) { index -> SurfaceRow { MasteryRow(mode, weapon, index + 1) } }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * One row of a tablet's tiles (iOS DetailTile): `count` tiles side by side,
+ * as tall as the tallest, each on the surface with rounded corners. Measured
+ * in one pass (no intrinsics: a camo's picture is a subcomposed image).
+ */
+@Composable
+private fun TileRow(count: Int, tile: @Composable (Int) -> Unit) {
+    val surface = LocalPalette.current.surface
+    val grounds: @Composable () -> Unit = {
+        repeat(count) { Box(Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp)).background(surface)) }
+    }
+    val cells: @Composable () -> Unit = {
+        repeat(count) { index -> Box(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) { tile(index) } }
+    }
+    androidx.compose.ui.layout.Layout(
+        contents = listOf(grounds, cells),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+    ) { (groundParts, cellParts), constraints ->
+        val gap = 12.dp.roundToPx()
+        val cellWidth = ((constraints.maxWidth - gap * (count - 1)) / count.coerceAtLeast(1)).coerceAtLeast(0)
+        val placedCells = cellParts.map { it.measure(androidx.compose.ui.unit.Constraints(minWidth = cellWidth, maxWidth = cellWidth)) }
+        val height = placedCells.maxOfOrNull { it.height } ?: 0
+        val placedGrounds = groundParts.map { it.measure(androidx.compose.ui.unit.Constraints.fixed(cellWidth, height)) }
+        layout(constraints.maxWidth, height) {
+            for (i in placedCells.indices) {
+                val x = i * (cellWidth + gap)
+                placedGrounds[i].place(x, 0)
+                placedCells[i].place(x, 0)
             }
         }
     }

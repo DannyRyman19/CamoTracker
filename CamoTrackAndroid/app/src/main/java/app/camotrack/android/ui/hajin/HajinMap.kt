@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.camotrack.android.AppState
 import app.camotrack.android.core.hajin.HajinGuide
 import app.camotrack.android.core.hajin.HajinPin
 import app.camotrack.android.i18n.L
@@ -132,9 +133,13 @@ private class Viewport {
  * large picture with the markers drawn over it at a fixed size, names that
  * only show once there's room, a tap for a marker's details, press and hold
  * to drop a pin, a filter and a search.
+ *
+ * `inline`: the page of a tablet's Hajin tab, beside or over the guide, under
+ * the tab's own title with no Back; a place picked in the guide
+ * ([HajinMapFocus]) flies the map to it.
  */
 @Composable
-fun HajinMapScreen(startAt: String?) {
+fun HajinMapScreen(startAt: String?, inline: Boolean = false) {
     val store = hajin()
     val guide = store.guide ?: return
     val context = LocalContext.current
@@ -172,6 +177,16 @@ fun HajinMapScreen(startAt: String?) {
 
     // A start marker: its category on, picked, and flown to once there's a size
     LaunchedEffect(Unit) { pendingFocus?.let { store.reveal(it); selection = MapPick.Marker(it) } }
+    // A tablet: a place picked in the guide beside the map
+    if (inline) {
+        val focus = HajinMapFocus.marker
+        LaunchedEffect(focus) {
+            if (focus != null) {
+                HajinMapFocus.marker = null
+                fly(focus)
+            }
+        }
+    }
 
     val hidden = store.hiddenCategories
     val overlays = remember(guide, hidden, store.pins) { overlays(guide, hidden, store.pins) }
@@ -180,7 +195,7 @@ fun HajinMapScreen(startAt: String?) {
     val measurer = rememberTextMeasurer(cacheSize = 256)
 
     Column(Modifier.fillMaxSize().background(LocalPalette.current.background)) {
-        TopBar(L("mw4.ui.hajin.tac_map")) {
+        TopBar(L(if (inline) "mw4.ui.hajin.title" else "mw4.ui.hajin.tac_map"), onBack = if (inline) null else ({ AppState.pop() })) {
             IconButton(onClick = { showsSearch = true }) { Icon(Icons.Filled.Search, L("mw4.ui.hajin.search_map"), tint = HajinColors.text) }
             IconButton(onClick = { showsFilters = true }) { Icon(Icons.Filled.FilterList, L("mw4.ui.hajin.filters"), tint = HajinColors.text) }
         }

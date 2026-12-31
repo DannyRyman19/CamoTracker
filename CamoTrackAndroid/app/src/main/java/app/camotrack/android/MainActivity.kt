@@ -21,6 +21,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -135,6 +136,10 @@ private fun Screens() {
     CamoTheme(palette) {
         val stack = AppState.stacks.getValue(AppState.tab)
         BackHandler(stack.isNotEmpty()) { AppState.pop() }
+        // A tablet has Mastery beside the weapons instead of its tab, so a
+        // start on Mastery (or a fold opened on it) lands on Weapons (iOS)
+        val masteryColumn = app.camotrack.android.ui.hasMasteryColumn()
+        LaunchedEffect(masteryColumn) { if (masteryColumn && AppState.tab == Tab.MASTERY) AppState.tab = Tab.WEAPONS }
         Scaffold(
             containerColor = palette.background,
             bottomBar = {
@@ -145,7 +150,7 @@ private fun Screens() {
                 app.camotrack.android.ui.CapFontScale {
                 NavigationBar(containerColor = palette.surface) {
                     TabItem(Tab.WEAPONS, app.camotrack.android.ui.Glyphs.tabWeapons, L("mw4.ui.section.weapons"))
-                    TabItem(Tab.MASTERY, app.camotrack.android.ui.Glyphs.tabMastery, L("mw4.ui.section.mastery"))
+                    if (!masteryColumn) TabItem(Tab.MASTERY, app.camotrack.android.ui.Glyphs.tabMastery, L("mw4.ui.section.mastery"))
                     // MW4's DMZ map and guide
                     if (AppState.tracker.game.hasHajin) TabItem(Tab.HAJIN, app.camotrack.android.ui.Glyphs.tabMap, L("mw4.ui.hajin.title"))
                     TabItem(Tab.STATS, app.camotrack.android.ui.Glyphs.tabStats, L("mw4.ui.tab.stats"))
@@ -158,7 +163,7 @@ private fun Screens() {
                 val route = stack.lastOrNull()
                 when {
                     route != null -> RouteScreen(route, AppState.mode)
-                    AppState.tab == Tab.WEAPONS -> WeaponsHome(AppState.mode)
+                    AppState.tab == Tab.WEAPONS -> WeaponsRoot(AppState.mode, masteryColumn)
                     AppState.tab == Tab.MASTERY -> MasteryScreen()
                     AppState.tab == Tab.HAJIN -> app.camotrack.android.ui.hajin.HajinHome()
                     else -> StatsScreen()
@@ -186,6 +191,39 @@ private fun Screens() {
         IconUnlocksBaseline()
         ShareSheetHost()
         ImportHost()
+    }
+}
+
+/**
+ * The Weapons tab's home: on a tablet, Mastery in a 300dp column beside the
+ * weapons, shown or hidden from the title bar (iOS's iPad home).
+ */
+@Composable
+private fun WeaponsRoot(mode: String, masteryColumn: Boolean) {
+    val shows by app.camotrack.android.ui.Prefs.bool(app.camotrack.android.ui.MASTERY_COLUMN_KEY, true)
+    if (!masteryColumn) {
+        WeaponsHome(mode)
+        return
+    }
+    val column = app.camotrack.android.ui.MasteryColumnWidth
+    val windowWidth = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
+    Row(Modifier.fillMaxSize()) {
+        val weaponsWidth = if (shows) windowWidth - column - 1.dp else windowWidth
+        CompositionLocalProvider(app.camotrack.android.ui.LocalPaneWidth provides weaponsWidth) {
+            Box(Modifier.weight(1f).fillMaxHeight()) { WeaponsHome(mode) }
+        }
+        AnimatedVisibility(
+            shows,
+            enter = androidx.compose.animation.expandHorizontally(expandFrom = Alignment.Start) + fadeIn(),
+            exit = androidx.compose.animation.shrinkHorizontally(shrinkTowards = Alignment.Start) + fadeOut(),
+        ) {
+            Row(Modifier.fillMaxHeight()) {
+                Box(Modifier.width(1.dp).fillMaxHeight().background(Ink.muted.copy(alpha = 0.12f)))
+                CompositionLocalProvider(app.camotrack.android.ui.LocalPaneWidth provides column) {
+                    Box(Modifier.width(column).fillMaxHeight()) { MasteryScreen(embedded = true) }
+                }
+            }
+        }
     }
 }
 

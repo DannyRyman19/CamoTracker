@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.camotrack.android.AppState
 import app.camotrack.android.core.BuiltInColors
 import app.camotrack.android.core.CompletionistGate
@@ -37,9 +38,13 @@ import app.camotrack.android.ui.*
  * under the other, each with its three Mastery camos to tick and count; the
  * game's capstone under them (iOS MasteryTabView). A Black Ops game shows
  * its camos earned across the game, then each mode's Mastery camos.
+ *
+ * `embedded`: the column beside the weapons on a tablet (iOS's iPad home),
+ * with a heading in place of the title bar and the layout editor left to
+ * the Mastery tab.
  */
 @Composable
-fun MasteryScreen() {
+fun MasteryScreen(embedded: Boolean = false) {
     val t = tracker()
     // The mode picked in the Weapons title goes first
     // A mode with no Mastery camos (Black Ops III Zombies) has nothing here
@@ -61,9 +66,15 @@ fun MasteryScreen() {
         if (hasMastery && capstone != null) add(LayoutItem("global", L("ct.mastery.global"), crown))
     }
     val shown = layout.visible(layoutItems.map { it.id }, Premium.isPremium)
-    Column(Modifier.fillMaxSize().appBackground(modeAccent(modes.first()))) {
-        TopBar(L("mw4.ui.section.mastery"), onBack = null) { LayoutButton { editingLayout = true } }
+    Column(Modifier.fillMaxSize().appBackground(modeAccent(modes.first())).then(if (embedded) Modifier.statusBarsPadding() else Modifier)) {
+        if (!embedded) TopBar(L("mw4.ui.section.mastery"), onBack = null) { LayoutButton { editingLayout = true } }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = readableInset(), end = readableInset(), bottom = 24.dp)) {
+            if (embedded) item(key = "heading") {
+                Text(
+                    L("mw4.ui.section.mastery"), style = displayStyle(22.sp), color = Ink.text, maxLines = 1,
+                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp),
+                )
+            }
             for (id in shown) when {
                 id == "game" -> item(key = "game-camos") {
                     // Not sparkles: across the app those mean Premium

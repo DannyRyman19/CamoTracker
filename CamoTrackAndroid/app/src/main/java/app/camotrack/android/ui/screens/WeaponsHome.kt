@@ -292,6 +292,10 @@ private fun HomeTitleBar(mode: String) {
     // The title stops growing at iOS's largest standard size, and shrinks to
     // fit between the buttons: on a small phone it ran under Help and Customise
     CapFontScale {
+    // A tablet's third button: Mastery's column beside the weapons, shown or hidden
+    val masteryColumn = hasMasteryColumn()
+    var showsMastery by Prefs.bool(MASTERY_COLUMN_KEY, true)
+    val buttons = if (masteryColumn) 144.dp else 96.dp
     BoxWithConstraints(Modifier.fillMaxWidth().statusBarsPadding().height(52.dp)) {
         // Centred while it fits between the buttons; otherwise from the leading edge, with the room up to them
         val text = listOf("${t.game.shortName} ${modeName(mode)}")
@@ -300,9 +304,9 @@ private fun HomeTitleBar(mode: String) {
         val needed = with(androidx.compose.ui.platform.LocalDensity.current) {
             androidx.compose.ui.text.rememberTextMeasurer().measure(text[0], LocalTextStyle.current.merge(base), maxLines = 1, softWrap = false).size.width.toDp()
         }
-        val fitsCentred = needed <= maxWidth - 96.dp * 2 - chrome
-        val title = if (fitsCentred) base else fittedStyle(text, base, maxWidth - 96.dp - 8.dp - chrome, minScale = 0.6f)
-        Box(if (fitsCentred) Modifier.align(Alignment.Center).padding(horizontal = 96.dp) else Modifier.align(Alignment.CenterStart).padding(start = 8.dp, end = 96.dp)) {
+        val fitsCentred = needed <= maxWidth - buttons * 2 - chrome
+        val title = if (fitsCentred) base else fittedStyle(text, base, maxWidth - buttons - 8.dp - chrome, minScale = 0.6f)
+        Box(if (fitsCentred) Modifier.align(Alignment.Center).padding(horizontal = buttons) else Modifier.align(Alignment.CenterStart).padding(start = 8.dp, end = buttons)) {
             Row(
                 Modifier.clip(RoundedCornerShape(8.dp)).clickable { open = true }.padding(horizontal = 8.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -336,6 +340,14 @@ private fun HomeTitleBar(mode: String) {
             // Help: the walkthrough again
             IconButton(onClick = { AppState.showsOnboarding = true }) { Icon(Icons.AutoMirrored.Outlined.HelpOutline, null, tint = accent) }
             IconButton(onClick = { AppState.push(Route.Customise) }) { Icon(Icons.Filled.Tune, L("mw4.ui.customise"), tint = accent) }
+            if (masteryColumn) {
+                IconButton(onClick = { showsMastery = !showsMastery }) {
+                    Icon(
+                        androidx.compose.ui.res.painterResource(Glyphs.tabMastery), L("mw4.ui.section.mastery"),
+                        tint = if (showsMastery) accent else Ink.muted, modifier = Modifier.size(24.dp),
+                    )
+                }
+            }
         }
     }
     }
