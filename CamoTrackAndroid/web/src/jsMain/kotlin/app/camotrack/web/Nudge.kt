@@ -10,7 +10,7 @@ import kotlin.js.Date
 /**
  * The web tracker is the way in, the apps are where progress should live:
  * a bar at the top on phones, and a sheet on big unlocks and every so many
- * ticks, each pointing to the App Store and the Android test.
+ * ticks, each pointing to the App Store and the /android page.
  */
 object Nudge {
     private const val TICKS_KEY = "ct_web_ticks"

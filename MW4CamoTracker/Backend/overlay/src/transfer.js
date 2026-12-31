@@ -63,7 +63,6 @@ export function movePage(packed) {
   a.open { display: block; width: 100%; padding: 14px; border-radius: 999px; background: #C9457E; color: #fff; font-weight: 700; text-decoration: none; font-size: 17px; }
   .get { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
   .get a { color: #EDEFEA; }
-  .pill { padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(139,149,141,.35); text-decoration: none; font-size: 14px; font-weight: 600; }
   .small { font-size: 13px; }
 </style>
 </head>
@@ -79,7 +78,7 @@ export function movePage(packed) {
   <p>Links to move progress work for a day. Make a new one from the tracker on your computer.</p>`}
   <div class="get">
     <a href="https://apps.apple.com/app/id6775247927"><img src="/img/app-store-badge.svg" alt="Download on the App Store" height="44"></a>
-    <a class="pill" href="/android">Android test</a>
+    <a href="https://play.google.com/store/apps/details?id=app.camotrack.android"><img src="/img/google-play-badge.png" alt="Get it on Google Play" height="44"></a>
   </div>
 </main>
 </body>
