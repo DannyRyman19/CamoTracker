@@ -1117,12 +1117,12 @@ struct CustomiseHomeSheet: View {
         .manageSubscriptionsSheet(isPresented: $showsManage)
     }
 
-    /// Manage Subscription (the yearly plan only: Lifetime never renews)
-    /// and Restore purchases as one row of small links, one under the
-    /// other when a large text size can't fit them side by side.
     /// Camo Track's App Store page, opened straight to writing a review.
     static let writeReviewURL = URL(string: "https://apps.apple.com/app/id6775247927?action=write-review")!
 
+    /// Manage Subscription (the yearly plan only: Lifetime never renews)
+    /// and Restore purchases as one row of small links, one under the
+    /// other when a large text size can't fit them side by side.
     private var premiumLinks: some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: 24) {
