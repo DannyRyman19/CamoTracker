@@ -39,10 +39,12 @@ fun AdBanner() {
     if (!Ads.showsAds || !Ads.ready) return
     val context = LocalContext.current
     val game = AppState.tracker.game.id
-    var loaded by remember(game) { mutableStateOf(false) }
-    val view = remember(game) {
+    // A tablet's wider leaderboard (728 x 90), as on iPad from 744 wide
+    val leaderboard = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 744
+    var loaded by remember(game, leaderboard) { mutableStateOf(false) }
+    val view = remember(game, leaderboard) {
         LevelPlayBannerAdView(context, AdConfig.bannerUnit(game),
-            LevelPlayBannerAdView.Config.Builder().setAdSize(LevelPlayAdSize.BANNER).build()).apply {
+            LevelPlayBannerAdView.Config.Builder().setAdSize(if (leaderboard) LevelPlayAdSize.LEADERBOARD else LevelPlayAdSize.BANNER).build()).apply {
             setBannerListener(object : LevelPlayBannerAdViewListener {
                 override fun onAdLoaded(adInfo: LevelPlayAdInfo) { loaded = true }
                 override fun onAdLoadFailed(error: LevelPlayAdError) {}
@@ -57,6 +59,6 @@ fun AdBanner() {
                 Text(L("mw4.ui.premium.remove_ads"), fontSize = 12.sp, color = Ink.muted)
             }
         }
-        AndroidView({ view }, Modifier.fillMaxWidth().height(if (loaded) 50.dp else 0.dp).padding(bottom = 2.dp))
+        AndroidView({ view }, Modifier.fillMaxWidth().height(if (!loaded) 0.dp else if (leaderboard) 90.dp else 50.dp).padding(bottom = 2.dp))
     }
 }

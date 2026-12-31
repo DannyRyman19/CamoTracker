@@ -923,10 +923,31 @@ val ReadableWidth = 720.dp
  * width, so it scrolls from anywhere. Nothing on a phone.
  */
 @Composable
-fun readableInset(): Dp {
-    val width = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
-    return ((width - ReadableWidth) / 2).coerceAtLeast(0.dp)
-}
+fun readableInset(): Dp = ((paneWidth() - ReadableWidth) / 2).coerceAtLeast(0.dp)
+
+/**
+ * The width of the pane a screen is drawn in: the window's, unless a split
+ * layout (the weapons beside Mastery, the Tac Map beside the guide) has
+ * narrowed it with [LocalPaneWidth].
+ */
+val LocalPaneWidth = androidx.compose.runtime.compositionLocalOf<Dp?> { null }
+
+@Composable
+fun paneWidth(): Dp = LocalPaneWidth.current ?: androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
+
+/** Mastery's column beside the weapons (iOS's iPad home). */
+val MasteryColumnWidth = 300.dp
+
+/**
+ * Room for Mastery in a column beside the weapons, in place of its tab: a
+ * tablet, or an unfolded phone held sideways (iOS: a regular width of 800pt
+ * or more). Upright, an unfolded phone keeps the tab.
+ */
+@Composable
+fun hasMasteryColumn(): Boolean = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 800
+
+/** Whether the Mastery column is shown, from the toggle in the Weapons title bar. */
+const val MASTERY_COLUMN_KEY = "mw4.masteryColumn"
 
 // MARK: - Fitting text
 
