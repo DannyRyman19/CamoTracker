@@ -74,7 +74,7 @@ CAT_BLURB = {
     "bounty": "Check operator bounties or pay off your own here ($5,000).",
     "phone": "Pick up the field phone here to start a Dynamic Operation.",
     "vehicle": "Vehicles players have seen here. They move, get taken or get destroyed, so nothing is guaranteed.",
-    "silo": "A missile silo.",
+    "silo": "A missile silo bunker. The pin is the round lid; the way in is about 40 meters away: steps down to pale grey double doors that open without a key. Search the open shelves for intel papers. A ladder and hatch bring you out near the lid (reported).",
     "chem": "A chemical storage locker.",
 }
 # Community-reported spots, from dmzcodex.com/map (fetch_codex_map.py)
@@ -101,7 +101,7 @@ NOTES = {
     "Wolves Stadium": "A ruined baseball stadium with a collapsed apartment tower beside it, an open-air theatre to the north and a police station and bank in the streets around. The edge with The Grid to the north is the dangerous part.",
     "Hajin River Heights": "Battered apartments and narrow shopping streets south of the stadium, rising toward the river's south fork. One apartment block is Compound Echo; Jinseo Park Towers and South Island's comms tower are further south.",
     "The Citadel": "A Y-shaped Fortress inside the prison yard: gantries, cell blocks and a furnace, with high-value targets throughout. Easy to get cut off, so learn the layout. Critical threat.",
-    "Heavenly Luck Casino": "A multi-floor casino with an underground car park. No power, so the gambling halls are dark mazes: bring NVGs. High threat.",
+    "Heavenly Luck Casino": "A multi-floor casino with an underground car park. No power, so the gambling halls are dark mazes: bring NVGs. The security room by the counting room takes a four-digit code that changes every match: look through its hallway window for the small red display on the desk (reported). High threat.",
     "Admin Complex No. 2": "The command Fortress at Chang-san Air Base. Extreme threat.",
     "Re-Education Center": "Two central buildings in Deadtown where enemy numbers build up. The town around them has a Clinic and a Gas Station at each end.",
     "Rice Mill": "A Fortress on high ground over the farmland. Use the warehouses as cover on the way in, watch for enemy vehicles in the open, and switch to close-range weapons inside.",
@@ -191,7 +191,7 @@ for p in CODEX["pins"]:
         m = by_key_name[name]; m["x"], m["y"], m["moved"] = p["x"], p["y"], True
         continue
     at = f", grid {grid.group(0)}." if grid else "."
-    note = "A locked room players have reported" + at + " Which key opens it isn't known yet." if name in UNKNOWN_ROOMS else "The door its key opens" + at
+    note = "A locked room players have reported" + at + " Which key opens it isn't known yet." if name in UNKNOWN_ROOMS and name != "Silo Control Room" else "The control room deep in the silo bunker" + at + " No key is known for it: one Door Breacher Charge opens it (reported). Nothing to loot inside, just a view of the missile." if name == "Silo Control Room" else "The door its key opens" + at
     if rough: note += " Roughly here: the exact door isn't pinned yet."
     base = mid = "k-" + re.sub(r"[^a-z0-9]+", "-", name.lower().replace("'", "")).strip("-")
     n = 1
@@ -395,7 +395,7 @@ guide = [
    ("The Warden", "Lieutenant", "Northern hills. Drops a key to a sealed door under NuriGO Mall"),
    ("Colossus", "Commander", "A seven-foot armored soldier with a minigun. Drops Military Composites, and now and then Experimental Compounds. The first kill pays $50,000."),
    ("Deathstalker", "Commander", "A huge autonomous drone with twin machine-gun turrets. A captured SAM site can shoot it, and anti-materiel sniper rifles and LMGs work well (reported). It can't target operators running Viper Sense. Drops a Prototype RF Module, and the first kill pays $50,000"),
-   ("NK Battle Tank", "Commander", "Roams the roads and highways across Hajin. A DDOS nearby shuts off its reactive armor; explosives work best after that (reported). Drops Nano-Structured Alloy, and the first kill pays $50,000"),
+   ("NK Battle Tank", "Commander", "Roams the roads and highways across Hajin. A DDOS nearby shuts off its reactive armor; explosives work best after that (reported). Drops Nano-Structured Alloy: search the wreck's hatch, engine and turret, as it can be in any of the three (reported). The first kill pays $50,000"),
    ("Knuckle (Tae-Hyun)", "Lieutenant", "New in Season 1, in X01. Holds the Data Center's dark server room behind reinforced glass, hiding behind a riot shield; bring night vision. Players report he drops a Legendary X01 key, but they don't agree which: Chol-Min's Stash Room or a Deep Vault key. Others report a Rezi 12, his backpack and his Dog Tag"),
    ("The Wrench (Chol-Min)", "Lieutenant", "New in Season 1, in X01. The Motor Pool: when you push in he runs and climbs into one of the parked tanks, and every tank has to be destroyed, not just disabled, to get at him. Drops the key to Chol-Min's Stash Room on the Motor Pool's upper level; players also report a Type 73, his backpack and his Dog Tag"),
    ("Blix", "Lieutenant", "New in Season 1. Only in X01's Deep Vault, and not every match: reported to appear just outside the vault once the core is breached. Players report he drops his dog tag, a Rezi 12 and a backpack"),
@@ -405,7 +405,7 @@ guide = [
  {"id": "keys", "title": "Keys", "symbol": "key.fill",
   "intro": "Keys open locked loot rooms; Lieutenants can drop them. Each key's description names its Tac Map grid square. Locations reported by players, more as they're found.",
   "rows": rows([
-   ("Counting Room Vault", "F4", "Epic. The counting-room vault on the Heavenly Luck Casino's main floor, Cheongun Village. Players report a backpack inside. Look behind the Cashier shopfront for a dark wooden door with a keypad and fingerprint reader; it takes the key, not a code (reported)"),
+   ("Counting Room Vault", "F4", "Epic. The counting-room vault on the Heavenly Luck Casino's main floor, Cheongun Village. Players report a backpack inside. Look behind the Cashier shopfront for a dark wooden door with a keypad and fingerprint reader; it takes the key, not a code (reported). Reported as a reward from Operation Silent Ledger"),
    ("Reactor DRC Locker", "H4", "Ultra. The DRC Weapons Locker in Reactor 02's irradiated pool, Haneul Nuclear Reactor. Bring radiation gear. Reported as a reward from Operation Fallen Ember"),
    ("Executive Arms Auction", "G6", "Epic. The arms auction room at the top of DBN Headquarters, The Grid. Climb the rope in the central stairwell, leave at the pink carpet and look for a dark teal double door by the Dining Room sign (reported, floor 22)"),
    ("Mirae Electrical Room", "F5", "Rare. The electrical room in the northwestern basement car park, Mirae General Hospital. Follow the ramps down to B2, then look for a grey double door marked Danger in the purple-walled section (reported)"),
@@ -413,13 +413,13 @@ guide = [
    ("Shop Records Room", "F7", "Rare. The records room above the Goh24 supermarket south of the clinic, Wolves Stadium. Take the stairs in the shop to the top floor and look for a frosted-glass door beside an apartment-sale poster (reported)"),
    ("Reactor 02 Control Room", "H4", "Rare. The control room inside the Reactor 02 building, Haneul Nuclear Reactor"),
    ("The Doctor's Command Office", "F5", "Legendary. A converted conference room in the upper-floor offices of Mirae General Hospital, behind wooden double doors. The Doctor sometimes drops it"),
-   ("Gun Store Weapons Locker", None, "Rare. Opens one of the three green lockers in a gun store basement, and is used up. The gun stores are in western Cheongun Village (E4, west of the Police Station toward the casino) and northern Songdo Wharf (I6); look for the winking cartoon mascot holding a gun on the sign. Comes in the Explosives and Trap Equipment Kits (DMZ levels 16 and 42)"),
+   ("Gun Store Weapons Locker", None, "Rare. Opens one of the three green lockers in a gun store basement, and is used up. The gun stores are in western Cheongun Village (E4, west of the Police Station toward the casino) and northern Songdo Wharf (I6); look for the winking cartoon mascot holding a gun on the sign. The grey locker beside them in Songdo Wharf opens without a key (reported). Comes in the Explosives and Trap Equipment Kits (DMZ levels 16 and 42)"),
    ("Gas Station Electrical Room", "H7", "Rare. The gas station's electrical room at the Construction Zone, a grey metal door beside a noticeboard. Go in from the back and take the inside stairs down; it's around the basement corner (reported)"),
    ("Shopping DRC Locker", "H6", "Ultra. Reported to open the DRC Locker in the DRC Labs under NuriGO Mall, in the secured lower car park"),
    ("Mechanic's Shack", "F5", "Rare. The standalone shack south of the clinic, Cheongun Village"),
    ("Militia Arms Depot", "G7", "Rare. The lower-floor armory in Gangbyeon Apartment B, Hajin River Heights. Players have found it in a duffel bag in the Citadel East Wing. You need the Gangbyeon Apartment B key as well to get in the front. Then follow the corridor to the stairs and go up one flight (reported)"),
    # doors from the dexerto, game8, dmztracker and patchcrazy guides (2026-11-13); the pins were already on the map
-   ("Blackmarket Weapons Locker", "C2", "Rare. A locker in the Black Market stockroom of the Hanrim Village shop, through the green double doors behind the counter; a second Black Market is in the basement in southern Deadtown, B7. Each room has two lockers and a key opens one. Comes in the Recon Equipment Kit (DMZ level 46)"),
+   ("Blackmarket Weapons Locker", "C2", "Rare. A locker in the Black Market stockroom of the Hanrim Village shop, through the green double doors behind the counter; a second Black Market is in the basement in southern Deadtown, B7. Each room has two lockers and a key opens one. The grey locker in Deadtown's opens without a key (reported). Comes in the Recon Equipment Kit (DMZ level 46)"),
    ("Underground Propaganda Store Room", "B7", "Rare. A blue door among the cells in the Re-Education Center's basement, Deadtown: two doors on separate levers, so pick one. The key turns up as random loot, often in the Re-Education Center's crates"),
    ("Air Base DRC Weapons Locker", "B6", "Ultra. The DRC Weapons Locker in the secure armory deep in the Chang-san Air Base bunker"),
    ("Vault Armory", "F4", "Epic. The small armory in the Heavenly Luck Casino's underground car park, Cheongun Village. From the casino's north entrance go right into the west wing, through the double doors at the back and down the stairs. It's the mesh cage by the Restricted Area sign (reported)"),
@@ -434,7 +434,7 @@ guide = [
    ("Hospital Chemical Lab Key", "F5", "Rare. The chemical lab in the basement morgue of Mirae General Hospital. The three chemical lockers inside need their own keys. Reported as loose loot in the hospital, such as the conference room on the top floor, an office desk up there, or rooms 701 to 703. The lab is a brown single door in white walls near the central stairs"),
    # dmzhub.gg and dmzcodex.com item pages (2026-12-22)
    ("Hospital Chemical Lockers", "F5", "Rare. Opens one of the three chemical lockers inside the chemical lab in the basement morgue of Mirae General Hospital. Get into the lab with the Hospital Chemical Lab Key first, then match the key to the locker. Players find these keys on the counters and shelves of the morgue and the medical rooms around it (reported)"),
-   ("Bank Branch Vault Access", None, "Rare. The cash vaults of South Korean bank branches, such as the ones in Cheongun Village and by Wolves Stadium. The card is somewhere inside the bank. Put a Car Battery in the bank's power panel, use the card on the first door, then find the note with three digits of the vault's four-digit code and try each last digit at the keypad (reported). The big Hanex Bank tower in The Grid works differently: see Design Center Director's Office"),
+   ("Bank Branch Vault Access", None, "Rare. The cash vaults of South Korean bank branches, such as the ones in Cheongun Village and by Wolves Stadium. The card is somewhere inside the bank. Put a Car Battery in the bank's power panel, use the card on the first door, then find the note with three digits of the vault's four-digit code and try each last digit at the keypad (reported). Bring your own battery, as banks have had fewer since Season 1. The panel is on the parking level in Cheongun Village, The Grid and Songdo Wharf, and behind the reception or teller area at the two banks by Wolves Stadium (reported). The big Hanex Bank tower in The Grid works differently: see Design Center Director's Office"),
    ("Hanex Guard Station", "G6", "Epic. The guard station on an upper floor near the Hanex Bank vault, The Grid. Go in by the west side, climb to the landing marked 18 and drop back to 17: the guard station is on the far side. The code safes nearby are separate (reported)"),
    ("Lucera Suite 703 Bedroom", "H7", "Epic. The upper-floor executive suite in Hotel Lucera, The Grid. Take the lobby zipline up, find the landing just above the 12 sign and climb one more level. The locked bedroom is at the back of Suite 703 (reported)"),
    ("Jang-ui's Converted Power Room", "H6", "Legendary. The enclosed generator room on the bottom floor of NuriGO Mall, next to the Robo Dog agility course. It's a white single door with a NO ACCESS sign on its left. The floor is dark, so bring night vision (reported)"),
@@ -486,7 +486,7 @@ guide = [
    ("Archive Closet", "X01 H5", "Epic. Season 1, in X01. Opens a grey double door with a green card reader and a red no-entry sign in the Data Center server rooms (one route is the second floor east of Production Assembly); the door beside it is locked from inside. Where to find the card isn't known yet"),
    # dmzcodex.com/items (2026-12-03)
    ("Netshin Security Office", "G6", "Rare. A security office in the Netshin Tech Complex, The Grid; not the same room as the Netshin IT Room. It's reported on floor 14, on the server-room side: turn left, left again, and it's the first door on the right. The key is reported in rooms 702 and 703 of Hotel Lucera, or the conference room up there. A note inside has the code for one of the two Hanex Bank vaults: see Design Center Director's Office"),
-   ("Design Center Director's Office", "G7", "Rare. The director's office at the top of the Hanwoori Design Complex, The Grid; not the Hanwoori Art Records Room. G7 is the building's square. The key is reported on desks in Minsok Art School, though not every match. A note inside has the code for one of the two vaults upstairs in the Hanex Bank tower, and the Netshin Security Office has the other. Each vault holds a note with three digits: enter both, 1/2 then 2/2, at the laptop on the DBN Headquarters roof to call in a free care package. The codes change every match (reported)"),
+   ("Design Center Director's Office", "G7", "Rare. The director's office at the top of the Hanwoori Design Complex, The Grid; not the Hanwoori Art Records Room. G7 is the building's square. The key is reported in Minsok Art School, on the roof or on desks on the floor below, though not every match. Take the elevator up to the office. A note inside has the code for one of the two vaults upstairs in the Hanex Bank tower, and the Netshin Security Office has the other. Each vault holds a note with three digits: enter both, 1/2 then 2/2, at the laptop on the DBN Headquarters roof to call in a free care package. The codes change every match (reported)"),
    ("The Citadel East Wing", "B3", "Uncommon. Opens the East Wing of the Citadel, 14th Political Prison. B3 is a search square, not an exact door. Where to get the key isn't known yet"),
    ("The Citadel East Wing Office Key", "B3", "Uncommon. Opens the East Wing Office in the Citadel, 14th Political Prison, a different room from the East Wing itself. dmzhub's map pins the door in C3, on the edge of the square. One guide's way in: a small concrete building outside, down its stairs and along the corridors to a door with a large barred window. Where to get the key isn't known yet"),
    ("Air Base Armory Card - Single Use", "B5", "Legendary. Opens the Chang-san Air Base armory once. In Operation Iron Citadel, take the Air Base Access Card - Multi Use to the Server Room terminal in Admin Complex No. 2 to turn it into this card. Whether it turns up anywhere else isn't known yet"),
@@ -507,8 +507,8 @@ guide = [
    ("Human Trial Records: R-18", "$8,000", "Epic. Modern computers, server racks and safes"),
    ("Gilded Maritime Relic", "$7,000", "Epic. Safes, supply crates and chemical storage"),
    ("Ceramic Pup of Loyalty", "$6,000", "Epic. Safes, supply crates and chemical storage"),
-   ("Foreign Intelligence Targets", "$5,000", "Epic. Five are needed for MIA Recovery Discount III"),
-   ("Cipher Code Ledger", "$5,000", "Epic"), ("W.M.D Manifest", "$5,000", "Epic. Reported in the safe at Compound Alpha during the Signal Breaker Dynamic Op. Five are needed for MIA Recovery Discount III"),
+   ("Foreign Intelligence Targets", "$5,000", "Epic. Reported in a computer at Compound Foxtrot (B4), though not every match. Five are needed for MIA Recovery Discount III"),
+   ("Cipher Code Ledger", "$5,000", "Epic"), ("W.M.D Manifest", "$5,000", "Epic. Reported in the safe at Compound Alpha during the Signal Breaker Dynamic Op, and in a military bag at Compound Foxtrot (B4), though not every match. Five are needed for MIA Recovery Discount III"),
    ("Parachute", "$5,000", "Legendary"),
    ("Animal Trial Records: R-4", "$3,000", "Rare. Modern computers, server racks and safes"),
    ("R-4 Bio-Compound", "$3,000", "Rare. Modern computers, server racks and crashed UAV hatches"),
@@ -594,7 +594,7 @@ _vd.fob_pictures(items)
 _vd.key_sources(items, markers, CODEX["keys"])
 
 cats = [{"id": c[0], "name": c[1], "symbol": c[2], "color": c[3], "visible": c[5], **({"blurb": CAT_BLURB[c[0]]} if c[0] in CAT_BLURB else {})} for c in CATS]
-data = {"version": "0.9.82", "updated": "2026-12-29",
+data = {"version": "0.9.83", "updated": "2026-12-31",
         "map": {"image": "hajin_map", **({"imageURL": MAP_IMAGE_URL} if MAP_IMAGE_URL else {}), "credit": "Map: Activision Hajin DMZ Tac Map"},
         "threatLevels": ["Low", "Medium", "High", "Critical", "Extreme"],
         "categories": cats, "markers": markers, "guide": guide, "items": items, "traitTrees": trees, "traits": traits}
