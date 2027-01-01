@@ -171,13 +171,14 @@ for entry in KEY_ROOMS:
 # Key doors players have pinned (dmzcodex.com/map): a room we already pin
 # moves onto its door, the rest become key rooms of their own
 DOOR_ALIASES = {"Rail Depot Storage": "Traindepot Storage Room", "Shopping DRC Weapons Locker": "Shopping DRC Locker",
-                "Black Market Weapons Locker": "Blackmarket Weapons Locker", "Key Room": "Locked room"}
+                "Black Market Weapons Locker": "Blackmarket Weapons Locker", "Key Room": "Locked room",
+                "Rice Mill Bunker": "Mill Bunker"}
 def door_name(label):
     name = re.sub(r"(,| -| ·) [A-I]\d(, [A-I]\d)?$", "", label.replace("’", "'"))
     name = re.sub(r" · .*$| (search )?area$", "", name)
     return DOOR_ALIASES.get(name, name)
 UNKNOWN_ROOMS = {"Locked room", "Mirae General Hospital Ward", "Silo Control Room",
-                 "Underground Equipment Storage", "Heavenly Luck Casino Ground Floor", "Rice Mill Bunker"}
+                 "Underground Equipment Storage", "Heavenly Luck Casino Ground Floor"}
 by_key_name = {m["name"]: m for m in markers if m["cat"] == "key"}
 for p in CODEX["pins"]:
     if p["layer"] not in ("key-rooms", "keypad-doors"): continue
@@ -408,20 +409,20 @@ guide = [
    ("Counting Room Vault", "F4", "Epic. The counting-room vault on the Heavenly Luck Casino's main floor, Cheongun Village. Players report a backpack inside. Look behind the Cashier shopfront for a dark wooden door with a keypad and fingerprint reader; it takes the key, not a code (reported)"),
    ("Reactor DRC Locker", "H4", "Ultra. The DRC Weapons Locker in Reactor 02's irradiated pool, Haneul Nuclear Reactor. Bring radiation gear. Reported as a reward from Operation Fallen Ember"),
    ("Executive Arms Auction", "G6", "Epic. The arms auction room at the top of DBN Headquarters, The Grid. Climb the rope in the central stairwell, leave at the pink carpet and look for a dark teal double door by the Dining Room sign (reported, floor 22)"),
-   ("Mirae Electrical Room", "F5", "Rare. The electrical room in the northwestern basement car park, Mirae General Hospital. Follow the ramps down to B2, then look for a grey double door marked Danger in the purple-walled section (reported)"),
+   ("Mirae Electrical Room", "F5", "Rare. The electrical room in the northwestern basement car park, Mirae General Hospital. Follow the ramps down to B2, then look at the back of the purple-walled section: two doors are marked Danger, and the key fits the left one, with two electrical boxes beside it (reported)"),
    ("Police Weapon Depository", "G7", "Epic. The auxiliary police armory north of the police station, Wolves Stadium. It's a small separate building with white tiled walls: a dark door with a blue CCTV sign on its left. Two weapon lockers and a server rack inside (reported)"),
    ("Shop Records Room", "F7", "Rare. The records room above the Goh24 supermarket south of the clinic, Wolves Stadium. Take the stairs in the shop to the top floor and look for a frosted-glass door beside an apartment-sale poster (reported)"),
-   ("Reactor 02 Control Room", "H4", "Rare. The control room inside the Reactor 02 building, Haneul Nuclear Reactor"),
+   ("Reactor 02 Control Room", "H4", "Rare. The control room inside the Reactor 02 building, Haneul Nuclear Reactor. It's up on the catwalk: a grey single door with dark windows beside it. Bring radiation gear and a gas mask. Three Hazmat Suits hang inside, and there's a Chemical Storage locker to search (reported)"),
    ("The Doctor's Command Office", "F5", "Legendary. A converted conference room in the upper-floor offices of Mirae General Hospital, behind wooden double doors. The Doctor sometimes drops it"),
    ("Gun Store Weapons Locker", None, "Rare. Opens one of the three green lockers in a gun store basement, and is used up. The gun stores are in western Cheongun Village (E4, west of the Police Station toward the casino) and northern Songdo Wharf (I6); look for the winking cartoon mascot holding a gun on the sign. Comes in the Explosives and Trap Equipment Kits (DMZ levels 16 and 42)"),
    ("Gas Station Electrical Room", "H7", "Rare. The gas station's electrical room at the Construction Zone, a grey metal door beside a noticeboard. Go in from the back and take the inside stairs down; it's around the basement corner (reported)"),
-   ("Shopping DRC Locker", "H6", "Ultra. Reported to open the DRC Locker in the DRC Labs under NuriGO Mall, in the secured lower car park"),
+   ("Shopping DRC Locker", "H6", "Ultra. Reported to open the DRC Locker in the DRC Labs under NuriGO Mall, in the secured lower car park. Operation Shopping Hacks is the way in. Look for a side room at the back left of the lab; it has a core terminal of its own. Random loot, used up when it opens, and Bank Upgrade XIII needs one too (reported)"),
    ("Mechanic's Shack", "F5", "Rare. The standalone shack south of the clinic, Cheongun Village"),
-   ("Militia Arms Depot", "G7", "Rare. The lower-floor armory in Gangbyeon Apartment B, Hajin River Heights. Players have found it in a duffel bag in the Citadel East Wing. You need the Gangbyeon Apartment B key as well to get in the front. Then follow the corridor to the stairs and go up one flight (reported)"),
+   ("Militia Arms Depot", "G7", "Rare. The lower-floor armory in Gangbyeon Apartment B, Hajin River Heights. Players have found it in a duffel bag in the Citadel East Wing. You need the Gangbyeon Apartment B key as well to get in the front. Then follow the corridor to the stairs and go up one flight (reported). Another guide puts it on the same floor as the front doors: a plain pale door with a small red box above the knob"),
    # doors from the dexerto, game8, dmztracker and patchcrazy guides (2026-11-13); the pins were already on the map
    ("Blackmarket Weapons Locker", "C2", "Rare. A locker in the Black Market stockroom of the Hanrim Village shop, through the green double doors behind the counter; a second Black Market is in the basement in southern Deadtown, B7. Each room has two lockers and a key opens one. Comes in the Recon Equipment Kit (DMZ level 46)"),
    ("Underground Propaganda Store Room", "B7", "Rare. A blue door among the cells in the Re-Education Center's basement, Deadtown: two doors on separate levers, so pick one. The key turns up as random loot, often in the Re-Education Center's crates"),
-   ("Air Base DRC Weapons Locker", "B6", "Ultra. The DRC Weapons Locker in the secure armory deep in the Chang-san Air Base bunker"),
+   ("Air Base DRC Weapons Locker", "B6", "Ultra. The DRC Weapons Locker in the secure armory deep in the Chang-san Air Base bunker, the room Operation Iron Citadel ends in, so bring the key on that run. Look for a tall pale grey locker with the DRC logo on its left door; it isn't always in the same corner. Random loot, used up when it opens, and Bank Upgrade XIII needs one too (reported)"),
    ("Vault Armory", "F4", "Epic. The small armory in the Heavenly Luck Casino's underground car park, Cheongun Village. From the casino's north entrance go right into the west wing, through the double doors at the back and down the stairs. It's the mesh cage by the Restricted Area sign (reported)"),
    ("Imjin Mill Foreman's Office", "D8", "Rare. First floor of the Rice Mill, Imjin Farmland. Take the stairs up one level and look on the far left of the room. Watch for traps (reported)"),
    ("Haksan School Armory", "B7", "Rare. Makeshift armory upstairs in the school northeast of the Re-Education Center, Deadtown. Take the stairs on the right from the main gate and follow the outside walkway with red railings: a red wooden door, the second one along (reported)"),
@@ -429,9 +430,9 @@ guide = [
    ("Iskra's Control Room", "F7", "Legendary. Upper floor of the broadcast building, Cheonwang Peak Array. From the lobby with green seats take the metal-railed stairs up: a wooden door with a narrow window and a No Smoking sign on its left (reported)"),
    ("Netshin IT Room", "G6", "Epic. The high-security server room on the upper floors of the Netshin Tech Complex, The Grid. Take the elevator shaft and then the stairs to about floor 14, turn left into the servers and go to the back (reported)"),
    ("Traindepot Storage Room", "E5", "Rare. Basement of the train station by the fire station, Cheongun Village. The card reads Rail Depot Storage. Go in at the far west end and take the stairs on the right down (reported)"),
-   ("The Chemist's Secure Armory", "I4", "Legendary. A secured bunker by the Haneul Nuclear Reactor boathouse"),
-   ("The Citadel South Wing", "B3", "Uncommon. The outside door into the Citadel's South Wing, the Y-shaped building in the 14th Political Prison. Random loot. The keypad to the inner cells is separate and needs its code, not another key. A player found the key on a prison guard"),
-   ("Hospital Chemical Lab Key", "F5", "Rare. The chemical lab in the basement morgue of Mirae General Hospital. The three chemical lockers inside need their own keys. Reported as loose loot in the hospital, such as the conference room on the top floor, an office desk up there, or rooms 701 to 703. The lab is a brown single door in white walls near the central stairs"),
+   ("The Chemist's Secure Armory", "I4", "Legendary. A secured bunker across the road from the Haneul Nuclear Reactor boathouse. Two bunker doors stand side by side: this key opens the right one, white double doors between striped posts, and the left one needs no key. It's in the radiation zone. The Chemist sometimes drops the key, and his weapon crate is inside (reported)"),
+   ("The Citadel South Wing", "B3", "Uncommon. The outside door into the Citadel's South Wing, the Y-shaped building in the 14th Political Prison. Random loot. The keypad to the inner cells is separate and needs its code, not another key. A player found the key on a prison guard. The code is split over notes in the open cells, two digits each, and changes every match. A lever in a metal box by the stairs opens one more locked room; if it reads Push Lever Up, another squad has already pulled it (reported)"),
+   ("Hospital Chemical Lab Key", "F5", "Rare. The chemical lab in the basement morgue of Mirae General Hospital. The three chemical lockers inside need their own keys. A fourth, beside the lab door, opens without one (reported). Reported as loose loot in the hospital, such as the conference room on the top floor, an office desk up there, or rooms 701 to 703. The lab is a brown single door in white walls near the central stairs"),
    # dmzhub.gg and dmzcodex.com item pages (2026-12-22)
    ("Hospital Chemical Lockers", "F5", "Rare. Opens one of the three chemical lockers inside the chemical lab in the basement morgue of Mirae General Hospital. Get into the lab with the Hospital Chemical Lab Key first, then match the key to the locker. Players find these keys on the counters and shelves of the morgue and the medical rooms around it (reported)"),
    ("Bank Branch Vault Access", None, "Rare. The cash vaults of South Korean bank branches, such as the ones in Cheongun Village and by Wolves Stadium. The card is somewhere inside the bank. Put a Car Battery in the bank's power panel, use the card on the first door, then find the note with three digits of the vault's four-digit code and try each last digit at the keypad (reported). The big Hanex Bank tower in The Grid works differently: see Design Center Director's Office"),
@@ -440,7 +441,7 @@ guide = [
    ("Jang-ui's Converted Power Room", "H6", "Legendary. The enclosed generator room on the bottom floor of NuriGO Mall, next to the Robo Dog agility course. It's a white single door with a NO ACCESS sign on its left. The floor is dark, so bring night vision (reported)"),
    ("Old Barber Shop", "I7", "Rare. The barber shop next to the crab shack on the south side of Songdo Wharf"),
    ("Hazard Storehouse", "I5", "Rare. The material storage warehouse south of the cooling towers, Haneul Nuclear Reactor: look for the white STORAGE shed with a light-blue door"),
-   ("Coin Mining Den", "G6", "Rare. The e-coin mining lab in an upper apartment east of the westernmost gas station, NuriGO West: a grey office door beside a red fire alarm. Reported as a reward from Operation Shopping Hacks"),
+   ("Coin Mining Den", "G6", "Rare. The e-coin mining lab in an upper apartment east of the westernmost gas station, NuriGO West: a grey office door beside a red fire alarm. Go in by the open doorway left of the LISDEN shop, on the side facing away from the gas station, and take the red-railed stairs to the third floor; a roof door leads to the same stairs. Mostly server racks, computers, footlockers and bags inside (reported). Reported as a reward from Operation Shopping Hacks"),
    ("Supreme Leader's Bunker Access Card", "B6", "Legendary. The Supreme Leader's Bunker deep in the Chang-san Air Base bunker; Bale cloned its credentials onto a new card. Reported as a reward from Operation Iron Citadel, and as a drop from Bale"),
    ("Roze's High-Rise Armory", "G6", "Legendary. The upstairs offices of the Netshin Tech Complex, The Grid. Reported as a reward from Operation Grid Assault. Take the elevator shaft on the right of the ground floor to the balcony, then the stairs to about floor 14: a teal door on the right (reported)"),
    ("Hoesik Supply Room", "D8", "Epic. The locked room upstairs in the southernmost two-storey office building at the Rice Mill, Imjin Farmland, not the main mill building: a brown single door beside a pale-blue wall; guides don't agree which floor. Random loot, and used up when you open the door"),
@@ -452,14 +453,14 @@ guide = [
    ("Field Depot", "B5", "Rare. The gear maintenance room on the first floor of the military supply warehouse northeast of the clinic, Chang-san Air Base; the door is reported behind an Ammo Armor Cache. Found on bodies and in jackets and military duffles"),
    ("Prison Encampment Storage", "C3", "Rare. The ordnance storage on the southeast side of the prison camp, 14th Political Prison. It's a thin metal shed with wooden double doors, down the narrow passage between the small white building and the chain-link fence (reported)"),
    ("Utility Maintenance Storage", "H4", "Rare. The maintenance room under the transformer area next to Reactor 01, Haneul Nuclear Reactor. Cross the bridge to the substations, go down on the north side and look for a single door about halfway along the lower passage. Bring radiation gear and a gas mask (reported)"),
-   ("Gangbyeon Apartment B", "G7", "Uncommon. Opens Gangbyeon Apartment B in the Hajin River Heights compound. One guide reports the key turning up in Gangbyeon Apartment A next door"),
+   ("Gangbyeon Apartment B", "G7", "Uncommon. Opens Gangbyeon Apartment B in Compound Echo, Hajin River Heights: dark glass doors up a few steps, between sandbags, on the yard side. The key turns up in the compound's rooms, on desks, shelves or in a dresser, including Gangbyeon Apartment A next door (reported)"),
    ("Police Station Armory", None, "Uncommon. Reported to open any Police Station armory: West Cheongun Village, north NuriGO Mall, Revolution Dam and south Pyonghwa Village. The key turns up in police station offices, on the desk or the floor under it, on the floor left of the way in, on the furniture to the right, or on top of the yellow drawers. In NuriGO Mall and at Wolves Stadium the armory is in the basement: grey double doors by the cells (reported). Whether it is the same key as the Police Station Key isn't known yet"),
    ("Police Station Key", None, "Uncommon. Comes in the Recon Equipment Kit (DMZ level 19). Reported to open the Police Station Armory in the basement of the Pyonghwa Village station, and some say the Revolution Dam one too"),
    ("Air Base Access Card - Multi Use", "B5", "Epic. Opens doors around Chang-san Air Base, and can be used more than once"),
    ("Weapons Mod Workshop", "B5", "Rare. The weapons workshop on the second floor of the military repair garage, directly west of the clinic, Chang-san Air Base"),
    ("Commandant Office", "B5", "Epic. The commandant's office on the second floor of Admin Complex No. 2, Chang-san Air Base. Go in at the front, take the back stairs up one flight and turn left: it's the first door on the left (reported)"),
    # dmzcodex.com/keys (2026-10-27)
-   ("Haejeok Radio Station", "D6", "Rare. The broadcast room in the white transmitter building under Imjin Suburb's red radio mast. Follow the hallway of framed photos to a brown wooden door with a card reader (reported)"),
+   ("Haejeok Radio Station", "D6", "Rare. The broadcast room in the white transmitter building under Imjin Suburb's red radio mast. Follow the hallway of framed photos to a brown wooden door with a card reader. Inside are server racks, crates, lockers and a green safe (reported)"),
    ("Hanwoori Art Records Room", "G7", "Rare. The ground-floor records room of the Hanwoori Design Complex, The Grid. Use the main entrance and stay on that floor: it's at the back, past the offices. The Art Complex Gate outside needs a different key (reported)"),
    ("Jin-Tae's Private Lounge", "F4", "Legendary. The upper-floor lounge of the Heavenly Luck Casino: take the lobby elevator to the penthouse, go upstairs and left, follow the passage to its end, then turn right and right again (reported). If the elevator has no power, start the generator in the underground car park. Reported as a drop from Jin-Tae"),
    ("Gorani's Scout Overlook", "D8", "Legendary. The Scout Overlook, reached from the Rice Mill roof, Imjin Farmland. Gorani sometimes drops it"),
@@ -468,7 +469,7 @@ guide = [
    ("Small Test Chamber Keycard", "X01 F4", "Epic. Made by encoding an Encodable Blank Keycard as Engineering Access at the Data Center's Keycard Encoder Station (X01 I5); the Supply Depot station doesn't offer it. Opens a room in the Tech Lab, in front of the security checkpoints: a safe and two weapon lockers reported. Used up when the door opens. One player saw Engineering Access show X0 afterwards, so it may be one per deployment"),
    ("The Citadel Secondary Control Room", "B3", "Uncommon. The Citadel's secondary control room and its security station. Players find it after the South Wing controls"),
    ("Kang's Arms Incinerator", "B3", "Legendary. Reported to open the fortified incinerator room in the Citadel's northwestern wing, 14th Political Prison. B3 is a search square, not an exact door. The Scavenger is reported to drop it now and then"),
-   ("South Block Armory", "B3", "Legendary. An armory in the Citadel. Players have found the key on the main control room's counter"),
+   ("South Block Armory", "B3", "Legendary. An armory in the Citadel's south arm. Players have found the key on the main control room's counter, though not every match. Leave that room by the front, pass the ammo supply and climb in through the window next to it, then go through the door marked 01 / Armory: it's the dark blue steel door behind a barred gate (reported)"),
    # X01 (Season 1) keys players report (dmzmap, codcentral, gamerant, 2026-11-13); X01 has its own grid
    ("Chol-Min's Stash Room", "X01 E7", "Legendary. Season 1, in X01: the stash room on the Motor Pool's upper level (floor 2), west of the tanks The Wrench hides in. Players report a Legendary Swaegolja LMG inside. The Wrench drops the key, though some say Knuckle does"),
    ("Deep Vault 301 Keycard", "X01 C2", "Legendary. Season 1, in X01: the way into the Deep Vault, and Room 301 inside. The Captain usually drops it. Opening the gate doesn't use it up, so keep it in a Secure Slot; opening Room 301 is reported to"),
@@ -494,7 +495,11 @@ guide = [
    ("Black Keycard", None, "Codmunity lists it as a drop from The Chemist at the Haneul Nuclear Reactor. What it opens and its rarity aren't known yet; it may be another name for The Chemist's Secure Armory key"),
    ("Boathouse Key", None, "A mission key in Operation Fallen Ember: Colossus drops it in the warhead fight, and it opens the boathouse garage door for the boat escape. Its rarity and sell value aren't known yet"),
    # dmzcodex.com/items (2026-12-04)
-   ("Fire Station Storage Key", None, "Uncommon. Opens the Fire Station Storage room upstairs in a fire station: a brown single door by the stairs with the yellow-and-red striped wall. The key names the Cheongun Village, NuriGO and Imjin fire stations, and players have opened the first two. Look one floor up from the entrance: one was on the meeting-room table in Cheongun, another on a restroom sink in NuriGO. Players found Biomaterials and Synthetics in its yellow chemical cabinets"),
+   ("Fire Station Storage Key", None, "Uncommon. Opens the Fire Station Storage room upstairs in a fire station: a brown single door by the stairs with the yellow-and-red striped wall. The key names the Cheongun Village, NuriGO and Imjin fire stations, and players have opened one at each. Look one floor up from the entrance: one was on the meeting-room table in Cheongun, another on a restroom sink in NuriGO. Players found Biomaterials and Synthetics in its yellow chemical cabinets"),
+   # dmzmap.com/keys and its safe locations guide (2027-01-01)
+   ("Mill Bunker", "D8", "Rare. The locked bunker under the middle building of the Rice Mill, Imjin Farmland. A safe sits in the corner below a red no-smoking sign, next to long green weapon crates. The compass reads Mill Bunker Access inside (reported). Where to get the key isn't known yet"),
+   ("Gangbyeon Apartment A", "G7", "Opens the glass double doors of Gangbyeon Apartment A in Compound Echo, Hajin River Heights, the block next to Gangbyeon Apartment B (reported). G7 is the compound's square. Its rarity and where to get it aren't known yet"),
+   ("Hotel Lucera Lobby", "H7", "Opens the glass street door into the lobby of Hotel Lucera, The Grid (reported). H7 is the hotel's square. Its rarity and where to get it aren't known yet"),
   ])},
  {"id": "valuables", "title": "Valuables", "symbol": "diamond.fill",
   "intro": "Gem-icon loot: sell it for DMZ Cash or put it toward FOB upgrades.",
@@ -516,7 +521,7 @@ guide = [
    ("Revive Pistol", "$2,500", "Legendary"), ("Fulton Drop Marker", "$2,500", "Ultra"),
    ("Encrypted Archive", "$2,000", "Rare. Found in the Heavenly Luck Casino storage and counting rooms, and the Mirae Electrical Room"), ("Medkit", "$2,000", "Epic"),
    ("Cash Bag", "$1,500", "Rare. Carried out of the casino vault during Silent Ledger"),
-   ("North Korean Bayonet", "$1,000", "Uncommon. Players report it in the trench line between Hajin City and the Haneul Nuclear Reactor; it isn't always there"), ("Keys", "$100", "Every key sells for $100"),
+   ("North Korean Bayonet", "$1,000", "Uncommon. Players report it in the trench line between Hajin City and the Haneul Nuclear Reactor; it isn't always there. One guide says the Stash has no option to sell it"), ("Keys", "$100", "Every key sells for $100"),
   ])},
  {"id": "threat", "title": "Threat levels", "symbol": "exclamationmark.triangle.fill",
   "rows": rows([
@@ -594,7 +599,7 @@ _vd.fob_pictures(items)
 _vd.key_sources(items, markers, CODEX["keys"])
 
 cats = [{"id": c[0], "name": c[1], "symbol": c[2], "color": c[3], "visible": c[5], **({"blurb": CAT_BLURB[c[0]]} if c[0] in CAT_BLURB else {})} for c in CATS]
-data = {"version": "0.9.82", "updated": "2026-12-29",
+data = {"version": "0.9.84", "updated": "2027-01-01",
         "map": {"image": "hajin_map", **({"imageURL": MAP_IMAGE_URL} if MAP_IMAGE_URL else {}), "credit": "Map: Activision Hajin DMZ Tac Map"},
         "threatLevels": ["Low", "Medium", "High", "Critical", "Extreme"],
         "categories": cats, "markers": markers, "guide": guide, "items": items, "traitTrees": trees, "traits": traits}
