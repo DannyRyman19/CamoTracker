@@ -1,6 +1,6 @@
 {
- "version": "0.9.82",
- "updated": "2026-12-29",
+ "version": "0.9.85",
+ "updated": "2027-01-02",
  "map": {
   "image": "hajin_map",
   "credit": "Map: Activision Hajin DMZ Tac Map"
@@ -1468,7 +1468,7 @@
    "name": "Executive Arms Auction",
    "x": 0.6756,
    "y": 0.6571,
-   "note": "Epic key, grid G6. Opens the arms auction room at the top of DBN Headquarters, the tallest building in The Grid."
+   "note": "Epic key, grid G6. Opens the arms auction room at the top of DBN Headquarters, the tallest building in The Grid: floor 22, one floor below the roof (reported)."
   },
   {
    "id": "k-mirae-electrical",
@@ -6526,13 +6526,13 @@
     {
      "title": "Reactor DRC Locker",
      "value": "H4",
-     "subtitle": "Ultra. The DRC Weapons Locker in Reactor 02's irradiated pool, Haneul Nuclear Reactor. Bring radiation gear. Reported as a reward from Operation Fallen Ember",
+     "subtitle": "Ultra. The DRC Weapons Locker in Reactor 02's irradiated pool, Haneul Nuclear Reactor. Bring radiation gear. Reported as a reward from Operation Fallen Ember, and now and then as loot: one came from an industrial locker in Imjin Farmland",
      "item": "reactor-drc-locker"
     },
     {
      "title": "Executive Arms Auction",
      "value": "G6",
-     "subtitle": "Epic. The arms auction room at the top of DBN Headquarters, The Grid. Climb the rope in the central stairwell, leave at the pink carpet and look for a dark teal double door by the Dining Room sign (reported, floor 22)",
+     "subtitle": "Epic. The arms auction room at the top of DBN Headquarters, The Grid. It's on floor 22, one floor below the roof: land on the roof and take the stairs down one floor, or climb the rope in the central stairwell. Leave at the pink carpet and look for a dark teal double door by the Dining Room sign. Soldiers can be inside. There are two weapons lockers, a military locker, a rifle case, a footlocker and a military bag, and a safe stands by the right-hand wall (reported)",
      "item": "executive-arms-auction"
     },
     {
@@ -6585,7 +6585,7 @@
     {
      "title": "Mechanic's Shack",
      "value": "F5",
-     "subtitle": "Rare. The standalone shack south of the clinic, Cheongun Village",
+     "subtitle": "Rare. The standalone shack south of the clinic, Cheongun Village. Inside are green lockers by the door and the window, two footlockers, a rifle case and a red tool chest (reported)",
      "item": "mechanics-shack"
     },
     {
@@ -6603,7 +6603,7 @@
     {
      "title": "Underground Propaganda Store Room",
      "value": "B7",
-     "subtitle": "Rare. A blue door among the cells in the Re-Education Center's basement, Deadtown: two doors on separate levers, so pick one. The key turns up as random loot, often in the Re-Education Center's crates",
+     "subtitle": "Rare. A blue door among the cells in the Re-Education Center's basement, Deadtown: two doors on separate levers, so pick one. The left lever opens the cell with the safe, and both cells have weapons lockers (reported). The key turns up as random loot, often in the Re-Education Center's crates",
      "item": "underground-propaganda-store-room"
     },
     {
@@ -6621,7 +6621,7 @@
     {
      "title": "Imjin Mill Foreman's Office",
      "value": "D8",
-     "subtitle": "Rare. First floor of the Rice Mill, Imjin Farmland. Take the stairs up one level and look on the far left of the room. Watch for traps (reported)",
+     "subtitle": "Rare. First floor of the Rice Mill, Imjin Farmland. Take the stairs up one level and look on the far left of the room. Watch for traps. Two rooms inside, with six lockers, two footlockers, a rifle case and a cache (reported)",
      "item": "imjin-mill-foremans-office"
     },
     {
@@ -6686,7 +6686,7 @@
     {
      "title": "Hanex Guard Station",
      "value": "G6",
-     "subtitle": "Epic. The guard station on an upper floor near the Hanex Bank vault, The Grid. Go in by the west side, climb to the landing marked 18 and drop back to 17: the guard station is on the far side. The code safes nearby are separate (reported)",
+     "subtitle": "Epic. The guard station on an upper floor near the Hanex Bank vault, The Grid. Go in by the west side, climb to the landing marked 18 and drop back to 17: the guard station is on the far side. Inside are two weapons lockers, a rifle case and a safe of its own, on your left as you come through the right-hand door. The code safes nearby are separate (reported)",
      "item": "hanex-guard-station"
     },
     {
@@ -6704,13 +6704,13 @@
     {
      "title": "Old Barber Shop",
      "value": "I7",
-     "subtitle": "Rare. The barber shop next to the crab shack on the south side of Songdo Wharf",
+     "subtitle": "Rare. The barber shop next to the crab shack on the south side of Songdo Wharf. Four green military lockers, two footlockers and a rifle case inside. The key can turn up in the military locker in the Imjin Mill Foreman's Office, though not every match (reported)",
      "item": "old-barber-shop"
     },
     {
      "title": "Hazard Storehouse",
      "value": "I5",
-     "subtitle": "Rare. The material storage warehouse south of the cooling towers, Haneul Nuclear Reactor: look for the white STORAGE shed with a light-blue door",
+     "subtitle": "Rare. The material storage warehouse south of the cooling towers, Haneul Nuclear Reactor: look for the white STORAGE shed with a light-blue door. It's in the radiation zone, so bring a gas mask. Military and industrial lockers, footlockers and a Chemical Storage locker inside (reported)",
      "item": "hazard-storehouse"
     },
     {
@@ -6734,7 +6734,7 @@
     {
      "title": "Hoesik Supply Room",
      "value": "D8",
-     "subtitle": "Epic. The locked room upstairs in the southernmost two-storey office building at the Rice Mill, Imjin Farmland, not the main mill building: a brown single door beside a pale-blue wall; guides don't agree which floor. Random loot, and used up when you open the door",
+     "subtitle": "Epic. The locked room upstairs in the southernmost two-storey office building at the Rice Mill, Imjin Farmland, not the main mill building: a brown single door beside a pale-blue wall; guides don't agree which floor. Random loot, and used up when you open the door. A safe, weapons lockers and a rifle case inside (reported)",
      "item": "hoesik-supply-room"
     },
     {
@@ -6776,7 +6776,7 @@
     {
      "title": "Utility Maintenance Storage",
      "value": "H4",
-     "subtitle": "Rare. The maintenance room under the transformer area next to Reactor 01, Haneul Nuclear Reactor. Cross the bridge to the substations, go down on the north side and look for a single door about halfway along the lower passage. Bring radiation gear and a gas mask (reported)",
+     "subtitle": "Rare. The maintenance room under the transformer area next to Reactor 01, Haneul Nuclear Reactor. Cross the bridge to the substations, go down on the north side and look for a single door about halfway along the lower passage. Bring radiation gear and a gas mask. Two military lockers, a military bag and a Chemical Storage locker inside (reported)",
      "item": "utility-maintenance-storage"
     },
     {
@@ -11327,7 +11327,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Epic",
-   "note": "The arms auction room at the top of DBN Headquarters, The Grid. Climb the rope in the central stairwell, leave at the pink carpet and look for a dark teal double door by the Dining Room sign (reported, floor 22)",
+   "note": "The arms auction room at the top of DBN Headquarters, The Grid. It's on floor 22, one floor below the roof: land on the roof and take the stairs down one floor, or climb the rope in the central stairwell. Leave at the pink carpet and look for a dark teal double door by the Dining Room sign. Soldiers can be inside. There are two weapons lockers, a military locker, a rifle case, a footlocker and a military bag, and a safe stands by the right-hand wall (reported)",
    "grid": "G6",
    "marker": "k-exec-auction",
    "value": 100,
@@ -11674,7 +11674,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Epic",
-   "note": "The guard station on an upper floor near the Hanex Bank vault, The Grid. Go in by the west side, climb to the landing marked 18 and drop back to 17: the guard station is on the far side. The code safes nearby are separate (reported)",
+   "note": "The guard station on an upper floor near the Hanex Bank vault, The Grid. Go in by the west side, climb to the landing marked 18 and drop back to 17: the guard station is on the far side. Inside are two weapons lockers, a rifle case and a safe of its own, on your left as you come through the right-hand door. The code safes nearby are separate (reported)",
    "grid": "G6",
    "marker": "k-hanex-guard-station",
    "value": 100,
@@ -11699,7 +11699,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "The material storage warehouse south of the cooling towers, Haneul Nuclear Reactor: look for the white STORAGE shed with a light-blue door",
+   "note": "The material storage warehouse south of the cooling towers, Haneul Nuclear Reactor: look for the white STORAGE shed with a light-blue door. It's in the radiation zone, so bring a gas mask. Military and industrial lockers, footlockers and a Chemical Storage locker inside (reported)",
    "grid": "I5",
    "value": 100,
    "image": "https://camo-track.app/Images/DMZ/haksan-school-armory.png?v=1",
@@ -11789,7 +11789,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Epic",
-   "note": "The locked room upstairs in the southernmost two-storey office building at the Rice Mill, Imjin Farmland, not the main mill building: a brown single door beside a pale-blue wall; guides don't agree which floor. Random loot, and used up when you open the door",
+   "note": "The locked room upstairs in the southernmost two-storey office building at the Rice Mill, Imjin Farmland, not the main mill building: a brown single door beside a pale-blue wall; guides don't agree which floor. Random loot, and used up when you open the door. A safe, weapons lockers and a rifle case inside (reported)",
    "grid": "D8",
    "marker": "k-hoesik-supply-room",
    "value": 100,
@@ -11834,7 +11834,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "First floor of the Rice Mill, Imjin Farmland. Take the stairs up one level and look on the far left of the room. Watch for traps (reported)",
+   "note": "First floor of the Rice Mill, Imjin Farmland. Take the stairs up one level and look on the far left of the room. Watch for traps. Two rooms inside, with six lockers, two footlockers, a rifle case and a cache (reported)",
    "grid": "D8",
    "marker": "k-imjin-mill",
    "value": 100,
@@ -12183,7 +12183,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "The standalone shack south of the clinic, Cheongun Village",
+   "note": "The standalone shack south of the clinic, Cheongun Village. Inside are green lockers by the door and the window, two footlockers, a rifle case and a red tool chest (reported)",
    "grid": "F5",
    "marker": "k-mechanics-shack",
    "value": 100,
@@ -12581,7 +12581,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "The barber shop next to the crab shack on the south side of Songdo Wharf",
+   "note": "The barber shop next to the crab shack on the south side of Songdo Wharf. Four green military lockers, two footlockers and a rifle case inside. The key can turn up in the military locker in the Imjin Mill Foreman's Office, though not every match (reported)",
    "grid": "I7",
    "marker": "k-old-barber-shop",
    "value": 100,
@@ -12956,7 +12956,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Ultra",
-   "note": "The DRC Weapons Locker in Reactor 02's irradiated pool, Haneul Nuclear Reactor. Bring radiation gear. Reported as a reward from Operation Fallen Ember",
+   "note": "The DRC Weapons Locker in Reactor 02's irradiated pool, Haneul Nuclear Reactor. Bring radiation gear. Reported as a reward from Operation Fallen Ember, and now and then as loot: one came from an industrial locker in Imjin Farmland",
    "grid": "H4",
    "marker": "k-reactor-drc",
    "value": 100,
@@ -14239,7 +14239,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "A blue door among the cells in the Re-Education Center's basement, Deadtown: two doors on separate levers, so pick one. The key turns up as random loot, often in the Re-Education Center's crates",
+   "note": "A blue door among the cells in the Re-Education Center's basement, Deadtown: two doors on separate levers, so pick one. The left lever opens the cell with the safe, and both cells have weapons lockers (reported). The key turns up as random loot, often in the Re-Education Center's crates",
    "grid": "B7",
    "marker": "k-underground-propaganda-store-room",
    "value": 100,
@@ -14279,7 +14279,7 @@
    "kind": "Key",
    "symbol": "key.fill",
    "rarity": "Rare",
-   "note": "The maintenance room under the transformer area next to Reactor 01, Haneul Nuclear Reactor. Cross the bridge to the substations, go down on the north side and look for a single door about halfway along the lower passage. Bring radiation gear and a gas mask (reported)",
+   "note": "The maintenance room under the transformer area next to Reactor 01, Haneul Nuclear Reactor. Cross the bridge to the substations, go down on the north side and look for a single door about halfway along the lower passage. Bring radiation gear and a gas mask. Two military lockers, a military bag and a Chemical Storage locker inside (reported)",
    "grid": "H4",
    "marker": "k-utility-maintenance-storage",
    "value": 100,
